@@ -72,14 +72,14 @@ namespace Server.Multis
 
 		public GuildHouse( Mobile owner ) : base( 0x74, owner, 1100, 8 )
 		{
-			uint keyValue = CreateKeys( owner );
+			uint keyValue = CreateKeys(owner);
 
-			AddSouthDoors( -1, 6, 7, keyValue );
+			AddSouthDoors(-1, 6, 7, keyValue);
 
-			SetSign( 4, 8, 16 );
+			SetSign(4, 8, 16);
 
-			AddSouthDoor( -3, -1, 7 );
-			AddSouthDoor(  3, -1, 7 );
+			AddSouthDoor(-3, -1, 7);
+			AddSouthDoor(3, -1, 7);
 		}
 
 		public GuildHouse( Serial serial ) : base( serial )
@@ -97,6 +97,44 @@ namespace Server.Multis
 		public override void Deserialize( GenericReader reader )
 		{
 			base.Deserialize( reader );
+			int version = reader.ReadInt();
+		}
+	}
+	public class TestHouse : BaseHouse
+	{
+		public static Rectangle2D[] AreaArray = new Rectangle2D[] { new Rectangle2D(-3, -3, 7, 7), new Rectangle2D(-1, 4, 3, 1) };
+
+		public override int DefaultPrice { get { return 144500; } }
+
+		public override HousePlacementEntry ConvertEntry { get { return HousePlacementEntry.TwoStoryFoundations[0]; } }
+
+		public override Rectangle2D[] Area { get { return AreaArray; } }
+		public override Point3D BaseBanLocation { get { return new Point3D(2, 4, 0); } }
+
+		public TestHouse(Mobile owner) : base(0xAA, owner, 1100, 8)
+		{
+			uint keyValue = CreateKeys(owner);
+
+			AddSouthDoor(-1, 2, 7, keyValue);
+
+			SetSign(1, 3, 5);
+		}
+
+		public TestHouse(Serial serial) : base(serial)
+		{
+		}
+
+		public override HouseDeed GetDeed() { return new TestHouseDeed(); }
+
+		public override void Serialize(GenericWriter writer)
+		{
+			base.Serialize(writer);
+			writer.Write((int)0);//version
+		}
+
+		public override void Deserialize(GenericReader reader)
+		{
+			base.Deserialize(reader);
 			int version = reader.ReadInt();
 		}
 	}

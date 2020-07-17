@@ -284,24 +284,24 @@ namespace Server.Mobiles
 				{
 					Stop();
 				}
-				else
-				{// <instakill>
-					TeleportTo( target );
-					target.BoltEffect( 0 );
+				//else
+				//{// <instakill>
+				//	TeleportTo( target );
+				//	target.BoltEffect( 0 );
 
-					if ( target is BaseCreature )
-						((BaseCreature)target).NoKillAwards = true;
+				//	if ( target is BaseCreature )
+				//		((BaseCreature)target).NoKillAwards = true;
 
-					target.Damage( target.HitsMax, m_Owner );
-					target.Kill(); // just in case, maybe Damage is overriden on some shard
+				//	target.Damage( target.HitsMax, m_Owner );
+				//	target.Kill(); // just in case, maybe Damage is overriden on some shard
 
-					if ( target.Corpse != null && !target.Player )
-						target.Corpse.Delete();
+				//	if ( target.Corpse != null && !target.Player )
+				//		target.Corpse.Delete();
 
-					m_Owner.Focus = null;
-					Stop();
-				}// </instakill>
-				/*else if ( !m_Owner.InRange( target, 20 ) )
+				//	m_Owner.Focus = null;
+				//	Stop();
+				//}// </instakill>
+				else if ( !m_Owner.InRange( target, 20 ) )
 				{
 					m_Owner.Focus = null;
 				}
@@ -318,7 +318,7 @@ namespace Server.Mobiles
 				{
 					if ( !m_Owner.UseSkill( SkillName.DetectHidden ) && Utility.Random( 50 ) == 0 )
 						m_Owner.Say( "Reveal!" );
-				}*/
+				}
 			}
 
 			private void TeleportTo( Mobile target )

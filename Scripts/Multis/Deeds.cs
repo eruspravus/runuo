@@ -458,6 +458,39 @@ namespace Server.Multis.Deeds
 		}
 	}
 
+	public class TestHouseDeed : HouseDeed
+	{
+		[Constructable]
+		public TestHouseDeed() : base(0xAA, new Point3D(-1, 7, 0))
+		{
+		}
+
+		public TestHouseDeed(Serial serial) : base(serial)
+		{
+		}
+
+		public override BaseHouse GetHouse(Mobile owner)
+		{
+			return new TestHouse(owner);
+		}
+
+		public override int LabelNumber { get { return 1041219; } }
+		public override Rectangle2D[] Area { get { return TestHouse.AreaArray; } }
+
+		public override void Serialize(GenericWriter writer)
+		{
+			base.Serialize(writer);
+
+			writer.Write((int)0); // version
+		}
+
+		public override void Deserialize(GenericReader reader)
+		{
+			base.Deserialize(reader);
+
+			int version = reader.ReadInt();
+		}
+	}
 	public class TwoStoryWoodPlasterHouseDeed : HouseDeed
 	{
 		[Constructable]

@@ -140,7 +140,7 @@ namespace Server.Spells
 			damageBonus += intBonus;
 
 			int sdiBonus = AosAttributes.GetValue( m_Caster, AosAttribute.SpellDamage );
-			// PvP spell damage increase cap of 15% from an item’s magic property
+			// PvP spell damage increase cap of 15% from an itemâ€™s magic property
 			if ( playerVsPlayer && sdiBonus > 15 )
 				sdiBonus = 15;
 
@@ -470,7 +470,7 @@ namespace Server.Spells
 			if ( m_Scroll is BaseWand )
 				return;
 
-			if ( m_Info.Mantra != null && m_Info.Mantra.Length > 0 && m_Caster.Player )
+			if ( m_Info.Mantra != null && m_Info.Mantra.Length > 0) // && m_Caster.Player )
 				m_Caster.PublicOverheadMessage( MessageType.Spell, m_Caster.SpeechHue, true, m_Info.Mantra, false );
 		}
 

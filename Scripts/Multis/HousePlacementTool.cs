@@ -664,7 +664,8 @@ namespace Server.Items
 				new HousePlacementEntry( typeof( LargeMarbleHouse ),	1011316,	1370,	685,	1576,	788,	28,	160500,	   -4,	7,	0,	0x0096	),
 				new HousePlacementEntry( typeof( Tower ),				1011312,	2119,	1059,	2437,	1218,	42,	366500,		0,	7,	0,	0x007A	),
 				new HousePlacementEntry( typeof( Keep ),				1011313,	2625,	1312,	3019,	1509,	52,	572750,		0, 11,	0,	0x007C	),
-				new HousePlacementEntry( typeof( Castle ),				1011314,	4076,	2038,	4688,	2344,	78,	865250,		0, 16,	0,	0x007E	)
+				new HousePlacementEntry( typeof( Castle ),				1011314,	4076,	2038,	4688,	2344,	78,	865250,		0, 16,	0,	0x007E  ),
+				new HousePlacementEntry( typeof( TestHouse ),           1011309,    1370,   685,    1576,   788,    28, 131500,    -1,  7,  0,  0x00AA  )
 			};
 
 		public static HousePlacementEntry[] ClassicHouses{ get{ return m_ClassicHouses; } }
