@@ -66,6 +66,11 @@ namespace Server.Multis
 			if ( noHousingRegion != null )
 				return HousePlacementResult.BadRegion;
 
+			AllowedHousingRegion allowedHousingRegion = (AllowedHousingRegion)Region.Find(center, map).GetRegion(typeof(AllowedHousingRegion));
+
+			if (allowedHousingRegion == null)
+				return HousePlacementResult.BadRegion;
+
 			// This holds data describing the internal structure of the house
 			MultiComponentList mcl = MultiData.GetComponents( multiID );
 

@@ -167,10 +167,10 @@ namespace Server.Regions
 			return base.OnBeginSpellCast( m, s );
 		}
 
-		public override bool AllowHousing( Mobile from, Point3D p )
-		{
-			return false;
-		}
+		//public override bool AllowHousing( Mobile from, Point3D p )
+		//{
+		//	return false;
+		//}
 
 		public override void MakeGuard( Mobile focus )
 		{
@@ -197,7 +197,9 @@ namespace Server.Regions
 			{
 				m_GuardParams[0] = focus;
 
-				try { Activator.CreateInstance( m_GuardType, m_GuardParams ); } catch {}
+				try {
+					Activator.CreateInstance( m_GuardType, m_GuardParams );
+				} catch {}
 			}
 			else
 				useGuard.Focus = focus;
@@ -208,8 +210,10 @@ namespace Server.Regions
 			if ( IsDisabled() )
 				return;
 
-			if ( !AllowReds && m.Kills >= 5 )
-				CheckGuardCandidate( m );
+			if (!AllowReds && m.Kills >= 5)
+			{
+				CheckGuardCandidate(m);
+			}
 		}
 
 		public override void OnExit( Mobile m )
@@ -233,8 +237,10 @@ namespace Server.Regions
 		{
 			base.OnAggressed( aggressor, aggressed, criminal );
 
-			if ( !IsDisabled() && aggressor != aggressed && criminal )
-				CheckGuardCandidate( aggressor );
+			if (!IsDisabled() && aggressor != aggressed && criminal)
+			{
+				CheckGuardCandidate(aggressor);
+			}
 		}
 
 		public override void OnGotBeneficialAction( Mobile helper, Mobile helped )
@@ -246,16 +252,20 @@ namespace Server.Regions
 
 			int noto = Notoriety.Compute( helper, helped );
 
-			if ( helper != helped && (noto == Notoriety.Criminal || noto == Notoriety.Murderer) )
-				CheckGuardCandidate( helper );
+			if (helper != helped && (noto == Notoriety.Criminal || noto == Notoriety.Murderer))
+			{
+				CheckGuardCandidate(helper);
+			}
 		}
 
 		public override void OnCriminalAction( Mobile m, bool message )
 		{
 			base.OnCriminalAction( m, message );
 
-			if ( !IsDisabled() )
-				CheckGuardCandidate( m );
+			if (!IsDisabled())
+			{
+				CheckGuardCandidate(m);
+			}
 		}
 
 		private Dictionary<Mobile, GuardTimer> m_GuardCandidates = new Dictionary<Mobile, GuardTimer>();
@@ -287,6 +297,9 @@ namespace Server.Regions
 
 						foreach ( Mobile v in m.GetMobilesInRange( 8 ) )
 						{
+							if (v is BaseGuard)
+								continue;
+
 							if( !v.Player && v != m  && !IsGuardCandidate( v ) && ((v is BaseCreature)? ((BaseCreature)v).IsHumanInTown() : (v.Body.IsHuman && v.Region.IsPartOf( this ))) )
 							{
 								double dist = m.GetDistanceToSqrt( v );
@@ -337,6 +350,7 @@ namespace Server.Regions
 						m_GuardCandidates.Remove( m );
 					}
 
+					Console.WriteLine("GuardedRegion.CallGuards.MakeGuard");
 					MakeGuard( m );
 					m.SendLocalizedMessage( 502276 ); // Guards can no longer be called on you.
 					break;

@@ -37,8 +37,11 @@ namespace Server.Mobiles
 				}
 			}
 
-			while ( amount-- > 0 )
-				caller.Region.MakeGuard( target );
+			while (amount-- > 0)
+			{
+				Console.WriteLine("BaseGuard.Spawn.MakeGuard");
+				caller.Region.MakeGuard(target);
+			}
 		}
 
 		public BaseGuard( Mobile target )

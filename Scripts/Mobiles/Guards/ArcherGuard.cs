@@ -223,7 +223,7 @@ namespace Server.Mobiles
 		private class AttackTimer : Timer
 		{
 			private ArcherGuard m_Owner;
-		//	private bool m_Shooting;
+			private bool m_Shooting;
 
 			public AttackTimer( ArcherGuard owner ) : base( TimeSpan.FromSeconds( 0.25 ), TimeSpan.FromSeconds( 0.1 ) )
 			{
@@ -269,24 +269,24 @@ namespace Server.Mobiles
 				{
 					Stop();
 				}
-				else
-				{// <instakill>
-					TeleportTo( target );
-					target.BoltEffect( 0 );
+				//else
+				//{// <instakill>
+				//	TeleportTo( target );
+				//	target.BoltEffect( 0 );
 
-					if ( target is BaseCreature )
-						((BaseCreature)target).NoKillAwards = true;
+				//	if ( target is BaseCreature )
+				//		((BaseCreature)target).NoKillAwards = true;
 
-					target.Damage( target.HitsMax, m_Owner );
-					target.Kill(); // just in case, maybe Damage is overriden on some shard
+				//	target.Damage( target.HitsMax, m_Owner );
+				//	target.Kill(); // just in case, maybe Damage is overriden on some shard
 
-					if ( target.Corpse != null && !target.Player )
-						target.Corpse.Delete();
+				//	if ( target.Corpse != null && !target.Player )
+				//		target.Corpse.Delete();
 
-					m_Owner.Focus = null;
-					Stop();
-				}// </instakill>
-				/*else if ( !m_Owner.InRange( target, 20 ) )
+				//	m_Owner.Focus = null;
+				//	Stop();
+				//}// </instakill>
+				else if ( !m_Owner.InRange( target, 20 ) )
 				{
 					m_Shooting = false;
 					m_Owner.Focus = null;
@@ -331,7 +331,7 @@ namespace Server.Mobiles
 								TeleportTo( target );
 						}
 					}
-				}*/
+				}
 			}
 
 			private bool TimeToSpare()

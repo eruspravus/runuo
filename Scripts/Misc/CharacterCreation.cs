@@ -739,10 +739,14 @@ namespace Server.Misc
 		}
 
 		private static readonly CityInfo m_NewHavenInfo = new CityInfo( "New Haven", "The Bountiful Harvest Inn", 3503, 2574, 14, Map.Trammel );
+		private static readonly CityInfo britainClassicInn = new CityInfo( "New Haven", "The Bountiful Harvest Inn", 1495, 1630, 10, Map.Felucca );
 
 		private static CityInfo GetStartLocation( CharacterCreatedEventArgs args, bool isYoung )
 		{
-			if( Core.ML )
+			return britainClassicInn;
+			//ToDo: Proper YOUNG Trammel area.
+
+			if ( Core.ML )
 			{
 				//if( args.State != null && args.State.NewHaven )
 				return m_NewHavenInfo;	//We don't get the client Version until AFTER Character creation

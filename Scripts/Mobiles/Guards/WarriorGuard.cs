@@ -4,6 +4,9 @@ using Server.Misc;
 using Server.Items;
 using Server.Mobiles;
 using Server.Targeting;
+using System.Diagnostics;
+using Server.Spells.Fourth;
+using Server.Spells.First;
 
 namespace Server.Mobiles
 {
@@ -20,6 +23,7 @@ namespace Server.Mobiles
 
 		public WarriorGuard( Mobile target ) : base( target )
 		{
+			Console.WriteLine("Guard Created");
 			InitStats( 1000, 1000, 1000 );
 			Title = "the guard";
 
@@ -87,6 +91,7 @@ namespace Server.Mobiles
 			Skills[SkillName.Anatomy].Base = 120.0;
 			Skills[SkillName.Tactics].Base = 120.0;
 			Skills[SkillName.Swords].Base = 120.0;
+			Skills[SkillName.Magery].Base = 120.0;
 			Skills[SkillName.MagicResist].Base = 120.0;
 			Skills[SkillName.DetectHidden].Base = 100.0;
 
@@ -101,7 +106,7 @@ namespace Server.Mobiles
 		public override bool OnBeforeDeath()
 		{
 			if ( m_Focus != null && m_Focus.Alive )
-				new AvengeTimer( m_Focus ).Start(); // If a guard dies, three more guards will spawn
+				new AvengeTimer(m_Focus, this).Start(); // If a guard dies, three more guards will spawn
 
 			return base.OnBeforeDeath();
 		}
@@ -224,21 +229,25 @@ namespace Server.Mobiles
 		private class AvengeTimer : Timer
 		{
 			private Mobile m_Focus;
+			private Mobile caller;
 
-			public AvengeTimer( Mobile focus ) : base( TimeSpan.FromSeconds( 2.5 ), TimeSpan.FromSeconds( 1.0 ), 3 )
+			public AvengeTimer( Mobile focus, Mobile guardCaller) : base( TimeSpan.FromSeconds( 2.5 ), TimeSpan.FromSeconds( 1.0 ), 3 )
 			{
 				m_Focus = focus;
+				caller = guardCaller;
 			}
 
 			protected override void OnTick()
 			{
-				BaseGuard.Spawn( m_Focus, m_Focus, 1, true );
+				Console.WriteLine("AvengeTimer_OnTick");
+				BaseGuard.Spawn(caller, m_Focus, 1, true );
 			}
 		}
 
 		private class AttackTimer : Timer
 		{
 			private WarriorGuard m_Owner;
+			private bool helpRequested = false;
 
 			public AttackTimer( WarriorGuard owner ) : base( TimeSpan.FromSeconds( 0.25 ), TimeSpan.FromSeconds( 0.1 ) )
 			{
@@ -261,8 +270,30 @@ namespace Server.Mobiles
 				m_Owner.Criminal = false;
 				m_Owner.Kills = 0;
 				m_Owner.Stam = m_Owner.StamMax;
+				m_Owner.Mana = m_Owner.ManaMax;
 
 				Mobile target = m_Owner.Focus;
+				if (target == null)
+				{
+					Stop();
+					return;
+				}
+
+				if (m_Owner.Hits < 200)
+				{
+					if (!helpRequested)
+					{
+						m_Owner.Say("Send Help!");
+						helpRequested = true;
+						//m_Owner.Region.MakeGuard(target);										
+						Activator.CreateInstance(typeof(ArcherGuard), new object[1] { target });
+						Activator.CreateInstance(typeof(MageGuard), new object[1] { target });
+					}
+
+					if (!(new GreaterHealSpell(m_Owner, null)).Cast())
+						new HealSpell(m_Owner, null).Cast();
+				}
+
 
 				if ( target != null && (target.Deleted || !target.Alive || !m_Owner.CanBeHarmful( target )) )	
 				{
