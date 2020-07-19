@@ -2557,9 +2557,11 @@
     <Compile Include="Mobiles\Familiars\HordeMinion.cs" />
     <Compile Include="Mobiles\Familiars\ShadowWisp.cs" />
     <Compile Include="Mobiles\Familiars\VampireBat.cs" />
+    <Compile Include="Mobiles\Guards\CastleWallGuard.cs" />
     <Compile Include="Mobiles\Guards\ArcherGuard.cs" />
     <Compile Include="Mobiles\Guards\BaseGuard.cs" />
     <Compile Include="Mobiles\Guards\MageGuard.cs" />
+    <Compile Include="Mobiles\Guards\CastleRoyalGuard.cs" />
     <Compile Include="Mobiles\Guards\WarriorGuard.cs" />
     <Compile Include="Mobiles\Healers\BaseHealer.cs" />
     <Compile Include="Mobiles\Healers\EvilHealer.cs" />

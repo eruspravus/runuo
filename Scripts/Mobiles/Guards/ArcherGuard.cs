@@ -84,8 +84,8 @@ namespace Server.Mobiles
 
 		public override bool OnBeforeDeath()
 		{
-			if ( m_Focus != null && m_Focus.Alive )
-				new AvengeTimer( m_Focus ).Start(); // If a guard dies, three more guards will spawn
+			//if ( m_Focus != null && m_Focus.Alive )
+			//	new AvengeTimer( m_Focus ).Start(); // If a guard dies, three more guards will spawn
 
 			return base.OnBeforeDeath();
 		}
@@ -203,21 +203,6 @@ namespace Server.Mobiles
 			}
 
 			base.OnAfterDelete();
-		}
-
-		private class AvengeTimer : Timer
-		{
-			private Mobile m_Focus;
-
-			public AvengeTimer( Mobile focus ) : base( TimeSpan.FromSeconds( 2.5 ), TimeSpan.FromSeconds( 1.0 ), 3 ) // After 2.5 seconds, one guard will spawn every 1.0 second, three times
-			{
-				m_Focus = focus;
-			}
-
-			protected override void OnTick()
-			{
-				BaseGuard.Spawn( m_Focus, m_Focus, 1, true );
-			}
 		}
 
 		private class AttackTimer : Timer

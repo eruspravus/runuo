@@ -105,8 +105,8 @@ namespace Server.Mobiles
 
 		public override bool OnBeforeDeath()
 		{
-			if ( m_Focus != null && m_Focus.Alive )
-				new AvengeTimer(m_Focus, this).Start(); // If a guard dies, three more guards will spawn
+			//if ( m_Focus != null && m_Focus.Alive )
+			//	new AvengeTimer(m_Focus, this).Start(); // If a guard dies, three more guards will spawn
 
 			return base.OnBeforeDeath();
 		}
@@ -225,25 +225,6 @@ namespace Server.Mobiles
 
 			base.OnAfterDelete();
 		}
-
-		private class AvengeTimer : Timer
-		{
-			private Mobile m_Focus;
-			private Mobile caller;
-
-			public AvengeTimer( Mobile focus, Mobile guardCaller) : base( TimeSpan.FromSeconds( 2.5 ), TimeSpan.FromSeconds( 1.0 ), 3 )
-			{
-				m_Focus = focus;
-				caller = guardCaller;
-			}
-
-			protected override void OnTick()
-			{
-				Console.WriteLine("AvengeTimer_OnTick");
-				BaseGuard.Spawn(caller, m_Focus, 1, true );
-			}
-		}
-
 		private class AttackTimer : Timer
 		{
 			private WarriorGuard m_Owner;
@@ -290,10 +271,17 @@ namespace Server.Mobiles
 						Activator.CreateInstance(typeof(MageGuard), new object[1] { target });
 					}
 
-					if (!(new GreaterHealSpell(m_Owner, null)).Cast())
-						new HealSpell(m_Owner, null).Cast();
+					if ((m_Owner.Spell == null || m_Owner.Spell.IsCasting) && m_Owner.Target == null)
+					{
+						if (!(new GreaterHealSpell(m_Owner, null)).Cast())
+							new HealSpell(m_Owner, null).Cast();
+					}
+					else if (m_Owner.Target != null)
+					{
+						if ((m_Owner.Target.Flags & TargetFlags.Beneficial) != 0)
+							m_Owner.Target.Invoke(m_Owner, m_Owner);
+					}
 				}
-
 
 				if ( target != null && (target.Deleted || !target.Alive || !m_Owner.CanBeHarmful( target )) )	
 				{
