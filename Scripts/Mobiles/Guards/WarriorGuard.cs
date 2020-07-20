@@ -16,6 +16,7 @@ namespace Server.Mobiles
 
 		private Mobile m_Focus;
 
+
 		[Constructable]
 		public WarriorGuard() : this( null )
 		{
@@ -23,9 +24,8 @@ namespace Server.Mobiles
 
 		public WarriorGuard( Mobile target ) : base( target )
 		{
-			Console.WriteLine("Guard Created");
 			InitStats( 1000, 1000, 1000 );
-			Title = "the guard";
+			Title = "the guard";			
 
 			SpeechHue = Utility.RandomDyedHue();
 
@@ -266,7 +266,9 @@ namespace Server.Mobiles
 					{
 						m_Owner.Say("Send Help!");
 						helpRequested = true;
-						//m_Owner.Region.MakeGuard(target);										
+						
+						Activator.CreateInstance(typeof(WarriorGuard), new object[1] { target });
+						Activator.CreateInstance(typeof(WarriorGuard), new object[1] { target });
 						Activator.CreateInstance(typeof(ArcherGuard), new object[1] { target });
 						Activator.CreateInstance(typeof(MageGuard), new object[1] { target });
 					}

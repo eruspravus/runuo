@@ -22,6 +22,7 @@ namespace Server.Mobiles
 
 		private Mobile m_Focus;
 
+
 		[Constructable]
 		public MageGuard() : this(null)
 		{

@@ -350,7 +350,6 @@ namespace Server.Regions
 						m_GuardCandidates.Remove( m );
 					}
 
-					Console.WriteLine("GuardedRegion.CallGuards.MakeGuard");
 					MakeGuard( m );
 					m.SendLocalizedMessage( 502276 ); // Guards can no longer be called on you.
 					break;

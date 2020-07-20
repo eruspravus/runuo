@@ -256,8 +256,8 @@ namespace Server
 		//ReflectPhysical=0x00040000,
 		//EnhancePotions=0x00080000,
 		//Luck=0x00100000,
-		SpellChanneling=0x00200000,
-		NightSight=0x00400000,
+		SpellChanneling = 0x00200000,
+		NightSight =0x00400000,
 		IncreasedKarmaLoss=0x00800000
 	}
 
@@ -460,7 +460,7 @@ namespace Server
 		//[CommandProperty( AccessLevel.GameMaster )]
 		//public int Luck { get { return this[AosAttribute.Luck]; } set { this[AosAttribute.Luck] = value; } }
 
-		[CommandProperty( AccessLevel.GameMaster )]
+		[CommandProperty(AccessLevel.GameMaster)]
 		public int SpellChanneling { get { return this[AosAttribute.SpellChanneling]; } set { this[AosAttribute.SpellChanneling] = value; } }
 
 		[CommandProperty( AccessLevel.GameMaster )]

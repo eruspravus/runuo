@@ -8,6 +8,17 @@ namespace Server.Mobiles
 {
 	public abstract class BaseGuard : Mobile
 	{
+		public override bool CheckPoisonImmunity(Mobile from, Poison poison)
+		{
+			return true;
+		}
+
+		public override int PhysicalResistance => 200;
+		public override int PoisonResistance => 200;
+		public override int EnergyResistance => 200;
+		public override int FireResistance => 200;
+		public override int ColdResistance => 200;
+
 		public static void Spawn( Mobile caller, Mobile target )
 		{
 			Spawn( caller, target, 1, false );

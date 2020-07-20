@@ -12,6 +12,7 @@ namespace Server.Mobiles
 
 		private Mobile m_Focus;
 
+
 		[Constructable]
 		public CastleWallGuard() : this( null )
 		{
@@ -37,23 +38,23 @@ namespace Server.Mobiles
 				Name = NameList.RandomName( "male" );
 			}
 
-			new Horse().Rider = this;
+			//new Horse().Rider = this;
 
-			AddItem( new StuddedChest() );
-			AddItem( new StuddedArms() );
-			AddItem( new StuddedGloves() );
-			AddItem( new StuddedGorget() );
-			AddItem( new StuddedLegs() );
-			AddItem( new Boots() );
-			AddItem( new SkullCap() );
+			AddItem( new PlateChest() );
+			AddItem( new PlateArms() );
+			AddItem( new PlateGloves() );
+			AddItem( new PlateGorget() );
+			AddItem( new PlateLegs() );
+			AddItem( new PlateHelm() );
 
-			Bow bow = new Bow();
+			HeavyCrossbow hXBow = new HeavyCrossbow();
+			hXBow.Hue = 1150;
+			hXBow.BlessedFor = this;
+			hXBow.Movable = false;
+			hXBow.Crafter = this;
+			hXBow.Quality = WeaponQuality.Exceptional;
 
-			bow.Movable = false;
-			bow.Crafter = this;
-			bow.Quality = WeaponQuality.Exceptional;
-
-			AddItem( bow );
+			AddItem(hXBow);
 
 			Container pack = new Backpack();
 
@@ -256,7 +257,7 @@ namespace Server.Mobiles
 				}
 				else
 				{// <instakill>
-					TeleportTo(target);
+					//TeleportTo(target);
 					target.BoltEffect(0);
 
 					if (target is BaseCreature)
@@ -271,19 +272,6 @@ namespace Server.Mobiles
 					m_Owner.Focus = null;
 					Stop();
 				}// </instakill>
-			}
-
-			private void TeleportTo( Mobile target )
-			{
-				Point3D from = m_Owner.Location;
-				Point3D to = target.Location;
-
-				m_Owner.Location = to;
-
-				Effects.SendLocationParticles( EffectItem.Create( from, m_Owner.Map, EffectItem.DefaultDuration ), 0x3728, 10, 10, 2023 );
-				Effects.SendLocationParticles( EffectItem.Create(   to, m_Owner.Map, EffectItem.DefaultDuration ), 0x3728, 10, 10, 5023 );
-
-				m_Owner.PlaySound( 0x1FE );
 			}
 		}
 

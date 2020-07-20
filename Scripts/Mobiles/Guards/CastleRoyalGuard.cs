@@ -15,77 +15,71 @@ namespace Server.Mobiles
 		private Timer m_AttackTimer, m_IdleTimer;
 
 		private Mobile m_Focus;
+		
+		public Direction PatrolDirection { get; set; } = Direction.East;
 
 		[Constructable]
-		public CastleRoyalGuard() : this( null )
+		public CastleRoyalGuard() : this(null)
 		{
 		}
 
-		public CastleRoyalGuard( Mobile target ) : base( target )
+		public CastleRoyalGuard(Mobile target) : base(target)
 		{
-			InitStats( 1000, 1000, 1000 );
+			InitStats(1000, 1000, 1000);
 			Title = "the castleguard";
 
 			SpeechHue = Utility.RandomDyedHue();
-
 			Hue = Utility.RandomSkinHue();
+			Utility.AssignRandomHair(this);
 
-			if ( Female = Utility.RandomBool() )
+			if (Female = Utility.RandomBool())
 			{
 				Body = 0x191;
-				Name = NameList.RandomName( "female" );
+				Name = NameList.RandomName("female");
 
-				switch( Utility.Random( 2 ) )
-				{
-					case 0: AddItem( new LeatherSkirt() ); break;
-					case 1: AddItem( new LeatherShorts() ); break;
-				}
-
-				switch( Utility.Random( 5 ) )
-				{
-					case 0: AddItem( new FemaleLeatherChest() ); break;
-					case 1: AddItem( new FemaleStuddedChest() ); break;
-					case 2: AddItem( new LeatherBustierArms() ); break;
-					case 3: AddItem( new StuddedBustierArms() ); break;
-					case 4: AddItem( new FemalePlateChest() ); break;
-				}
+				AddItem(new FemalePlateChest());
 			}
 			else
 			{
 				Body = 0x190;
-				Name = NameList.RandomName( "male" );
+				Name = NameList.RandomName("male");
 
-				AddItem( new PlateChest() );
-				AddItem( new PlateArms() );
-				AddItem( new PlateLegs() );
+				AddItem(new PlateChest());
 
-				switch( Utility.Random( 3 ) )
-				{
-					case 0: AddItem( new Doublet( Utility.RandomNondyedHue() ) ); break;
-					case 1: AddItem( new Tunic( Utility.RandomNondyedHue() ) ); break;
-					case 2: AddItem( new BodySash( Utility.RandomNondyedHue() ) ); break;
-				}
+				if (Utility.RandomBool())
+					Utility.AssignRandomFacialHair(this, HairHue);
 			}
-			Utility.AssignRandomHair( this );
 
-			if( Utility.RandomBool() )
-				Utility.AssignRandomFacialHair( this, HairHue );
+			AddItem(new PlateArms());
+			AddItem(new PlateGloves());
+			AddItem(new PlateGorget());
+			AddItem(new PlateLegs());
+			AddItem(new PlateHelm());
 
-			Halberd weapon = new Halberd();
-
+			Broadsword weapon = new Broadsword();
+			weapon.BlessedFor = this;
 			weapon.Movable = false;
 			weapon.Crafter = this;
 			weapon.Quality = WeaponQuality.Exceptional;
+			weapon.DamageLevel = WeaponDamageLevel.Vanq;
 
-			AddItem( weapon );
+			AddItem(weapon);
+
+			OrderShield shield = new OrderShield();
+			shield.BlessedFor = this;
+			shield.Movable = false;
+			shield.Crafter = this;
+			shield.Quality = ArmorQuality.Exceptional;
+			shield.ProtectionLevel = ArmorProtectionLevel.Invulnerability;
+			AddItem(shield);
 
 			Container pack = new Backpack();
 
 			pack.Movable = false;
 
-			pack.DropItem( new Gold( 10, 25 ) );
+			pack.DropItem(new Gold(10, 25));
 
-			AddItem( pack );
+			AddItem(pack);
 
 			Skills[SkillName.Anatomy].Base = 120.0;
 			Skills[SkillName.Tactics].Base = 120.0;
@@ -98,7 +92,7 @@ namespace Server.Mobiles
 			this.Focus = target;
 		}
 
-		public CastleRoyalGuard( Serial serial ) : base( serial )
+		public CastleRoyalGuard(Serial serial) : base(serial)
 		{
 		}
 
@@ -110,7 +104,7 @@ namespace Server.Mobiles
 			return base.OnBeforeDeath();
 		}
 
-		[CommandProperty( AccessLevel.GameMaster )]
+		[CommandProperty(AccessLevel.GameMaster)]
 		public override Mobile Focus
 		{
 			get
@@ -119,104 +113,104 @@ namespace Server.Mobiles
 			}
 			set
 			{
-				if ( Deleted )
+				if (Deleted)
 					return;
 
 				Mobile oldFocus = m_Focus;
 
-				if ( oldFocus != value )
+				if (oldFocus != value)
 				{
 					m_Focus = value;
 
-					if ( value != null )
-						this.AggressiveAction( value );
+					if (value != null)
+						this.AggressiveAction(value);
 
 					Combatant = value;
 
-					if ( oldFocus != null && !oldFocus.Alive )
-						Say( "Thou hast suffered thy punishment, scoundrel." );
+					if (oldFocus != null && !oldFocus.Alive)
+						Say("Thou hast suffered thy punishment, scoundrel.");
 
-					if ( value != null )
-						Say( 500131 ); // Thou wilt regret thine actions, swine!
+					if (value != null)
+						Say(500131); // Thou wilt regret thine actions, swine!
 
-					if ( m_AttackTimer != null )
+					if (m_AttackTimer != null)
 					{
 						m_AttackTimer.Stop();
 						m_AttackTimer = null;
 					}
 
-					if ( m_IdleTimer != null )
+					if (m_IdleTimer != null)
 					{
 						m_IdleTimer.Stop();
 						m_IdleTimer = null;
 					}
 
-					if ( m_Focus != null )
+					if (m_Focus != null)
 					{
-						m_AttackTimer = new AttackTimer( this );
+						m_AttackTimer = new AttackTimer(this);
 						m_AttackTimer.Start();
 						((AttackTimer)m_AttackTimer).DoOnTick();
 					}
 					else
 					{
-						m_IdleTimer = new IdleTimer( this );
+						m_IdleTimer = new IdleTimer(this);
 						m_IdleTimer.Start();
 					}
 				}
-				else if ( m_Focus == null && m_IdleTimer == null )
+				else if (m_Focus == null && m_IdleTimer == null)
 				{
-					m_IdleTimer = new IdleTimer( this );
+					m_IdleTimer = new IdleTimer(this);
 					m_IdleTimer.Start();
 				}
 			}
 		}
 
-		public override void Serialize( GenericWriter writer )
+		public override void Serialize(GenericWriter writer)
 		{
-			base.Serialize( writer );
+			base.Serialize(writer);
 
-			writer.Write( (int) 0 ); // version
+			writer.Write((int)0); // version
 
-			writer.Write( m_Focus );
+			writer.Write(m_Focus);
 		}
 
-		public override void Deserialize( GenericReader reader )
+		public override void Deserialize(GenericReader reader)
 		{
-			base.Deserialize( reader );
+			base.Deserialize(reader);
 
 			int version = reader.ReadInt();
 
-			switch ( version )
+			switch (version)
 			{
 				case 0:
-				{
-					m_Focus = reader.ReadMobile();
-
-					if ( m_Focus != null )
 					{
-						m_AttackTimer = new AttackTimer( this );
-						m_AttackTimer.Start();
-					}
-					else
-					{
-						m_IdleTimer = new IdleTimer( this );
-						m_IdleTimer.Start();
-					}
+						m_Focus = reader.ReadMobile();
 
-					break;
-				}
+						if (m_Focus != null)
+						{
+							m_AttackTimer = new AttackTimer(this);
+							m_AttackTimer.Start();
+						}
+						else
+						{
+							m_IdleTimer = new IdleTimer(this);
+							m_IdleTimer.Start();
+						}
+
+						break;
+					}
 			}
 		}
 
 		public override void OnAfterDelete()
 		{
-			if ( m_AttackTimer != null )
+			if (m_AttackTimer != null)
 			{
 				m_AttackTimer.Stop();
 				m_AttackTimer = null;
 			}
 
-			if ( m_IdleTimer != null )
+			if (m_IdleTimer != null)
 			{
 				m_IdleTimer.Stop();
 				m_IdleTimer = null;
@@ -229,7 +223,7 @@ namespace Server.Mobiles
 			private CastleRoyalGuard m_Owner;
 			//private bool helpRequested = false;
 
-			public AttackTimer(CastleRoyalGuard owner ) : base( TimeSpan.FromSeconds( 0.25 ), TimeSpan.FromSeconds( 0.1 ) )
+			public AttackTimer(CastleRoyalGuard owner) : base(TimeSpan.FromSeconds(0.25), TimeSpan.FromSeconds(0.1))
 			{
 				m_Owner = owner;
 			}
@@ -241,7 +235,7 @@ namespace Server.Mobiles
 
 			protected override void OnTick()
 			{
-				if ( m_Owner.Deleted )
+				if (m_Owner.Deleted)
 				{
 					Stop();
 					return;
@@ -251,6 +245,7 @@ namespace Server.Mobiles
 				m_Owner.Kills = 0;
 				m_Owner.Stam = m_Owner.StamMax;
 				m_Owner.Mana = m_Owner.ManaMax;
+				m_Owner.Poison = null;
 
 				Mobile target = m_Owner.Focus;
 				if (target == null)
@@ -259,23 +254,23 @@ namespace Server.Mobiles
 					return;
 				}
 
-				if ( target != null && (target.Deleted || !target.Alive || !m_Owner.CanBeHarmful( target )) )	
+				if (target != null && (target.Deleted || !target.Alive || !m_Owner.CanBeHarmful(target)))
 				{
 					m_Owner.Focus = null;
 					Stop();
 					return;
 				}
-				else if ( m_Owner.Weapon is Fists )
+				else if (m_Owner.Weapon is Fists)
 				{
 					m_Owner.Kill();
 					Stop();
 					return;
 				}
 
-				if ( target != null && m_Owner.Combatant != target )
+				if (target != null && m_Owner.Combatant != target)
 					m_Owner.Combatant = target;
 
-				if ( target == null )
+				if (target == null)
 				{
 					Stop();
 				}
@@ -298,48 +293,54 @@ namespace Server.Mobiles
 				}// </instakill>
 			}
 
-			private void TeleportTo( Mobile target )
+			private void TeleportTo(Mobile target)
 			{
 				Point3D from = m_Owner.Location;
 				Point3D to = target.Location;
 
 				m_Owner.Location = to;
 
-				Effects.SendLocationParticles( EffectItem.Create( from, m_Owner.Map, EffectItem.DefaultDuration ), 0x3728, 10, 10, 2023 );
-				Effects.SendLocationParticles( EffectItem.Create(   to, m_Owner.Map, EffectItem.DefaultDuration ), 0x3728, 10, 10, 5023 );
+				Effects.SendLocationParticles(EffectItem.Create(from, m_Owner.Map, EffectItem.DefaultDuration), 0x3728, 10, 10, 2023);
+				Effects.SendLocationParticles(EffectItem.Create(to, m_Owner.Map, EffectItem.DefaultDuration), 0x3728, 10, 10, 5023);
 
-				m_Owner.PlaySound( 0x1FE );
+				m_Owner.PlaySound(0x1FE);
 			}
 		}
 
 		private class IdleTimer : Timer
 		{
 			private CastleRoyalGuard m_Owner;
-			private int m_Stage;
 
-			public IdleTimer(CastleRoyalGuard owner ) : base( TimeSpan.FromSeconds( 2.0 ), TimeSpan.FromSeconds( 2.5 ) )
+			public IdleTimer(CastleRoyalGuard owner) : base(TimeSpan.FromSeconds(2.0), TimeSpan.FromSeconds(.5))
 			{
 				m_Owner = owner;
 			}
 
 			protected override void OnTick()
 			{
-				if ( m_Owner.Deleted )
+				if (m_Owner.Deleted)
 				{
 					Stop();
 					return;
 				}
 
-				if ( (m_Stage++ % 4) == 0 || !m_Owner.Move( m_Owner.Direction ) )
-					m_Owner.Direction = (Direction)Utility.Random( 8 );
-
-				if ( m_Stage > 16 )
+				foreach (var mobile in m_Owner.GetMobilesInRange(12))
 				{
-					Effects.SendLocationParticles( EffectItem.Create( m_Owner.Location, m_Owner.Map, EffectItem.DefaultDuration ), 0x3728, 10, 10, 2023 );
-					m_Owner.PlaySound( 0x1FE );
-
-					m_Owner.Delete();
+					if (IsGuardCandidate(mobile))
+					{
+						m_Owner.Focus = mobile;
+						Stop();
+						return;
+					}
 				}
+			}
+
+			public bool IsGuardCandidate(Mobile m)
+			{
+				if (m is BaseGuard || !m.Alive || m.AccessLevel > AccessLevel.Player || m.Blessed || (m is BaseCreature && ((BaseCreature)m).IsInvulnerable))
+					return false;
+
+				return (m.Kills >= 5) || m.Criminal;
 			}
 		}
 	}

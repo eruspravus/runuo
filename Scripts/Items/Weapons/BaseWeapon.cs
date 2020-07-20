@@ -3163,7 +3163,14 @@ namespace Server.Items
 			if ( m_Poison != null && m_PoisonCharges > 0 )
 				list.Add( 1062412 + m_Poison.Level, m_PoisonCharges.ToString() );
 
-			if( m_Slayer != SlayerName.None )
+			if (m_AccuracyLevel != WeaponAccuracyLevel.Regular)
+				list.Add(m_AccuracyLevel.ToString());
+			if (m_DurabilityLevel != WeaponDurabilityLevel.Regular)
+				list.Add(m_DurabilityLevel.ToString());
+			if (m_DamageLevel != WeaponDamageLevel.Regular)
+				list.Add(m_DamageLevel.ToString());
+
+			if ( m_Slayer != SlayerName.None )
 			{
 				SlayerEntry entry = SlayerGroup.GetEntryByName( m_Slayer );
 				if( entry != null )
