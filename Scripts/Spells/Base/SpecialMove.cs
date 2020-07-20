@@ -93,7 +93,7 @@ namespace Server.Spells
 				scalar = 1.0;
 
 			// Lower Mana Cost = 40%
-			int lmc = Math.Min( AosAttributes.GetValue( m, AosAttribute.LowerManaCost ), 40 );
+			int lmc = 0; // Math.Min( AosAttributes.GetValue( m, AosAttribute.LowerManaCost ), 40 );
 
 			scalar -= (double)lmc / 100;
 

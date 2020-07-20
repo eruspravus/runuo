@@ -105,11 +105,11 @@ namespace Server.Engines.Craft
 
 				if ( m_CraftSystem is DefTailoring )
 				{
-					return ( clothing is BearMask )
-						|| ( clothing is DeerMask )
-						|| ( clothing is TheMostKnowledgePerson )
-						|| ( clothing is TheRobeOfBritanniaAri )
-						|| ( clothing is EmbroideredOakLeafCloak );
+					return (clothing is BearMask)
+						|| (clothing is DeerMask);
+						//|| ( clothing is TheMostKnowledgePerson )
+						//|| ( clothing is TheRobeOfBritanniaAri )
+						//|| ( clothing is EmbroideredOakLeafCloak );
 				}
 
 				return false;
@@ -129,37 +129,37 @@ namespace Server.Engines.Craft
 				}
 				else if ( m_CraftSystem is DefCarpentry )
 				{
-					return ( weapon is Club )
-						|| ( weapon is BlackStaff )
-						|| ( weapon is MagicWand )
+					return (weapon is Club)
+						|| (weapon is BlackStaff)
+						|| (weapon is MagicWand);
 					#region Temporary
 					// TODO: Make these items craftable
-						|| ( weapon is WildStaff );
+						//|| ( weapon is WildStaff );
 					#endregion
 				}
 				else if ( m_CraftSystem is DefBlacksmithy )
 				{
-					return ( weapon is Pitchfork )
+					return (weapon is Pitchfork);
 					#region Temporary
 					// TODO: Make these items craftable
-						|| ( weapon is RadiantScimitar )
-						|| ( weapon is WarCleaver )
-						|| ( weapon is ElvenSpellblade )
-						|| ( weapon is AssassinSpike )
-						|| ( weapon is Leafblade )
-						|| ( weapon is RuneBlade )
-						|| ( weapon is ElvenMachete )
-						|| ( weapon is OrnateAxe )
-						|| ( weapon is DiamondMace );
+						//|| ( weapon is RadiantScimitar )
+						//|| ( weapon is WarCleaver )
+						//|| ( weapon is ElvenSpellblade )
+						//|| ( weapon is AssassinSpike )
+						//|| ( weapon is Leafblade )
+						//|| ( weapon is RuneBlade )
+						//|| ( weapon is ElvenMachete )
+						//|| ( weapon is OrnateAxe )
+						//|| ( weapon is DiamondMace );
 					#endregion
 				}
 				#region Temporary
 				// TODO: Make these items craftable
-				else if ( m_CraftSystem is DefBowFletching )
-				{
-					return ( weapon is ElvenCompositeLongbow )
-						|| ( weapon is MagicalShortbow );
-				}
+				//else if ( m_CraftSystem is DefBowFletching )
+				//{
+				//	return ( weapon is ElvenCompositeLongbow )
+				//		|| ( weapon is MagicalShortbow );
+				//}
 				#endregion
 
 				return false;
@@ -173,13 +173,14 @@ namespace Server.Engines.Craft
 				// TODO: Make these items craftable
 				if ( m_CraftSystem is DefTailoring )
 				{
-					return ( armor is LeafTonlet )
-						|| ( armor is LeafArms )
-						|| ( armor is LeafChest )
-						|| ( armor is LeafGloves )
-						|| ( armor is LeafGorget )
-						|| ( armor is LeafLegs )
-						|| ( armor is HideChest )
+					return
+						//( armor is LeafTonlet )
+						//|| ( armor is LeafArms )
+						//|| ( armor is LeafChest )
+						//|| ( armor is LeafGloves )
+						//|| ( armor is LeafGorget )
+						//|| ( armor is LeafLegs )
+						( armor is HideChest )
 						|| ( armor is HideGloves )
 						|| ( armor is HideGorget )
 						|| ( armor is HidePants )
@@ -187,21 +188,22 @@ namespace Server.Engines.Craft
 				}
 				else if ( m_CraftSystem is DefCarpentry )
 				{
-					return ( armor is WingedHelm )
-						|| ( armor is RavenHelm )
-						|| ( armor is VultureHelm )
-						|| ( armor is WoodlandArms )
+					return
+						//( armor is WingedHelm )
+						//|| ( armor is RavenHelm )
+						//|| ( armor is VultureHelm )
+						( armor is WoodlandArms )
 						|| ( armor is WoodlandChest )
 						|| ( armor is WoodlandGloves )
 						|| ( armor is WoodlandGorget )
 						|| ( armor is WoodlandLegs );
 				}
-				else if ( m_CraftSystem is DefBlacksmithy )
-				{
-					return ( armor is Circlet )
-						|| ( armor is RoyalCirclet )
-						|| ( armor is GemmedCirclet );
-				}
+				//else if ( m_CraftSystem is DefBlacksmithy )
+				//{
+				//	return ( armor is Circlet )
+				//		|| ( armor is RoyalCirclet )
+				//		|| ( armor is GemmedCirclet );
+				//}
 				#endregion
 
 				return false;

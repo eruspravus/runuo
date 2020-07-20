@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Text;
 using Server.Engines.MLQuests.Objectives;
@@ -481,7 +481,7 @@ namespace Server.Engines.MLQuests.Definitions
 			AddItem( new ElvenShirt() );
 			AddItem( new Kilt( Utility.RandomNondyedHue() ) ); // Note: OSI hue = 0x1516, typo?
 			AddItem( new ElvenBoots() );
-			AddItem( new Circlet() );
+			//AddItem( new Circlet() );
 		}
 
 		public Aeluva( Serial serial )
@@ -535,19 +535,19 @@ namespace Server.Engines.MLQuests.Definitions
 			SetSkill( SkillName.Meditation, 60.0, 80.0 );
 			SetSkill( SkillName.Focus, 60.0, 80.0 );
 
-			Item item;
+			//Item item;
 
-			item = new LeafChest();
-			item.Hue = 443;
-			AddItem( item );
+			//item = new LeafChest();
+			//item.Hue = 443;
+			//AddItem( item );
 
-			item = new LeafArms();
-			item.Hue = 443;
-			AddItem( item );
+			//item = new LeafArms();
+			//item.Hue = 443;
+			//AddItem( item );
 
-			AddItem( new LeafTonlet() );
+			//AddItem( new LeafTonlet() );
 			AddItem( new ThighBoots( Utility.RandomAnimalHue() ) );
-			AddItem( new RoyalCirclet() );
+			//AddItem( new RoyalCirclet() );
 		}
 
 		public Koole( Serial serial )
@@ -599,15 +599,15 @@ namespace Server.Engines.MLQuests.Definitions
 			SetSkill( SkillName.Meditation, 60.0, 80.0 );
 			SetSkill( SkillName.Focus, 60.0, 80.0 );
 
-			Item item = new RavenHelm();
-			item.Hue = Utility.RandomGreenHue();
-			AddItem( item );
+			//Item item = new RavenHelm();
+			//item.Hue = Utility.RandomGreenHue();
+			//AddItem( item );
 
-			AddItem( new FemaleLeafChest() );
-			AddItem( new LeafArms() );
-			AddItem( new LeafTonlet() );
-			AddItem( new ElvenBoots() );
-			AddItem( new WildStaff() );
+			//AddItem( new FemaleLeafChest() );
+			//AddItem( new LeafArms() );
+			//AddItem( new LeafTonlet() );
+			//AddItem( new ElvenBoots() );
+			//AddItem( new WildStaff() );
 		}
 
 		public Synaeva( Serial serial )
@@ -662,7 +662,7 @@ namespace Server.Engines.MLQuests.Definitions
 			SetSkill( SkillName.Meditation, 60.0, 80.0 );
 			SetSkill( SkillName.Focus, 60.0, 80.0 );
 
-			AddItem( new GemmedCirclet() );
+			//AddItem( new GemmedCirclet() );
 			AddItem( new FemaleElvenRobe( Utility.RandomBrightHue() ) );
 			AddItem( new ElvenBoots( Utility.RandomAnimalHue() ) );
 		}

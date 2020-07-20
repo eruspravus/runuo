@@ -32,11 +32,11 @@ namespace Server.Engines.Quests.Samurai
 			AddItem( new SamuraiTabi() );
 			AddItem( new JinBaori() );
 
-			AddItem( new PlateHaidate() );
-			AddItem( new StandardPlateKabuto() );
-			AddItem( new PlateMempo() );
-			AddItem( new PlateDo() );
-			AddItem( new PlateHiroSode() );
+			//AddItem( new PlateHaidate() );
+			//AddItem( new StandardPlateKabuto() );
+			//AddItem( new PlateMempo() );
+			//AddItem( new PlateDo() );
+			//AddItem( new PlateHiroSode() );
 		}
 
 		public override int GetAutoTalkRange( PlayerMobile pm )
@@ -147,9 +147,9 @@ namespace Server.Engines.Quests.Samurai
 
 				if ( obj != null && !obj.Completed )
 				{
-					BaseWeapon weapon = new Daisho();
-					BaseRunicTool.ApplyAttributesTo( weapon, Utility.Random( 1,3 ), 10, 30 );
-					player.AddToBackpack( weapon );
+					//BaseWeapon weapon = new Daisho();
+					//BaseRunicTool.ApplyAttributesTo( weapon, Utility.Random( 1,3 ), 10, 30 );
+					//player.AddToBackpack( weapon );
 
 					BaseArmor armor = new LeatherDo();
 					BaseRunicTool.ApplyAttributesTo( armor, Utility.Random( 1,3 ), 10, 20 );

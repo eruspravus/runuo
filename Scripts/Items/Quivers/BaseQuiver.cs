@@ -198,7 +198,7 @@ namespace Server.Items
 			{
 				Mobile mob = (Mobile) parent;
 
-				m_Attributes.AddStatBonuses( mob );
+				//m_Attributes.AddStatBonuses( mob );
 			}
 		}
 
@@ -208,7 +208,7 @@ namespace Server.Items
 			{
 				Mobile mob = (Mobile) parent;
 
-				m_Attributes.RemoveStatBonuses( mob );
+				//m_Attributes.RemoveStatBonuses( mob );
 			}
 		}
 
@@ -267,68 +267,68 @@ namespace Server.Items
 
 			list.Add( 1075085 ); // Requirement: Mondain's Legacy
 
-			if ( (prop = m_Attributes.DefendChance) != 0 )
-				list.Add( 1060408, prop.ToString() ); // defense chance increase ~1_val~%
+			//if ( (prop = m_Attributes.DefendChance) != 0 )
+			//	list.Add( 1060408, prop.ToString() ); // defense chance increase ~1_val~%
 
-			if ( (prop = m_Attributes.BonusDex) != 0 )
-				list.Add( 1060409, prop.ToString() ); // dexterity bonus ~1_val~
+			//if ( (prop = m_Attributes.BonusDex) != 0 )
+			//	list.Add( 1060409, prop.ToString() ); // dexterity bonus ~1_val~
 
-			if ( (prop = m_Attributes.EnhancePotions) != 0 )
-				list.Add( 1060411, prop.ToString() ); // enhance potions ~1_val~%
+			//if ( (prop = m_Attributes.EnhancePotions) != 0 )
+			//	list.Add( 1060411, prop.ToString() ); // enhance potions ~1_val~%
 
-			if ( (prop = m_Attributes.CastRecovery) != 0 )
-				list.Add( 1060412, prop.ToString() ); // faster cast recovery ~1_val~
+			//if ( (prop = m_Attributes.CastRecovery) != 0 )
+			//	list.Add( 1060412, prop.ToString() ); // faster cast recovery ~1_val~
 
-			if ( (prop = m_Attributes.CastSpeed) != 0 )
-				list.Add( 1060413, prop.ToString() ); // faster casting ~1_val~
+			//if ( (prop = m_Attributes.CastSpeed) != 0 )
+			//	list.Add( 1060413, prop.ToString() ); // faster casting ~1_val~
 
-			if ( (prop = m_Attributes.AttackChance) != 0 )
-				list.Add( 1060415, prop.ToString() ); // hit chance increase ~1_val~%
+			//if ( (prop = m_Attributes.AttackChance) != 0 )
+			//	list.Add( 1060415, prop.ToString() ); // hit chance increase ~1_val~%
 
-			if ( (prop = m_Attributes.BonusHits) != 0 )
-				list.Add( 1060431, prop.ToString() ); // hit point increase ~1_val~
+			//if ( (prop = m_Attributes.BonusHits) != 0 )
+			//	list.Add( 1060431, prop.ToString() ); // hit point increase ~1_val~
 
-			if ( (prop = m_Attributes.BonusInt) != 0 )
-				list.Add( 1060432, prop.ToString() ); // intelligence bonus ~1_val~
+			//if ( (prop = m_Attributes.BonusInt) != 0 )
+			//	list.Add( 1060432, prop.ToString() ); // intelligence bonus ~1_val~
 
-			if ( (prop = m_Attributes.LowerManaCost) != 0 )
-				list.Add( 1060433, prop.ToString() ); // lower mana cost ~1_val~%
+			//if ( (prop = m_Attributes.LowerManaCost) != 0 )
+			//	list.Add( 1060433, prop.ToString() ); // lower mana cost ~1_val~%
 
-			if ( (prop = m_Attributes.LowerRegCost) != 0 )
-				list.Add( 1060434, prop.ToString() ); // lower reagent cost ~1_val~%	
+			//if ( (prop = m_Attributes.LowerRegCost) != 0 )
+			//	list.Add( 1060434, prop.ToString() ); // lower reagent cost ~1_val~%	
 
-			if ( (prop = m_Attributes.Luck) != 0 )
-				list.Add( 1060436, prop.ToString() ); // luck ~1_val~
+			//if ( (prop = m_Attributes.Luck) != 0 )
+			//	list.Add( 1060436, prop.ToString() ); // luck ~1_val~
 
-			if ( (prop = m_Attributes.BonusMana) != 0 )
-				list.Add( 1060439, prop.ToString() ); // mana increase ~1_val~
+			//if ( (prop = m_Attributes.BonusMana) != 0 )
+			//	list.Add( 1060439, prop.ToString() ); // mana increase ~1_val~
 
-			if ( (prop = m_Attributes.RegenMana) != 0 )
-				list.Add( 1060440, prop.ToString() ); // mana regeneration ~1_val~
+			//if ( (prop = m_Attributes.RegenMana) != 0 )
+			//	list.Add( 1060440, prop.ToString() ); // mana regeneration ~1_val~
 
 			if ( (prop = m_Attributes.NightSight) != 0 )
 				list.Add( 1060441 ); // night sight
 
-			if ( (prop = m_Attributes.ReflectPhysical) != 0 )
-				list.Add( 1060442, prop.ToString() ); // reflect physical damage ~1_val~%
+			//if ( (prop = m_Attributes.ReflectPhysical) != 0 )
+			//	list.Add( 1060442, prop.ToString() ); // reflect physical damage ~1_val~%
 
-			if ( (prop = m_Attributes.RegenStam) != 0 )
-				list.Add( 1060443, prop.ToString() ); // stamina regeneration ~1_val~
+			//if ( (prop = m_Attributes.RegenStam) != 0 )
+			//	list.Add( 1060443, prop.ToString() ); // stamina regeneration ~1_val~
 
-			if ( (prop = m_Attributes.RegenHits) != 0 )
-				list.Add( 1060444, prop.ToString() ); // hit point regeneration ~1_val~
+			//if ( (prop = m_Attributes.RegenHits) != 0 )
+			//	list.Add( 1060444, prop.ToString() ); // hit point regeneration ~1_val~
 
-			if ( (prop = m_Attributes.SpellDamage) != 0 )
-				list.Add( 1060483, prop.ToString() ); // spell damage increase ~1_val~%
+			//if ( (prop = m_Attributes.SpellDamage) != 0 )
+			//	list.Add( 1060483, prop.ToString() ); // spell damage increase ~1_val~%
 
-			if ( (prop = m_Attributes.BonusStam) != 0 )
-				list.Add( 1060484, prop.ToString() ); // stamina increase ~1_val~
+			//if ( (prop = m_Attributes.BonusStam) != 0 )
+			//	list.Add( 1060484, prop.ToString() ); // stamina increase ~1_val~
 
-			if ( (prop = m_Attributes.BonusStr) != 0 )
-				list.Add( 1060485, prop.ToString() ); // strength bonus ~1_val~
+			//if ( (prop = m_Attributes.BonusStr) != 0 )
+			//	list.Add( 1060485, prop.ToString() ); // strength bonus ~1_val~
 
-			if ( (prop = m_Attributes.WeaponSpeed) != 0 )
-				list.Add( 1060486, prop.ToString() ); // swing speed increase ~1_val~%
+			//if ( (prop = m_Attributes.WeaponSpeed) != 0 )
+			//	list.Add( 1060486, prop.ToString() ); // swing speed increase ~1_val~%
 
 			if ( (prop = m_LowerAmmoCost) > 0 )
 				list.Add( 1075208, prop.ToString() ); // Lower Ammo Cost ~1_Percentage~%

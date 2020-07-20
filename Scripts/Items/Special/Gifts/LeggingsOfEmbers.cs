@@ -23,8 +23,8 @@ namespace Server.Items
 			LootType = LootType.Blessed;
 
 			ArmorAttributes.SelfRepair = 10;
-			ArmorAttributes.MageArmor = 1;
-			ArmorAttributes.LowerStatReq = 100;
+			//ArmorAttributes.MageArmor = 1;
+			//ArmorAttributes.LowerStatReq = 100;
 		}
 
 		public LeggingsOfEmbers( Serial serial ) : base( serial )

@@ -208,7 +208,7 @@ namespace Server.Mobiles
 		private class AttackTimer : Timer
 		{
 			private CastleWallGuard m_Owner;
-			private bool m_Shooting;
+			//private bool m_Shooting;
 
 			public AttackTimer(CastleWallGuard owner ) : base( TimeSpan.FromSeconds( 0.25 ), TimeSpan.FromSeconds( 0.1 ) )
 			{

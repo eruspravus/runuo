@@ -207,7 +207,7 @@ namespace Server.Items
 			double atSkillValue = attacker.Skills.Ninjitsu.Value;
 			double defSkillValue = defWeapon.GetDefendSkillValue(attacker, defender);
 
-			double attackValue = AosAttributes.GetValue(attacker, AosAttribute.AttackChance);
+			double attackValue = 0; // AosAttributes.GetValue(attacker, AosAttribute.AttackChance);
 
 			if (defSkillValue <= -20.0)
 			{
@@ -236,7 +236,7 @@ namespace Server.Items
 
 			attackValue = (atSkillValue + 20.0) * (100 + attackValue);
 
-			double defenseValue = AosAttributes.GetValue(defender, AosAttribute.DefendChance);
+			double defenseValue = 0; // AosAttributes.GetValue(defender, AosAttribute.DefendChance);
 
 			if (Spells.Chivalry.DivineFurySpell.UnderEffect(defender))
 			{

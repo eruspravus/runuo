@@ -41,8 +41,8 @@ namespace Server.Gumps
 			Disposable=true;
 			Dragable=true;
 			Resizable=false;
-			
-			m_ToTEras = Enum.GetValues( typeof( TreasuresOfTokunoEra ) ).Length - 1;
+
+			m_ToTEras = 0; // Enum.GetValues( typeof( TreasuresOfTokunoEra ) ).Length - 1;
 			
 			AddPage( 0 );
 			AddBackground( 0, 0, 320, 75 + (m_ToTEras * 25), 9200 );
@@ -62,33 +62,33 @@ namespace Server.Gumps
 		
 		public void SetupToTEras()
 		{
-			bool isActivated = TreasuresOfTokuno.DropEra != TreasuresOfTokunoEra.None;
-			AddButton( 75, 50, isActivated ? 2361 : 2360, isActivated ? 2361 : 2360, 1, GumpButtonType.Reply, 0 );
-			AddLabel( 90, 45, isActivated ? 167 : 137, isActivated ? "Activated" : "Deactivated" );
+			//bool isActivated = TreasuresOfTokuno.DropEra != TreasuresOfTokunoEra.None;
+			//AddButton( 75, 50, isActivated ? 2361 : 2360, isActivated ? 2361 : 2360, 1, GumpButtonType.Reply, 0 );
+			//AddLabel( 90, 45, isActivated ? 167 : 137, isActivated ? "Activated" : "Deactivated" );
 			
-			for ( int i = 0; i < m_ToTEras; i++ )
-			{
-				int yoffset = (i * 25);
+			//for ( int i = 0; i < m_ToTEras; i++ )
+			//{
+			//	int yoffset = (i * 25);
 				
-				bool isThisDropEra = ((int)TreasuresOfTokuno.DropEra - 1) == i;
-				bool isThisRewardEra = ((int)TreasuresOfTokuno.RewardEra - 1) == i;
-				int dropButtonID = isThisDropEra ? 2361 : 2360;
-				int rewardButtonID = isThisRewardEra ? 2361 : 2360;
+			//	bool isThisDropEra = ((int)TreasuresOfTokuno.DropEra - 1) == i;
+			//	bool isThisRewardEra = ((int)TreasuresOfTokuno.RewardEra - 1) == i;
+			//	int dropButtonID = isThisDropEra ? 2361 : 2360;
+			//	int rewardButtonID = isThisRewardEra ? 2361 : 2360;
 				
-				AddLabel( 10, 70 + yoffset, 2100, "ToT " + ( i + 1 ) );
-				AddButton( 75, 75 + yoffset, dropButtonID, dropButtonID, 2 + ( i * 2 ), GumpButtonType.Reply, 0);
-				AddLabel( 90, 70 + yoffset, isThisDropEra ? 167 : 137, isThisDropEra ? "Active" : "Inactive" );
-				AddButton( 180, 75 + yoffset, rewardButtonID, rewardButtonID, 2 + ( i * 2 ) + 1, GumpButtonType.Reply, 0);
-				AddLabel( 195, 70 + yoffset, isThisRewardEra ? 167 : 137, isThisRewardEra ? "Active" : "Inactive" );
+			//	AddLabel( 10, 70 + yoffset, 2100, "ToT " + ( i + 1 ) );
+			//	AddButton( 75, 75 + yoffset, dropButtonID, dropButtonID, 2 + ( i * 2 ), GumpButtonType.Reply, 0);
+			//	AddLabel( 90, 70 + yoffset, isThisDropEra ? 167 : 137, isThisDropEra ? "Active" : "Inactive" );
+			//	AddButton( 180, 75 + yoffset, rewardButtonID, rewardButtonID, 2 + ( i * 2 ) + 1, GumpButtonType.Reply, 0);
+			//	AddLabel( 195, 70 + yoffset, isThisRewardEra ? 167 : 137, isThisRewardEra ? "Active" : "Inactive" );
 				
-				AddButton( 285, 70 + yoffset, 4005, 4006, i, GumpButtonType.Page, 2 + i);
-			}
+			//	AddButton( 285, 70 + yoffset, 4005, 4006, i, GumpButtonType.Page, 2 + i);
+			//}
 			
-			for ( int i = 0; i < m_ToTInfo.Length; i++ )
-			{
-				AddPage( 1 + i );
-				AddHtml( 330, 10, 180, 130, m_ToTInfo[i], false, true );
-			}
+			//for ( int i = 0; i < m_ToTInfo.Length; i++ )
+			//{
+			//	AddPage( 1 + i );
+			//	AddHtml( 330, 10, 180, 130, m_ToTInfo[i], false, true );
+			//}
 		}
 		
 		public override void OnResponse( NetState sender, RelayInfo info )
@@ -96,27 +96,27 @@ namespace Server.Gumps
 			int button = info.ButtonID;
 			Mobile from = sender.Mobile;
 
-			if ( button == 1 )
-			{
-				TreasuresOfTokuno.DropEra = TreasuresOfTokunoEra.None;
-				from.SendMessage( "Treasures of Tokuno Drops have been deactivated" );
-			}
-			else if ( button >= 2 )
-			{
-				int selectedToT;
-				if ( button % 2 == 0 )
-				{
-					selectedToT = button / 2;
-					TreasuresOfTokuno.DropEra = (TreasuresOfTokunoEra)( selectedToT );
-					from.SendMessage( "Treasures of Tokuno " + selectedToT + " Drops have been enabled" );
-				}
-				else
-				{
-					selectedToT = (button - 1) / 2;
-					TreasuresOfTokuno.RewardEra = (TreasuresOfTokunoEra)( selectedToT );
-					from.SendMessage( "Treasures of Tokuno " + selectedToT + " Rewards have been enabled" );
-				}
-			}
+			//if ( button == 1 )
+			//{
+			//	TreasuresOfTokuno.DropEra = TreasuresOfTokunoEra.None;
+			//	from.SendMessage( "Treasures of Tokuno Drops have been deactivated" );
+			//}
+			//else if ( button >= 2 )
+			//{
+			//	int selectedToT;
+			//	if ( button % 2 == 0 )
+			//	{
+			//		selectedToT = button / 2;
+			//		TreasuresOfTokuno.DropEra = (TreasuresOfTokunoEra)( selectedToT );
+			//		from.SendMessage( "Treasures of Tokuno " + selectedToT + " Drops have been enabled" );
+			//	}
+			//	else
+			//	{
+			//		selectedToT = (button - 1) / 2;
+			//		TreasuresOfTokuno.RewardEra = (TreasuresOfTokunoEra)( selectedToT );
+			//		from.SendMessage( "Treasures of Tokuno " + selectedToT + " Rewards have been enabled" );
+			//	}
+			//}
 		}
 		
 		public static void Initialize()

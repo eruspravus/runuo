@@ -13,7 +13,7 @@ namespace Server.Mobiles
 	{
 		public override ChampionSkullType SkullType{ get{ return ChampionSkullType.Pain; } }
 
-		public override Type[] UniqueList{ get{ return new Type[] { typeof( Subdue ) }; } }
+		public override Type[] UniqueList{ get{ return new Type[] {  }; } }
 		public override Type[] SharedList{ get{ return new Type[] { }; } }
 		public override Type[] DecorativeList{ get{ return new Type[] { typeof( ArtifactLargeVase ),
 										typeof( ArtifactVase ),
@@ -114,8 +114,8 @@ namespace Server.Mobiles
 				if ( Utility.RandomBool() )
 					c.DropItem( new TormentedChains() );
 
-				if ( Utility.RandomDouble() < 0.025 )
-					c.DropItem(new CrimsonCincture());
+				//if ( Utility.RandomDouble() < 0.025 )
+				//	c.DropItem(new CrimsonCincture());
 			}
 		}
 

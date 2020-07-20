@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Text;
 
@@ -25,7 +25,7 @@ namespace Server.Items
 		[Constructable]
 		public JesterHatofChuckles( int hue ) : base( 0x171C, hue )
 		{
-			Attributes.Luck = 150;
+			//Attributes.Luck = 150;
 			Weight = 1.0;
 		}
 

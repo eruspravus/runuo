@@ -76,15 +76,15 @@ namespace Server.Mobiles
 		{
 			if ( from.Race != Race.Elf && from == ControlMaster && from.AccessLevel == AccessLevel.Player )
 			{
-				Item pads = from.FindItemOnLayer( Layer.Shoes );
+				//Item pads = from.FindItemOnLayer( Layer.Shoes );
 
-				if ( pads is PadsOfTheCuSidhe )
-					from.SendLocalizedMessage( 1071981 ); // Your boots allow you to mount the Cu Sidhe.
-				else
-				{
+				//if ( pads is PadsOfTheCuSidhe )
+				//	from.SendLocalizedMessage( 1071981 ); // Your boots allow you to mount the Cu Sidhe.
+				//else
+				//{
 					from.SendLocalizedMessage( 1072203 ); // Only Elves may use this.
 					return;
-				}
+				//}
 			}
 
 			base.OnDoubleClick( from );

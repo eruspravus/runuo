@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Text;
 using Server.Mobiles;
@@ -282,9 +282,9 @@ namespace Server.Engines.MLQuests.Mobiles
 			Hue = Race.RandomSkinHue();
 			SpeechHue = Utility.RandomDyedHue();
 
-			AddItem( new WildStaff() );
+			//AddItem( new WildStaff() );
 			AddItem( new Sandals( 0x1BB ) );
-			AddItem( new GemmedCirclet() );
+			//AddItem( new GemmedCirclet() );
 			AddItem( new Tunic( Utility.RandomBrightHue() ) );
 
 			Utility.AssignRandomHair( this );

@@ -66,8 +66,8 @@ namespace Server.Items
 			Effect = effect;
 			Charges = Utility.RandomMinMax( minCharges, maxCharges );
 			Attributes.SpellChanneling = 1;
-			Attributes.CastSpeed = -1;
-			WeaponAttributes.MageWeapon = Utility.RandomMinMax( 1, 10 );
+			//Attributes.CastSpeed = -1;
+			//WeaponAttributes.MageWeapon = Utility.RandomMinMax( 1, 10 );
 		}
 
 		public void ConsumeCharge( Mobile from )

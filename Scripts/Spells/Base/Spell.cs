@@ -139,7 +139,7 @@ namespace Server.Spells
 			int intBonus = Caster.Int / 10;
 			damageBonus += intBonus;
 
-			int sdiBonus = AosAttributes.GetValue( m_Caster, AosAttribute.SpellDamage );
+			int sdiBonus = 0; // AosAttributes.GetValue( m_Caster, AosAttribute.SpellDamage );
 			// PvP spell damage increase cap of 15% from an item’s magic property
 			if ( playerVsPlayer && sdiBonus > 15 )
 				sdiBonus = 15;
@@ -234,8 +234,8 @@ namespace Server.Spells
 			if ( m_Scroll != null || !m_Caster.Player )
 				return true;
 
-			if ( AosAttributes.GetValue( m_Caster, AosAttribute.LowerRegCost ) > Utility.Random( 100 ) )
-				return true;
+			//if ( AosAttributes.GetValue( m_Caster, AosAttribute.LowerRegCost ) > Utility.Random( 100 ) )
+			//	return true;
 
 			if ( Engines.ConPVP.DuelContext.IsFreeConsume( m_Caster ) )
 				return true;
@@ -619,7 +619,7 @@ namespace Server.Spells
 				scalar = 1.0;
 
 			// Lower Mana Cost = 40%
-			int lmc = AosAttributes.GetValue( m_Caster, AosAttribute.LowerManaCost );
+			int lmc = 0; // AosAttributes.GetValue( m_Caster, AosAttribute.LowerManaCost );
 			if ( lmc > 40 )
 				lmc = 40;
 
@@ -651,7 +651,7 @@ namespace Server.Spells
 			if ( !Core.AOS )
 				return NextSpellDelay;
 
-			int fcr = AosAttributes.GetValue( m_Caster, AosAttribute.CastRecovery );
+			int fcr = 0; // AosAttributes.GetValue( m_Caster, AosAttribute.CastRecovery );
 
 			fcr -= ThunderstormSpell.GetCastRecoveryMalus( m_Caster );
 
@@ -690,7 +690,7 @@ namespace Server.Spells
 			if ( CastSkill == SkillName.Magery || CastSkill == SkillName.Necromancy || ( CastSkill == SkillName.Chivalry && m_Caster.Skills[SkillName.Magery].Value >= 70.0 ) )
 				fcMax = 2;
 
-			int fc = AosAttributes.GetValue( m_Caster, AosAttribute.CastSpeed );
+			int fc = 0; //AosAttributes.GetValue( m_Caster, AosAttribute.CastSpeed );
 
 			if ( fc > fcMax )
 				fc = fcMax;

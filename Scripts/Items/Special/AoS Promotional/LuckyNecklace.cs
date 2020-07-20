@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using Server.Mobiles;
 
 namespace Server.Items
@@ -12,7 +12,7 @@ namespace Server.Items
 		public LuckyNecklace( )
 			: base( 0x1088, Layer.Neck  )
 		{
-			base.Attributes.Luck = 200;
+			//base.Attributes.Luck = 200;
 			LootType = LootType.Blessed;
 		}
 

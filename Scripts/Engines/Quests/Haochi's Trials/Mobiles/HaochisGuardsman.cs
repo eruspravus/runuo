@@ -35,27 +35,27 @@ namespace Server.Engines.Quests.Samurai
 			switch ( Utility.Random( 3 ) )
 			{
 				case 0: AddItem( new StuddedHaidate() ); break;
-				case 1: AddItem( new PlateSuneate() ); break;
+				//case 1: AddItem( new PlateSuneate() ); break;
 				default: AddItem( new LeatherSuneate() ); break;
 			}
 
 			switch ( Utility.Random( 4 ) )
 			{
-				case 0: AddItem( new DecorativePlateKabuto() ); break;
+				//case 0: AddItem( new DecorativePlateKabuto() ); break;
 				case 1: AddItem( new ChainHatsuburi() ); break;
-				case 2: AddItem( new LightPlateJingasa() ); break;
+				//case 2: AddItem( new LightPlateJingasa() ); break;
 				default: AddItem( new LeatherJingasa() ); break;
 			}
 
-			Item weapon;
-			switch ( Utility.Random( 3 ) )
-			{
-				case 0: weapon = new NoDachi(); break;
-				case 1: weapon = new Lajatang(); break;
-				default: weapon = new Wakizashi(); break;
-			}
-			weapon.Movable = false;
-			AddItem( weapon );
+			//Item weapon;
+			////switch ( Utility.Random( 3 ) )
+			////{
+			////	case 0: weapon = new NoDachi(); break;
+			////	case 1: weapon = new Lajatang(); break;
+			////	default: weapon = new Wakizashi(); break;
+			////}
+			//weapon.Movable = false;
+			//AddItem( weapon );
 		}
 
 		public override int TalkNumber{ get	{ return -1; } }

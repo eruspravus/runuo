@@ -25,10 +25,10 @@ namespace Server.Items
 			Weight = 5.0;
 			LootType = LootType.Blessed;
 
-			Attributes.DefendChance = 15;
+			//Attributes.DefendChance = 15;
 			ArmorAttributes.SelfRepair = 10;
-			ArmorAttributes.LowerStatReq = 100;
-			ArmorAttributes.MageArmor = 1;
+			//ArmorAttributes.LowerStatReq = 100;
+			//ArmorAttributes.MageArmor = 1;
 		}
 
 		public SamuraiHelm( Serial serial ) : base( serial )

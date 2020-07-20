@@ -22,7 +22,7 @@ namespace Server.Items
 			if ( !base.Validate( from ) )
 				return false;
 
-			if ( from.Mounted && !(from.Weapon is Lance) )
+			if ( from.Mounted) //&& !(from.Weapon is Lance) )
 			{
 				from.SendLocalizedMessage( 1061283 ); // You cannot perform that attack while mounted!
 				return false;
@@ -41,8 +41,8 @@ namespace Server.Items
 			if ( defender is ChaosDragoon || defender is ChaosDragoonElite )
 				return;
 
-			if ( attacker.Mounted && ( !(attacker.Weapon is Lance) || !(defender.Weapon is Lance) ) ) // TODO: Should there be a message here?
-				return;
+			//if ( attacker.Mounted && ( !(attacker.Weapon is Lance) || !(defender.Weapon is Lance) ) ) // TODO: Should there be a message here?
+			//	return;
 
 			ClearCurrentAbility( attacker );
 

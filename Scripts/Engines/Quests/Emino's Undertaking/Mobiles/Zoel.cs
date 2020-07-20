@@ -37,9 +37,9 @@ namespace Server.Engines.Quests.Ninja
 
 			AddItem( new LeatherNinjaBelt() );
 
-			Tekagi tekagi = new Tekagi();
-			tekagi.Movable = false;
-			AddItem( tekagi );
+			//Tekagi tekagi = new Tekagi();
+			//tekagi.Movable = false;
+			//AddItem( tekagi );
 		}
 
 		public override int TalkNumber{ get	{ return -1; } }

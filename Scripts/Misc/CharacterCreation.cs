@@ -267,10 +267,10 @@ namespace Server.Misc
 			cont.Hue = 0x48F;
 			cont.Name = "Bag of Artifacts";
 
-			PlaceItemIn( cont, 45, 66, new TitansHammer() );
-			PlaceItemIn( cont, 69, 82, new InquisitorsResolution() );
-			PlaceItemIn( cont, 93, 99, new BladeOfTheRighteous() );
-			PlaceItemIn( cont, 117, 115, new ZyronicClaw() );
+			//PlaceItemIn( cont, 45, 66, new TitansHammer() );
+			//PlaceItemIn( cont, 69, 82, new InquisitorsResolution() );
+			//PlaceItemIn( cont, 93, 99, new BladeOfTheRighteous() );
+			//PlaceItemIn( cont, 117, 115, new ZyronicClaw() );
 
 			PlaceItemIn( bank, 58, 124, cont );
 			// End first bag of artifacts
@@ -281,39 +281,39 @@ namespace Server.Misc
 			cont.Hue = 0x48F;
 			cont.Name = "Bag of Artifacts";
 
-			PlaceItemIn( cont, 45, 66, new GauntletsOfNobility() );
-			PlaceItemIn( cont, 69, 82, new MidnightBracers() );
-			PlaceItemIn( cont, 93, 99, new VoiceOfTheFallenKing() );
-			PlaceItemIn( cont, 117, 115, new OrnateCrownOfTheHarrower() );
-			PlaceItemIn( cont, 45, 132, new HelmOfInsight() );
-			PlaceItemIn( cont, 69, 66, new HolyKnightsBreastplate() );
-			PlaceItemIn( cont, 93, 82, new ArmorOfFortune() );
-			PlaceItemIn( cont, 117, 99, new TunicOfFire() );
-			PlaceItemIn( cont, 45, 115, new LeggingsOfBane() );
-			PlaceItemIn( cont, 69, 132, new ArcaneShield() );
-			PlaceItemIn( cont, 93, 66, new Aegis() );
+			//PlaceItemIn( cont, 45, 66, new GauntletsOfNobility() );
+			//PlaceItemIn( cont, 69, 82, new MidnightBracers() );
+			//PlaceItemIn( cont, 93, 99, new VoiceOfTheFallenKing() );
+			//PlaceItemIn( cont, 117, 115, new OrnateCrownOfTheHarrower() );
+			//PlaceItemIn( cont, 45, 132, new HelmOfInsight() );
+			//PlaceItemIn( cont, 69, 66, new HolyKnightsBreastplate() );
+			//PlaceItemIn( cont, 93, 82, new ArmorOfFortune() );
+			//PlaceItemIn( cont, 117, 99, new TunicOfFire() );
+			//PlaceItemIn( cont, 45, 115, new LeggingsOfBane() );
+			//PlaceItemIn( cont, 69, 132, new ArcaneShield() );
+			//PlaceItemIn( cont, 93, 66, new Aegis() );
 			PlaceItemIn( cont, 117, 82, new RingOfTheVile() );
 			PlaceItemIn( cont, 45, 99, new BraceletOfHealth() );
 			PlaceItemIn( cont, 69, 115, new RingOfTheElements() );
 			PlaceItemIn( cont, 93, 132, new OrnamentOfTheMagician() );
-			PlaceItemIn( cont, 117, 66, new DivineCountenance() );
-			PlaceItemIn( cont, 45, 82, new JackalsCollar() );
-			PlaceItemIn( cont, 69, 99, new HuntersHeaddress() );
-			PlaceItemIn( cont, 93, 115, new HatOfTheMagi() );
-			PlaceItemIn( cont, 117, 132, new ShadowDancerLeggings() );
-			PlaceItemIn( cont, 45, 66, new SpiritOfTheTotem() );
-			PlaceItemIn( cont, 69, 82, new BladeOfInsanity() );
-			PlaceItemIn( cont, 93, 99, new AxeOfTheHeavens() );
-			PlaceItemIn( cont, 117, 115, new TheBeserkersMaul() );
-			PlaceItemIn( cont, 45, 132, new Frostbringer() );
-			PlaceItemIn( cont, 69, 66, new BreathOfTheDead() );
-			PlaceItemIn( cont, 93, 82, new TheDragonSlayer() );
-			PlaceItemIn( cont, 117, 99, new BoneCrusher() );
-			PlaceItemIn( cont, 45, 115, new StaffOfTheMagi() );
-			PlaceItemIn( cont, 69, 132, new SerpentsFang() );
-			PlaceItemIn( cont, 93, 66, new LegacyOfTheDreadLord() );
-			PlaceItemIn( cont, 117, 82, new TheTaskmaster() );
-			PlaceItemIn( cont, 45, 99, new TheDryadBow() );
+			//PlaceItemIn( cont, 117, 66, new DivineCountenance() );
+			//PlaceItemIn( cont, 45, 82, new JackalsCollar() );
+			//PlaceItemIn( cont, 69, 99, new HuntersHeaddress() );
+			//PlaceItemIn( cont, 93, 115, new HatOfTheMagi() );
+			//PlaceItemIn( cont, 117, 132, new ShadowDancerLeggings() );
+			//PlaceItemIn( cont, 45, 66, new SpiritOfTheTotem() );
+			//PlaceItemIn( cont, 69, 82, new BladeOfInsanity() );
+			//PlaceItemIn( cont, 93, 99, new AxeOfTheHeavens() );
+			//PlaceItemIn( cont, 117, 115, new TheBeserkersMaul() );
+			//PlaceItemIn( cont, 45, 132, new Frostbringer() );
+			//PlaceItemIn( cont, 69, 66, new BreathOfTheDead() );
+			//PlaceItemIn( cont, 93, 82, new TheDragonSlayer() );
+			//PlaceItemIn( cont, 117, 99, new BoneCrusher() );
+			//PlaceItemIn( cont, 45, 115, new StaffOfTheMagi() );
+			//PlaceItemIn( cont, 69, 132, new SerpentsFang() );
+			//PlaceItemIn( cont, 93, 66, new LegacyOfTheDreadLord() );
+			//PlaceItemIn( cont, 117, 82, new TheTaskmaster() );
+			//PlaceItemIn( cont, 45, 99, new TheDryadBow() );
 
 			PlaceItemIn( bank, 78, 124, cont );
 			// End second bag of artifacts
@@ -324,37 +324,37 @@ namespace Server.Misc
 			cont.Name = "Bag of Minor Artifacts";
 
 
-			PlaceItemIn( cont, 45, 66, new LunaLance() );
-			PlaceItemIn( cont, 69, 82, new VioletCourage() );
-			PlaceItemIn( cont, 93, 99, new CavortingClub() );
-			PlaceItemIn( cont, 117, 115, new CaptainQuacklebushsCutlass() );
-			PlaceItemIn( cont, 45, 132, new NightsKiss() );
-			PlaceItemIn( cont, 69, 66, new ShipModelOfTheHMSCape() );
-			PlaceItemIn( cont, 93, 82, new AdmiralsHeartyRum() );
-			PlaceItemIn( cont, 117, 99, new CandelabraOfSouls() );
-			PlaceItemIn( cont, 45, 115, new IolosLute() );
-			PlaceItemIn( cont, 69, 132, new GwennosHarp() );
-			PlaceItemIn( cont, 93, 66, new ArcticDeathDealer() );
-			PlaceItemIn( cont, 117, 82, new EnchantedTitanLegBone() );
-			PlaceItemIn( cont, 45, 99, new NoxRangersHeavyCrossbow() );
-			PlaceItemIn( cont, 69, 115, new BlazeOfDeath() );
-			PlaceItemIn( cont, 93, 132, new DreadPirateHat() );
-			PlaceItemIn( cont, 117, 66, new BurglarsBandana() );
-			PlaceItemIn( cont, 45, 82, new GoldBricks() );
-			PlaceItemIn( cont, 69, 99, new AlchemistsBauble() );
-			PlaceItemIn( cont, 93, 115, new PhillipsWoodenSteed() );
-			PlaceItemIn( cont, 117, 132, new PolarBearMask() );
-			PlaceItemIn( cont, 45, 66, new BowOfTheJukaKing() );
-			PlaceItemIn( cont, 69, 82, new GlovesOfThePugilist() );
-			PlaceItemIn( cont, 93, 99, new OrcishVisage() );
-			PlaceItemIn( cont, 117, 115, new StaffOfPower() );
-			PlaceItemIn( cont, 45, 132, new ShieldOfInvulnerability() );
-			PlaceItemIn( cont, 69, 66, new HeartOfTheLion() );
-			PlaceItemIn( cont, 93, 82, new ColdBlood() );
-			PlaceItemIn( cont, 117, 99, new GhostShipAnchor() );
-			PlaceItemIn( cont, 45, 115, new SeahorseStatuette() );
-			PlaceItemIn( cont, 69, 132, new WrathOfTheDryad() );
-			PlaceItemIn( cont, 93, 66, new PixieSwatter() );
+			//PlaceItemIn( cont, 45, 66, new LunaLance() );
+			//PlaceItemIn( cont, 69, 82, new VioletCourage() );
+			//PlaceItemIn( cont, 93, 99, new CavortingClub() );
+			//PlaceItemIn( cont, 117, 115, new CaptainQuacklebushsCutlass() );
+			//PlaceItemIn( cont, 45, 132, new NightsKiss() );
+			//PlaceItemIn( cont, 69, 66, new ShipModelOfTheHMSCape() );
+			//PlaceItemIn( cont, 93, 82, new AdmiralsHeartyRum() );
+			//PlaceItemIn( cont, 117, 99, new CandelabraOfSouls() );
+			//PlaceItemIn( cont, 45, 115, new IolosLute() );
+			//PlaceItemIn( cont, 69, 132, new GwennosHarp() );
+			//PlaceItemIn( cont, 93, 66, new ArcticDeathDealer() );
+			//PlaceItemIn( cont, 117, 82, new EnchantedTitanLegBone() );
+			//PlaceItemIn( cont, 45, 99, new NoxRangersHeavyCrossbow() );
+			//PlaceItemIn( cont, 69, 115, new BlazeOfDeath() );
+			//PlaceItemIn( cont, 93, 132, new DreadPirateHat() );
+			//PlaceItemIn( cont, 117, 66, new BurglarsBandana() );
+			//PlaceItemIn( cont, 45, 82, new GoldBricks() );
+			//PlaceItemIn( cont, 69, 99, new AlchemistsBauble() );
+			//PlaceItemIn( cont, 93, 115, new PhillipsWoodenSteed() );
+			//PlaceItemIn( cont, 117, 132, new PolarBearMask() );
+			//PlaceItemIn( cont, 45, 66, new BowOfTheJukaKing() );
+			//PlaceItemIn( cont, 69, 82, new GlovesOfThePugilist() );
+			//PlaceItemIn( cont, 93, 99, new OrcishVisage() );
+			//PlaceItemIn( cont, 117, 115, new StaffOfPower() );
+			//PlaceItemIn( cont, 45, 132, new ShieldOfInvulnerability() );
+			//PlaceItemIn( cont, 69, 66, new HeartOfTheLion() );
+			//PlaceItemIn( cont, 93, 82, new ColdBlood() );
+			//PlaceItemIn( cont, 117, 99, new GhostShipAnchor() );
+			//PlaceItemIn( cont, 45, 115, new SeahorseStatuette() );
+			//PlaceItemIn( cont, 69, 132, new WrathOfTheDryad() );
+			//PlaceItemIn( cont, 93, 66, new PixieSwatter() );
 
 			for( int i = 0; i < 10; i++ )
 				PlaceItemIn( cont, 117, 128, new MessageInABottle( Utility.RandomBool() ? Map.Trammel : Map.Felucca, 4 ) );
@@ -367,26 +367,26 @@ namespace Server.Misc
 				cont.Hue = 0x501;
 				cont.Name = "Tokuno Minor Artifacts";
 
-				PlaceItemIn( cont, 42, 70, new Exiler() );
-				PlaceItemIn( cont, 38, 53, new HanzosBow() );
-				PlaceItemIn( cont, 45, 40, new TheDestroyer() );
-				PlaceItemIn( cont, 92, 80, new DragonNunchaku() );
-				PlaceItemIn( cont, 42, 56, new PeasantsBokuto() );
-				PlaceItemIn( cont, 44, 71, new TomeOfEnlightenment() );
-				PlaceItemIn( cont, 35, 35, new ChestOfHeirlooms() );
-				PlaceItemIn( cont, 29,  0, new HonorableSwords() );
-				PlaceItemIn( cont, 49, 85, new AncientUrn() );
-				PlaceItemIn( cont, 51, 58, new FluteOfRenewal() );
-				PlaceItemIn( cont, 70, 51, new PigmentsOfTokuno() );
-				PlaceItemIn( cont, 40, 79, new AncientSamuraiDo() );
-				PlaceItemIn( cont, 51, 61, new LegsOfStability() );
-				PlaceItemIn( cont, 88, 78, new GlovesOfTheSun() );
-				PlaceItemIn( cont, 55, 62, new AncientFarmersKasa() );
-				PlaceItemIn( cont, 55, 83, new ArmsOfTacticalExcellence() );
-				PlaceItemIn( cont, 50, 85, new DaimyosHelm() );
-				PlaceItemIn( cont, 52, 78, new BlackLotusHood() );
-				PlaceItemIn( cont, 52, 79, new DemonForks() );
-				PlaceItemIn( cont, 33, 49, new PilferedDancerFans() );
+				//PlaceItemIn( cont, 42, 70, new Exiler() );
+				//PlaceItemIn( cont, 38, 53, new HanzosBow() );
+				//PlaceItemIn( cont, 45, 40, new TheDestroyer() );
+				//PlaceItemIn( cont, 92, 80, new DragonNunchaku() );
+				//PlaceItemIn( cont, 42, 56, new PeasantsBokuto() );
+				//PlaceItemIn( cont, 44, 71, new TomeOfEnlightenment() );
+				//PlaceItemIn( cont, 35, 35, new ChestOfHeirlooms() );
+				//PlaceItemIn( cont, 29,  0, new HonorableSwords() );
+				//PlaceItemIn( cont, 49, 85, new AncientUrn() );
+				//PlaceItemIn( cont, 51, 58, new FluteOfRenewal() );
+				//PlaceItemIn( cont, 70, 51, new PigmentsOfTokuno() );
+				//PlaceItemIn( cont, 40, 79, new AncientSamuraiDo() );
+				//PlaceItemIn( cont, 51, 61, new LegsOfStability() );
+				//PlaceItemIn( cont, 88, 78, new GlovesOfTheSun() );
+				//PlaceItemIn( cont, 55, 62, new AncientFarmersKasa() );
+				//PlaceItemIn( cont, 55, 83, new ArmsOfTacticalExcellence() );
+				//PlaceItemIn( cont, 50, 85, new DaimyosHelm() );
+				//PlaceItemIn( cont, 52, 78, new BlackLotusHood() );
+				//PlaceItemIn( cont, 52, 79, new DemonForks() );
+				//PlaceItemIn( cont, 33, 49, new PilferedDancerFans() );
 
 				PlaceItemIn( bank, 58, 124, cont );
 			}
@@ -397,22 +397,22 @@ namespace Server.Misc
 				cont.Name = "Bag of Bows";
 
 				PlaceItemIn( cont, 31, 84, new Bow() );
-				PlaceItemIn( cont, 78, 74, new CompositeBow() );
+				//PlaceItemIn( cont, 78, 74, new CompositeBow() );
 				PlaceItemIn( cont, 53, 71, new Crossbow() );
 				PlaceItemIn( cont, 56, 39, new HeavyCrossbow() );
-				PlaceItemIn( cont, 82, 72, new RepeatingCrossbow() );
-				PlaceItemIn( cont, 49, 45, new Yumi() );
+				//PlaceItemIn( cont, 82, 72, new RepeatingCrossbow() );
+				//PlaceItemIn( cont, 49, 45, new Yumi() );
 
-				for( int i = 0; i < cont.Items.Count; i++ )
-				{
-					BaseRanged bow = cont.Items[i] as BaseRanged;
+				//for( int i = 0; i < cont.Items.Count; i++ )
+				//{
+				//	BaseRanged bow = cont.Items[i] as BaseRanged;
 
-					if( bow != null )
-					{
-						bow.Attributes.WeaponSpeed = 35;
-						bow.Attributes.WeaponDamage = 35;
-					}
-				}
+				//	if( bow != null )
+				//	{
+				//		bow.Attributes.WeaponSpeed = 35;
+				//		bow.Attributes.WeaponDamage = 35;
+				//	}
+				//}
 
 				PlaceItemIn( bank, 108, 135, cont );
 			}
@@ -746,97 +746,97 @@ namespace Server.Misc
 			return britainClassicInn;
 			//ToDo: Proper YOUNG Trammel area.
 
-			if ( Core.ML )
-			{
-				//if( args.State != null && args.State.NewHaven )
-				return m_NewHavenInfo;	//We don't get the client Version until AFTER Character creation
+			//if ( Core.ML )
+			//{
+			//	//if( args.State != null && args.State.NewHaven )
+			//	return m_NewHavenInfo;	//We don't get the client Version until AFTER Character creation
 
-				//return args.City;  TODO: Uncomment when the old quest system is actually phased out
-			}
+			//	//return args.City;  TODO: Uncomment when the old quest system is actually phased out
+			//}
 
-			bool useHaven = isYoung;
+			//bool useHaven = isYoung;
 
-			ClientFlags flags = args.State == null ? ClientFlags.None : args.State.Flags;
-			Mobile m = args.Mobile;
+			//ClientFlags flags = args.State == null ? ClientFlags.None : args.State.Flags;
+			//Mobile m = args.Mobile;
 
-			switch ( args.Profession )
-			{
-				case 4: //Necro
-				{
-					if ( (flags & ClientFlags.Malas) != 0 )
-					{
-						return new CityInfo( "Umbra", "Mardoth's Tower", 2114, 1301, -50, Map.Malas );
-					}
-					else
-					{
-						useHaven = true; 
+			//switch ( args.Profession )
+			//{
+			//	case 4: //Necro
+			//	{
+			//		if ( (flags & ClientFlags.Malas) != 0 )
+			//		{
+			//			return new CityInfo( "Umbra", "Mardoth's Tower", 2114, 1301, -50, Map.Malas );
+			//		}
+			//		else
+			//		{
+			//			useHaven = true; 
 
-						new BadStartMessage( m, 1062205 );
-						/*
-						 * Unfortunately you are playing on a *NON-Age-Of-Shadows* game 
-						 * installation and cannot be transported to Malas.  
-						 * You will not be able to take your new player quest in Malas 
-						 * without an AOS client.  You are now being taken to the city of 
-						 * Haven on the Trammel facet.
-						 * */
-					}
+			//			new BadStartMessage( m, 1062205 );
+			//			/*
+			//			 * Unfortunately you are playing on a *NON-Age-Of-Shadows* game 
+			//			 * installation and cannot be transported to Malas.  
+			//			 * You will not be able to take your new player quest in Malas 
+			//			 * without an AOS client.  You are now being taken to the city of 
+			//			 * Haven on the Trammel facet.
+			//			 * */
+			//		}
 
-					break;
-				}
-				case 5:	//Paladin
-				{
-					return m_NewHavenInfo;
-				}
-				case 6:	//Samurai
-				{
-					if ( (flags & ClientFlags.Tokuno) != 0 )
-					{
-						return new CityInfo( "Samurai DE", "Haoti's Grounds", 368, 780, -1, Map.Malas );
-					}
-					else
-					{
-						useHaven = true;
+			//		break;
+			//	}
+			//	case 5:	//Paladin
+			//	{
+			//		return m_NewHavenInfo;
+			//	}
+			//	case 6:	//Samurai
+			//	{
+			//		if ( (flags & ClientFlags.Tokuno) != 0 )
+			//		{
+			//			return new CityInfo( "Samurai DE", "Haoti's Grounds", 368, 780, -1, Map.Malas );
+			//		}
+			//		else
+			//		{
+			//			useHaven = true;
 
-						new BadStartMessage( m, 1063487 );
-						/*
-						 * Unfortunately you are playing on a *NON-Samurai-Empire* game 
-						 * installation and cannot be transported to Tokuno. 
-						 * You will not be able to take your new player quest in Tokuno 
-						 * without an SE client. You are now being taken to the city of 
-						 * Haven on the Trammel facet.
-						 * */
-					}
+			//			new BadStartMessage( m, 1063487 );
+			//			/*
+			//			 * Unfortunately you are playing on a *NON-Samurai-Empire* game 
+			//			 * installation and cannot be transported to Tokuno. 
+			//			 * You will not be able to take your new player quest in Tokuno 
+			//			 * without an SE client. You are now being taken to the city of 
+			//			 * Haven on the Trammel facet.
+			//			 * */
+			//		}
 
-					break;
-				}
-				case 7:	//Ninja
-				{
-					if ( (flags & ClientFlags.Tokuno) != 0 )
-					{
-						return new CityInfo( "Ninja DE", "Enimo's Residence", 414,	823, -1, Map.Malas );
-					}
-					else
-					{
-						useHaven = true;
+			//		break;
+			//	}
+			//	case 7:	//Ninja
+			//	{
+			//		if ( (flags & ClientFlags.Tokuno) != 0 )
+			//		{
+			//			return new CityInfo( "Ninja DE", "Enimo's Residence", 414,	823, -1, Map.Malas );
+			//		}
+			//		else
+			//		{
+			//			useHaven = true;
 
-						new BadStartMessage( m, 1063487 );
-						/*
-						 * Unfortunately you are playing on a *NON-Samurai-Empire* game 
-						 * installation and cannot be transported to Tokuno. 
-						 * You will not be able to take your new player quest in Tokuno 
-						 * without an SE client. You are now being taken to the city of 
-						 * Haven on the Trammel facet.
-						 * */
-					}
+			//			new BadStartMessage( m, 1063487 );
+			//			/*
+			//			 * Unfortunately you are playing on a *NON-Samurai-Empire* game 
+			//			 * installation and cannot be transported to Tokuno. 
+			//			 * You will not be able to take your new player quest in Tokuno 
+			//			 * without an SE client. You are now being taken to the city of 
+			//			 * Haven on the Trammel facet.
+			//			 * */
+			//		}
 
-					break;
-				}
-			}
+			//		break;
+			//	}
+			//}
 
-			if( useHaven )
-				return m_NewHavenInfo;
-			else
-				return args.City;
+			//if( useHaven )
+			//	return m_NewHavenInfo;
+			//else
+			//	return args.City;
 		}
 
 		private static void FixStats( ref int str, ref int dex, ref int intel, int max )
@@ -1038,12 +1038,12 @@ namespace Server.Misc
 			{
 				case 1: // Warrior
 				{
-					if ( elf )
-						EquipItem( new LeafChest() );
-					else
-						EquipItem( new LeatherChest() );
-					break;
-				}
+						//if ( elf )
+						//	EquipItem( new LeafChest() );
+						//else
+						EquipItem(new LeatherChest());
+						break;
+					}
 				case 4: // Necromancer
 				{
 					Container regs = new BagOfNecroReagents( 50 );
@@ -1060,20 +1060,20 @@ namespace Server.Misc
 
 					EquipItem( new BoneHelm() );
 
-					if ( elf )
-					{
-						EquipItem( new ElvenMachete() );
-						EquipItem( NecroHue( new LeafChest() ) );
-						EquipItem( NecroHue( new LeafArms() ) );
-						EquipItem( NecroHue( new LeafGloves() ) );
-						EquipItem( NecroHue( new LeafGorget() ) );
-						EquipItem( NecroHue( new LeafGorget() ) );
-						EquipItem( NecroHue( new ElvenPants() ) );	//TODO: Verify the pants
-						EquipItem( new ElvenBoots() );
-					}
-					else
-					{
-						EquipItem( new BoneHarvester() );
+					//if ( elf )
+					//{
+					//	EquipItem( new ElvenMachete() );
+					//	EquipItem( NecroHue( new LeafChest() ) );
+					//	EquipItem( NecroHue( new LeafArms() ) );
+					//	EquipItem( NecroHue( new LeafGloves() ) );
+					//	EquipItem( NecroHue( new LeafGorget() ) );
+					//	EquipItem( NecroHue( new LeafGorget() ) );
+					//	EquipItem( NecroHue( new ElvenPants() ) );	//TODO: Verify the pants
+					//	EquipItem( new ElvenBoots() );
+					//}
+					//else
+					//{
+					//	EquipItem( new BoneHarvester() );
 						EquipItem( NecroHue( new LeatherChest() ) );
 						EquipItem( NecroHue( new LeatherArms() ) );
 						EquipItem( NecroHue( new LeatherGloves() ) );
@@ -1081,7 +1081,7 @@ namespace Server.Misc
 						EquipItem( NecroHue( new LeatherLegs() ) );
 						EquipItem( NecroHue( new Skirt() ) );
 						EquipItem( new Sandals( 0x8FD ) );
-					}
+					//}
 
 					Spellbook book = new NecromancerSpellbook( (ulong)0x8981 ); // animate dead, evil omen, pain spike, summon familiar, wraith form
 
@@ -1095,18 +1095,18 @@ namespace Server.Misc
 				}
 				case 5: // Paladin
 				{
-					if ( elf )
-					{
-						EquipItem( new ElvenMachete() );
-						EquipItem( new WingedHelm() );
-						EquipItem( new LeafGorget() );
-						EquipItem( new LeafArms() );
-						EquipItem( new LeafChest() );
-						EquipItem( new LeafLegs() );
-						EquipItem( new ElvenBoots() );	//Verify hue
-					}
-					else
-					{
+					//if ( elf )
+					//{
+					//	EquipItem( new ElvenMachete() );
+					//	EquipItem( new WingedHelm() );
+					//	EquipItem( new LeafGorget() );
+					//	EquipItem( new LeafArms() );
+					//	EquipItem( new LeafChest() );
+					//	EquipItem( new LeafLegs() );
+					//	EquipItem( new ElvenBoots() );	//Verify hue
+					//}
+					//else
+					//{
 						EquipItem( new Broadsword() );
 						EquipItem( new Helmet() );
 						EquipItem( new PlateGorget() );
@@ -1116,7 +1116,7 @@ namespace Server.Misc
 						EquipItem( new ThighBoots( 0x748 ) );
 						EquipItem( new Cloak( 0xCF ) );
 						EquipItem( new BodySash( 0xCF ) );
-					}
+					//}
 
 					Spellbook book = new BookOfChivalry( (ulong)0x3FF );
 
@@ -1136,11 +1136,11 @@ namespace Server.Misc
 					EquipItem( new Hakama( 0x2C3 ) );
 					EquipItem( new SamuraiTabi( 0x2C3 ) );
 					EquipItem( new TattsukeHakama( 0x22D ) );
-					EquipItem( new Bokuto() );
+					//EquipItem( new Bokuto() );
 
-					if ( elf )
-						EquipItem( new RavenHelm() );
-					else
+					//if ( elf )
+					//	EquipItem( new RavenHelm() );
+					//else
 						EquipItem( new LeatherJingasa() );
 
 					PackItem( new Scissors() );
@@ -1164,10 +1164,10 @@ namespace Server.Misc
 					EquipItem( new HakamaShita( 0x2C3 ) );
 					EquipItem( new NinjaTabi( 0x2C3 ) );
 
-					if ( elf )
-						EquipItem( new AssassinSpike() );
-					else
-						EquipItem( new Tekagi() );
+					//if ( elf )
+					//	EquipItem( new AssassinSpike() );
+					//else
+					//	EquipItem( new Tekagi() );
 
 					PackItem( new SmokeBomb() );
 
@@ -1331,29 +1331,29 @@ namespace Server.Misc
 				{
 					int hue = Utility.RandomBlueHue();
 
-					if ( elf )
-					{
-						EquipItem( new WildStaff() );
+					//if ( elf )
+					//{
+					//	EquipItem( new WildStaff() );
 
-						if ( m.Female )
-							EquipItem( new FemaleElvenRobe( hue ) );
-						else
-							EquipItem( new MaleElvenRobe( hue ) );
-					}
-					else
-					{
+					//	if ( m.Female )
+					//		EquipItem( new FemaleElvenRobe( hue ) );
+					//	else
+					//		EquipItem( new MaleElvenRobe( hue ) );
+					//}
+					//else
+					//{
 						EquipItem( new ShepherdsCrook() );
 						EquipItem( new Robe( hue ) );
-					}
+					//}
 					break;
 				}
 				case SkillName.Archery:
 				{
 					PackItem( new Arrow( 25 ) );
 
-					if ( elf )
-						EquipItem( new ElvenCompositeLongbow() );
-					else
+					//if ( elf )
+					//	EquipItem( new ElvenCompositeLongbow() );
+					//else
 						EquipItem( new Bow() );
 					
 					break;
@@ -1362,12 +1362,12 @@ namespace Server.Misc
 				{
 					if ( elf )
 					{
-						switch ( Utility.Random( 3 ) )
-						{
-							case 0: EquipItem( new Leafblade() ); break;
-							case 1: EquipItem( new RuneBlade() ); break;
-							case 2: EquipItem( new DiamondMace() ); break;
-						}
+						//switch ( Utility.Random( 3 ) )
+						//{
+							//case 0: EquipItem( new Leafblade() ); break;
+							//case 1: EquipItem( new RuneBlade() ); break;
+							//case 2: EquipItem( new DiamondMace() ); break;
+						//}
 					}
 					else
 					{
@@ -1383,9 +1383,9 @@ namespace Server.Misc
 				}
 				case SkillName.Begging:
 				{
-					if ( elf )
-						EquipItem( new WildStaff() );
-					else
+					//if ( elf )
+					//	EquipItem( new WildStaff() );
+					//else
 						EquipItem( new GnarledStaff() );
 					break;
 				}
@@ -1463,9 +1463,9 @@ namespace Server.Misc
 				}
 				case SkillName.Fencing:
 				{
-					if ( elf )
-						EquipItem( new Leafblade() );
-					else
+					//if ( elf )
+					//	EquipItem( new Leafblade() );
+					//else
 						EquipItem( new Kryss() );
 
 					break;
@@ -1476,16 +1476,16 @@ namespace Server.Misc
 
 					int hue = Utility.RandomYellowHue();
 
-					if ( elf )
-					{
-						Item i = new Circlet();
-						i.Hue = hue;
-						EquipItem( i );
-					}
-					else
-					{
+					//if ( elf )
+					//{
+					//	Item i = new Circlet();
+					//	i.Hue = hue;
+					//	EquipItem( i );
+					//}
+					//else
+					//{
 						EquipItem( new FloppyHat( hue ) );
-					}
+					//}
 
 					break;
 				}
@@ -1497,9 +1497,9 @@ namespace Server.Misc
 				}
 				case SkillName.Herding:
 				{
-					if ( elf )
-						EquipItem( new WildStaff() );
-					else
+					//if ( elf )
+					//	EquipItem( new WildStaff() );
+					//else
 						EquipItem( new ShepherdsCrook() );
 
 					break;
@@ -1517,9 +1517,9 @@ namespace Server.Misc
 				}
 				case SkillName.ItemID:
 				{
-					if ( elf )
-						EquipItem( new WildStaff() );
-					else
+					//if ( elf )
+					//	EquipItem( new WildStaff() );
+					//else
 						EquipItem( new GnarledStaff() );
 					break;
 				}
@@ -1535,9 +1535,9 @@ namespace Server.Misc
 				}
 				case SkillName.Macing:
 				{
-					if ( elf )
-						EquipItem( new DiamondMace() );
-					else
+					//if ( elf )
+					//	EquipItem( new DiamondMace() );
+					//else
 						EquipItem( new Club() );
 
 					break;
@@ -1566,20 +1566,20 @@ namespace Server.Misc
 
 					book.LootType = LootType.Blessed;
 
-					if ( elf )
-					{
-						EquipItem( new Circlet() );
+					//if ( elf )
+					//{
+					//	EquipItem( new Circlet() );
 
-						if( m.Female )
-							EquipItem( new FemaleElvenRobe( Utility.RandomBlueHue() ) );
-						else
-							EquipItem( new MaleElvenRobe( Utility.RandomBlueHue() ) );
-					}
-					else
-					{
+					//	if( m.Female )
+					//		EquipItem( new FemaleElvenRobe( Utility.RandomBlueHue() ) );
+					//	else
+					//		EquipItem( new MaleElvenRobe( Utility.RandomBlueHue() ) );
+					//}
+					//else
+					//{
 						EquipItem( new WizardsHat() );
 						EquipItem( new Robe( Utility.RandomBlueHue() ) );
-					}
+					//}
 
 					break;
 				}
@@ -1651,18 +1651,18 @@ namespace Server.Misc
 				}
 				case SkillName.Swords:
 				{
-					if ( elf )
-						EquipItem( new RuneBlade() );
-					else
+					//if ( elf )
+					//	EquipItem( new RuneBlade() );
+					//else
 						EquipItem( new Katana() );
 
 					break;
 				}
 				case SkillName.Tactics:
 				{
-					if ( elf )
-						EquipItem( new RuneBlade() );
-					else
+					//if ( elf )
+					//	EquipItem( new RuneBlade() );
+					//else
 						EquipItem( new Katana() );
 
 					break;
@@ -1701,9 +1701,9 @@ namespace Server.Misc
 				}
 				case SkillName.Wrestling:
 				{
-					if ( elf )
-						EquipItem( new LeafGloves() );
-					else
+					//if ( elf )
+					//	EquipItem( new LeafGloves() );
+					//else
 						EquipItem( new LeatherGloves() );
 
 					break;

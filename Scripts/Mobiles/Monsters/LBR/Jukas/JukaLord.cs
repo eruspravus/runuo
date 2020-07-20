@@ -55,7 +55,7 @@ namespace Server.Mobiles
 
 			PackItem( pack );
 
-			AddItem( new JukaBow() );
+			//AddItem( new JukaBow() );
 
 			// TODO: Bandage self
 		}

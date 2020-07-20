@@ -15,9 +15,9 @@ namespace Server.Items
 
 			SkillBonuses.SetValues( 0, SkillName.MagicResist, 15.0 );
 
-			Attributes.BonusHits = 5;
-			Attributes.RegenHits = 2;
-			Attributes.DefendChance = 10;
+			//Attributes.BonusHits = 5;
+			//Attributes.RegenHits = 2;
+			//Attributes.DefendChance = 10;
 		}
 
 		public ResilientBracer( Serial serial ) : base( serial )

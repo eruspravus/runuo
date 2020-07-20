@@ -147,11 +147,11 @@ namespace Server.Items
 
 		public virtual bool CanFortify{ get{ return true; } }
 
-		public override int PhysicalResistance{ get{ return m_AosWeaponAttributes.ResistPhysicalBonus; } }
-		public override int FireResistance{ get{ return m_AosWeaponAttributes.ResistFireBonus; } }
-		public override int ColdResistance{ get{ return m_AosWeaponAttributes.ResistColdBonus; } }
-		public override int PoisonResistance{ get{ return m_AosWeaponAttributes.ResistPoisonBonus; } }
-		public override int EnergyResistance{ get{ return m_AosWeaponAttributes.ResistEnergyBonus; } }
+		//public override int PhysicalResistance{ get{ return m_AosWeaponAttributes.ResistPhysicalBonus; } }
+		//public override int FireResistance{ get{ return m_AosWeaponAttributes.ResistFireBonus; } }
+		//public override int ColdResistance{ get{ return m_AosWeaponAttributes.ResistColdBonus; } }
+		//public override int PoisonResistance{ get{ return m_AosWeaponAttributes.ResistPoisonBonus; } }
+		//public override int EnergyResistance{ get{ return m_AosWeaponAttributes.ResistEnergyBonus; } }
 
 		public virtual SkillName AccuracySkill { get { return SkillName.Tactics; } }
 		#endregion
@@ -500,28 +500,28 @@ namespace Server.Items
 			return bonus;
 		}
 
-		public int GetLowerStatReq()
-		{
-			if ( !Core.AOS )
-				return 0;
+		//public int GetLowerStatReq()
+		//{
+		//	if ( !Core.AOS )
+		//		return 0;
 
-			int v = m_AosWeaponAttributes.LowerStatReq;
+		//	int v = m_AosWeaponAttributes.LowerStatReq;
 
-			CraftResourceInfo info = CraftResources.GetInfo( m_Resource );
+		//	CraftResourceInfo info = CraftResources.GetInfo( m_Resource );
 
-			if ( info != null )
-			{
-				CraftAttributeInfo attrInfo = info.AttributeInfo;
+		//	if ( info != null )
+		//	{
+		//		CraftAttributeInfo attrInfo = info.AttributeInfo;
 
-				if ( attrInfo != null )
-					v += attrInfo.WeaponLowerRequirements;
-			}
+		//		if ( attrInfo != null )
+		//			v += attrInfo.WeaponLowerRequirements;
+		//	}
 
-			if ( v > 100 )
-				v = 100;
+		//	if ( v > 100 )
+		//		v = 100;
 
-			return v;
-		}
+		//	return v;
+		//}
 
 		public static void BlockEquip( Mobile m, TimeSpan duration )
 		{
@@ -592,7 +592,7 @@ namespace Server.Items
 				from.SendMessage( "You are not nimble enough to equip that." );
 				return false;
 			} 
-			else if ( from.Str < AOS.Scale( StrRequirement, 100 - GetLowerStatReq() ) )
+			else if ( from.Str < StrRequirement )
 			{
 				from.SendLocalizedMessage( 500213 ); // You are not strong enough to equip that.
 				return false;
@@ -620,20 +620,20 @@ namespace Server.Items
 			int dexBonus = m_AosAttributes.BonusDex;
 			int intBonus = m_AosAttributes.BonusInt;
 
-			if ( (strBonus != 0 || dexBonus != 0 || intBonus != 0) )
+			if ((strBonus != 0 || dexBonus != 0 || intBonus != 0))
 			{
 				Mobile m = from;
 
 				string modName = this.Serial.ToString();
 
-				if ( strBonus != 0 )
-					m.AddStatMod( new StatMod( StatType.Str, modName + "Str", strBonus, TimeSpan.Zero ) );
+				if (strBonus != 0)
+					m.AddStatMod(new StatMod(StatType.Str, modName + "Str", strBonus, TimeSpan.Zero));
 
-				if ( dexBonus != 0 )
-					m.AddStatMod( new StatMod( StatType.Dex, modName + "Dex", dexBonus, TimeSpan.Zero ) );
+				if (dexBonus != 0)
+					m.AddStatMod(new StatMod(StatType.Dex, modName + "Dex", dexBonus, TimeSpan.Zero));
 
-				if ( intBonus != 0 )
-					m.AddStatMod( new StatMod( StatType.Int, modName + "Int", intBonus, TimeSpan.Zero ) );
+				if (intBonus != 0)
+					m.AddStatMod(new StatMod(StatType.Int, modName + "Int", intBonus, TimeSpan.Zero));
 			}
 
 			from.NextCombatTime = Core.TickCount + (int)GetDelay( from ).TotalMilliseconds;
@@ -647,14 +647,14 @@ namespace Server.Items
 				from.AddSkillMod( m_SkillMod );
 			}
 
-			if ( Core.AOS && m_AosWeaponAttributes.MageWeapon != 0 && m_AosWeaponAttributes.MageWeapon != 30 )
-			{
-				if ( m_MageMod != null )
-					m_MageMod.Remove();
+			//if ( Core.AOS && m_AosWeaponAttributes.MageWeapon != 0 && m_AosWeaponAttributes.MageWeapon != 30 )
+			//{
+			//	if ( m_MageMod != null )
+			//		m_MageMod.Remove();
 
-				m_MageMod = new DefaultSkillMod( SkillName.Magery, true, -30 + m_AosWeaponAttributes.MageWeapon );
-				from.AddSkillMod( m_MageMod );
-			}
+			//	m_MageMod = new DefaultSkillMod( SkillName.Magery, true, -30 + m_AosWeaponAttributes.MageWeapon );
+			//	from.AddSkillMod( m_MageMod );
+			//}
 
 			return true;
 		}
@@ -714,37 +714,37 @@ namespace Server.Items
 			}
 		}
 
-		public virtual SkillName GetUsedSkill( Mobile m, bool checkSkillAttrs )
+		public virtual SkillName GetUsedSkill(Mobile m, bool checkSkillAttrs)
 		{
 			SkillName sk;
 
-			if ( checkSkillAttrs && m_AosWeaponAttributes.UseBestSkill != 0 )
-			{
-				double swrd = m.Skills[SkillName.Swords].Value;
-				double fenc = m.Skills[SkillName.Fencing].Value;
-				double mcng = m.Skills[SkillName.Macing].Value;
-				double val;
+			//if (checkSkillAttrs && m_AosWeaponAttributes.UseBestSkill != 0)
+			//{
+			//	double swrd = m.Skills[SkillName.Swords].Value;
+			//	double fenc = m.Skills[SkillName.Fencing].Value;
+			//	double mcng = m.Skills[SkillName.Macing].Value;
+			//	double val;
 
-				sk = SkillName.Swords;
-				val = swrd;
+			//	sk = SkillName.Swords;
+			//	val = swrd;
 
-				if ( fenc > val ){ sk = SkillName.Fencing; val = fenc; }
-				if ( mcng > val ){ sk = SkillName.Macing; val = mcng; }
-			}
-			else if ( m_AosWeaponAttributes.MageWeapon != 0 )
-			{
-				if ( m.Skills[SkillName.Magery].Value > m.Skills[Skill].Value )
-					sk = SkillName.Magery;
-				else
-					sk = Skill;
-			}
-			else
-			{
+			//	if (fenc > val) { sk = SkillName.Fencing; val = fenc; }
+			//	if (mcng > val) { sk = SkillName.Macing; val = mcng; }
+			//}
+			//else if (m_AosWeaponAttributes.MageWeapon != 0)
+			//{
+			//	if (m.Skills[SkillName.Magery].Value > m.Skills[Skill].Value)
+			//		sk = SkillName.Magery;
+			//	else
+			//		sk = Skill;
+			//}
+			//else
+			//{
 				sk = Skill;
 
-				if ( sk != SkillName.Wrestling && !m.Player && !m.Body.IsHuman && m.Skills[SkillName.Wrestling].Value > m.Skills[sk].Value )
-					sk = SkillName.Wrestling;
-			}
+				//if (sk != SkillName.Wrestling && !m.Player && !m.Body.IsHuman && m.Skills[SkillName.Wrestling].Value > m.Skills[sk].Value)
+				//	sk = SkillName.Wrestling;
+			//}
 
 			return sk;
 		}
@@ -787,7 +787,7 @@ namespace Server.Items
 				if ( defValue <= -20.0 )
 					defValue = -19.9;
 
-				bonus += AosAttributes.GetValue( attacker, AosAttribute.AttackChance );
+				//bonus += AosAttributes.GetValue( attacker, AosAttribute.AttackChance );
 
 				if ( Spells.Chivalry.DivineFurySpell.UnderEffect( attacker ) )
 					bonus += 10; // attacker gets 10% bonus when they're under divine fury
@@ -814,7 +814,7 @@ namespace Server.Items
 
 				ourValue = (atkValue + 20.0) * (100 + bonus);
 
-				bonus = AosAttributes.GetValue( defender, AosAttribute.DefendChance );
+				//bonus = AosAttributes.GetValue( defender, AosAttribute.DefendChance );
 
 				if ( Spells.Chivalry.DivineFurySpell.UnderEffect( defender ) )
 					bonus -= 20; // defender loses 20% bonus when they're under divine fury
@@ -885,7 +885,7 @@ namespace Server.Items
 				 * The old formula left in for AOS for legacy & because we aren't quite 100%
 				 * Sure that AOS has THIS formula
 				 */
-				int bonus = AosAttributes.GetValue( m, AosAttribute.WeaponSpeed );
+				int bonus = 0; // AosAttributes.GetValue( m, AosAttribute.WeaponSpeed );
 
 				if ( Spells.Chivalry.DivineFurySpell.UnderEffect( m ) )
 					bonus += 10;
@@ -945,7 +945,7 @@ namespace Server.Items
 			{
 				int v = (m.Stam + 100) * (int) speed;
 
-				int bonus = AosAttributes.GetValue( m, AosAttribute.WeaponSpeed );
+				int bonus = 0; //AosAttributes.GetValue( m, AosAttribute.WeaponSpeed );
 
 				if ( Spells.Chivalry.DivineFurySpell.UnderEffect( m ) )
 					bonus += 10;
@@ -1593,49 +1593,49 @@ namespace Server.Items
 
 			if ( Core.AOS )
 			{
-				int lifeLeech = 0;
-				int stamLeech = 0;
-				int manaLeech = 0;
-				int wraithLeech = 0;
+				//int lifeLeech = 0;
+				//int stamLeech = 0;
+				//int manaLeech = 0;
+				//int wraithLeech = 0;
 
-				if ( (int)(AosWeaponAttributes.GetValue( attacker, AosWeaponAttribute.HitLeechHits ) * propertyBonus) > Utility.Random( 100 ) )
-					lifeLeech += 30; // HitLeechHits% chance to leech 30% of damage as hit points
+				//if ( (int)(AosWeaponAttributes.GetValue( attacker, AosWeaponAttribute.HitLeechHits ) * propertyBonus) > Utility.Random( 100 ) )
+				//	lifeLeech += 30; // HitLeechHits% chance to leech 30% of damage as hit points
 
-				if ( (int)(AosWeaponAttributes.GetValue( attacker, AosWeaponAttribute.HitLeechStam ) * propertyBonus) > Utility.Random( 100 ) )
-					stamLeech += 100; // HitLeechStam% chance to leech 100% of damage as stamina
+				//if ( (int)(AosWeaponAttributes.GetValue( attacker, AosWeaponAttribute.HitLeechStam ) * propertyBonus) > Utility.Random( 100 ) )
+				//	stamLeech += 100; // HitLeechStam% chance to leech 100% of damage as stamina
 
-				if ( (int)(AosWeaponAttributes.GetValue( attacker, AosWeaponAttribute.HitLeechMana ) * propertyBonus) > Utility.Random( 100 ) )
-					manaLeech += 40; // HitLeechMana% chance to leech 40% of damage as mana
+				//if ( (int)(AosWeaponAttributes.GetValue( attacker, AosWeaponAttribute.HitLeechMana ) * propertyBonus) > Utility.Random( 100 ) )
+				//	manaLeech += 40; // HitLeechMana% chance to leech 40% of damage as mana
 
-				if ( m_Cursed )
-					lifeLeech += 50; // Additional 50% life leech for cursed weapons (necro spell)
+				//if ( m_Cursed )
+				//	lifeLeech += 50; // Additional 50% life leech for cursed weapons (necro spell)
 
-				context = TransformationSpellHelper.GetContext( attacker );
+				//context = TransformationSpellHelper.GetContext( attacker );
 
-				if ( context != null && context.Type == typeof( VampiricEmbraceSpell ) )
-					lifeLeech += 20; // Vampiric embrace gives an additional 20% life leech
+				//if ( context != null && context.Type == typeof( VampiricEmbraceSpell ) )
+				//	lifeLeech += 20; // Vampiric embrace gives an additional 20% life leech
 
-				if ( context != null && context.Type == typeof( WraithFormSpell ) )
-				{
-					wraithLeech = (5 + (int)((15 * attacker.Skills.SpiritSpeak.Value) / 100)); // Wraith form gives an additional 5-20% mana leech
+				//if ( context != null && context.Type == typeof( WraithFormSpell ) )
+				//{
+				//	wraithLeech = (5 + (int)((15 * attacker.Skills.SpiritSpeak.Value) / 100)); // Wraith form gives an additional 5-20% mana leech
 
-					// Mana leeched by the Wraith Form spell is actually stolen, not just leeched.
-					defender.Mana -= AOS.Scale( damageGiven, wraithLeech );
+				//	// Mana leeched by the Wraith Form spell is actually stolen, not just leeched.
+				//	defender.Mana -= AOS.Scale( damageGiven, wraithLeech );
 
-					manaLeech += wraithLeech;
-				}
+				//	manaLeech += wraithLeech;
+				//}
 
-				if ( lifeLeech != 0 )
-					attacker.Hits += AOS.Scale( damageGiven, lifeLeech );
+				//if ( lifeLeech != 0 )
+				//	attacker.Hits += AOS.Scale( damageGiven, lifeLeech );
 
-				if ( stamLeech != 0 )
-					attacker.Stam += AOS.Scale( damageGiven, stamLeech );
+				//if ( stamLeech != 0 )
+				//	attacker.Stam += AOS.Scale( damageGiven, stamLeech );
 
-				if ( manaLeech != 0 )
-					attacker.Mana += AOS.Scale( damageGiven, manaLeech );
+				//if ( manaLeech != 0 )
+				//	attacker.Mana += AOS.Scale( damageGiven, manaLeech );
 
-				if ( lifeLeech != 0 || stamLeech != 0 || manaLeech != 0 )
-					attacker.PlaySound( 0x44D );
+				//if ( lifeLeech != 0 || stamLeech != 0 || manaLeech != 0 )
+				//	attacker.PlaySound( 0x44D );
 			}
 
 			if ( m_MaxHits > 0 && ((MaxRange <= 1 && (defender is Slime || defender is AcidElemental)) || Utility.RandomDouble() < .04) ) // Stratics says 50% chance, seems more like 4%..
@@ -1684,25 +1684,25 @@ namespace Server.Items
 			if ( Core.AOS )
 			{
 				int physChance = (int)(AosWeaponAttributes.GetValue( attacker, AosWeaponAttribute.HitPhysicalArea ) * propertyBonus);
-				int fireChance = (int)(AosWeaponAttributes.GetValue( attacker, AosWeaponAttribute.HitFireArea ) * propertyBonus);
-				int coldChance = (int)(AosWeaponAttributes.GetValue( attacker, AosWeaponAttribute.HitColdArea ) * propertyBonus);
-				int poisChance = (int)(AosWeaponAttributes.GetValue( attacker, AosWeaponAttribute.HitPoisonArea ) * propertyBonus);
-				int nrgyChance = (int)(AosWeaponAttributes.GetValue( attacker, AosWeaponAttribute.HitEnergyArea ) * propertyBonus);
+				//int fireChance = (int)(AosWeaponAttributes.GetValue( attacker, AosWeaponAttribute.HitFireArea ) * propertyBonus);
+				//int coldChance = (int)(AosWeaponAttributes.GetValue( attacker, AosWeaponAttribute.HitColdArea ) * propertyBonus);
+				//int poisChance = (int)(AosWeaponAttributes.GetValue( attacker, AosWeaponAttribute.HitPoisonArea ) * propertyBonus);
+				//int nrgyChance = (int)(AosWeaponAttributes.GetValue( attacker, AosWeaponAttribute.HitEnergyArea ) * propertyBonus);
 
 				if ( physChance != 0 && physChance > Utility.Random( 100 ) )
 					DoAreaAttack( attacker, defender, 0x10E,   50, 100, 0, 0, 0, 0 );
 
-				if ( fireChance != 0 && fireChance > Utility.Random( 100 ) )
-					DoAreaAttack( attacker, defender, 0x11D, 1160, 0, 100, 0, 0, 0 );
+				//if ( fireChance != 0 && fireChance > Utility.Random( 100 ) )
+				//	DoAreaAttack( attacker, defender, 0x11D, 1160, 0, 100, 0, 0, 0 );
 
-				if ( coldChance != 0 && coldChance > Utility.Random( 100 ) )
-					DoAreaAttack( attacker, defender, 0x0FC, 2100, 0, 0, 100, 0, 0 );
+				//if ( coldChance != 0 && coldChance > Utility.Random( 100 ) )
+				//	DoAreaAttack( attacker, defender, 0x0FC, 2100, 0, 0, 100, 0, 0 );
 
-				if ( poisChance != 0 && poisChance > Utility.Random( 100 ) )
-					DoAreaAttack( attacker, defender, 0x205, 1166, 0, 0, 0, 100, 0 );
+				//if ( poisChance != 0 && poisChance > Utility.Random( 100 ) )
+				//	DoAreaAttack( attacker, defender, 0x205, 1166, 0, 0, 0, 100, 0 );
 
-				if ( nrgyChance != 0 && nrgyChance > Utility.Random( 100 ) )
-					DoAreaAttack( attacker, defender, 0x1F1,  120, 0, 0, 0, 0, 100 );
+				//if ( nrgyChance != 0 && nrgyChance > Utility.Random( 100 ) )
+				//	DoAreaAttack( attacker, defender, 0x1F1,  120, 0, 0, 0, 0, 100 );
 
 				int maChance = (int)(AosWeaponAttributes.GetValue( attacker, AosWeaponAttribute.HitMagicArrow ) * propertyBonus);
 				int harmChance = (int)(AosWeaponAttributes.GetValue( attacker, AosWeaponAttribute.HitHarm ) * propertyBonus);
@@ -1725,14 +1725,14 @@ namespace Server.Items
 				if ( dispelChance != 0 && dispelChance > Utility.Random( 100 ) )
 					DoDispel( attacker, defender );
 
-				int laChance = (int)(AosWeaponAttributes.GetValue( attacker, AosWeaponAttribute.HitLowerAttack ) * propertyBonus);
-				int ldChance = (int)(AosWeaponAttributes.GetValue( attacker, AosWeaponAttribute.HitLowerDefend ) * propertyBonus);
+				//int laChance = (int)(AosWeaponAttributes.GetValue( attacker, AosWeaponAttribute.HitLowerAttack ) * propertyBonus);
+				//int ldChance = (int)(AosWeaponAttributes.GetValue( attacker, AosWeaponAttribute.HitLowerDefend ) * propertyBonus);
 
-				if ( laChance != 0 && laChance > Utility.Random( 100 ) )
-					DoLowerAttack( attacker, defender );
+				//if ( laChance != 0 && laChance > Utility.Random( 100 ) )
+				//	DoLowerAttack( attacker, defender );
 
-				if ( ldChance != 0 && ldChance > Utility.Random( 100 ) )
-					DoLowerDefense( attacker, defender );
+				//if ( ldChance != 0 && ldChance > Utility.Random( 100 ) )
+				//	DoLowerDefense( attacker, defender );
 			}
 
 			if ( attacker is BaseCreature )
@@ -1779,7 +1779,7 @@ namespace Server.Items
 				damageBonus += (attacker.Int / 10);
 
 				// SDI bonus
-				damageBonus += AosAttributes.GetValue( attacker, AosAttribute.SpellDamage );
+				//damageBonus += AosAttributes.GetValue( attacker, AosAttribute.SpellDamage );
 
 				TransformContext context = TransformationSpellHelper.GetContext( attacker );
 
@@ -1958,8 +1958,8 @@ namespace Server.Items
 			SlayerEntry atkSlayer = SlayerGroup.GetEntryByName( atkWeapon.Slayer );
 			SlayerEntry atkSlayer2 = SlayerGroup.GetEntryByName( atkWeapon.Slayer2 );
 
-			if( atkWeapon is ButchersWarCleaver && TalismanSlayer.Slays( TalismanSlayerName.Bovine, defender ) )
-				return CheckSlayerResult.Slayer;
+			//if( atkWeapon is ButchersWarCleaver && TalismanSlayer.Slays( TalismanSlayerName.Bovine, defender ) )
+			//	return CheckSlayerResult.Slayer;
 
 			if ( atkSlayer != null && atkSlayer.Slays( defender )  || atkSlayer2 != null && atkSlayer2.Slays( defender ) )
 				return CheckSlayerResult.Slayer;
@@ -2244,7 +2244,7 @@ namespace Server.Items
 			 * The following are damage modifiers whose effect shows on the status bar.
 			 * Capped at 100% total.
 			 */
-			int damageBonus = AosAttributes.GetValue( attacker, AosAttribute.WeaponDamage );
+			int damageBonus = 0; // AosAttributes.GetValue( attacker, AosAttribute.WeaponDamage );
 
 			// Horrific Beast transformation gives a +25% bonus to damage.
 			if( TransformationSpellHelper.UnderTransformation( attacker, typeof( HorrificBeastSpell ) ) )
@@ -2795,14 +2795,14 @@ namespace Server.Items
 						((Mobile)Parent).AddSkillMod( m_SkillMod );
 					}
 
-					if ( version < 7 && m_AosWeaponAttributes.MageWeapon != 0 )
-						m_AosWeaponAttributes.MageWeapon = 30 - m_AosWeaponAttributes.MageWeapon;
+					//if ( version < 7 && m_AosWeaponAttributes.MageWeapon != 0 )
+					//	m_AosWeaponAttributes.MageWeapon = 30 - m_AosWeaponAttributes.MageWeapon;
 
-					if ( Core.AOS && m_AosWeaponAttributes.MageWeapon != 0 && m_AosWeaponAttributes.MageWeapon != 30 && Parent is Mobile )
-					{
-						m_MageMod = new DefaultSkillMod( SkillName.Magery, true, -30 + m_AosWeaponAttributes.MageWeapon );
-						((Mobile)Parent).AddSkillMod( m_MageMod );
-					}
+					//if ( Core.AOS && m_AosWeaponAttributes.MageWeapon != 0 && m_AosWeaponAttributes.MageWeapon != 30 && Parent is Mobile )
+					//{
+					//	m_MageMod = new DefaultSkillMod( SkillName.Magery, true, -30 + m_AosWeaponAttributes.MageWeapon );
+					//	((Mobile)Parent).AddSkillMod( m_MageMod );
+					//}
 
 					if ( GetSaveFlag( flags, SaveFlag.PlayerConstructed ) )
 						m_PlayerConstructed = true;
@@ -2935,25 +2935,25 @@ namespace Server.Items
 			if ( Core.AOS && Parent is Mobile )
 				m_AosSkillBonuses.AddTo( (Mobile)Parent );
 
-			int strBonus = m_AosAttributes.BonusStr;
-			int dexBonus = m_AosAttributes.BonusDex;
-			int intBonus = m_AosAttributes.BonusInt;
+			//int strBonus = m_AosAttributes.BonusStr;
+			//int dexBonus = m_AosAttributes.BonusDex;
+			//int intBonus = m_AosAttributes.BonusInt;
 
-			if ( this.Parent is Mobile && (strBonus != 0 || dexBonus != 0 || intBonus != 0) )
-			{
-				Mobile m = (Mobile)this.Parent;
+			//if ( this.Parent is Mobile && (strBonus != 0 || dexBonus != 0 || intBonus != 0) )
+			//{
+			//	Mobile m = (Mobile)this.Parent;
 
-				string modName = this.Serial.ToString();
+			//	string modName = this.Serial.ToString();
 
-				if ( strBonus != 0 )
-					m.AddStatMod( new StatMod( StatType.Str, modName + "Str", strBonus, TimeSpan.Zero ) );
+			//	if ( strBonus != 0 )
+			//		m.AddStatMod( new StatMod( StatType.Str, modName + "Str", strBonus, TimeSpan.Zero ) );
 
-				if ( dexBonus != 0 )
-					m.AddStatMod( new StatMod( StatType.Dex, modName + "Dex", dexBonus, TimeSpan.Zero ) );
+			//	if ( dexBonus != 0 )
+			//		m.AddStatMod( new StatMod( StatType.Dex, modName + "Dex", dexBonus, TimeSpan.Zero ) );
 
-				if ( intBonus != 0 )
-					m.AddStatMod( new StatMod( StatType.Int, modName + "Int", intBonus, TimeSpan.Zero ) );
-			}
+			//	if ( intBonus != 0 )
+			//		m.AddStatMod( new StatMod( StatType.Int, modName + "Int", intBonus, TimeSpan.Zero ) );
+			//}
 
 			if ( Parent is Mobile )
 				((Mobile)Parent).CheckStatTimers();
@@ -3185,38 +3185,38 @@ namespace Server.Items
 			if ( Core.ML && this is BaseRanged && ( (BaseRanged) this ).Balanced )
 				list.Add( 1072792 ); // Balanced
 
-			if ( (prop = m_AosWeaponAttributes.UseBestSkill) != 0 )
-				list.Add( 1060400 ); // use best weapon skill
+			//if ( (prop = m_AosWeaponAttributes.UseBestSkill) != 0 )
+			//	list.Add( 1060400 ); // use best weapon skill
 
-			if ( (prop = (GetDamageBonus() + m_AosAttributes.WeaponDamage)) != 0 )
-				list.Add( 1060401, prop.ToString() ); // damage increase ~1_val~%
+			//if ( (prop = (GetDamageBonus() + m_AosAttributes.WeaponDamage)) != 0 )
+			//	list.Add( 1060401, prop.ToString() ); // damage increase ~1_val~%
 
-			if ( (prop = m_AosAttributes.DefendChance) != 0 )
-				list.Add( 1060408, prop.ToString() ); // defense chance increase ~1_val~%
+			//if ( (prop = m_AosAttributes.DefendChance) != 0 )
+			//	list.Add( 1060408, prop.ToString() ); // defense chance increase ~1_val~%
 
-			if ( (prop = m_AosAttributes.EnhancePotions) != 0 )
-				list.Add( 1060411, prop.ToString() ); // enhance potions ~1_val~%
+			//if ( (prop = m_AosAttributes.EnhancePotions) != 0 )
+			//	list.Add( 1060411, prop.ToString() ); // enhance potions ~1_val~%
 
-			if ( (prop = m_AosAttributes.CastRecovery) != 0 )
-				list.Add( 1060412, prop.ToString() ); // faster cast recovery ~1_val~
+			//if ( (prop = m_AosAttributes.CastRecovery) != 0 )
+			//	list.Add( 1060412, prop.ToString() ); // faster cast recovery ~1_val~
 
-			if ( (prop = m_AosAttributes.CastSpeed) != 0 )
-				list.Add( 1060413, prop.ToString() ); // faster casting ~1_val~
+			//if ( (prop = m_AosAttributes.CastSpeed) != 0 )
+			//	list.Add( 1060413, prop.ToString() ); // faster casting ~1_val~
 
-			if ( (prop = (GetHitChanceBonus() + m_AosAttributes.AttackChance)) != 0 )
-				list.Add( 1060415, prop.ToString() ); // hit chance increase ~1_val~%
+			//if ( (prop = (GetHitChanceBonus() + m_AosAttributes.AttackChance)) != 0 )
+			//	list.Add( 1060415, prop.ToString() ); // hit chance increase ~1_val~%
 
-			if ( (prop = m_AosWeaponAttributes.HitColdArea) != 0 )
-				list.Add( 1060416, prop.ToString() ); // hit cold area ~1_val~%
+			//if ( (prop = m_AosWeaponAttributes.HitColdArea) != 0 )
+			//	list.Add( 1060416, prop.ToString() ); // hit cold area ~1_val~%
 
 			if ( (prop = m_AosWeaponAttributes.HitDispel) != 0 )
 				list.Add( 1060417, prop.ToString() ); // hit dispel ~1_val~%
 
-			if ( (prop = m_AosWeaponAttributes.HitEnergyArea) != 0 )
-				list.Add( 1060418, prop.ToString() ); // hit energy area ~1_val~%
+			//if ( (prop = m_AosWeaponAttributes.HitEnergyArea) != 0 )
+			//	list.Add( 1060418, prop.ToString() ); // hit energy area ~1_val~%
 
-			if ( (prop = m_AosWeaponAttributes.HitFireArea) != 0 )
-				list.Add( 1060419, prop.ToString() ); // hit fire area ~1_val~%
+			//if ( (prop = m_AosWeaponAttributes.HitFireArea) != 0 )
+			//	list.Add( 1060419, prop.ToString() ); // hit fire area ~1_val~%
 
 			if ( (prop = m_AosWeaponAttributes.HitFireball) != 0 )
 				list.Add( 1060420, prop.ToString() ); // hit fireball ~1_val~%
@@ -3224,32 +3224,32 @@ namespace Server.Items
 			if ( (prop = m_AosWeaponAttributes.HitHarm) != 0 )
 				list.Add( 1060421, prop.ToString() ); // hit harm ~1_val~%
 
-			if ( (prop = m_AosWeaponAttributes.HitLeechHits) != 0 )
-				list.Add( 1060422, prop.ToString() ); // hit life leech ~1_val~%
+			//if ( (prop = m_AosWeaponAttributes.HitLeechHits) != 0 )
+			//	list.Add( 1060422, prop.ToString() ); // hit life leech ~1_val~%
 
 			if ( (prop = m_AosWeaponAttributes.HitLightning) != 0 )
 				list.Add( 1060423, prop.ToString() ); // hit lightning ~1_val~%
 
-			if ( (prop = m_AosWeaponAttributes.HitLowerAttack) != 0 )
-				list.Add( 1060424, prop.ToString() ); // hit lower attack ~1_val~%
+			//if ( (prop = m_AosWeaponAttributes.HitLowerAttack) != 0 )
+			//	list.Add( 1060424, prop.ToString() ); // hit lower attack ~1_val~%
 
-			if ( (prop = m_AosWeaponAttributes.HitLowerDefend) != 0 )
-				list.Add( 1060425, prop.ToString() ); // hit lower defense ~1_val~%
+			//if ( (prop = m_AosWeaponAttributes.HitLowerDefend) != 0 )
+			//	list.Add( 1060425, prop.ToString() ); // hit lower defense ~1_val~%
 
 			if ( (prop = m_AosWeaponAttributes.HitMagicArrow) != 0 )
 				list.Add( 1060426, prop.ToString() ); // hit magic arrow ~1_val~%
 
-			if ( (prop = m_AosWeaponAttributes.HitLeechMana) != 0 )
-				list.Add( 1060427, prop.ToString() ); // hit mana leech ~1_val~%
+			//if ( (prop = m_AosWeaponAttributes.HitLeechMana) != 0 )
+			//	list.Add( 1060427, prop.ToString() ); // hit mana leech ~1_val~%
 
 			if ( (prop = m_AosWeaponAttributes.HitPhysicalArea) != 0 )
 				list.Add( 1060428, prop.ToString() ); // hit physical area ~1_val~%
 
-			if ( (prop = m_AosWeaponAttributes.HitPoisonArea) != 0 )
-				list.Add( 1060429, prop.ToString() ); // hit poison area ~1_val~%
+			//if ( (prop = m_AosWeaponAttributes.HitPoisonArea) != 0 )
+			//	list.Add( 1060429, prop.ToString() ); // hit poison area ~1_val~%
 
-			if ( (prop = m_AosWeaponAttributes.HitLeechStam) != 0 )
-				list.Add( 1060430, prop.ToString() ); // hit stamina leech ~1_val~%
+			//if ( (prop = m_AosWeaponAttributes.HitLeechStam) != 0 )
+			//	list.Add( 1060430, prop.ToString() ); // hit stamina leech ~1_val~%
 
 			if ( ImmolatingWeaponSpell.IsImmolating( this ) )
 				list.Add( 1111917 ); // Immolated
@@ -3257,47 +3257,47 @@ namespace Server.Items
 			if ( Core.ML && this is BaseRanged && ( prop = ( (BaseRanged) this ).Velocity ) != 0 )
 				list.Add( 1072793, prop.ToString() ); // Velocity ~1_val~%
 
-			if ( (prop = m_AosAttributes.BonusDex) != 0 )
-				list.Add( 1060409, prop.ToString() ); // dexterity bonus ~1_val~
+			//if ( (prop = m_AosAttributes.BonusDex) != 0 )
+			//	list.Add( 1060409, prop.ToString() ); // dexterity bonus ~1_val~
 
-			if ( (prop = m_AosAttributes.BonusHits) != 0 )
-				list.Add( 1060431, prop.ToString() ); // hit point increase ~1_val~
+			//if ( (prop = m_AosAttributes.BonusHits) != 0 )
+			//	list.Add( 1060431, prop.ToString() ); // hit point increase ~1_val~
 
-			if ( (prop = m_AosAttributes.BonusInt) != 0 )
-				list.Add( 1060432, prop.ToString() ); // intelligence bonus ~1_val~
+			//if ( (prop = m_AosAttributes.BonusInt) != 0 )
+			//	list.Add( 1060432, prop.ToString() ); // intelligence bonus ~1_val~
 
-			if ( (prop = m_AosAttributes.LowerManaCost) != 0 )
-				list.Add( 1060433, prop.ToString() ); // lower mana cost ~1_val~%
+			//if ( (prop = m_AosAttributes.LowerManaCost) != 0 )
+			//	list.Add( 1060433, prop.ToString() ); // lower mana cost ~1_val~%
 
-			if ( (prop = m_AosAttributes.LowerRegCost) != 0 )
-				list.Add( 1060434, prop.ToString() ); // lower reagent cost ~1_val~%
+			//if ( (prop = m_AosAttributes.LowerRegCost) != 0 )
+			//	list.Add( 1060434, prop.ToString() ); // lower reagent cost ~1_val~%
 
-			if ( (prop = GetLowerStatReq()) != 0 )
-				list.Add( 1060435, prop.ToString() ); // lower requirements ~1_val~%
+			//if ( (prop = GetLowerStatReq()) != 0 )
+			//	list.Add( 1060435, prop.ToString() ); // lower requirements ~1_val~%
 
-			if ( (prop = (GetLuckBonus() + m_AosAttributes.Luck)) != 0 )
-				list.Add( 1060436, prop.ToString() ); // luck ~1_val~
+			//if ( (prop = (GetLuckBonus() + m_AosAttributes.Luck)) != 0 )
+			//	list.Add( 1060436, prop.ToString() ); // luck ~1_val~
 
-			if ( (prop = m_AosWeaponAttributes.MageWeapon) != 0 )
-				list.Add( 1060438, (30 - prop).ToString() ); // mage weapon -~1_val~ skill
+			//if ( (prop = m_AosWeaponAttributes.MageWeapon) != 0 )
+			//	list.Add( 1060438, (30 - prop).ToString() ); // mage weapon -~1_val~ skill
 
-			if ( (prop = m_AosAttributes.BonusMana) != 0 )
-				list.Add( 1060439, prop.ToString() ); // mana increase ~1_val~
+			//if ( (prop = m_AosAttributes.BonusMana) != 0 )
+			//	list.Add( 1060439, prop.ToString() ); // mana increase ~1_val~
 
-			if ( (prop = m_AosAttributes.RegenMana) != 0 )
-				list.Add( 1060440, prop.ToString() ); // mana regeneration ~1_val~
+			//if ( (prop = m_AosAttributes.RegenMana) != 0 )
+			//	list.Add( 1060440, prop.ToString() ); // mana regeneration ~1_val~
 
 			if ( (prop = m_AosAttributes.NightSight) != 0 )
 				list.Add( 1060441 ); // night sight
 
-			if ( (prop = m_AosAttributes.ReflectPhysical) != 0 )
-				list.Add( 1060442, prop.ToString() ); // reflect physical damage ~1_val~%
+			//if ( (prop = m_AosAttributes.ReflectPhysical) != 0 )
+			//	list.Add( 1060442, prop.ToString() ); // reflect physical damage ~1_val~%
 
-			if ( (prop = m_AosAttributes.RegenStam) != 0 )
-				list.Add( 1060443, prop.ToString() ); // stamina regeneration ~1_val~
+			//if ( (prop = m_AosAttributes.RegenStam) != 0 )
+			//	list.Add( 1060443, prop.ToString() ); // stamina regeneration ~1_val~
 
-			if ( (prop = m_AosAttributes.RegenHits) != 0 )
-				list.Add( 1060444, prop.ToString() ); // hit point regeneration ~1_val~
+			//if ( (prop = m_AosAttributes.RegenHits) != 0 )
+			//	list.Add( 1060444, prop.ToString() ); // hit point regeneration ~1_val~
 
 			if ( (prop = m_AosWeaponAttributes.SelfRepair) != 0 )
 				list.Add( 1060450, prop.ToString() ); // self repair ~1_val~
@@ -3305,17 +3305,17 @@ namespace Server.Items
 			if ( (prop = m_AosAttributes.SpellChanneling) != 0 )
 				list.Add( 1060482 ); // spell channeling
 
-			if ( (prop = m_AosAttributes.SpellDamage) != 0 )
-				list.Add( 1060483, prop.ToString() ); // spell damage increase ~1_val~%
+			//if ( (prop = m_AosAttributes.SpellDamage) != 0 )
+			//	list.Add( 1060483, prop.ToString() ); // spell damage increase ~1_val~%
 
-			if ( (prop = m_AosAttributes.BonusStam) != 0 )
-				list.Add( 1060484, prop.ToString() ); // stamina increase ~1_val~
+			//if ( (prop = m_AosAttributes.BonusStam) != 0 )
+			//	list.Add( 1060484, prop.ToString() ); // stamina increase ~1_val~
 
-			if ( (prop = m_AosAttributes.BonusStr) != 0 )
-				list.Add( 1060485, prop.ToString() ); // strength bonus ~1_val~
+			//if ( (prop = m_AosAttributes.BonusStr) != 0 )
+			//	list.Add( 1060485, prop.ToString() ); // strength bonus ~1_val~
 
-			if ( (prop = m_AosAttributes.WeaponSpeed) != 0 )
-				list.Add( 1060486, prop.ToString() ); // swing speed increase ~1_val~%
+			//if ( (prop = m_AosAttributes.WeaponSpeed) != 0 )
+			//	list.Add( 1060486, prop.ToString() ); // swing speed increase ~1_val~%
 
 			if ( Core.ML && (prop = m_AosAttributes.IncreasedKarmaLoss) != 0 )
 				list.Add( 1075210, prop.ToString() ); // Increased Karma Loss ~1val~%
@@ -3355,7 +3355,7 @@ namespace Server.Items
 			if ( MaxRange > 1 )
 				list.Add( 1061169, MaxRange.ToString() ); // range ~1_val~
 
-			int strReq = AOS.Scale( StrRequirement, 100 - GetLowerStatReq() );
+			int strReq = StrRequirement;
 
 			if ( strReq > 0 )
 				list.Add( 1061170, strReq.ToString() ); // strength requirement ~1_val~
@@ -3365,16 +3365,16 @@ namespace Server.Items
 			else
 				list.Add( 1061824 ); // one-handed weapon
 
-			if ( Core.SE || m_AosWeaponAttributes.UseBestSkill == 0 )
-			{
-				switch ( Skill )
+			//if (Core.SE || m_AosWeaponAttributes.UseBestSkill == 0)
+			//{
+				switch (Skill)
 				{
-					case SkillName.Swords:  list.Add( 1061172 ); break; // skill required: swordsmanship
-					case SkillName.Macing:  list.Add( 1061173 ); break; // skill required: mace fighting
-					case SkillName.Fencing: list.Add( 1061174 ); break; // skill required: fencing
-					case SkillName.Archery: list.Add( 1061175 ); break; // skill required: archery
+					case SkillName.Swords: list.Add(1061172); break; // skill required: swordsmanship
+					case SkillName.Macing: list.Add(1061173); break; // skill required: mace fighting
+					case SkillName.Fencing: list.Add(1061174); break; // skill required: fencing
+					case SkillName.Archery: list.Add(1061175); break; // skill required: archery
 				}
-			}
+			//}
 
 			if ( m_Hits >= 0 && m_MaxHits > 0 )
 				list.Add( 1060639, "{0}\t{1}", m_Hits, m_MaxHits ); // durability ~1_val~ / ~2_val~
@@ -3487,23 +3487,23 @@ namespace Server.Items
 				if ( tool is BaseRunicTool )
 					((BaseRunicTool)tool).ApplyAttributesTo( this );
 
-				if ( Quality == WeaponQuality.Exceptional )
-				{
-					if ( Attributes.WeaponDamage > 35 )
-						Attributes.WeaponDamage -= 20;
-					else
-						Attributes.WeaponDamage = 15;
+				//if ( Quality == WeaponQuality.Exceptional )
+				//{
+				//	if ( Attributes.WeaponDamage > 35 )
+				//		Attributes.WeaponDamage -= 20;
+				//	else
+				//		Attributes.WeaponDamage = 15;
 
-					if( Core.ML )
-					{
-						Attributes.WeaponDamage += (int)(from.Skills.ArmsLore.Value / 20);
+				//	if( Core.ML )
+				//	{
+				//		Attributes.WeaponDamage += (int)(from.Skills.ArmsLore.Value / 20);
 
-						if ( Attributes.WeaponDamage > 50 )
-							Attributes.WeaponDamage = 50;
+				//		if ( Attributes.WeaponDamage > 50 )
+				//			Attributes.WeaponDamage = 50;
 
-						from.CheckSkill( SkillName.ArmsLore, 0, 100 );
-					}
-				}
+				//		from.CheckSkill( SkillName.ArmsLore, 0, 100 );
+				//	}
+				//}
 			}
 			else if ( tool is BaseRunicTool )
 			{

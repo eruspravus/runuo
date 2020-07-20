@@ -38,7 +38,7 @@ namespace Server.Engines.Quests.Necro
 
 			AddItem( new Cloak( 0xCF ) );
 
-			AddItem( new ThinLongsword() );
+			AddItem(new Longsword());
 
 			SetSkill( SkillName.Swords, 50.0 );
 			SetSkill( SkillName.Tactics, 50.0 );

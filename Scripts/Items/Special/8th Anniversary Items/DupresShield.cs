@@ -5,7 +5,7 @@ namespace Server.Items
 {
 	public class DupresShield : BaseShield, ITokunoDyable
 	{
-		public override int LabelNumber { get { return 1075196; } } // Dupre’s Shield
+		public override int LabelNumber { get { return 1075196; } } // Dupreâ€™s Shield
 
 		public override int BasePhysicalResistance { get { return 1; } }
 		public override int BaseFireResistance { get { return 0; } }
@@ -26,8 +26,8 @@ namespace Server.Items
 			LootType = LootType.Blessed;
 			Weight = 6.0;
 
-			Attributes.BonusHits = 5;
-			Attributes.RegenHits = 1;
+			//Attributes.BonusHits = 5;
+			//Attributes.RegenHits = 1;
 
 			SkillBonuses.SetValues( 0, SkillName.Parry, 5 );
 		}

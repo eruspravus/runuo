@@ -226,11 +226,11 @@ namespace Server.Items
 				}
 			}
 
-			if ( version < 2 )
-			{
-				WeaponAttributes.MageWeapon = 0;
-				WeaponAttributes.UseBestSkill = 0;
-			}
+			//if ( version < 2 )
+			//{
+			//	WeaponAttributes.MageWeapon = 0;
+			//	WeaponAttributes.UseBestSkill = 0;
+			//}
 		}
 	}
 }

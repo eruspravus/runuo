@@ -27,7 +27,7 @@ namespace Server.Engines.MLQuests.Definitions
 
 			Objectives.Add( new GainSkillObjective( SkillName.Chivalry, 500, true, true ) );
 
-			Rewards.Add( new ItemReward( 1077727, typeof( BulwarkLeggings ) ) ); // Bulwark Leggings
+			//Rewards.Add( new ItemReward( 1077727, typeof( BulwarkLeggings ) ) ); // Bulwark Leggings
 		}
 
 		public override void Generate()
@@ -53,7 +53,7 @@ namespace Server.Engines.MLQuests.Definitions
 
 			Objectives.Add( new GainSkillObjective( SkillName.Wrestling, 500, true, true ) );
 
-			Rewards.Add( new ItemReward( 1077614, typeof( GlovesOfSafeguarding ) ) ); // Gloves Of Safeguarding
+			//Rewards.Add( new ItemReward( 1077614, typeof( GlovesOfSafeguarding ) ) ); // Gloves Of Safeguarding
 		}
 
 		public override void Generate()
@@ -79,7 +79,7 @@ namespace Server.Engines.MLQuests.Definitions
 
 			Objectives.Add( new GainSkillObjective( SkillName.Macing, 500, true, true ) );
 
-			Rewards.Add( new ItemReward( 1078062, typeof( ChurchillsWarMace ) ) ); // Churchill's War Mace
+			//Rewards.Add( new ItemReward( 1078062, typeof( ChurchillsWarMace ) ) ); // Churchill's War Mace
 		}
 
 		public override void Generate()
@@ -105,7 +105,7 @@ namespace Server.Engines.MLQuests.Definitions
 
 			Objectives.Add( new GainSkillObjective( SkillName.Archery, 500, true, true ) );
 
-			Rewards.Add( new ItemReward( 1078210, typeof( Heartseeker ) ) ); // Heartseeker
+			//Rewards.Add( new ItemReward( 1078210, typeof( Heartseeker ) ) ); // Heartseeker
 		}
 
 		public override void Generate()
@@ -131,7 +131,7 @@ namespace Server.Engines.MLQuests.Definitions
 
 			Objectives.Add( new GainSkillObjective( SkillName.Fencing, 500, true, true ) );
 
-			Rewards.Add( new ItemReward( 1078195, typeof( RecarosRiposte ) ) ); // Recaro's Riposte
+			////Rewards.Add( new ItemReward( 1078195, typeof( RecarosRiposte ) ) ); // Recaro's Riposte
 		}
 
 		public override void Generate()
@@ -157,7 +157,7 @@ namespace Server.Engines.MLQuests.Definitions
 
 			Objectives.Add( new GainSkillObjective( SkillName.Tactics, 500, true, true ) );
 
-			Rewards.Add( new ItemReward( 1077675, typeof( ArmsOfArmstrong ) ) ); // Arms of Armstrong
+			//Rewards.Add( new ItemReward( 1077675, typeof( ArmsOfArmstrong ) ) ); // Arms of Armstrong
 		}
 
 		public override void Generate()
@@ -183,7 +183,7 @@ namespace Server.Engines.MLQuests.Definitions
 
 			Objectives.Add( new GainSkillObjective( SkillName.Swords, 500, true, true ) );
 
-			Rewards.Add( new ItemReward( 1077666, typeof( JocklesQuicksword ) ) ); // Jockles' Quicksword
+			//Rewards.Add( new ItemReward( 1077666, typeof( JocklesQuicksword ) ) ); // Jockles' Quicksword
 		}
 
 		public override void Generate()
@@ -209,7 +209,7 @@ namespace Server.Engines.MLQuests.Definitions
 
 			Objectives.Add( new GainSkillObjective( SkillName.Parry, 500, true, true ) );
 
-			Rewards.Add( new ItemReward( 1077694, typeof( EscutcheonDeAriadne ) ) ); // Escutcheon de Ariadne
+			//Rewards.Add( new ItemReward( 1077694, typeof( EscutcheonDeAriadne ) ) ); // Escutcheon de Ariadne
 		}
 
 		public override void Generate()
@@ -235,7 +235,7 @@ namespace Server.Engines.MLQuests.Definitions
 
 			Objectives.Add( new GainSkillObjective( SkillName.MagicResist, 500, true, true ) );
 
-			Rewards.Add( new ItemReward( 1077627, typeof( BraceletOfResilience ) ) ); // Bracelet of Resilience
+			//Rewards.Add( new ItemReward( 1077627, typeof( BraceletOfResilience ) ) ); // Bracelet of Resilience
 		}
 
 		public override void Generate()
@@ -261,7 +261,7 @@ namespace Server.Engines.MLQuests.Definitions
 
 			Objectives.Add( new GainSkillObjective( SkillName.Meditation, 500, true, true ) );
 
-			Rewards.Add( new ItemReward( 1077602, typeof( PhilosophersHat ) ) ); // Philosopher's Hat
+			//Rewards.Add( new ItemReward( 1077602, typeof( PhilosophersHat ) ) ); // Philosopher's Hat
 		}
 
 		public override void Generate()
@@ -287,7 +287,7 @@ namespace Server.Engines.MLQuests.Definitions
 
 			Objectives.Add( new GainSkillObjective( SkillName.Inscribe, 500, true, true ) );
 
-			Rewards.Add( new ItemReward( 1077620, typeof( HallowedSpellbook ) ) ); // Hallowed Spellbook
+			//Rewards.Add( new ItemReward( 1077620, typeof( HallowedSpellbook ) ) ); // Hallowed Spellbook
 		}
 
 		public override void Generate()
@@ -313,7 +313,7 @@ namespace Server.Engines.MLQuests.Definitions
 
 			Objectives.Add( new GainSkillObjective( SkillName.Magery, 500, true, true ) );
 
-			Rewards.Add( new ItemReward( 1077582, typeof( EmberStaff ) ) ); // Ember Staff
+			//Rewards.Add( new ItemReward( 1077582, typeof( EmberStaff ) ) ); // Ember Staff
 		}
 
 		public override void Generate()
@@ -339,7 +339,7 @@ namespace Server.Engines.MLQuests.Definitions
 
 			Objectives.Add( new GainSkillObjective( SkillName.EvalInt, 500, true, true ) );
 
-			Rewards.Add( new ItemReward( 1077608, typeof( RingOfTheSavant ) ) ); // Ring of the Savant
+			//Rewards.Add( new ItemReward( 1077608, typeof( RingOfTheSavant ) ) ); // Ring of the Savant
 		}
 
 		public override void Generate()
@@ -358,14 +358,14 @@ namespace Server.Engines.MLQuests.Definitions
 			OneTimeOnly = true;
 			Title = 1077741; // The Right Tool for the Job
 			Description = 1077744; // Create new scissors and hammers while inside Amelia's workshop. Try making scissors up to 45 skill, the switch to making hammers until 50 skill.<br><center>-----</center><br>Hello! I guess you're here to learn something about Tinkering, eh? You've come to the right place, as Tinkering is what I've dedicated my life to. <br><br>You'll need two things to get started: a supply of ingots and the right tools for the job. You can either buy ingots from the market, or go mine them yourself. As for tools, you can try making your own set of Tinker's Tools, or if you'd prefer to buy them, I have some for sale.<br><br>Working here in my shop will let me give you pointers as you go, so you'll be able to learn faster than anywhere else. Start off making scissors until you reach 45 tinkering skill, then switch to hammers until you've achieved 50. Once you've done that, come talk to me and I'll give you something for your hard work.
-			RefusalMessage = 1077745; // I’m disappointed that you aren’t interested in learning more about Tinkering. It’s really such a useful skill!<br><br>*Amelia smiles*<br><br>At least you know where to find me if you change your mind, since I rarely spend time outside of this shop.
+			RefusalMessage = 1077745; // Iâ€™m disappointed that you arenâ€™t interested in learning more about Tinkering. Itâ€™s really such a useful skill!<br><br>*Amelia smiles*<br><br>At least you know where to find me if you change your mind, since I rarely spend time outside of this shop.
 			InProgressMessage = 1077746; // Nice going! You're not quite at Apprentice Tinkering yet, though, so you better get back to work. Remember that the quickest way to learn is to make scissors up until 45 skill, and then switch to hammers. Also, don't forget that working here in my shop will let me give you tips so you can learn faster.
 			CompletionMessage = 1077748; // You've done it! Look at our brand new Apprentice Tinker! You've still got quite a lot to learn if you want to be a Grandmaster Tinker, but I believe you can do it! Just keep in mind that if you're tinkering just to practice and improve your skill, make items that are moderately difficult (60-80% success chance), and try to stick to ones that use less ingots.  <br><br>Come here, my brand new Apprentice Tinker, I want to give you something special. I created this just for you, so I hope you like it. It's a set of Tinker's Tools that contains a bit of magic. These tools have more charges than any Tinker's Tools a Tinker can make. You can even use them to make a normal set of tools, so that way you won't ever find yourself stuck somewhere with no tools!
 			CompletionNotice = 1077747; // You have achieved the rank of Apprentice Tinker. Talk to Amelia Youngstone in New Haven to see what kind of reward she has waiting for you.
 
 			Objectives.Add( new GainSkillObjective( SkillName.Tinkering, 500, true, true ) );
 
-			Rewards.Add( new ItemReward( 1077749, typeof( AmeliasToolbox ) ) ); // Amelia’s Toolbox
+			//Rewards.Add( new ItemReward( 1077749, typeof( AmeliasToolbox ) ) ); // Ameliaâ€™s Toolbox
 		}
 
 		public override void Generate()
@@ -391,7 +391,7 @@ namespace Server.Engines.MLQuests.Definitions
 
 			Objectives.Add( new GainSkillObjective( SkillName.Anatomy, 500, true, true ) );
 
-			Rewards.Add( new ItemReward( 1077693, typeof( TunicOfGuarding ) ) ); // Tunic of Guarding
+			//Rewards.Add( new ItemReward( 1077693, typeof( TunicOfGuarding ) ) ); // Tunic of Guarding
 		}
 
 		public override void Generate()
@@ -417,7 +417,7 @@ namespace Server.Engines.MLQuests.Definitions
 
 			Objectives.Add( new GainSkillObjective( SkillName.Healing, 500, true, true ) );
 
-			Rewards.Add( new ItemReward( 1077684, typeof( HealersTouch ) ) ); // Healer's Touch
+			//Rewards.Add( new ItemReward( 1077684, typeof( HealersTouch ) ) ); // Healer's Touch
 		}
 
 		public override void Generate()
@@ -443,7 +443,7 @@ namespace Server.Engines.MLQuests.Definitions
 
 			Objectives.Add( new GainSkillObjective( SkillName.Focus, 500, true, true ) );
 
-			Rewards.Add( new ItemReward( 1077695, typeof( ClaspOfConcentration ) ) ); // Clasp of Concentration
+			//Rewards.Add( new ItemReward( 1077695, typeof( ClaspOfConcentration ) ) ); // Clasp of Concentration
 		}
 
 		public override void Generate()
@@ -469,7 +469,7 @@ namespace Server.Engines.MLQuests.Definitions
 
 			Objectives.Add( new GainSkillObjective( SkillName.Ninjitsu, 500, true, true ) );
 
-			Rewards.Add( new ItemReward( 1078163, typeof( SilverSerpentBlade ) ) ); // Silver Serpent Blade
+			//Rewards.Add( new ItemReward( 1078163, typeof( SilverSerpentBlade ) ) ); // Silver Serpent Blade
 		}
 
 		public override void Generate()
@@ -495,7 +495,7 @@ namespace Server.Engines.MLQuests.Definitions
 
 			Objectives.Add( new GainSkillObjective( SkillName.Hiding, 500, true, true ) );
 
-			Rewards.Add( new ItemReward( 1078173, typeof( BagOfSmokeBombs ) ) ); // Bag of Smoke Bombs
+			//Rewards.Add( new ItemReward( 1078173, typeof( BagOfSmokeBombs ) ) ); // Bag of Smoke Bombs
 		}
 
 		public override void Generate()
@@ -521,7 +521,7 @@ namespace Server.Engines.MLQuests.Definitions
 
 			Objectives.Add( new GainSkillObjective( SkillName.Stealth, 500, true, true ) );
 
-			Rewards.Add( new ItemReward( 1078183, typeof( TwilightJacket ) ) ); // Twilight Jacket
+			//Rewards.Add( new ItemReward( 1078183, typeof( TwilightJacket ) ) ); // Twilight Jacket
 		}
 
 		public override void Generate()
@@ -547,7 +547,7 @@ namespace Server.Engines.MLQuests.Definitions
 
 			Objectives.Add( new GainSkillObjective( SkillName.Tracking, 500, true, true ) );
 
-			Rewards.Add( new ItemReward( 1078222, typeof( WalkersLeggings ) ) ); // Walker's Leggings
+			//Rewards.Add( new ItemReward( 1078222, typeof( WalkersLeggings ) ) ); // Walker's Leggings
 		}
 
 		public override void Generate()
@@ -573,7 +573,7 @@ namespace Server.Engines.MLQuests.Definitions
 
 			Objectives.Add( new GainSkillObjective( SkillName.Bushido, 500, true, true ) );
 
-			Rewards.Add( new ItemReward( 1078015, typeof( TheDragonsTail ) ) ); // The Dragon's Tail
+			//Rewards.Add( new ItemReward( 1078015, typeof( TheDragonsTail ) ) ); // The Dragon's Tail
 		}
 
 		public override void Generate()
@@ -645,7 +645,7 @@ namespace Server.Engines.MLQuests.Definitions
 
 			Objectives.Add( new GainSkillObjective( SkillName.SpiritSpeak, 500, true, true ) );
 
-			Rewards.Add( new ItemReward( 1078053, typeof( BagOfNecromancerReagents ) ) ); // Bag of Necromancer Reagents
+			//Rewards.Add( new ItemReward( 1078053, typeof( BagOfNecromancerReagents ) ) ); // Bag of Necromancer Reagents
 		}
 
 		public override void Generate()
@@ -662,16 +662,16 @@ namespace Server.Engines.MLQuests.Definitions
 		{
 			Activated = true;
 			OneTimeOnly = true;
-			Title = 1077750; // The Delucian’s Lost Mine
+			Title = 1077750; // The Delucianâ€™s Lost Mine
 			Description = 1077753; // Find Jacob's Lost Mine and mine iron ore there, using a pickaxe or shovel. Bring it back to Jacob's forge and smelt the ore into ingots, until you have raised your Mining skill to 50. You may find a packhorse useful for hauling the ore around. The animal trainer in New Haven has packhorses for sale.<br><center>-----</center><br>Howdy! Welcome to my camp. It's not much, I know, but it's all I'll be needin' up here. I don't need them fancy things those townspeople have down there in New Haven. Nope, not one bit. Just me, Bessie, my pick and a thick vein 'o valorite.<br><br>Anyhows, I'm guessin' that you're up here to ask me about minin', aren't ya? Well, don't be expectin' me to tell you where the valorite's at, cause I ain't gonna tell the King of Britannia, much less the likes of you. But I will show ya how to mine and smelt iron, cause there certainly is a 'nough of up in these hills.<br><br>*Jacob looks around, with a perplexed look on his face*<br><br>Problem is, I can't remember where my iron mine's at, so you'll have to find it yourself. Once you're there, have at it with a pickaxe or shovel, then haul it back to camp and I'll show ya how to smelt it. Ya look a bit wimpy, so you might wanna go buy yourself a packhorse in town from the animal trainer to help you haul around all that ore.<br><br>When you're an Apprentice Miner, talk to me and I'll give ya a little somethin' I've got layin' around here... somewhere.
-			RefusalMessage = 1077754; // Couldn’t find my iron mine, could ya? Well, neither can I!<br><br>*Jacob laughs*<br><br>Oh, ya don’t wanna find it? Well, allrighty then, ya might as well head on back down to town then and stop cluttering up my camp. Come back and talk to me if you’re interested in learnin’ ‘bout minin’.
-			InProgressMessage = 1077755; // Where ya been off a gallivantin’ all day, pilgrim? You ain’t seen no hard work yet! Get yer arse back out there to my mine and dig up some more iron. Don’t forget to take a pickaxe or shovel, and if you’re so inclined, a packhorse too.
-			CompletionMessage = 1077757; // Dang gun it! If that don't beat all! Ya went and did it, didn’t ya? What we got ourselves here is a mighty fine brand spankin’ new Apprentice Miner!<br><br>I can see ya put some meat on them bones too while you were at it!<br><br>Here’s that little somethin’ I told ya I had for ya. It’s a pickaxe with some high falutin’ magic inside that’ll help you find the good stuff when you’re off minin’. It wears out fast, though, so you can only use it a few times a day.<br><br>Welp, I’ve got some smeltin’ to do, so off with ya. Good luck, pilgrim!
+			RefusalMessage = 1077754; // Couldnâ€™t find my iron mine, could ya? Well, neither can I!<br><br>*Jacob laughs*<br><br>Oh, ya donâ€™t wanna find it? Well, allrighty then, ya might as well head on back down to town then and stop cluttering up my camp. Come back and talk to me if youâ€™re interested in learninâ€™ â€˜bout mininâ€™.
+			InProgressMessage = 1077755; // Where ya been off a gallivantinâ€™ all day, pilgrim? You ainâ€™t seen no hard work yet! Get yer arse back out there to my mine and dig up some more iron. Donâ€™t forget to take a pickaxe or shovel, and if youâ€™re so inclined, a packhorse too.
+			CompletionMessage = 1077757; // Dang gun it! If that don't beat all! Ya went and did it, didnâ€™t ya? What we got ourselves here is a mighty fine brand spankinâ€™ new Apprentice Miner!<br><br>I can see ya put some meat on them bones too while you were at it!<br><br>Hereâ€™s that little somethinâ€™ I told ya I had for ya. Itâ€™s a pickaxe with some high falutinâ€™ magic inside thatâ€™ll help you find the good stuff when youâ€™re off mininâ€™. It wears out fast, though, so you can only use it a few times a day.<br><br>Welp, Iâ€™ve got some smeltinâ€™ to do, so off with ya. Good luck, pilgrim!
 			CompletionNotice = 1077756; // You have achieved the rank of Apprentice Miner. Return to Jacob Waltz in at his camp in the hills above New Haven as soon as you can to claim your reward.
 
 			Objectives.Add( new GainSkillObjective( SkillName.Mining, 500, true, true ) );
 
-			Rewards.Add( new ItemReward( 1077758, typeof( JacobsPickaxe ) ) ); // Jacob's Pickaxe
+			//Rewards.Add( new ItemReward( 1077758, typeof( JacobsPickaxe ) ) ); // Jacob's Pickaxe
 		}
 
 		public override void Generate()
@@ -688,16 +688,16 @@ namespace Server.Engines.MLQuests.Definitions
 		{
 			Activated = true;
 			OneTimeOnly = true;
-			Title = 1077732; // It’s Hammer Time!
+			Title = 1077732; // Itâ€™s Hammer Time!
 			Description = 1077735; // Create new daggers and maces using the forge and anvil in George's shop. Try making daggers up to 45 skill, the switch to making maces until 50 skill.<br><center>-----</center><br>Hail, and welcome to my humble shop. I'm George Hephaestus, New Haven's blacksmith. I assume that you're here to ask me to train you to be an Apprentice Blacksmith. I certainly can do that, but you're going to have to supply your own ingots.<br><br>You can always buy them at the market, but I highly suggest that you mine your own. That way, any items you sell will be pure profit!<br><br>So, once you have a supply of ingots, use my forge and anvil here to create items. You'll also need a supply of the proper tools; you can use a smith's hammer, a sledgehammer or tongs. You can either make them yourself if you have the tinkering skill, or buy them from a tinker at the market.<br><br>Since I'll be around to give you advice, you'll learn faster here than anywhere else. Start off making daggers until you reach 45 blacksmithing skill, then switch to maces until you've achieved 50. Once you've done that, come talk to me and I'll give you something for your hard work.
 			RefusalMessage = 1077736; // You're not interested in learning to be a smith, eh? I thought for sure that's why you were here. Oh well, if you change your mind, you can always come back and talk to me.
-			InProgressMessage = 1077737; // You’re doing well, but you’re not quite there yet. Remember that the quickest way to learn is to make daggers up until 45 skill, and then switch to maces. Also, don’t forget that using my forge and anvil will help you learn faster.
+			InProgressMessage = 1077737; // Youâ€™re doing well, but youâ€™re not quite there yet. Remember that the quickest way to learn is to make daggers up until 45 skill, and then switch to maces. Also, donâ€™t forget that using my forge and anvil will help you learn faster.
 			CompletionMessage = 1077739; // I've been watching you get better and better as you've been smithing, and I have to say, you're a natural! It's a long road to being a Grandmaster Blacksmith, but I have no doubt that if you put your mind to it you'll get there someday. Let me give you one final piece of advice. If you're smithing just to practice and improve your skill, make items that are moderately difficult (60-80% success chance), and try to stick to ones that use less ingots.<br><br>Now that you're an Apprentice Blacksmith, I have something for you. While you were busy practicing, I was crafting this hammer for you. It's finely balanced, and has a bit of magic imbued within that will help you craft better items. However, that magic needs to restore itself over time, so you can only use it so many times per day. I hope you find it useful!
 			CompletionNotice = 1077738; // You have achieved the rank of Apprentice Blacksmith. Return to George Hephaestus in New Haven to see what kind of reward he has waiting for you.
 
 			Objectives.Add( new GainSkillObjective( SkillName.Blacksmith, 500, true, true ) );
 
-			Rewards.Add( new ItemReward( 1077740, typeof( HammerOfHephaestus ) ) ); // Hammer of Hephaestus
+			//Rewards.Add( new ItemReward( 1077740, typeof( HammerOfHephaestus ) ) ); // Hammer of Hephaestus
 		}
 
 		public override void Generate()
@@ -949,7 +949,7 @@ namespace Server.Engines.MLQuests.Definitions
 			AddItem( new Boots( 0x592 ) );
 			AddItem( new Cloak( 0x592 ) );
 			AddItem( new Bandana( 0x592 ) );
-			AddItem( new CompositeBow() );
+			//AddItem( new CompositeBow() );
 
 			Item item;
 
@@ -1252,9 +1252,9 @@ namespace Server.Engines.MLQuests.Definitions
 			item.Hue = 0x96D;
 			AddItem( item );
 
-			item = new DiamondMace();
-			item.Hue = 0x96D;
-			AddItem( item );
+			//item = new DiamondMace();
+			//item.Hue = 0x96D;
+			//AddItem( item );
 		}
 
 		public TylAriadne( Serial serial )
@@ -1807,7 +1807,7 @@ namespace Server.Engines.MLQuests.Definitions
 			AddItem( new FemaleLeatherChest() );
 			AddItem( new StuddedGloves() );
 			AddItem( new LeatherNinjaBelt() );
-			AddItem( new LightPlateJingasa() );
+			//AddItem( new LightPlateJingasa() );
 		}
 
 		public SarsmeaSmythe( Serial serial )
@@ -2117,10 +2117,10 @@ namespace Server.Engines.MLQuests.Definitions
 			HairHue = 0x497;
 
 			AddItem( new Backpack() );
-			AddItem( new NoDachi() );
+			//AddItem( new NoDachi() );
 			AddItem( new NinjaTabi() );
-			AddItem( new PlateSuneate() );
-			AddItem( new LightPlateJingasa() );
+			//AddItem( new PlateSuneate() );
+			//AddItem( new LightPlateJingasa() );
 			AddItem( new LeatherDo() );
 			AddItem( new LeatherHiroSode() );
 

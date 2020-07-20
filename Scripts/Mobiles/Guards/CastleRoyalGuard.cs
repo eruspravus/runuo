@@ -227,7 +227,7 @@ namespace Server.Mobiles
 		private class AttackTimer : Timer
 		{
 			private CastleRoyalGuard m_Owner;
-			private bool helpRequested = false;
+			//private bool helpRequested = false;
 
 			public AttackTimer(CastleRoyalGuard owner ) : base( TimeSpan.FromSeconds( 0.25 ), TimeSpan.FromSeconds( 0.1 ) )
 			{

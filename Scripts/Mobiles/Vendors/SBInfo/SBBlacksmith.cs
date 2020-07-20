@@ -73,7 +73,7 @@ namespace Server.Mobiles
 				Add( new GenericBuyInfo( typeof( Kryss ), 32, 20, 0x1401, 0 ) );
 				Add( new GenericBuyInfo( typeof( Broadsword ), 35, 20, 0xF5E, 0 ) );
 				Add( new GenericBuyInfo( typeof( Longsword ), 55, 20, 0xF61, 0 ) );
-				Add( new GenericBuyInfo( typeof( ThinLongsword ), 27, 20, 0x13B8, 0 ) );
+				//Add( new GenericBuyInfo( typeof( ThinLongsword ), 27, 20, 0x13B8, 0 ) );
 				Add( new GenericBuyInfo( typeof( VikingSword ), 55, 20, 0x13B9, 0 ) );
 				Add( new GenericBuyInfo( typeof( Cleaver ), 15, 20, 0xEC3, 0 ) );
 				Add( new GenericBuyInfo( typeof( Axe ), 40, 20, 0xF49, 0 ) );
@@ -87,14 +87,14 @@ namespace Server.Mobiles
 
 				if ( Core.AOS )
 				{
-					Add( new GenericBuyInfo( typeof( BoneHarvester ), 35, 20, 0x26BB, 0 ) );
-					Add( new GenericBuyInfo( typeof( CrescentBlade ), 37, 20, 0x26C1, 0 ) );
+					//Add( new GenericBuyInfo( typeof( BoneHarvester ), 35, 20, 0x26BB, 0 ) );
+					//Add( new GenericBuyInfo( typeof( CrescentBlade ), 37, 20, 0x26C1, 0 ) );
 					Add( new GenericBuyInfo( typeof( DoubleBladedStaff ), 35, 20, 0x26BF, 0 ) );
-					Add( new GenericBuyInfo( typeof( Lance ), 34, 20, 0x26C0, 0 ) );
+					//Add( new GenericBuyInfo( typeof( Lance ), 34, 20, 0x26C0, 0 ) );
 					Add( new GenericBuyInfo( typeof( Pike ), 39, 20, 0x26BE, 0 ) );
 					Add( new GenericBuyInfo( typeof( Scythe ), 39, 20, 0x26BA, 0 ) );
-					Add( new GenericBuyInfo( typeof( CompositeBow ), 50, 20, 0x26C2, 0 ) );
-					Add( new GenericBuyInfo( typeof( RepeatingCrossbow ), 57, 20, 0x26C3, 0 ) );
+					//Add( new GenericBuyInfo( typeof( CompositeBow ), 50, 20, 0x26C2, 0 ) );
+					//Add( new GenericBuyInfo( typeof( RepeatingCrossbow ), 57, 20, 0x26C3, 0 ) );
 				}
 
 				Add( new GenericBuyInfo( typeof( BlackStaff ), 22, 20, 0xDF1, 0 ) );
@@ -193,18 +193,18 @@ namespace Server.Mobiles
 
 				if( Core.AOS )
 				{
-					Add( typeof( CompositeBow ), 25 );
-					Add( typeof( RepeatingCrossbow ), 28 );
+					//Add( typeof( CompositeBow ), 25 );
+					//Add( typeof( RepeatingCrossbow ), 28 );
 					Add( typeof( Scepter ), 20 );
 					Add( typeof( BladedStaff ), 20 );
 					Add( typeof( Scythe ), 19 );
-					Add( typeof( BoneHarvester ), 17 );
+					//Add( typeof( BoneHarvester ), 17 );
 					Add( typeof( Scepter ), 18 );
 					Add( typeof( BladedStaff ), 16 );
 					Add( typeof( Pike ), 19 );
 					Add( typeof( DoubleBladedStaff ), 17 );
-					Add( typeof( Lance ), 17 );
-					Add( typeof( CrescentBlade ), 18 );
+					//Add( typeof( Lance ), 17 );
+					//Add( typeof( CrescentBlade ), 18 );
 				}
 
 				Add( typeof( Spear ), 15 );
@@ -224,7 +224,7 @@ namespace Server.Mobiles
 				Add( typeof( Kryss ), 16 );
 				Add( typeof( Longsword ), 27 );
 				Add( typeof( Scimitar ), 18 );
-				Add( typeof( ThinLongsword ), 13 );
+				//Add( typeof( ThinLongsword ), 13 );
 				Add( typeof( VikingSword ), 27 );
 
 

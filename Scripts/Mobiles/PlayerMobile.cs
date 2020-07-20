@@ -1027,9 +1027,9 @@ namespace Server.Mobiles
 
 						bool drop = false;
 
-						if( dex < weapon.DexRequirement )
+						if (dex < weapon.DexRequirement)
 							drop = true;
-						else if( str < AOS.Scale( weapon.StrRequirement, 100 - weapon.GetLowerStatReq() ) )
+						else if (str < weapon.StrRequirement ) // AOS.Scale( weapon.StrRequirement, 100 - weapon.GetLowerStatReq() ) )
 							drop = true;
 						else if( intel < weapon.IntRequirement )
 							drop = true;
@@ -1397,7 +1397,7 @@ namespace Server.Mobiles
 		{
 			BaseArmor ar = armor as BaseArmor;
 
-			if( ar != null && ( !Core.AOS || ar.ArmorAttributes.MageArmor == 0 ))
+			if( ar != null && ( !Core.AOS))  //|| ar.ArmorAttributes.MageArmor == 0 )
 				rating += ar.ArmorRatingScaled;
 		}
 
@@ -1412,8 +1412,8 @@ namespace Server.Mobiles
 
 				if ( Core.AOS )
 				{
-					strBase = this.Str;	//this.Str already includes GetStatOffset/str
-					strOffs = AosAttributes.GetValue( this, AosAttribute.BonusHits );
+					strBase = this.Str; //this.Str already includes GetStatOffset/str
+					strOffs = 0; // AosAttributes.GetValue( this, AosAttribute.BonusHits );
 
 					if ( Core.ML && strOffs > 25 && AccessLevel <= AccessLevel.Player )
 						strOffs = 25;
@@ -1433,13 +1433,13 @@ namespace Server.Mobiles
 		[CommandProperty( AccessLevel.GameMaster )]
 		public override int StamMax
 		{
-			get{ return base.StamMax + AosAttributes.GetValue( this, AosAttribute.BonusStam ); }
+			get{ return base.StamMax; } // + AosAttributes.GetValue( this, AosAttribute.BonusStam ); }
 		}
 
 		[CommandProperty( AccessLevel.GameMaster )]
 		public override int ManaMax
 		{
-			get{ return base.ManaMax + AosAttributes.GetValue( this, AosAttribute.BonusMana ) + ((Core.ML && Race == Race.Elf) ? 20 : 0); }
+			get{ return base.ManaMax; } // + AosAttributes.GetValue( this, AosAttribute.BonusMana ) + ((Core.ML && Race == Race.Elf) ? 20 : 0); }
 		}
 		#endregion
 
@@ -3281,7 +3281,7 @@ namespace Server.Mobiles
 			get{ return m_PermaFlags; }
 		}
 
-		public override int Luck{ get{ return AosAttributes.GetValue( this, AosAttribute.Luck ); } }
+		//public override int Luck{ get{ return AosAttributes.GetValue( this, AosAttribute.Luck ); } }
 
 		public override bool IsHarmfulCriminal( Mobile target )
 		{

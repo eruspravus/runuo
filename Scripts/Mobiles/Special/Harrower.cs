@@ -9,8 +9,8 @@ namespace Server.Mobiles
 {
 	public class Harrower : BaseCreature
 	{
-		public Type[] UniqueList{ get{ return new Type[] { typeof( AcidProofRobe ) }; } }
-		public Type[] SharedList{ get{ return new Type[] { typeof( TheRobeOfBritanniaAri ) }; } }
+		public Type[] UniqueList{ get{ return new Type[] {  }; } }
+		public Type[] SharedList{ get{ return new Type[] {  }; } }
 		public Type[] DecorativeList{ get{ return new Type[] { typeof( EvilIdolSkull ), typeof( SkullPole ) }; } }
 
 		private bool m_TrueForm;

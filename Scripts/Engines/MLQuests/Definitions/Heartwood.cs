@@ -1158,7 +1158,7 @@ namespace Server.Engines.MLQuests.Definitions
 		{
 			Activated = true;
 			HasRestartDelay = true;
-			Title = 1073901; // Hâute Couture
+			Title = 1073901; // HÃ¢ute Couture
 			Description = 1074091; // Most human apparel is interesting to elven eyes. But there is one garment - the flower garland - which sounds very elven indeed. Could I see how a human crafts such an object of beauty? In exchange, I could share with you the wonders of elven garments.
 			RefusalMessage = 1073921; // I will patiently await your reconsideration.
 			InProgressMessage = 1073947; // I will be in your debt if you bring me flower garlands.
@@ -1269,7 +1269,7 @@ namespace Server.Engines.MLQuests.Definitions
 			Description = 1074710; // I'm working on a striking necklace -- something really unique -- and I know just what I need to finish it up.  A huge fang!  Won't that catch the eye?  I would like to employ you to find me such an item, perhaps a snake would make the ideal donor.  I'll make it worth your while, of course.
 			RefusalMessage = 1074723; // I understand.  I don't like snakes much either.  They're so creepy.
 			InProgressMessage = 1074722; // Those really big snakes like swamps, I've heard.  You might try the blighted grove.
-			CompletionMessage = 1074721; // Do you have it?  *gasp* What a tooth!  Here … I must get right to work.
+			CompletionMessage = 1074721; // Do you have it?  *gasp* What a tooth!  Here â€¦ I must get right to work.
 
 			Objectives.Add( new CollectObjective( 1, typeof( CoilsFang ), "coil's fang" ) );
 
@@ -1402,7 +1402,7 @@ namespace Server.Engines.MLQuests.Definitions
 			CompletionMessage = 1073968; // My thanks for your service. Now, I shall teach you of elven archery.
 			CompletionNotice = CompletionNoticeCraft;
 
-			Objectives.Add( new CollectObjective( 10, typeof( RepeatingCrossbow ), 1029923 ) ); // repeating crossbow
+			//Objectives.Add( new CollectObjective( 10, typeof( RepeatingCrossbow ), 1029923 ) ); // repeating crossbow
 
 			Rewards.Add( ItemReward.FletchingSatchel );
 		}
@@ -1853,13 +1853,13 @@ namespace Server.Engines.MLQuests.Definitions
 			SetSkill( SkillName.Meditation, 60.0, 80.0 );
 			SetSkill( SkillName.Focus, 60.0, 80.0 );
 
-			AddItem( new ElvenBoots() );
-			AddItem( new WoodlandLegs() );
-			AddItem( new WoodlandArms() );
-			AddItem( new WoodlandBelt() );
-			AddItem( new WingedHelm() );
-			AddItem( new FemaleElvenPlateChest() );
-			AddItem( new RadiantScimitar() );
+			//AddItem( new ElvenBoots() );
+			//AddItem( new WoodlandLegs() );
+			//AddItem( new WoodlandArms() );
+			//AddItem( new WoodlandBelt() );
+			//AddItem( new WingedHelm() );
+			//AddItem( new FemaleElvenPlateChest() );
+			//AddItem( new RadiantScimitar() );
 		}
 
 		public Saril( Serial serial )
@@ -1893,7 +1893,7 @@ namespace Server.Engines.MLQuests.Definitions
 		{
 			MLQuestSystem.Tell( this, pm, Utility.RandomList(
 				1074187, // Want a job?
-				1074210 // Hi.  Looking for something to do?
+				1074210 // Hi.Â  Looking for something to do?
 			) );
 		}
 
@@ -1919,9 +1919,9 @@ namespace Server.Engines.MLQuests.Definitions
 			AddItem( new HidePauldrons() );
 			AddItem( new HideGloves() );
 			AddItem( new WoodlandBelt() );
-			AddItem( new RavenHelm() );
+			//AddItem( new RavenHelm() );
 			AddItem( new HideFemaleChest() );
-			AddItem( new MagicalShortbow() );
+			//AddItem( new MagicalShortbow() );
 		}
 
 		public Cailla( Serial serial )
@@ -1954,7 +1954,7 @@ namespace Server.Engines.MLQuests.Definitions
 		public override void Shout( PlayerMobile pm )
 		{
 			MLQuestSystem.Tell( this, pm, Utility.RandomList(
-				1074213, // Hey buddy.  Looking for work?
+				1074213, // Hey buddy.Â  Looking for work?
 				1074187 // Want a job?
 			) );
 		}
@@ -1979,9 +1979,9 @@ namespace Server.Engines.MLQuests.Definitions
 			AddItem( new ElvenBoots() );
 			AddItem( new HidePants() );
 			AddItem( new HidePauldrons() );
-			AddItem( new WingedHelm() );
-			AddItem( new HideChest() );
-			AddItem( new ElvenCompositeLongbow() );
+			//AddItem( new WingedHelm() );
+			//AddItem( new HideChest() );
+			//AddItem( new ElvenCompositeLongbow() );
 		}
 
 		public Tamm( Serial serial )
@@ -2015,7 +2015,7 @@ namespace Server.Engines.MLQuests.Definitions
 		{
 			MLQuestSystem.Tell( this, pm, Utility.RandomList(
 				1074211, // I could use some help.
-				1074218 // Hey!  I want to talk to you, now.
+				1074218 // Hey!Â  I want to talk to you, now.
 			) );
 		}
 
@@ -2040,9 +2040,9 @@ namespace Server.Engines.MLQuests.Definitions
 			AddItem( new ShortPants( Utility.RandomYellowHue() ) );
 			AddItem( new Tunic( Utility.RandomYellowHue() ) );
 
-			Item gloves = new LeafGloves();
-			gloves.Hue = Utility.RandomYellowHue();
-			AddItem( gloves );
+			//Item gloves = new LeafGloves();
+			//gloves.Hue = Utility.RandomYellowHue();
+			//AddItem( gloves );
 		}
 
 		public Landy( Serial serial )
@@ -2074,7 +2074,7 @@ namespace Server.Engines.MLQuests.Definitions
 		public override bool CanShout { get { return true; } }
 		public override void Shout( PlayerMobile pm )
 		{
-			MLQuestSystem.Tell( this, pm, 1074223 ); // Have you done it yet?  Oh, I haven’t told you, have I?
+			MLQuestSystem.Tell( this, pm, 1074223 ); // Have you done it yet?Â  Oh, I havenâ€™t told you, have I?
 		}
 
 		[Constructable]
@@ -2096,7 +2096,7 @@ namespace Server.Engines.MLQuests.Definitions
 
 			AddItem( new Sandals( Utility.RandomYellowHue() ) );
 			AddItem( new ElvenShirt( Utility.RandomYellowHue() ) );
-			AddItem( new GemmedCirclet() );
+			//AddItem( new GemmedCirclet() );
 			AddItem( new Cloak( Utility.RandomBrightHue() ) );
 
 			if ( Utility.RandomBool() )
@@ -2136,7 +2136,7 @@ namespace Server.Engines.MLQuests.Definitions
 		{
 			MLQuestSystem.Tell( this, pm, Utility.RandomList(
 				1074219, // Hello there, can I have a moment of your time?
-				1074223 // Have you done it yet?  Oh, I haven’t told you, have I?
+				1074223 // Have you done it yet?Â  Oh, I havenâ€™t told you, have I?
 			) );
 		}
 
@@ -2159,7 +2159,7 @@ namespace Server.Engines.MLQuests.Definitions
 
 			AddItem( new ElvenBoots( 0x901 ) );
 			AddItem( new ElvenShirt( 0x56 ) );
-			AddItem( new GemmedCirclet() );
+			//AddItem( new GemmedCirclet() );
 			AddItem( new ElvenPants( 0x901 ) );
 		}
 
@@ -2217,7 +2217,7 @@ namespace Server.Engines.MLQuests.Definitions
 
 			AddItem( new Skirt( Utility.RandomBlueHue() ) );
 			AddItem( new ElvenShirt( Utility.RandomYellowHue() ) );
-			AddItem( new RoyalCirclet() );
+			//AddItem( new RoyalCirclet() );
 
 			if ( Utility.RandomBool() )
 				AddItem( new Boots( Utility.RandomYellowHue() ) );
@@ -2255,7 +2255,7 @@ namespace Server.Engines.MLQuests.Definitions
 		public override void Shout( PlayerMobile pm )
 		{
 			MLQuestSystem.Tell( this, pm, Utility.RandomList(
-				1074220, // May I call you friend?  I have a favor to beg of you.
+				1074220, // May I call you friend?Â  I have a favor to beg of you.
 				1074222 // Could I trouble you for some assistance?
 			) );
 		}
@@ -2278,7 +2278,7 @@ namespace Server.Engines.MLQuests.Definitions
 			SetSkill( SkillName.Focus, 60.0, 80.0 );
 
 			AddItem( new ElvenPants( 0x901 ) );
-			AddItem( new LeafChest() );
+			//AddItem( new LeafChest() );
 			AddItem( new HalfApron( Utility.RandomYellowHue() ) );
 			AddItem( new ElvenBoots( 0x901 ) );
 		}
@@ -2314,7 +2314,7 @@ namespace Server.Engines.MLQuests.Definitions
 		{
 			MLQuestSystem.Tell( this, pm, Utility.RandomList(
 				1074188, // Weakling! You are not up to the task I have.
-				1074191, // Just keep walking away!  I thought so. Coward!  I’ll bite your legs off!
+				1074191, // Just keep walking away!Â  I thought so. Coward!Â  Iâ€™ll bite your legs off!
 				1074195 // You there, in the stupid hat!   Come here.
 			) );
 		}
@@ -2344,7 +2344,7 @@ namespace Server.Engines.MLQuests.Definitions
 
 			AddItem( new ElvenPants( Utility.RandomGreenHue() ) );
 			AddItem( new Cloak( Utility.RandomGreenHue() ) );
-			AddItem( new Circlet() );
+			//AddItem( new Circlet() );
 
 			item = new HideChest();
 			item.Hue = Utility.RandomYellowHue();
@@ -2385,7 +2385,7 @@ namespace Server.Engines.MLQuests.Definitions
 		{
 			MLQuestSystem.Tell( this, pm, Utility.RandomList(
 				1074212, // *yawn* You busy?
-				1074210 // Hi.  Looking for something to do?
+				1074210 // Hi.Â  Looking for something to do?
 			) );
 		}
 
@@ -2404,10 +2404,10 @@ namespace Server.Engines.MLQuests.Definitions
 			Utility.AssignRandomHair( this, true );
 
 			AddItem( new ElvenBoots() );
-			AddItem( new FemaleLeafChest() );
-			AddItem( new LeafArms() );
+			//AddItem( new FemaleLeafChest() );
+			//AddItem( new LeafArms() );
 			AddItem( new HidePants() );
-			AddItem( new ElvenCompositeLongbow() );
+			//AddItem( new ElvenCompositeLongbow() );
 		}
 
 		public Brinnae( Serial serial )
@@ -2440,8 +2440,8 @@ namespace Server.Engines.MLQuests.Definitions
 		public override void Shout( PlayerMobile pm )
 		{
 			MLQuestSystem.Tell( this, pm, Utility.RandomList(
-				1074204, // Greetings seeker.  I have an urgent matter for you, if you are willing.
-				1074201 // Waste not a minute! There’s work to be done.
+				1074204, // Greetings seeker.Â  I have an urgent matter for you, if you are willing.
+				1074201 // Waste not a minute! Thereâ€™s work to be done.
 			) );
 		}
 
@@ -2465,7 +2465,7 @@ namespace Server.Engines.MLQuests.Definitions
 			AddItem( new ElvenBoots( 0x1BB ) );
 			AddItem( new MaleElvenRobe( 0x489 ) );
 			AddItem( new Cloak( 0x718 ) );
-			AddItem( new RoyalCirclet() );
+			//AddItem( new RoyalCirclet() );
 		}
 
 		public Caelas( Serial serial )
@@ -2522,7 +2522,7 @@ namespace Server.Engines.MLQuests.Definitions
 
 			AddItem( new ElvenBoots() );
 			AddItem( new ElvenShirt() );
-			AddItem( new LeafTonlet() );
+			//AddItem( new LeafTonlet() );
 		}
 
 		public Clehin( Serial serial )
@@ -2577,8 +2577,8 @@ namespace Server.Engines.MLQuests.Definitions
 			SetSkill( SkillName.Focus, 60.0, 80.0 );
 
 			AddItem( new ElvenBoots( 0x3B2 ) );
-			AddItem( new RadiantScimitar() );
-			AddItem( new WingedHelm() );
+			//AddItem( new RadiantScimitar() );
+			//AddItem( new WingedHelm() );
 
 			Item item;
 
@@ -2590,9 +2590,9 @@ namespace Server.Engines.MLQuests.Definitions
 			item.Hue = 0x726;
 			AddItem( item );
 
-			item = new LeafArms();
-			item.Hue = 0x73E;
-			AddItem( item );
+			//item = new LeafArms();
+			//item.Hue = 0x73E;
+			//AddItem( item );
 		}
 
 		public Cloorne( Serial serial )
@@ -2625,7 +2625,7 @@ namespace Server.Engines.MLQuests.Definitions
 		public override void Shout( PlayerMobile pm )
 		{
 			MLQuestSystem.Tell( this, pm, Utility.RandomList(
-				1074207, // Good day to you friend! Allow me to offer you a fabulous opportunity!  Thrills and adventure await!
+				1074207, // Good day to you friend! Allow me to offer you a fabulous opportunity!Â  Thrills and adventure await!
 				1074209 // Hey, could you help me out with something?
 			) );
 		}
@@ -2648,7 +2648,7 @@ namespace Server.Engines.MLQuests.Definitions
 			SetSkill( SkillName.Focus, 60.0, 80.0 );
 
 			AddItem( new ElvenBoots() );
-			AddItem( new WarCleaver() );
+			//AddItem( new WarCleaver() );
 
 			Item item;
 
@@ -2656,9 +2656,9 @@ namespace Server.Engines.MLQuests.Definitions
 			item.Hue = 0x597;
 			AddItem( item );
 
-			item = new VultureHelm();
-			item.Hue = 0x1BB;
-			AddItem( item );
+			//item = new VultureHelm();
+			//item.Hue = 0x1BB;
+			//AddItem( item );
 
 			item = new WoodlandLegs();
 			item.Hue = 0x1BB;
@@ -2703,8 +2703,8 @@ namespace Server.Engines.MLQuests.Definitions
 		public override void Shout( PlayerMobile pm )
 		{
 			MLQuestSystem.Tell( this, pm, Utility.RandomList(
-				1074210, // Hi.  Looking for something to do?
-				1074220 // May I call you friend?  I have a favor to beg of you.
+				1074210, // Hi.Â  Looking for something to do?
+				1074220 // May I call you friend?Â  I have a favor to beg of you.
 			) );
 		}
 
@@ -2726,9 +2726,9 @@ namespace Server.Engines.MLQuests.Definitions
 			SetSkill( SkillName.Focus, 60.0, 80.0 );
 
 			AddItem( new ElvenBoots( 0x901 ) );
-			AddItem( new OrnateAxe() );
+			//AddItem( new OrnateAxe() );
 			AddItem( new WoodlandBelt( 0x592 ) );
-			AddItem( new VultureHelm() );
+			//AddItem( new VultureHelm() );
 			AddItem( new WoodlandLegs() );
 			AddItem( new WoodlandChest() );
 			AddItem( new WoodlandArms() );
@@ -2792,11 +2792,11 @@ namespace Server.Engines.MLQuests.Definitions
 			AddItem( new ShortPants( 0x28C ) );
 			AddItem( new Shirt( 0x28C ) );
 
-			Item item;
+			//Item item;
 
-			item = new LeafArms();
-			item.Hue = 0x28C;
-			AddItem( item );
+			//item = new LeafArms();
+			//item.Hue = 0x28C;
+			//AddItem( item );
 		}
 
 		public Tholef( Serial serial )
@@ -2886,8 +2886,8 @@ namespace Server.Engines.MLQuests.Definitions
 		public override void Shout( PlayerMobile pm )
 		{
 			MLQuestSystem.Tell( this, pm, Utility.RandomList(
-				1074221, // Greetings!  I have a small task for you good traveler.
-				1074201 // Waste not a minute! There’s work to be done.
+				1074221, // Greetings!Â  I have a small task for you good traveler.
+				1074201 // Waste not a minute! Thereâ€™s work to be done.
 			) );
 		}
 
@@ -2911,13 +2911,13 @@ namespace Server.Engines.MLQuests.Definitions
 			AddItem( new Shoes( 0x901 ) );
 			AddItem( new SmithHammer() );
 			AddItem( new LongPants( 0x340 ) );
-			AddItem( new GemmedCirclet() );
+			//AddItem( new GemmedCirclet() );
 
-			Item item;
+			//Item item;
 
-			item = new LeafChest();
-			item.Hue = 0x344;
-			AddItem( item );
+			//item = new LeafChest();
+			//item.Hue = 0x344;
+			//AddItem( item );
 		}
 
 		public Waelian( Serial serial )
@@ -2950,7 +2950,7 @@ namespace Server.Engines.MLQuests.Definitions
 		public override void Shout( PlayerMobile pm )
 		{
 			MLQuestSystem.Tell( this, pm, Utility.RandomList(
-				1074200, // Thank goodness you are here, there’s no time to lose.
+				1074200, // Thank goodness you are here, thereâ€™s no time to lose.
 				1074206 // Excuse me please traveler, might I have a little of your time?
 			) );
 		}
@@ -3114,8 +3114,8 @@ namespace Server.Engines.MLQuests.Definitions
 		public override void Shout( PlayerMobile pm )
 		{
 			MLQuestSystem.Tell( this, pm, Utility.RandomList(
-				1074210, // Hi.  Looking for something to do?
-				1074213 // Hey buddy.  Looking for work?
+				1074210, // Hi.Â  Looking for something to do?
+				1074213 // Hey buddy.Â  Looking for work?
 			) );
 		}
 
@@ -3138,7 +3138,7 @@ namespace Server.Engines.MLQuests.Definitions
 
 			AddItem( new Sandals( 0x901 ) );
 			AddItem( new ShortPants( 0x661 ) );
-			AddItem( new MagicalShortbow() );
+			//AddItem( new MagicalShortbow() );
 
 			Item item;
 
@@ -3181,8 +3181,8 @@ namespace Server.Engines.MLQuests.Definitions
 		public override void Shout( PlayerMobile pm )
 		{
 			MLQuestSystem.Tell( this, pm, Utility.RandomList(
-				1074223, // Have you done it yet?  Oh, I haven’t told you, have I?
-				1074213 // Hey buddy.  Looking for work?
+				1074223, // Have you done it yet?Â  Oh, I havenâ€™t told you, have I?
+				1074213 // Hey buddy.Â  Looking for work?
 			) );
 		}
 
@@ -3205,7 +3205,7 @@ namespace Server.Engines.MLQuests.Definitions
 
 			AddItem( new ElvenBoots( 0x901 ) );
 			AddItem( new ElvenShirt( 0x731 ) );
-			AddItem( new LeafLegs() );
+			//AddItem( new LeafLegs() );
 		}
 
 		public Cillitha( Serial serial )
@@ -3263,13 +3263,13 @@ namespace Server.Engines.MLQuests.Definitions
 			AddItem( new Shoes( 0x901 ) );
 			AddItem( new LongPants( 0x359 ) );
 			AddItem( new SmithHammer() );
-			AddItem( new GemmedCirclet() );
+			//AddItem( new GemmedCirclet() );
 
-			Item item;
+			//Item item;
 
-			item = new LeafChest();
-			item.Hue = 0x359;
-			AddItem( item );
+			//item = new LeafChest();
+			//item.Hue = 0x359;
+			//AddItem( item );
 		}
 
 		public Lohn( Serial serial )
@@ -3362,7 +3362,7 @@ namespace Server.Engines.MLQuests.Definitions
 		public override void Shout( PlayerMobile pm )
 		{
 			MLQuestSystem.Tell( this, pm, Utility.RandomList(
-				1074221, // Greetings!  I have a small task for you good traveler.
+				1074221, // Greetings!Â  I have a small task for you good traveler.
 				1074212 // *yawn* You busy?
 			) );
 		}
@@ -3504,9 +3504,9 @@ namespace Server.Engines.MLQuests.Definitions
 			item.Hue = 0x236;
 			AddItem( item );
 
-			item = new VultureHelm();
-			item.Hue = 0x236;
-			AddItem( item );
+			//item = new VultureHelm();
+			//item.Hue = 0x236;
+			//AddItem( item );
 
 			item = new WoodlandBelt();
 			item.Hue = 0x236;
@@ -3554,7 +3554,7 @@ namespace Server.Engines.MLQuests.Definitions
 
 			AddItem( new ElvenBoots( 0x901 ) );
 			AddItem( new WoodlandBelt() );
-			AddItem( new DiamondMace() );
+			//AddItem( new DiamondMace() );
 
 			Item item;
 
@@ -3562,17 +3562,17 @@ namespace Server.Engines.MLQuests.Definitions
 			item.Hue = 0x3B2;
 			AddItem( item );
 
-			item = new FemaleElvenPlateChest();
-			item.Hue = 0x3B2;
-			AddItem( item );
+			//item = new FemaleElvenPlateChest();
+			//item.Hue = 0x3B2;
+			//AddItem( item );
 
 			item = new WoodlandArms();
 			item.Hue = 0x3B2;
 			AddItem( item );
 
-			item = new WingedHelm();
-			item.Hue = 0x3B2;
-			AddItem( item );
+			//item = new WingedHelm();
+			//item.Hue = 0x3B2;
+			//AddItem( item );
 
 		}
 
@@ -3617,7 +3617,7 @@ namespace Server.Engines.MLQuests.Definitions
 			AddItem( new ThighBoots( 0x127 ) );
 			AddItem( new FemaleElvenRobe( Utility.RandomBrightHue() ) );
 			AddItem( new MagicWand() );
-			AddItem( new Circlet() );
+			//AddItem( new Circlet() );
 
 		}
 
@@ -3661,21 +3661,21 @@ namespace Server.Engines.MLQuests.Definitions
 
 			AddItem( new ElvenBoots( 0x1BB ) );
 			AddItem( new Cloak( 0x3B2 ) );
-			AddItem( new Circlet() );
+			//AddItem( new Circlet() );
 
-			Item item;
+			//Item item;
 
-			item = new LeafTonlet();
-			item.Hue = 0x544;
-			AddItem( item );
+			//item = new LeafTonlet();
+			//item.Hue = 0x544;
+			//AddItem( item );
 
-			item = new LeafChest();
-			item.Hue = 0x538;
-			AddItem( item );
+			//item = new LeafChest();
+			//item.Hue = 0x538;
+			//AddItem( item );
 
-			item = new LeafArms();
-			item.Hue = 0x528;
-			AddItem( item );
+			//item = new LeafArms();
+			//item.Hue = 0x528;
+			//AddItem( item );
 
 		}
 
@@ -3719,7 +3719,7 @@ namespace Server.Engines.MLQuests.Definitions
 
 			AddItem( new ElvenBoots( 0x72C ) );
 			AddItem( new FemaleElvenRobe( 0x8B0 ) );
-			AddItem( new RoyalCirclet() );
+			//AddItem( new RoyalCirclet() );
 
 		}
 
@@ -3764,11 +3764,11 @@ namespace Server.Engines.MLQuests.Definitions
 			AddItem( new ElvenBoots() );
 			AddItem( new Tunic( 0x732 ) );
 
-			Item item;
+			//Item item;
 
-			item = new LeafLegs();
-			item.Hue = 0x3B2;
-			AddItem( item );
+			//item = new LeafLegs();
+			//item.Hue = 0x3B2;
+			//AddItem( item );
 
 		}
 
@@ -3814,7 +3814,7 @@ namespace Server.Engines.MLQuests.Definitions
 			AddItem( new ElvenPants( 0x58D ) );
 			AddItem( new ElvenShirt( Utility.RandomYellowHue() ) );
 			AddItem( new Cloak( Utility.RandomBrightHue() ) );
-			AddItem( new Circlet() );
+			//AddItem( new Circlet() );
 
 		}
 
@@ -3860,7 +3860,7 @@ namespace Server.Engines.MLQuests.Definitions
 			AddItem( new HidePants() );
 			AddItem( new HideFemaleChest() );
 			AddItem( new HidePauldrons() );
-			AddItem( new GemmedCirclet() );
+			//AddItem( new GemmedCirclet() );
 
 		}
 
@@ -3904,7 +3904,7 @@ namespace Server.Engines.MLQuests.Definitions
 
 			AddItem( new Sandals( 0x715 ) );
 			AddItem( new FemaleElvenRobe( 0x742 ) );
-			AddItem( new RoyalCirclet() );
+			//AddItem( new RoyalCirclet() );
 
 		}
 
@@ -3948,7 +3948,7 @@ namespace Server.Engines.MLQuests.Definitions
 
 			AddItem( new ElvenBoots( 0x1BB ) );
 			AddItem( new MaleElvenRobe( 0x47E ) );
-			AddItem( new WildStaff() );
+			//AddItem( new WildStaff() );
 
 		}
 
@@ -3993,7 +3993,7 @@ namespace Server.Engines.MLQuests.Definitions
 			AddItem( new Shoes( 0x75A ) );
 			AddItem( new FemaleElvenRobe( 0x13 ) );
 			AddItem( new MagicWand() );
-			AddItem( new GemmedCirclet() );
+			////AddItem( new GemmedCirclet() );
 
 		}
 
@@ -4036,15 +4036,15 @@ namespace Server.Engines.MLQuests.Definitions
 			Utility.AssignRandomHair( this, true );
 
 			AddItem( new ElvenBoots( 0x3B2 ) );
-			AddItem( new RoyalCirclet() );
-			AddItem( new LeafChest() );
-			AddItem( new LeafArms() );
+			//AddItem( new RoyalCirclet() );
+			//AddItem( new LeafChest() );
+			//AddItem( new LeafArms() );
 
-			Item item;
+			//Item item;
 
-			item = new LeafLegs();
-			item.Hue = 0x1BB;
-			AddItem( item );
+			//item = new LeafLegs();
+			//item.Hue = 0x1BB;
+			//AddItem( item );
 
 		}
 
@@ -4133,15 +4133,15 @@ namespace Server.Engines.MLQuests.Definitions
 			AddItem( new ElvenBoots( 0x901 ) );
 			AddItem( new ElvenPants( 0x8AB) );
 
-			Item item;
+			//Item item;
 
-			item = new LeafChest();
-			item.Hue = 0x8B0;
-			AddItem( item );
+			//item = new LeafChest();
+			//item.Hue = 0x8B0;
+			//AddItem( item );
 
-			item = new LeafGloves();
-			item.Hue = 0x1BB;
-			AddItem( item );
+			//item = new LeafGloves();
+			//item.Hue = 0x1BB;
+			//AddItem( item );
 
 		}
 
@@ -4185,19 +4185,19 @@ namespace Server.Engines.MLQuests.Definitions
 
 			AddItem( new ElvenBoots( 0x1BB ) );
 
-			Item item;
+			//Item item;
 
-			item = new FemaleLeafChest();
-			item.Hue = 0x3A;
-			AddItem( item );
+			//item = new FemaleLeafChest();
+			//item.Hue = 0x3A;
+			//AddItem( item );
 
-			item = new LeafLegs();
-			item.Hue = 0x74C;
-			AddItem( item );
+			//item = new LeafLegs();
+			//item.Hue = 0x74C;
+			//AddItem( item );
 
-			item = new LeafGloves();
-			item.Hue = 0x1BB;
-			AddItem( item );
+			//item = new LeafGloves();
+			//item.Hue = 0x1BB;
+			//AddItem( item );
 
 		}
 
@@ -4247,7 +4247,7 @@ namespace Server.Engines.MLQuests.Definitions
 			AddItem( new Shoes( 0x1BB ) );
 			AddItem( new LongPants( 0x1FB ) );
 			AddItem( new ElvenShirt() );
-			AddItem( new GemmedCirclet() );
+			//AddItem( new GemmedCirclet() );
 			AddItem( new BodySash( 0x25 ) );
 			AddItem( new BlackStaff() );
 		}
@@ -4282,8 +4282,8 @@ namespace Server.Engines.MLQuests.Definitions
 		public override void Shout( PlayerMobile pm )
 		{
 			MLQuestSystem.Tell( this, pm, Utility.RandomList(
-				1074204, // Greetings seeker.  I have an urgent matter for you, if you are willing.
-				1074200 // Thank goodness you are here, there’s no time to lose.
+				1074204, // Greetings seeker.Â  I have an urgent matter for you, if you are willing.
+				1074200 // Thank goodness you are here, thereâ€™s no time to lose.
 			) );
 		}
 
@@ -4305,7 +4305,7 @@ namespace Server.Engines.MLQuests.Definitions
 			SetSkill( SkillName.Focus, 60.0, 80.0 );
 
 			AddItem( new ElvenBoots( 0x1BB ) );
-			AddItem( new LeafTonlet() );
+			//AddItem( new LeafTonlet() );
 			AddItem( new ElvenShirt( 0x2DD ) );
 			AddItem( new Cloak( 0x219 ) );
 			AddItem( new GnarledStaff() );
@@ -4394,7 +4394,7 @@ namespace Server.Engines.MLQuests.Definitions
 		public override bool CanShout { get { return true; } }
 		public override void Shout( PlayerMobile pm )
 		{
-			MLQuestSystem.Tell( this, pm, 1074197 ); // Pardon me, but if you could spare some time I’d greatly appreciate it.
+			MLQuestSystem.Tell( this, pm, 1074197 ); // Pardon me, but if you could spare some time Iâ€™d greatly appreciate it.
 		}
 
 		[Constructable]
@@ -4447,7 +4447,7 @@ namespace Server.Engines.MLQuests.Definitions
 		public override bool CanShout { get { return true; } }
 		public override void Shout( PlayerMobile pm )
 		{
-			MLQuestSystem.Tell( this, pm, 1074204 ); // Greetings seeker.  I have an urgent matter for you, if you are willing.
+			MLQuestSystem.Tell( this, pm, 1074204 ); // Greetings seeker.Â  I have an urgent matter for you, if you are willing.
 		}
 
 		[Constructable]
@@ -4470,7 +4470,7 @@ namespace Server.Engines.MLQuests.Definitions
 			AddItem( new ElvenBoots( 0x714 ) );
 			AddItem( new ElvenShirt( Utility.RandomOrangeHue() ) );
 			AddItem( new Kilt( Utility.RandomOrangeHue() ) );
-			AddItem( new RoyalCirclet() );
+			//AddItem( new RoyalCirclet() );
 		}
 
 		public LorekeeperCalendor( Serial serial )
@@ -4523,8 +4523,8 @@ namespace Server.Engines.MLQuests.Definitions
 
 			AddItem( new Sandals( 0x1BB ) );
 			AddItem( new ElvenShirt() );
-			AddItem( new LeafTonlet() );
-			AddItem( new GemmedCirclet() );
+			//AddItem( new LeafTonlet() );
+			//AddItem( new GemmedCirclet() );
 		}
 
 		public LorekeeperSiarra( Serial serial )

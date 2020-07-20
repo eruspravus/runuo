@@ -13,27 +13,27 @@ namespace Server
 		#region Mondain's Legacy
 		private static Type[] m_MLWeaponTypes = new Type[]
 			{
-				typeof( AssassinSpike ),		typeof( DiamondMace ),			typeof( ElvenMachete ),
-				typeof( ElvenSpellblade ),		typeof( Leafblade ),			typeof( OrnateAxe ),
-				typeof( RadiantScimitar ),		typeof( RuneBlade ),			typeof( WarCleaver ),
-				typeof( WildStaff )
+				//typeof( AssassinSpike ),		typeof( DiamondMace ),			typeof( ElvenMachete ),
+				//typeof( ElvenSpellblade ),		typeof( Leafblade ),			typeof( OrnateAxe ),
+				//typeof( RadiantScimitar ),		typeof( RuneBlade ),			typeof( WarCleaver ),
+				//typeof( WildStaff )
 			};
 
 		public static Type[] MLWeaponTypes{ get{ return m_MLWeaponTypes; } }
 		
 		private static Type[] m_MLRangedWeaponTypes = new Type[]
 			{
-				typeof( ElvenCompositeLongbow ),	typeof( MagicalShortbow )
+				//typeof( ElvenCompositeLongbow ),	typeof( MagicalShortbow )
 			};
 
 		public static Type[] MLRangedWeaponTypes{ get{ return m_MLRangedWeaponTypes; } }
 		
 		private static Type[] m_MLArmorTypes = new Type[]
 			{
-				typeof( Circlet ),				typeof( GemmedCirclet ),		typeof( LeafTonlet ),
-				typeof( RavenHelm ),			typeof( RoyalCirclet ),			typeof( VultureHelm ),
-				typeof( WingedHelm ),			typeof( LeafArms ),				typeof( LeafChest ),
-				typeof( LeafGloves ),			typeof( LeafGorget ),			typeof( LeafLegs ),
+				//typeof( Circlet ),				typeof( GemmedCirclet ),		typeof( LeafTonlet ),
+				//typeof( RavenHelm ),			typeof( RoyalCirclet ),			typeof( VultureHelm ),
+				//typeof( WingedHelm ),			typeof( LeafArms ),				typeof( LeafChest ),
+				//typeof( LeafGloves ),			typeof( LeafGorget ),			typeof( LeafLegs ),
 				typeof( WoodlandArms ),			typeof( WoodlandChest ),		typeof( WoodlandGloves ),
 				typeof( WoodlandGorget ),		typeof( WoodlandLegs ),			typeof( HideChest ),
 				typeof( HideGloves ),			typeof( HideGorget ),			typeof( HidePants ),
@@ -46,7 +46,7 @@ namespace Server
 			{
 				typeof( MaleElvenRobe ),		typeof( FemaleElvenRobe ),		typeof( ElvenPants ),
 				typeof( ElvenShirt ),			typeof( ElvenDarkShirt ),		typeof( ElvenBoots ),
-				typeof( VultureHelm ),			typeof( WoodlandBelt )
+				typeof( WoodlandBelt )
 			};
 
 		public static Type[] MLClothingTypes{ get{ return m_MLClothingTypes; } }
@@ -54,19 +54,18 @@ namespace Server
 
 		private static Type[] m_SEWeaponTypes = new Type[]
 			{
-				typeof( Bokuto ),				typeof( Daisho ),				typeof( Kama ),
-				typeof( Lajatang ),				typeof( NoDachi ),				typeof( Nunchaku ),
-				typeof( Sai ),					typeof( Tekagi ),				typeof( Tessen ),
-				typeof( Tetsubo ),				typeof( Wakizashi )
+				//typeof( Bokuto ),				typeof( Daisho ),				typeof( Kama ),
+				//typeof( Lajatang ),				typeof( NoDachi ),				typeof( Nunchaku ),
+				//typeof( Sai ),					typeof( Tekagi ),				typeof( Tessen ),
+				//typeof( Tetsubo ),				typeof( Wakizashi )
 			};
 
 		public static Type[] SEWeaponTypes{ get{ return m_SEWeaponTypes; } }
 
 		private static Type[] m_AosWeaponTypes = new Type[]
 			{
-				typeof( Scythe ),				typeof( BoneHarvester ),		typeof( Scepter ),
+				typeof( Scythe ),				typeof( Scepter ),
 				typeof( BladedStaff ),			typeof( Pike ),					typeof( DoubleBladedStaff ),
-				typeof( Lance ),				typeof( CrescentBlade )
 			};
 
 		public static Type[] AosWeaponTypes{ get{ return m_AosWeaponTypes; } }
@@ -91,14 +90,12 @@ namespace Server
 
 		private static Type[] m_SERangedWeaponTypes = new Type[]
 			{
-				typeof( Yumi )
 			};
 
 		public static Type[] SERangedWeaponTypes{ get{ return m_SERangedWeaponTypes; } }
 
 		private static Type[] m_AosRangedWeaponTypes = new Type[]
 			{
-				typeof( CompositeBow ),			typeof( RepeatingCrossbow )
 			};
 
 		public static Type[] AosRangedWeaponTypes{ get{ return m_AosRangedWeaponTypes; } }
@@ -115,11 +112,7 @@ namespace Server
 				typeof( ChainHatsuburi ),		typeof( LeatherDo ),			typeof( LeatherHaidate ),
 				typeof( LeatherHiroSode ),		typeof( LeatherJingasa ),		typeof( LeatherMempo ),
 				typeof( LeatherNinjaHood ),		typeof( LeatherNinjaJacket ),	typeof( LeatherNinjaMitts ),
-				typeof( LeatherNinjaPants ),	typeof( LeatherSuneate ),		typeof( DecorativePlateKabuto ),
-				typeof( HeavyPlateJingasa ),	typeof( LightPlateJingasa ),	typeof( PlateBattleKabuto ),
-				typeof( PlateDo ),				typeof( PlateHaidate ),			typeof( PlateHatsuburi ),
-				typeof( PlateHiroSode ),		typeof( PlateMempo ),			typeof( PlateSuneate ),
-				typeof( SmallPlateJingasa ),	typeof( StandardPlateKabuto ),	typeof( StuddedDo ),
+				typeof( LeatherNinjaPants ),	typeof( LeatherSuneate ),		typeof( StuddedDo ),
 				typeof( StuddedHaidate ),		typeof( StuddedHiroSode ),		typeof( StuddedMempo ),
 				typeof( StuddedSuneate )
 			};

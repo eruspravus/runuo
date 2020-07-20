@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 
 namespace Server.Items
 {
@@ -12,8 +12,8 @@ namespace Server.Items
 			LootType = LootType.Blessed;
 
 			SkillBonuses.SetValues( 0, SkillName.Necromancy, 10.0 );
-			Attributes.RegenMana = 1;
-			Attributes.CastSpeed = 1;
+			//Attributes.RegenMana = 1;
+			//Attributes.CastSpeed = 1;
 			Attributes.IncreasedKarmaLoss = 5;
 		}
 

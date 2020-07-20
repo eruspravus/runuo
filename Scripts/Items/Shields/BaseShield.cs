@@ -30,18 +30,18 @@ namespace Server.Items
 
 			int version = reader.ReadInt();
 
-			if ( version < 1 )
-			{
-				if ( this is Aegis )
-					return;
+			//if ( version < 1 )
+			//{
+			//	if ( this is Aegis )
+			//		return;
 
-				// The 15 bonus points to resistances are not applied to shields on OSI.
-				PhysicalBonus = 0;
-				FireBonus = 0;
-				ColdBonus = 0;
-				PoisonBonus = 0;
-				EnergyBonus = 0;
-			}
+			//	// The 15 bonus points to resistances are not applied to shields on OSI.
+			//	PhysicalBonus = 0;
+			//	FireBonus = 0;
+			//	ColdBonus = 0;
+			//	PoisonBonus = 0;
+			//	EnergyBonus = 0;
+			//}
 		}
 
 		public override double ArmorRating
@@ -125,7 +125,7 @@ namespace Server.Items
 				if( chance < 0.01 )
 					chance = 0.01;
 				/*
-				FORMULA: Displayed AR = ((Parrying Skill * Base AR of Shield) ÷ 200) + 1 
+				FORMULA: Displayed AR = ((Parrying Skill * Base AR of Shield) Ã· 200) + 1 
 
 				FORMULA: % Chance of Blocking = parry skill - (shieldAR * 2)
 

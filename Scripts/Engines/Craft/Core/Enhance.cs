@@ -109,9 +109,9 @@ namespace Server.Engines.Craft
 				baseChance = 20;
 
 				dura = weapon.MaxHitPoints;
-				luck = weapon.Attributes.Luck;
-				lreq = weapon.WeaponAttributes.LowerStatReq;
-				dinc = weapon.Attributes.WeaponDamage;
+				//luck = weapon.Attributes.Luck;
+				//lreq = weapon.WeaponAttributes.LowerStatReq;
+				//dinc = weapon.Attributes.WeaponDamage;
 
 				fireBonus = ( attributes.WeaponFireDamage > 0 );
 				coldBonus = ( attributes.WeaponColdDamage > 0 );
@@ -139,8 +139,8 @@ namespace Server.Engines.Craft
 				nrgy = armor.EnergyResistance;
 
 				dura = armor.MaxHitPoints;
-				luck = armor.Attributes.Luck;
-				lreq = armor.ArmorAttributes.LowerStatReq;
+				//luck = armor.Attributes.Luck;
+				//lreq = armor.ArmorAttributes.LowerStatReq;
 
 				physBonus = ( attributes.ArmorPhysicalResist > 0 );
 				fireBonus = ( attributes.ArmorFireResist > 0 );

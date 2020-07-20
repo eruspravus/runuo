@@ -15,10 +15,10 @@ namespace Server.Items
 		public override int InitMinHits{ get{ return 25; } }
 		public override int InitMaxHits{ get{ return 30; } }
 
-		public override int AosStrReq{ get{ return 60; } }
-		public override int OldStrReq{ get{ return 40; } }
+		public override int AosStrReq { get { return 60; } }
+		public override int OldStrReq { get { return 40; } }
 
-		public override int OldDexBonus{ get{ return -6; } }
+		public override int OldDexBonus { get { return -6; } }
 
 		public override int ArmorBase{ get{ return 30; } }
 		public override int RevertArmorBase{ get{ return 11; } }

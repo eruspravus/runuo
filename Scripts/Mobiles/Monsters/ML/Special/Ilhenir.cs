@@ -19,10 +19,7 @@ namespace Server.Mobiles
 		{
 			get
 			{
-				return new Type[] { 	typeof( ANecromancerShroud ),
-										typeof( LieutenantOfTheBritannianRoyalGuard ),
-										typeof( OblivionsNeedle ),
-										typeof( TheRobeOfBritanniaAri ) };
+				return new Type[] { 	 };
 			}
 		}
 		public override Type[] DecorativeList { get { return new Type[] { typeof( MonsterStatuette ) }; } }
@@ -131,8 +128,8 @@ namespace Server.Mobiles
 				if( Utility.RandomDouble() < 0.05 )
 					c.DropItem( new GrizzledMareStatuette() );
 
-				if( Utility.RandomDouble() < 0.025 )
-					c.DropItem( new CrimsonCincture() );
+				//if( Utility.RandomDouble() < 0.025 )
+				//	c.DropItem( new CrimsonCincture() );
 
 				// TODO: Armor sets
 				/*if ( Utility.RandomDouble() < 0.05 )

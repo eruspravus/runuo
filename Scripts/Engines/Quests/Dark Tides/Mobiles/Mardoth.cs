@@ -141,22 +141,22 @@ namespace Server.Engines.Quests.Necro
 								cont.DropItem( new DaemonBlood( 20 ) );
 								cont.DropItem( new GraveDust( 20 ) );
 
-								BaseWeapon weapon = new BoneHarvester();
+								//BaseWeapon weapon = new BoneHarvester();
 
-								weapon.Slayer = SlayerName.OrcSlaying;
+								//weapon.Slayer = SlayerName.OrcSlaying;
 
-								if ( Core.AOS )
-								{
-									BaseRunicTool.ApplyAttributesTo( weapon, 3, 20, 40 );
-								}
-								else
-								{
-									weapon.DamageLevel = (WeaponDamageLevel)BaseCreature.RandomMinMaxScaled( 2, 4 );
-									weapon.AccuracyLevel = (WeaponAccuracyLevel)BaseCreature.RandomMinMaxScaled( 2, 4 );
-									weapon.DurabilityLevel = (WeaponDurabilityLevel)BaseCreature.RandomMinMaxScaled( 2, 4 );
-								}
+								//if ( Core.AOS )
+								//{
+								//	BaseRunicTool.ApplyAttributesTo( weapon, 3, 20, 40 );
+								//}
+								//else
+								//{
+								//	weapon.DamageLevel = (WeaponDamageLevel)BaseCreature.RandomMinMaxScaled( 2, 4 );
+								//	weapon.AccuracyLevel = (WeaponAccuracyLevel)BaseCreature.RandomMinMaxScaled( 2, 4 );
+								//	weapon.DurabilityLevel = (WeaponDurabilityLevel)BaseCreature.RandomMinMaxScaled( 2, 4 );
+								//}
 
-								cont.DropItem( weapon );
+								//cont.DropItem( weapon );
 
 								cont.DropItem( new BankCheck( 2000 ) );
 								cont.DropItem( new EnchantedSextant() );

@@ -71,7 +71,7 @@ namespace Server.Items
 				scalar = 1.0;
 
 			// Lower Mana Cost = 40%
-			int lmc = Math.Min( AosAttributes.GetValue( from, AosAttribute.LowerManaCost ), 40 );
+			int lmc = 0; // Math.Min( AosAttributes.GetValue( from, AosAttribute.LowerManaCost ), 40 );
 
 			scalar -= (double)lmc / 100;
 			mana = (int)(mana * scalar);
@@ -103,10 +103,10 @@ namespace Server.Items
 			if ( skill != null && skill.Base >= reqSkill )
 				return true;
 
-			/* <UBWS> */
-			if ( weapon.WeaponAttributes.UseBestSkill > 0 && (from.Skills[SkillName.Swords].Base >= reqSkill || from.Skills[SkillName.Macing].Base >= reqSkill || from.Skills[SkillName.Fencing].Base >= reqSkill) )
-				return true;
-			/* </UBWS> */
+			///* <UBWS> */
+			//if ( weapon.WeaponAttributes.UseBestSkill > 0 && (from.Skills[SkillName.Swords].Base >= reqSkill || from.Skills[SkillName.Macing].Base >= reqSkill || from.Skills[SkillName.Fencing].Base >= reqSkill) )
+			//	return true;
+			///* </UBWS> */
 
 			if ( reqTactics )
 			{

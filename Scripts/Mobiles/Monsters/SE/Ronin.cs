@@ -55,9 +55,9 @@ namespace Server.Mobiles
 
 			switch ( Utility.Random( 4 ))
 			{
-				case 0: AddItem( new LightPlateJingasa()); break;
+				//case 0: AddItem( new LightPlateJingasa()); break;
 				case 1: AddItem( new ChainHatsuburi() ); break;
-				case 2: AddItem( new DecorativePlateKabuto() ); break;
+				//case 2: AddItem( new DecorativePlateKabuto() ); break;
 				case 3: AddItem( new LeatherJingasa()); break;
 			}
 
@@ -65,17 +65,17 @@ namespace Server.Mobiles
 			{
 				case 0: AddItem( new StuddedHaidate()); break;
 				case 1: AddItem( new LeatherSuneate() ); break;
-				case 2: AddItem( new PlateSuneate() ); break;
+				//case 2: AddItem( new PlateSuneate() ); break;
 			}
-			
 
-			
-			if( Utility.RandomDouble() > .2 )
-				AddItem( new NoDachi() );
-			else
+
+
+			//if (Utility.RandomDouble() > .2)
+			//	AddItem(new NoDachi());
+			//else
 				AddItem( new Halberd() );
 
-			PackItem( new Wakizashi() );
+			//PackItem( new Wakizashi() );
 			PackItem( new Longsword() );
 
 			Utility.AssignRandomHair( this );

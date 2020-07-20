@@ -13,8 +13,8 @@ namespace Server.Items
 		{
 			Hue = 0x4F7;
 			Attributes.BonusDex = 8;
-			Attributes.RegenStam = 6;
-			Attributes.AttackChance = 15;
+			//Attributes.RegenStam = 6;
+			//Attributes.AttackChance = 15;
 			Resistances.Poison = 20;
 		}
 

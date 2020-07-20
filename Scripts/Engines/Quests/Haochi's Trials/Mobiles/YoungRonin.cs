@@ -28,18 +28,18 @@ namespace Server.Engines.Quests.Samurai
 			switch ( Utility.Random( 3 ) )
 			{
 				case 0: AddItem( new StuddedHaidate() ); break;
-				case 1: AddItem( new PlateSuneate() ); break;
+				//case 1: AddItem( new PlateSuneate() ); break;
 				default: AddItem( new LeatherSuneate() ); break;
 			}
 
 			AddItem( new Bandana( Utility.RandomNondyedHue() ) );
 
-			switch ( Utility.Random( 3 ) )
-			{
-				case 0: AddItem( new NoDachi() ); break;
-				case 1: AddItem( new Lajatang() ); break;
-				default: AddItem( new Wakizashi() ); break;
-			}
+			//switch ( Utility.Random( 3 ) )
+			//{
+			//	case 0: AddItem( new NoDachi() ); break;
+			//	case 1: AddItem( new Lajatang() ); break;
+			//	default: AddItem( new Wakizashi() ); break;
+			//}
 
 			SetSkill( SkillName.Swords, 50.0 );
 			SetSkill( SkillName.Tactics, 50.0 );

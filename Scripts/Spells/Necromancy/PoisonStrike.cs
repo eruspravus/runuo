@@ -50,8 +50,8 @@ namespace Server.Spells.Necromancy
 				Effects.PlaySound( m.Location, m.Map, 0x229 );
 
 				double damage = Utility.RandomMinMax( (Core.ML ? 32 : 36), 40 ) * ((300 + (GetDamageSkill( Caster ) * 9)) / 1000);
-				
-				double sdiBonus = (double)AosAttributes.GetValue( Caster, AosAttribute.SpellDamage )/100;
+
+				double sdiBonus = 0; //(double)AosAttributes.GetValue( Caster, AosAttribute.SpellDamage )/100;
 				double pvmDamage = damage * (1 + sdiBonus);
 				
 				if ( Core.ML && sdiBonus > 0.15 )

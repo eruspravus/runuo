@@ -58,8 +58,8 @@ namespace Server.Mobiles
 				case 9: PackItem( new BonePile() ); break;
 			}
 
-			if ( 0.025 > Utility.RandomDouble() )
-				PackItem( new GlacialStaff() );
+			//if ( 0.025 > Utility.RandomDouble() )
+			//	PackItem( new GlacialStaff() );
 		}
 
 		public override void GenerateLoot()

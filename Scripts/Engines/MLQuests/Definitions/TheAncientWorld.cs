@@ -111,7 +111,7 @@ namespace Server.Engines.MLQuests.Definitions
 		public override bool CanShout { get { return true; } }
 		public override void Shout( PlayerMobile pm )
 		{
-			MLQuestSystem.Tell( this, pm, 1074200 ); // Thank goodness you are here, there’s no time to lose.
+			MLQuestSystem.Tell( this, pm, 1074200 ); // Thank goodness you are here, thereâ€™s no time to lose.
 		}
 
 		[Constructable]
@@ -133,7 +133,7 @@ namespace Server.Engines.MLQuests.Definitions
 
 			AddItem( new ElvenBoots( 0x70D ) );
 			AddItem( new FemaleElvenRobe( 0x3A ) );
-			AddItem( new WildStaff() );
+			//AddItem( new WildStaff() );
 		}
 
 		public LorekeeperBroolol( Serial serial )
