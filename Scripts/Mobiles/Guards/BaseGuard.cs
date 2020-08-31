@@ -13,11 +13,11 @@ namespace Server.Mobiles
 			return true;
 		}
 
-		public override int PhysicalResistance => 200;
-		public override int PoisonResistance => 200;
-		public override int EnergyResistance => 200;
-		public override int FireResistance => 200;
-		public override int ColdResistance => 200;
+		public override int PhysicalResistance { get { return 200; } }
+		public override int PoisonResistance { get { return 200; } }
+		public override int EnergyResistance { get { return 200; } }
+		public override int FireResistance { get { return 200; } }
+		public override int ColdResistance { get { return 200; } }
 
 		public static void Spawn( Mobile caller, Mobile target )
 		{

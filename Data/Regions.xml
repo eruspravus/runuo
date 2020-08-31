@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <ServerRegions>
   <Facet name="Felucca">
     <region type="GuardedRegion" priority="50" name="Moongates">
@@ -170,7 +170,7 @@
           <object id="423" type="FarmableCarrot" minSpawnTime="PT10S" maxSpawnTime="PT30S" amount="6" />
         </spawning>
       </region>
-      <region type="AllowedHousingRegion" priority="50" name="HouseTest">
+      <region type="AllowedHousingRegion" priority="50" name="HouseTest" allowedHouseTypes="Town">
         <rect x="1427" y="1600" width="51" height="21" />
         <go x="1424" y="1619" z="0" />
       </region>

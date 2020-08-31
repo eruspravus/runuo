@@ -6,6 +6,8 @@ namespace Server.Regions
 {
 	public class AllowedHousingRegion : BaseRegion
 	{
+		private string allowedHouseTypes;
+		public string AllowedHouseTypes { get => allowedHouseTypes; set => allowedHouseTypes = value; }
 
 		public AllowedHousingRegion( XmlElement xml, Map map, Region parent ) : base( xml, map, parent )
 		{
@@ -17,12 +19,12 @@ namespace Server.Regions
 		}
 		public override void OnEnter(Mobile m)
 		{
-			m.SendMessage("You have entered a housing area.");
+			m.SendMessage("You have entered a " + AllowedHouseTypes + " housing area.");
 		}
 
 		public override void OnExit(Mobile m)
 		{
-			m.SendMessage("You have exited the housing area.");
+			m.SendMessage("You have exited the " + AllowedHouseTypes + " housing area.");
 		}
 	}
 }

@@ -16,7 +16,7 @@ namespace Server.Mobiles
 
 		private Mobile m_Focus;
 		
-		public Direction PatrolDirection { get; set; } = Direction.East;
+		public Direction PatrolDirection { get; set; }
 
 		[Constructable]
 		public CastleRoyalGuard() : this(null)
