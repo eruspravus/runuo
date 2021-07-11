@@ -25,12 +25,12 @@ namespace Server.Commands
 
 			m_Mobile.SendMessage( "Generating world decoration, please wait." );
 
-			Generate( "Data/Decoration/Britannia", Map.Trammel, Map.Felucca );
-			Generate( "Data/Decoration/Trammel", Map.Trammel );
+			Generate( "Data/Decoration/Britannia", Map.Felucca );
+			//Generate( "Data/Decoration/Trammel", Map.Trammel );
 			Generate( "Data/Decoration/Felucca", Map.Felucca );
-			Generate( "Data/Decoration/Ilshenar", Map.Ilshenar );
-			Generate( "Data/Decoration/Malas", Map.Malas );
-			Generate( "Data/Decoration/Tokuno", Map.Tokuno );
+			//Generate( "Data/Decoration/Ilshenar", Map.Ilshenar );
+			//Generate( "Data/Decoration/Malas", Map.Malas );
+			//Generate( "Data/Decoration/Tokuno", Map.Tokuno );
 
 			m_Mobile.SendMessage( "World generating complete. {0} items were generated.", m_Count );
 		}
@@ -144,38 +144,38 @@ namespace Server.Commands
 					else
 						item = new AnkhNorth( bloodied );
 				}
-				else if ( m_Type == typeofMarkContainer )
-				{
-					bool bone = false;
-					bool locked = false;
-					Map map = Map.Malas;
+				//else if ( m_Type == typeofMarkContainer )
+				//{
+				//	bool bone = false;
+				//	bool locked = false;
+				//	Map map = Map.Malas;
 
-					for ( int i = 0; i < m_Params.Length; ++i )
-					{
-						if ( m_Params[i] == "Bone" )
-						{
-							bone = true;
-						}
-						else if ( m_Params[i] == "Locked" )
-						{
-							locked = true;
-						}
-						else if ( m_Params[i].StartsWith( "TargetMap" ) )
-						{
-							int indexOf = m_Params[i].IndexOf( '=' );
+				//	for ( int i = 0; i < m_Params.Length; ++i )
+				//	{
+				//		if ( m_Params[i] == "Bone" )
+				//		{
+				//			bone = true;
+				//		}
+				//		else if ( m_Params[i] == "Locked" )
+				//		{
+				//			locked = true;
+				//		}
+				//		else if ( m_Params[i].StartsWith( "TargetMap" ) )
+				//		{
+				//			int indexOf = m_Params[i].IndexOf( '=' );
 
-							if ( indexOf >= 0 )
-								map = Map.Parse( m_Params[i].Substring( ++indexOf ) );
-						}
-					}
+				//			if ( indexOf >= 0 )
+				//				map = Map.Parse( m_Params[i].Substring( ++indexOf ) );
+				//		}
+				//	}
 
-					MarkContainer mc = new MarkContainer( bone, locked );
+				//	MarkContainer mc = new MarkContainer( bone, locked );
 
-					mc.TargetMap = map;
-					mc.Description = "strange location";
+				//	mc.TargetMap = map;
+				//	mc.Description = "strange location";
 
-					item = mc;
-				}
+				//	item = mc;
+				//}
 				else if ( m_Type == typeofHintItem )
 				{
 					int range = 0;

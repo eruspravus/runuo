@@ -427,63 +427,63 @@ namespace Server.Commands
 				CreateTeleporter( 5906, 4069, 26, 2494, 3576, 5, map, true );
 				CreateTeleporter( 2985, 2890, 35, 5974, 2697, 35, map, false );
 
-				// Mondain's Legacy dungeons
+				//// Mondain's Legacy dungeons
 
-				// Sanctuary
-				CreateTeleporter( 6172, 21, 0, 765, 1645, 0, map, false ); // Entrance gate
-				CreateTeleporter( 6172, 22, 0, 765, 1646, 0, map, false );
-				CreateTeleporter( 6172, 23, 0, 765, 1647, 0, map, false );
-				CreateTeleporter( 766, 1645, 0, 6174, 21, 0, map, false );
-				CreateTeleporter( 766, 1646, 0, 6174, 22, 0, map, false );
-				CreateTeleporter( 766, 1647, 0, 6174, 23, 0, map, false );
+				//// Sanctuary
+				//CreateTeleporter( 6172, 21, 0, 765, 1645, 0, map, false ); // Entrance gate
+				//CreateTeleporter( 6172, 22, 0, 765, 1646, 0, map, false );
+				//CreateTeleporter( 6172, 23, 0, 765, 1647, 0, map, false );
+				//CreateTeleporter( 766, 1645, 0, 6174, 21, 0, map, false );
+				//CreateTeleporter( 766, 1646, 0, 6174, 22, 0, map, false );
+				//CreateTeleporter( 766, 1647, 0, 6174, 23, 0, map, false );
 
-				CreateTeleporter( 6173, 176, -10, 6233, 15, -10, map, false ); // Zone change
-				CreateTeleporter( 6174, 176, -10, 6234, 15, -10, map, false );
-				CreateTeleporter( 6175, 176, -10, 6235, 15, -10, map, false );
-				CreateTeleporter( 6176, 176, -10, 6236, 15, -10, map, false );
-				CreateTeleporter( 6177, 176, -10, 6237, 15, -10, map, false );
-				CreateTeleporter( 6178, 176, -10, 6238, 15, -10, map, false );
-				CreateTeleporter( 6179, 176, -10, 6239, 15, -10, map, false );
-				CreateTeleporter( 6233, 14, -10, 6172, 174, -10, map, false );
-				CreateTeleporter( 6234, 14, -10, 6173, 174, -10, map, false );
-				CreateTeleporter( 6235, 14, -10, 6174, 174, -10, map, false );
-				CreateTeleporter( 6236, 14, -10, 6175, 174, -10, map, false );
-				CreateTeleporter( 6237, 14, -10, 6176, 174, -10, map, false );
-				CreateTeleporter( 6238, 14, -10, 6177, 174, -10, map, false );
-				CreateTeleporter( 6239, 14, -10, 6177, 174, -10, map, false );
-				CreateTeleporter( 6240, 14, -10, 6178, 174, -10, map, false );
+				//CreateTeleporter( 6173, 176, -10, 6233, 15, -10, map, false ); // Zone change
+				//CreateTeleporter( 6174, 176, -10, 6234, 15, -10, map, false );
+				//CreateTeleporter( 6175, 176, -10, 6235, 15, -10, map, false );
+				//CreateTeleporter( 6176, 176, -10, 6236, 15, -10, map, false );
+				//CreateTeleporter( 6177, 176, -10, 6237, 15, -10, map, false );
+				//CreateTeleporter( 6178, 176, -10, 6238, 15, -10, map, false );
+				//CreateTeleporter( 6179, 176, -10, 6239, 15, -10, map, false );
+				//CreateTeleporter( 6233, 14, -10, 6172, 174, -10, map, false );
+				//CreateTeleporter( 6234, 14, -10, 6173, 174, -10, map, false );
+				//CreateTeleporter( 6235, 14, -10, 6174, 174, -10, map, false );
+				//CreateTeleporter( 6236, 14, -10, 6175, 174, -10, map, false );
+				//CreateTeleporter( 6237, 14, -10, 6176, 174, -10, map, false );
+				//CreateTeleporter( 6238, 14, -10, 6177, 174, -10, map, false );
+				//CreateTeleporter( 6239, 14, -10, 6177, 174, -10, map, false );
+				//CreateTeleporter( 6240, 14, -10, 6178, 174, -10, map, false );
 
-				CreateTeleporter( 6256, 97, -4, 6257, 95, -10, map, false ); // Ladders
-				CreateTeleporter( 6260, 97, -4, 6260, 95, -10, map, false );
-				CreateTeleporter( 6263, 97, -4, 6262, 95, -10, map, false );
-				CreateTeleporter( 6269, 97, -4, 6269, 95, -10, map, false );
-				CreateTeleporter( 6273, 97, -4, 6272, 95, -10, map, false );
-				CreateTeleporter( 6262, 95, -10, 6262, 99, -10, map, false );
+				//CreateTeleporter( 6256, 97, -4, 6257, 95, -10, map, false ); // Ladders
+				//CreateTeleporter( 6260, 97, -4, 6260, 95, -10, map, false );
+				//CreateTeleporter( 6263, 97, -4, 6262, 95, -10, map, false );
+				//CreateTeleporter( 6269, 97, -4, 6269, 95, -10, map, false );
+				//CreateTeleporter( 6273, 97, -4, 6272, 95, -10, map, false );
+				//CreateTeleporter( 6262, 95, -10, 6262, 99, -10, map, false );
 
-				CreateTeleporter( 6159, 130, 0, 6317, 63, -20, map, false ); // Holes
-				CreateTeleporter( 6164, 73, 0, 6320, 22, -20, map, false );
-				CreateTeleporter( 6161, 163, -10, 6321, 106, -20, map, false );
-				CreateTeleporter( 6276, 40, -10, 6374, 124, -20, map, false );
-				CreateTeleporter( 6211, 106, 0, 6355, 34, -20, map, false );
+				//CreateTeleporter( 6159, 130, 0, 6317, 63, -20, map, false ); // Holes
+				//CreateTeleporter( 6164, 73, 0, 6320, 22, -20, map, false );
+				//CreateTeleporter( 6161, 163, -10, 6321, 106, -20, map, false );
+				//CreateTeleporter( 6276, 40, -10, 6374, 124, -20, map, false );
+				//CreateTeleporter( 6211, 106, 0, 6355, 34, -20, map, false );
 
-				CreateTeleporter( 6316, 62, -5, 6160, 131, 0, map, false ); // Cave ladders
-				CreateTeleporter( 6319, 19, -20, 6165, 74, 0, map, false ); // This actually goes to (6165, 75) inside the wall...
-				CreateTeleporter( 6356, 32, -9, 6210, 105, 0, map, false );
-				CreateTeleporter( 6374, 125, -20, 6277, 41, -10, map, false );
+				//CreateTeleporter( 6316, 62, -5, 6160, 131, 0, map, false ); // Cave ladders
+				//CreateTeleporter( 6319, 19, -20, 6165, 74, 0, map, false ); // This actually goes to (6165, 75) inside the wall...
+				//CreateTeleporter( 6356, 32, -9, 6210, 105, 0, map, false );
+				//CreateTeleporter( 6374, 125, -20, 6277, 41, -10, map, false );
 
-				CreateTeleporter( 6373, 49, -20, 801, 1682, 0, map, false );
-				CreateTeleporter( 6374, 49, -20, 801, 1682, 0, map, false );
-				CreateTeleporter( 6375, 49, -20, 801, 1682, 0, map, false );
-				CreateTeleporter( 6376, 49, -20, 801, 1682, 0, map, false );
-				CreateTeleporter( 6377, 49, -20, 801, 1682, 0, map, false );
+				//CreateTeleporter( 6373, 49, -20, 801, 1682, 0, map, false );
+				//CreateTeleporter( 6374, 49, -20, 801, 1682, 0, map, false );
+				//CreateTeleporter( 6375, 49, -20, 801, 1682, 0, map, false );
+				//CreateTeleporter( 6376, 49, -20, 801, 1682, 0, map, false );
+				//CreateTeleporter( 6377, 49, -20, 801, 1682, 0, map, false );
 
-				// Painted Caves
-				CreateTeleporter( 1714, 2996, 0, 6308, 892, 0, map, false ); // Entrance
-				CreateTeleporter( 1714, 2997, 0, 6308, 892, 0, map, false );
-				CreateTeleporter( 6310, 890, 0, 1716, 2997, 0, map, false );
-				CreateTeleporter( 6310, 891, 0, 1716, 2997, 0, map, false );
-				CreateTeleporter( 6310, 892, 0, 1716, 2997, 0, map, false );
-				CreateTeleporter( 6310, 893, 0, 1716, 2997, 0, map, false );
+				//// Painted Caves
+				//CreateTeleporter( 1714, 2996, 0, 6308, 892, 0, map, false ); // Entrance
+				//CreateTeleporter( 1714, 2997, 0, 6308, 892, 0, map, false );
+				//CreateTeleporter( 6310, 890, 0, 1716, 2997, 0, map, false );
+				//CreateTeleporter( 6310, 891, 0, 1716, 2997, 0, map, false );
+				//CreateTeleporter( 6310, 892, 0, 1716, 2997, 0, map, false );
+				//CreateTeleporter( 6310, 893, 0, 1716, 2997, 0, map, false );
 			}
 
 			public void CreateTeleportersMap2( Map map )
@@ -950,19 +950,19 @@ namespace Server.Commands
 				DestroyTeleporter( 433, 326, 4, map );
 				DestroyTeleporter( 365, 15, -1, map );
 
-				//Yomotsu Mines Exit
-				CreateTeleporter( 3, 128, -1, 259, 785, 64, map, Map.Tokuno, false );
-				CreateTeleporter( 4, 128, -1, 259, 785, 64, map, Map.Tokuno, false );
-				CreateTeleporter( 5, 128, -1, 259, 785, 64, map, Map.Tokuno, false  );
-				CreateTeleporter( 6, 128, -1, 259, 785, 64, map, Map.Tokuno, false );
-				CreateTeleporter( 7, 128, -1, 259, 785, 64, map, Map.Tokuno, false );
-				CreateTeleporter( 8, 128, -1, 259, 785, 64, map, Map.Tokuno, false );
+				////Yomotsu Mines Exit
+				//CreateTeleporter( 3, 128, -1, 259, 785, 64, map, Map.Tokuno, false );
+				//CreateTeleporter( 4, 128, -1, 259, 785, 64, map, Map.Tokuno, false );
+				//CreateTeleporter( 5, 128, -1, 259, 785, 64, map, Map.Tokuno, false  );
+				//CreateTeleporter( 6, 128, -1, 259, 785, 64, map, Map.Tokuno, false );
+				//CreateTeleporter( 7, 128, -1, 259, 785, 64, map, Map.Tokuno, false );
+				//CreateTeleporter( 8, 128, -1, 259, 785, 64, map, Map.Tokuno, false );
 
-				//Fan Dancer Exit
-				CreateTeleporter( 64, 336, 11, 983, 195, 24, map, Map.Tokuno, false );
-				CreateTeleporter( 64, 337, 11, 983, 195, 24, map, Map.Tokuno, false );
-				CreateTeleporter( 64, 338, 11, 983, 195, 24, map, Map.Tokuno, false );
-				CreateTeleporter( 64, 339, 11, 983, 195, 24, map, Map.Tokuno, false );
+				////Fan Dancer Exit
+				//CreateTeleporter( 64, 336, 11, 983, 195, 24, map, Map.Tokuno, false );
+				//CreateTeleporter( 64, 337, 11, 983, 195, 24, map, Map.Tokuno, false );
+				//CreateTeleporter( 64, 338, 11, 983, 195, 24, map, Map.Tokuno, false );
+				//CreateTeleporter( 64, 339, 11, 983, 195, 24, map, Map.Tokuno, false );
 
 				//Fan Dancer Levels
 				CreateTeleporter( 66, 351, -7, 63, 524, -1, map, false );
@@ -1012,17 +1012,17 @@ namespace Server.Commands
 
 			public void CreateTeleportersMap4( Map map )
 			{
-				//Yomotso Mines Entrance
-				CreateTeleporter( 257, 783, 63, 5, 128, -1, map, Map.Malas, false );
-				CreateTeleporter( 258, 783, 63, 5, 128, -1, map, Map.Malas, false );
-				CreateTeleporter( 259, 783, 63, 5, 128, -1, map, Map.Malas, false );
-				CreateTeleporter( 260, 783, 63, 5, 128, -1, map, Map.Malas, false );
+				////Yomotso Mines Entrance
+				//CreateTeleporter( 257, 783, 63, 5, 128, -1, map, Map.Malas, false );
+				//CreateTeleporter( 258, 783, 63, 5, 128, -1, map, Map.Malas, false );
+				//CreateTeleporter( 259, 783, 63, 5, 128, -1, map, Map.Malas, false );
+				//CreateTeleporter( 260, 783, 63, 5, 128, -1, map, Map.Malas, false );
 
-				//Fan dancer Entrance
-				CreateTeleporter( 988, 194, 15, 67, 337, -1, map, Map.Malas, false );
-				CreateTeleporter( 988, 195, 15, 67, 337, -1, map, Map.Malas, false );
-				CreateTeleporter( 987, 196, 15, 67, 337, -1, map, Map.Malas, false );
-				CreateTeleporter( 988, 197, 18, 67, 337, -1, map, Map.Malas, false );
+				////Fan dancer Entrance
+				//CreateTeleporter( 988, 194, 15, 67, 337, -1, map, Map.Malas, false );
+				//CreateTeleporter( 988, 195, 15, 67, 337, -1, map, Map.Malas, false );
+				//CreateTeleporter( 987, 196, 15, 67, 337, -1, map, Map.Malas, false );
+				//CreateTeleporter( 988, 197, 18, 67, 337, -1, map, Map.Malas, false );
 
 			}
 			public void CreateTeleportersTrammel( Map map )
@@ -1040,12 +1040,12 @@ namespace Server.Commands
 			public int CreateTeleporters()
 			{
 				CreateTeleportersMap( Map.Felucca );
-				CreateTeleportersMap( Map.Trammel );
-				CreateTeleportersTrammel( Map.Trammel );
-				CreateTeleportersFelucca( Map.Felucca );
-				CreateTeleportersMap2( Map.Ilshenar );
-				CreateTeleportersMap3( Map.Malas );
-				CreateTeleportersMap4( Map.Tokuno );
+                //CreateTeleportersMap( Map.Trammel );
+                //CreateTeleportersTrammel(Map.Trammel);
+                CreateTeleportersFelucca( Map.Felucca );
+				//CreateTeleportersMap2( Map.Ilshenar );
+				//CreateTeleportersMap3( Map.Malas );
+				//CreateTeleportersMap4( Map.Tokuno );
 				return m_Count;
 			}
 		}

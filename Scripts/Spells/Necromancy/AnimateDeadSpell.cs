@@ -161,23 +161,23 @@ namespace Server.Spells.Necromancy
 
 				if ( addon != null )
 				{
-					PlayerMobile pm = Caster as PlayerMobile;
+					//PlayerMobile pm = Caster as PlayerMobile;
 
-					if ( pm != null )
-					{
-						QuestSystem qs = pm.Quest;
+					//if ( pm != null )
+					//{
+					//	QuestSystem qs = pm.Quest;
 
-						if ( qs is DarkTidesQuest )
-						{
-							QuestObjective objective = qs.FindObjective( typeof( AnimateMaabusCorpseObjective ) );
+					//	if ( qs is DarkTidesQuest )
+					//	{
+					//		QuestObjective objective = qs.FindObjective( typeof( AnimateMaabusCorpseObjective ) );
 
-							if ( objective != null && !objective.Completed )
-							{
-								addon.Awake( Caster );
-								objective.Complete();
-							}
-						}
-					}
+					//		if ( objective != null && !objective.Completed )
+					//		{
+					//			addon.Awake( Caster );
+					//			objective.Complete();
+					//		}
+					//	}
+					//}
 
 					return;
 				}

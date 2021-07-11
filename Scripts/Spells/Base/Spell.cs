@@ -482,6 +482,9 @@ namespace Server.Spells
 
 		public bool Cast()
 		{
+			if (this.CastSkill != SkillName.Magery)
+				return false;
+
 			m_StartCastTime = Core.TickCount;
 
 			if ( Core.AOS && m_Caster.Spell is Spell && ((Spell)m_Caster.Spell).State == SpellState.Sequencing )

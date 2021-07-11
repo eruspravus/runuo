@@ -983,8 +983,8 @@ namespace Server.Mobiles
 			if ( pl != null && pl.IsShielded && ( ourEthic == null || ourEthic == pl.Ethic ) )
 				return false;
 
-			if ( !(m is BaseCreature) || m is Server.Engines.Quests.Haven.MilitiaFighter )
-				return true;
+			//if ( !(m is BaseCreature) || m is Server.Engines.Quests.Haven.MilitiaFighter )
+			//	return true;
 
 			if( TransformationSpellHelper.UnderTransformation( m, typeof( EtherealVoyageSpell ) ) )
 				return false;
@@ -4910,11 +4910,11 @@ namespace Server.Mobiles
 
 						Region region = ds.m_Mobile.Region;
 
-						if( !givenToTKill && ( Map == Map.Tokuno || region.IsPartOf( "Yomotsu Mines" ) || region.IsPartOf( "Fan Dancer's Dojo" ) ))
-						{
-							givenToTKill = true;
-							//TreasuresOfTokuno.HandleKill( this, ds.m_Mobile );
-						}
+						//if( !givenToTKill && ( Map == Map.Tokuno || region.IsPartOf( "Yomotsu Mines" ) || region.IsPartOf( "Fan Dancer's Dojo" ) ))
+						//{
+						//	givenToTKill = true;
+						//	//TreasuresOfTokuno.HandleKill( this, ds.m_Mobile );
+						//}
 
 						PlayerMobile pm = ds.m_Mobile as PlayerMobile;
 

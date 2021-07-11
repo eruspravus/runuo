@@ -11,7 +11,7 @@ namespace Server.Mobiles
 		public override double DispelDifficulty{ get{ return 125.0; } }
 		public override double DispelFocus{ get{ return 45.0; } }
 
-		public override Faction FactionAllegiance { get { return Shadowlords.Instance; } }
+		public override Faction FactionAllegiance { get { return Minax.Instance; } }
 		public override Ethics.Ethic EthicAllegiance { get { return Ethics.Ethic.Evil; } }
 
 		[Constructable]

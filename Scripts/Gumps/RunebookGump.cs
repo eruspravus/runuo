@@ -20,18 +20,18 @@ namespace Server.Gumps
 
 		public int GetMapHue( Map map )
 		{
-			if ( map == Map.Trammel )
-				return 10;
-			else if ( map == Map.Felucca )
+			//if ( map == Map.Trammel )
+			//	return 10;
+			//else if ( map == Map.Felucca )
 				return 81;
-			else if ( map == Map.Ilshenar )
-				return 1102;
-			else if ( map == Map.Malas )
-				return 1102;
-			else if ( map == Map.Tokuno )
-				return 1154;
+			//else if ( map == Map.Ilshenar )
+			//	return 1102;
+			//else if ( map == Map.Malas )
+			//	return 1102;
+			//else if ( map == Map.Tokuno )
+			//	return 1154;
 
-			return 0;
+			//return 0;
 		}
 
 		public string GetName( string name )
@@ -141,8 +141,8 @@ namespace Server.Gumps
 
 				if ( Sextant.Format( e.Location, e.Map, ref xLong, ref yLat, ref xMins, ref yMins, ref xEast, ref ySouth ) )
 				{
-					AddLabel( 135 + (half * 160), 80, 0, String.Format( "{0}° {1}'{2}", yLat, yMins, ySouth ? "S" : "N" ) );
-					AddLabel( 135 + (half * 160), 95, 0, String.Format( "{0}° {1}'{2}", xLong, xMins, xEast ? "E" : "W" ) );
+					AddLabel( 135 + (half * 160), 80, 0, String.Format( "{0}Â° {1}'{2}", yLat, yMins, ySouth ? "S" : "N" ) );
+					AddLabel( 135 + (half * 160), 95, 0, String.Format( "{0}Â° {1}'{2}", xLong, xMins, xEast ? "E" : "W" ) );
 				}
 
 				// Drop rune button
@@ -312,7 +312,7 @@ namespace Server.Gumps
 
 								if ( Sextant.Format( e.Location, e.Map, ref xLong, ref yLat, ref xMins, ref yMins, ref xEast, ref ySouth ) )
 								{
-									string location = String.Format( "{0}° {1}'{2}, {3}° {4}'{5}", yLat, yMins, ySouth ? "S" : "N", xLong, xMins, xEast ? "E" : "W" );
+									string location = String.Format( "{0}Â° {1}'{2}, {3}Â° {4}'{5}", yLat, yMins, ySouth ? "S" : "N", xLong, xMins, xEast ? "E" : "W" );
 									from.SendMessage( location );
 								}
 
@@ -367,7 +367,7 @@ namespace Server.Gumps
 
 								if ( Sextant.Format( e.Location, e.Map, ref xLong, ref yLat, ref xMins, ref yMins, ref xEast, ref ySouth ) )
 								{
-									string location = String.Format( "{0}° {1}'{2}, {3}° {4}'{5}", yLat, yMins, ySouth ? "S" : "N", xLong, xMins, xEast ? "E" : "W" );
+									string location = String.Format( "{0}Â° {1}'{2}, {3}Â° {4}'{5}", yLat, yMins, ySouth ? "S" : "N", xLong, xMins, xEast ? "E" : "W" );
 									from.SendMessage( location );
 								}
 
@@ -393,7 +393,7 @@ namespace Server.Gumps
 
 								if ( Sextant.Format( e.Location, e.Map, ref xLong, ref yLat, ref xMins, ref yMins, ref xEast, ref ySouth ) )
 								{
-									string location = String.Format( "{0}° {1}'{2}, {3}° {4}'{5}", yLat, yMins, ySouth ? "S" : "N", xLong, xMins, xEast ? "E" : "W" );
+									string location = String.Format( "{0}Â° {1}'{2}, {3}Â° {4}'{5}", yLat, yMins, ySouth ? "S" : "N", xLong, xMins, xEast ? "E" : "W" );
 									from.SendMessage( location );
 								}
 
@@ -421,7 +421,7 @@ namespace Server.Gumps
 
 									if ( Sextant.Format( e.Location, e.Map, ref xLong, ref yLat, ref xMins, ref yMins, ref xEast, ref ySouth ) )
 									{
-										string location = String.Format( "{0}° {1}'{2}, {3}° {4}'{5}", yLat, yMins, ySouth ? "S" : "N", xLong, xMins, xEast ? "E" : "W" );
+										string location = String.Format( "{0}Â° {1}'{2}, {3}Â° {4}'{5}", yLat, yMins, ySouth ? "S" : "N", xLong, xMins, xEast ? "E" : "W" );
 										from.SendMessage( location );
 									}
 

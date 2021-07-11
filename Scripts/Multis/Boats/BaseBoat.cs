@@ -612,7 +612,7 @@ namespace Server.Multis
 			if ( from.AccessLevel < AccessLevel.GameMaster && from != m_Owner )
 			{
 				if ( m_TillerMan != null )
-					m_TillerMan.Say( Utility.Random( 1042876, 4 ) ); // Arr, don't do that! | Arr, leave me alone! | Arr, watch what thour'rt doing, matey! | Arr! Do that again and I’ll throw ye overhead!
+					m_TillerMan.Say( Utility.Random( 1042876, 4 ) ); // Arr, don't do that! | Arr, leave me alone! | Arr, watch what thour'rt doing, matey! | Arr! Do that again and Iâ€™ll throw ye overhead!
 
 				return;
 			}
@@ -949,7 +949,7 @@ namespace Server.Multis
 
 				return false;
 			}
-			else if ( ( this.Map != Map.Trammel && this.Map != Map.Felucca ) || NextNavPoint < 0 || NextNavPoint >= MapItem.Pins.Count )
+			else if ( ( this.Map != Map.Felucca ) || NextNavPoint < 0 || NextNavPoint >= MapItem.Pins.Count) //  this.Map != Map.Trammel &&
 			{
 				if ( message && TillerMan != null )
 					TillerMan.Say( 1042551 ); // I don't see that navpoint, sir.
@@ -1299,11 +1299,11 @@ namespace Server.Multis
 
 		public static Rectangle2D[] GetWrapFor( Map m )
 		{
-			if( m == Map.Ilshenar )
-				return m_IlshWrap;
-			else if( m == Map.Tokuno )
-				return m_TokunoWrap;
-			else
+			//if( m == Map.Ilshenar )
+			//	return m_IlshWrap;
+			//else if( m == Map.Tokuno )
+			//	return m_TokunoWrap;
+			//else
 				return m_BritWrap;
 		}
 
@@ -1352,7 +1352,7 @@ namespace Server.Multis
 
 				return false;
 			}
-			else if ( ( this.Map != Map.Trammel && this.Map != Map.Felucca ) || NextNavPoint < 0 || NextNavPoint >= MapItem.Pins.Count )
+			else if ( ( this.Map != Map.Felucca ) || NextNavPoint < 0 || NextNavPoint >= MapItem.Pins.Count) //this.Map != Map.Trammel && 
 			{
 				if ( message && TillerMan != null )
 					TillerMan.Say( 1042551 ); // I don't see that navpoint, sir.

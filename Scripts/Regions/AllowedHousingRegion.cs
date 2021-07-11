@@ -6,8 +6,10 @@ namespace Server.Regions
 {
 	public class AllowedHousingRegion : BaseRegion
 	{
-		private string allowedHouseTypes;
-		public string AllowedHouseTypes { get => allowedHouseTypes; set => allowedHouseTypes = value; }
+		private string allowedHouseTypes = "town";
+		public string AllowedHouseTypes { get { return allowedHouseTypes; } set { allowedHouseTypes = value; } }
+
+
 
 		public AllowedHousingRegion( XmlElement xml, Map map, Region parent ) : base( xml, map, parent )
 		{

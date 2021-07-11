@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using Server;
 
 namespace Server.Spells.Mysticism
@@ -47,6 +47,8 @@ namespace Server.Spells.Mysticism
 
 		public override bool CheckCast()
 		{
+			return false;
+
 			if ( !base.CheckCast() )
 				return false;
 

@@ -27,6 +27,8 @@ namespace Server.Spells.Chivalry
 
 		public override bool CheckCast()
 		{
+			return false;
+
 			int mana = ScaleMana( RequiredMana );
 
 			if ( !base.CheckCast() )
@@ -48,6 +50,8 @@ namespace Server.Spells.Chivalry
 
 		public override bool CheckFizzle()
 		{
+			return true;
+
 			int requiredTithing = this.RequiredTithing;
 
 			//if ( AosAttributes.GetValue( Caster, AosAttribute.LowerRegCost ) > Utility.Random( 100 ) )

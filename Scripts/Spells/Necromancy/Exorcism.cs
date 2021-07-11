@@ -138,12 +138,12 @@ namespace Server.Spells.Necromancy
 
 			if( map == Map.Felucca || map == Map.Trammel )
 				locList = m_BritanniaLocs;
-			else if( map == Map.Ilshenar )
-				locList = m_IllshLocs;
-			else if( map == Map.Tokuno )
-				locList = m_TokunoLocs;
-			else if( map == Map.Malas )
-				locList = m_MalasLocs;
+			//else if( map == Map.Ilshenar )
+			//	locList = m_IllshLocs;
+			//else if( map == Map.Tokuno )
+			//	locList = m_TokunoLocs;
+			//else if( map == Map.Malas )
+			//	locList = m_MalasLocs;
 			else
 				locList = new Point3D[0];
 

@@ -75,8 +75,8 @@ namespace Server.Engines.Quests.Necro
 				{
 					QuestSystem qs = m_Necromancer.Quest;
 
-					if ( qs is DarkTidesQuest && qs.FindObjective( typeof( FindMardothEndObjective ) ) == null )
-						qs.AddObjective( new FindMardothEndObjective( false ) );
+					//if ( qs is DarkTidesQuest && qs.FindObjective( typeof( FindMardothEndObjective ) ) == null )
+					//	qs.AddObjective( new FindMardothEndObjective( false ) );
 
 					Say( 1060139, m_Necromancer.Name ); // You have made my work easy for me, ~1_NAME~.  My task here is done.
 
@@ -107,8 +107,8 @@ namespace Server.Engines.Quests.Necro
 
 			QuestSystem qs = m_Necromancer.Quest;
 
-			if ( qs is DarkTidesQuest && qs.FindObjective( typeof( FindMardothEndObjective ) ) == null )
-				qs.AddObjective( new FindMardothEndObjective( true ) );
+			//if ( qs is DarkTidesQuest && qs.FindObjective( typeof( FindMardothEndObjective ) ) == null )
+			//	qs.AddObjective( new FindMardothEndObjective( true ) );
 		}
 
 		public SummonedPaladin( Serial serial ) : base( serial )
@@ -172,7 +172,7 @@ namespace Server.Engines.Quests.Necro
 				if ( m_Step == 0 )
 				{
 					SummonedPaladinMoongate moongate = new SummonedPaladinMoongate();
-					moongate.MoveToWorld( new Point3D( 2091, 1348, -90 ), Map.Malas );
+					moongate.MoveToWorld( new Point3D( 2091, 1348, -90 ), Map.Felucca ); //Map.Malas
 
 					Effects.PlaySound( moongate.Location, moongate.Map, 0x20E );
 

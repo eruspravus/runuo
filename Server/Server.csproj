@@ -192,6 +192,7 @@
     <Compile Include="Race.cs" />
     <Compile Include="Random.cs" />
     <Compile Include="Region.cs" />
+    <Compile Include="Reputation.cs" />
     <Compile Include="ScriptCompiler.cs" />
     <Compile Include="Sector.cs" />
     <Compile Include="SecureTrade.cs" />

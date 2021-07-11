@@ -240,32 +240,32 @@ namespace Server.Items
 			// Gold was deposited in your account:
 			from.SendLocalizedMessage(1042672, true, deposited.ToString("#,0"));
 
-			var pm = from as PlayerMobile;
+			//var pm = from as PlayerMobile;
 
-			if (pm != null)
-			{
-				var qs = pm.Quest;
+			//if (pm != null)
+			//{
+			//	var qs = pm.Quest;
 
-				if (qs is Necro.DarkTidesQuest)
-				{
-					var obj = qs.FindObjective(typeof(Necro.CashBankCheckObjective));
+			//	if (qs is Necro.DarkTidesQuest)
+			//	{
+			//		var obj = qs.FindObjective(typeof(Necro.CashBankCheckObjective));
 
-					if (obj != null && !obj.Completed)
-					{
-						obj.Complete();
-					}
-				}
+			//		if (obj != null && !obj.Completed)
+			//		{
+			//			obj.Complete();
+			//		}
+			//	}
 
-				if (qs is Haven.UzeraanTurmoilQuest)
-				{
-					var obj = qs.FindObjective(typeof(Engines.Quests.Haven.CashBankCheckObjective));
+			//	if (qs is Haven.UzeraanTurmoilQuest)
+			//	{
+			//		var obj = qs.FindObjective(typeof(Engines.Quests.Haven.CashBankCheckObjective));
 
-					if (obj != null && !obj.Completed)
-					{
-						obj.Complete();
-					}
-				}
-			}
+			//		if (obj != null && !obj.Completed)
+			//		{
+			//			obj.Complete();
+			//		}
+			//	}
+			//}
 		}
 	}
 }

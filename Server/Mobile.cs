@@ -788,6 +788,7 @@ namespace Server
 		private DateTime m_LastIntGain;
 		private DateTime m_LastDexGain;
 		private Race m_Race;
+		//private ReputationValues reputations;
 
 		#endregion
 
@@ -5966,6 +5967,8 @@ namespace Server
 			writer.Write( (byte)m_StrLock );
 			writer.Write( (byte)m_DexLock );
 			writer.Write( (byte)m_IntLock );
+
+			//reputations.Serialize(writer);
 		}
 
 		[CommandProperty( AccessLevel.GameMaster )]
@@ -9937,7 +9940,9 @@ namespace Server
 
 			m_NextSkillTime = Core.TickCount;
 			m_CreationTime = DateTime.UtcNow;
-		}
+
+            //reputations = new ReputationValues(this);
+        }
 
 		private static Queue<Mobile> m_DeltaQueue = new Queue<Mobile>();
 		private static Queue<Mobile> m_DeltaQueueR = new Queue<Mobile>();
@@ -11333,6 +11338,8 @@ namespace Server
 				m_NextSpellTime = value;
 			}
 		}
+
+		//public ReputationValues Reputations { get => reputations; set => reputations = value; }
 
 		/// <summary>
 		/// Overridable. Virtual event invoked when the sector this Mobile is in gets <see cref="Sector.Activate">activated</see>.

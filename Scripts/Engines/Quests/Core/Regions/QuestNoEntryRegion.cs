@@ -36,6 +36,8 @@ namespace Server.Engines.Quests
 			if ( m.AccessLevel > AccessLevel.Player )
 				return true;
 
+			return true;
+
 			if( m is BaseCreature )
 			{
 				BaseCreature bc = m as BaseCreature;

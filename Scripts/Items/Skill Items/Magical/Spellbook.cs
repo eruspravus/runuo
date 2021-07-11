@@ -104,6 +104,8 @@ namespace Server.Items
 				case 6:	type = SpellbookType.Arcanist; break;
 				case 7: type = SpellbookType.Mystic; break;
 			}
+			if (type != SpellbookType.Regular)
+				return;
 
 			Spellbook book = Spellbook.Find( from, -1, type );
 

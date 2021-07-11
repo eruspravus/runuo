@@ -4575,11 +4575,11 @@ namespace Server.Mobiles
 
 		public bool YoungDeathTeleport()
 		{
-			if ( this.Region.IsPartOf( typeof( Jail ) )
-				|| this.Region.IsPartOf( "Samurai start location" )
-				|| this.Region.IsPartOf( "Ninja start location" )
-				|| this.Region.IsPartOf( "Ninja cave" ) )
+			if ( this.Region.IsPartOf( typeof( Jail ) ) )
 				return false;
+			//|| this.Region.IsPartOf( "Samurai start location" )
+			//|| this.Region.IsPartOf( "Ninja start location" )
+			//|| this.Region.IsPartOf( "Ninja cave" ) )
 
 			Point3D loc;
 			Map map;
@@ -4598,15 +4598,15 @@ namespace Server.Mobiles
 
 			Point3D[] list;
 
-			if ( map == Map.Trammel )
-				list = m_TrammelDeathDestinations;
-			else if ( map == Map.Ilshenar )
-				list = m_IlshenarDeathDestinations;
-			else if ( map == Map.Malas )
-				list = m_MalasDeathDestinations;
-			else if ( map == Map.Tokuno )
-				list = m_TokunoDeathDestinations;
-			else
+			//if ( map == Map.Trammel )
+			//	list = m_TrammelDeathDestinations;
+			//else if ( map == Map.Ilshenar )
+			//	list = m_IlshenarDeathDestinations;
+			//else if ( map == Map.Malas )
+			//	list = m_MalasDeathDestinations;
+			//else if ( map == Map.Tokuno )
+			//	list = m_TokunoDeathDestinations;
+			//else
 				return false;
 
 			Point3D dest = Point3D.Zero;

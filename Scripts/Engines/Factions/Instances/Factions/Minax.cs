@@ -3,6 +3,8 @@ using Server;
 
 namespace Server.Factions
 {
+	//Todo: Remade into Chaos
+	// Evil PK faction
 	public class Minax : Faction
 	{
 		private static Faction m_Instance;

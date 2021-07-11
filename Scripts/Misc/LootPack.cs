@@ -567,13 +567,14 @@ namespace Server
 
 		private static bool IsInTokuno( Mobile m )
 		{
-			if ( m.Region.IsPartOf( "Fan Dancer's Dojo" ) )
-				return true;
+			return false;
+			//if ( m.Region.IsPartOf( "Fan Dancer's Dojo" ) )
+			//	return true;
 
-			if ( m.Region.IsPartOf( "Yomotsu Mines" ) )
-				return true;
+			//if ( m.Region.IsPartOf( "Yomotsu Mines" ) )
+			//	return true;
 
-			return ( m.Map == Map.Tokuno );
+			//return ( m.Map == Map.Tokuno );
 		}
 
 		#region Mondain's Legacy

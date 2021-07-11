@@ -677,12 +677,14 @@ namespace Server.Spells
 
 		public static bool IsTrammelWind( Map map, Point3D loc )
 		{
-			return (map == Map.Trammel && IsWindLoc( loc ));
+			return false;
+			//return (map == Map.Trammel && IsWindLoc( loc ));
 		}
 
 		public static bool IsIlshenar( Map map, Point3D loc )
 		{
-			return (map == Map.Ilshenar);
+			return false;
+			//return (map == Map.Ilshenar);
 		}
 
 		public static bool IsSolenHiveLoc( Point3D loc )
@@ -729,8 +731,8 @@ namespace Server.Spells
 
 		public static bool IsCrystalCave( Map map, Point3D loc )
 		{
-			if( map != Map.Malas || loc.Z >= -80 )
-				return false;
+			//if( map != Map.Malas || loc.Z >= -80 )
+			return false;
 
 			int x = loc.X, y = loc.Y;
 
@@ -779,7 +781,7 @@ namespace Server.Spells
 
 		public static bool IsDoomFerry( Map map, Point3D loc )
 		{
-			if( map != Map.Malas )
+			//if( map != Map.Malas )
 				return false;
 
 			int x = loc.X, y = loc.Y;
@@ -796,7 +798,7 @@ namespace Server.Spells
 		public static bool IsTokunoDungeon( Map map, Point3D loc )
 		{
 			//The tokuno dungeons are really inside malas
-			if( map != Map.Malas )
+			//if( map != Map.Malas )
 				return false;
 
 			int x = loc.X, y = loc.Y, z = loc.Z;
@@ -809,7 +811,7 @@ namespace Server.Spells
 
 		public static bool IsDoomGauntlet( Map map, Point3D loc )
 		{
-			if( map != Map.Malas )
+			//if( map != Map.Malas )
 				return false;
 
 			int x = loc.X - 256, y = loc.Y - 304;
@@ -819,7 +821,7 @@ namespace Server.Spells
 
 		public static bool IsLampRoom( Map map, Point3D loc )
 		{
-			if ( map != Map.Malas )
+			//if ( map != Map.Malas )
 				return false;
 
 			int x = loc.X, y = loc.Y;
@@ -829,7 +831,7 @@ namespace Server.Spells
 
 		public static bool IsGuardianRoom( Map map, Point3D loc )
 		{
-			if ( map != Map.Malas )
+			//if ( map != Map.Malas )
 				return false;
 
 			int x = loc.X, y = loc.Y;

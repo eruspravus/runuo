@@ -16,8 +16,8 @@ namespace Server.Misc
 			 */
 
 			RegisterRace( new Human( 0, 0 ) );
-			RegisterRace( new Elf( 1, 1 ) );
-			RegisterRace( new Gargoyle( 2, 2 ) );
+			RegisterRace(new Elf(1, 1));
+			RegisterRace(new Gargoyle(2, 2));
 		}
 
 		public static void RegisterRace( Race race )

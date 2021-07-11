@@ -116,9 +116,9 @@ namespace Server.Regions
 		{
 			get
 			{
-				if ( this.Map == Map.Ilshenar || this.Map == Map.Malas )
-					return typeof( ArcherGuard );
-				else
+				//if ( this.Map == Map.Ilshenar || this.Map == Map.Malas )
+				//	return typeof( ArcherGuard );
+				//else
 					return typeof( WarriorGuard );
 			}
 		}

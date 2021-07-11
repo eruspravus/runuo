@@ -86,6 +86,8 @@ namespace Server.Items
 			}
 
 			Spell spell = SpellRegistry.NewSpell( m_SpellID, from, this );
+			if (spell.CastSkill != SkillName.Magery)
+				return;
 
 			if ( spell != null )
 				spell.Cast();

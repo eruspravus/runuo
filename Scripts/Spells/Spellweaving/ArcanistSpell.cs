@@ -62,6 +62,8 @@ namespace Server.Spells.Spellweaving
 
 		public override bool CheckCast()
 		{
+			return false;
+
 			if( !base.CheckCast() )
 				return false;
 

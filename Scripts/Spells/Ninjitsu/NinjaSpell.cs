@@ -42,6 +42,7 @@ namespace Server.Spells.Ninjitsu
 
 		public override bool CheckCast()
 		{
+			return false;
 			int mana = ScaleMana( RequiredMana );
 
 			if ( !base.CheckCast() )

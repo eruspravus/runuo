@@ -171,6 +171,10 @@
     <Compile Include="Engines\CannedEvil\RestartTimer.cs" />
     <Compile Include="Engines\CannedEvil\SliceTimer.cs" />
     <Compile Include="Engines\CannedEvil\StarRoomGate.cs" />
+    <Compile Include="Engines\CastleSiege\Castle.cs" />
+    <Compile Include="Engines\CastleSiege\CastleReigon.cs" />
+    <Compile Include="Engines\CastleSiege\Gumps\ChallengeGump.cs" />
+    <Compile Include="Engines\CastleSiege\Items\ChallengeCastleStone.cs" />
     <Compile Include="Engines\Chat\Channel.cs" />
     <Compile Include="Engines\Chat\Chat.cs" />
     <Compile Include="Engines\Chat\ChatActionHandler.cs" />
@@ -305,9 +309,7 @@
     <Compile Include="Engines\Factions\Gumps\SheriffGump.cs" />
     <Compile Include="Engines\Factions\Gumps\TownStoneGump.cs" />
     <Compile Include="Engines\Factions\Gumps\VoteGump.cs" />
-    <Compile Include="Engines\Factions\Instances\Factions\CouncilOfMages.cs" />
     <Compile Include="Engines\Factions\Instances\Factions\Minax.cs" />
-    <Compile Include="Engines\Factions\Instances\Factions\Shadowlords.cs" />
     <Compile Include="Engines\Factions\Instances\Factions\TrueBritannians.cs" />
     <Compile Include="Engines\Factions\Instances\Towns\Britain.cs" />
     <Compile Include="Engines\Factions\Instances\Towns\Magincia.cs" />
@@ -3047,6 +3049,7 @@
     <Folder Include="Items\Weapons\ML Weapons\Artifacts\" />
     <Folder Include="Items\Weapons\SE Weapons\" />
     <Folder Include="Items\Weapons\Wooden\" />
+    <Folder Include="Reputation\" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.Targets" />
   <ProjectExtensions>

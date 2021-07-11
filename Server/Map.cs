@@ -424,14 +424,14 @@ namespace Server
 		public static Map[] Maps { get { return m_Maps; } }
 
 		public static Map Felucca { get { return m_Maps[0]; } }
-		public static Map Trammel { get { return m_Maps[1]; } }
-		public static Map Ilshenar { get { return m_Maps[2]; } }
-		public static Map Malas { get { return m_Maps[3]; } }
-		public static Map Tokuno { get { return m_Maps[4]; } }
-		public static Map TerMur { get { return m_Maps[5]; } }
-		public static Map Internal { get { return m_Maps[0x7F]; } }
+        public static Map Trammel { get { return null; } }// m_Maps[1]; } }
+        //public static Map Ilshenar { get { return m_Maps[2]; } }
+        //public static Map Malas { get { return m_Maps[3]; } }
+        //public static Map Tokuno { get { return m_Maps[4]; } }
+        //public static Map TerMur { get { return m_Maps[5]; } }
+        public static Map Internal { get { return m_Maps[0x7F]; } }
 
-		private static List<Map> m_AllMaps = new List<Map>();
+        private static List<Map> m_AllMaps = new List<Map>();
 
 		public static List<Map> AllMaps { get { return m_AllMaps; } }
 

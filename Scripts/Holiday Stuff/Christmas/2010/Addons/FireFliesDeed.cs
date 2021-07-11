@@ -242,7 +242,7 @@ namespace Server.Items
 
 								bool isclear = true;
 
-								foreach( Item item in Map.Malas.GetItemsInRange( p3d, 0 ) )
+								foreach( Item item in Map.Felucca.GetItemsInRange( p3d, 0 ) ) //Malas
 								{
 									if( item is Fireflies )
 									{

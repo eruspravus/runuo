@@ -224,7 +224,7 @@ namespace Server.Mobiles
 
 		public abstract void InitSBInfo();
 
-		public virtual bool IsTokunoVendor { get { return ( Map == Map.Tokuno ); } }
+		public virtual bool IsTokunoVendor { get { return false; } } // ( Map == Map.Tokuno ); } }
 
 		protected void LoadSBInfo()
 		{
@@ -316,20 +316,20 @@ namespace Server.Mobiles
 
 		public virtual bool CheckTokuno()
 		{
-			if ( this.Map != Map.Tokuno )
+			//if ( this.Map != Map.Tokuno )
 				return false;
 
-			NameList n;
+			//NameList n;
 
-			if ( Female )
-				n = NameList.GetNameList( "tokuno female" );
-			else
-				n = NameList.GetNameList( "tokuno male" );
+			//if ( Female )
+			//	n = NameList.GetNameList( "tokuno female" );
+			//else
+			//	n = NameList.GetNameList( "tokuno male" );
 
-			if ( !n.ContainsName( this.Name ) )
-				TurnToTokuno();
+			//if ( !n.ContainsName( this.Name ) )
+			//	TurnToTokuno();
 
-			return true;
+			//return true;
 		}
 
 		public virtual void TurnToTokuno()
@@ -344,8 +344,8 @@ namespace Server.Mobiles
 		{
 			Map map = this.Map;
 
-			if ( map != Map.Ilshenar )
-				return false;
+			//if ( map != Map.Ilshenar )
+			//	return false;
 
 			if ( !Region.IsPartOf( "Gargoyle City" ) )
 				return false;
@@ -360,8 +360,8 @@ namespace Server.Mobiles
 		{
 			Map map = this.Map;
 
-			if ( map != Map.Malas )
-				return false;
+			//if ( map != Map.Malas )
+			//	return false;
 
 			if ( !Region.IsPartOf( "Umbra" ) )
 				return false;

@@ -353,11 +353,11 @@ namespace Server
 			Network.NetState.FlushAll();
 			Network.NetState.Pause();
 
-			m_Map = Map.Trammel;
+			//m_Map = Map.Trammel;
 			m_Count = 0;
 
-			for ( int i = 0; i < m_BritRegions.Length; ++i )
-				Generate( m_BritRegions[i] );
+			//for ( int i = 0; i < m_BritRegions.Length; ++i )
+			//	Generate( m_BritRegions[i] );
 
 			int trammelCount = m_Count;
 
@@ -369,19 +369,19 @@ namespace Server
 
 			int feluccaCount = m_Count;
 
-			m_Map = Map.Ilshenar;
+			//m_Map = Map.Ilshenar;
 			m_Count = 0;
 
-			for ( int i = 0; i < m_IlshRegions.Length; ++i )
-				Generate( m_IlshRegions[i] );
+			//for ( int i = 0; i < m_IlshRegions.Length; ++i )
+			//	Generate( m_IlshRegions[i] );
 
 			int ilshenarCount = m_Count;
 
-			m_Map = Map.Malas;
-			m_Count = 0;
+			//m_Map = Map.Malas;
+			//m_Count = 0;
 
-			for ( int i = 0; i < m_MalasRegions.Length; ++i )
-				Generate( m_MalasRegions[i] );
+			//for ( int i = 0; i < m_MalasRegions.Length; ++i )
+			//	Generate( m_MalasRegions[i] );
 
 			int malasCount = m_Count;
 
