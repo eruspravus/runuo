@@ -8,8 +8,8 @@ namespace Server.Mobiles
 	[CorpseName( "a skeletal corpse" )]
 	public class SummonedSkeletalKnight : BaseCreature
 	{
-		public override double DispelDifficulty { get { return 90.5; } }
-		public override double DispelFocus { get { return 30.0; } }
+		public override double DispelDifficulty { get { return 140.5; } }
+		public override double DispelFocus { get { return 10.0; } }
 
 		[Constructable]
 		public SummonedSkeletalKnight() : base( AIType.AI_Melee, FightMode.Closest, 10, 1, 0.2, 0.4 )

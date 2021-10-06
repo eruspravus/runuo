@@ -7,8 +7,8 @@ namespace Server.Mobiles
 	[CorpseName( "a skeletal dragon corpse" )]
 	public class SummonedSkeletalDragon : BaseCreature
 	{
-		public override double DispelDifficulty { get { return 145.0; } }
-		public override double DispelFocus { get { return 50.0; } }
+		public override double DispelDifficulty { get { return 300.0; } }
+		public override double DispelFocus { get { return 20.0; } }
 		[Constructable]
 		public SummonedSkeletalDragon() : base( AIType.AI_Mage, FightMode.Closest, 10, 1, 0.2, 0.4 )
 		{
@@ -43,6 +43,7 @@ namespace Server.Mobiles
 
 			Fame = 22500;
 			Karma = -22500;
+			ControlSlots = 3;
 
 			VirtualArmor = 80;
 		}
