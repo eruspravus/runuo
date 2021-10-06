@@ -139,7 +139,7 @@ namespace Server.Mobiles
 			NameHue = caster.NameHue;
 
 			Title = caster.Title;
-			Kills = caster.Kills;
+			Karma = caster.Karma;
 
 			HairItemID = caster.HairItemID;
 			HairHue = caster.HairHue;

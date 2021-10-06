@@ -155,8 +155,11 @@ namespace Server.Gumps
 					Mobile killer = m_Killers[m_Idx];
 					if ( killer != null && !killer.Deleted )
 					{
-						killer.Kills++;
-						killer.ShortTermMurders++;
+							//killer.Kills++;
+							//killer.ShortTermMurders++;
+							int killerPrevKarma = killer.Karma;
+							if (from.Karma > Misc.Titles.GrayKarma)
+								killer.Karma -= from.Karma;
 
 						if (Core.SE)
 						{
@@ -167,17 +170,17 @@ namespace Server.Gumps
 						if (killer is PlayerMobile)
 						{
 							PlayerMobile pk = (PlayerMobile)killer;
-							pk.ResetKillTime();
+							//pk.ResetKillTime();
 							pk.SendLocalizedMessage(1049067);//You have been reported for murder!
 
-							if (pk.Kills == 5)
+							if (pk.Karma <= Misc.Titles.RedKarma && killerPrevKarma > Misc.Titles.RedKarma)
 							{
 								pk.SendLocalizedMessage(502134);//You are now known as a murderer!
 							}
-							else if (SkillHandlers.Stealing.SuspendOnMurder && pk.Kills == 1 && pk.NpcGuild == NpcGuild.ThievesGuild)
-							{
-								pk.SendLocalizedMessage(501562); // You have been suspended by the Thieves Guild.
-							}
+							//else if (SkillHandlers.Stealing.SuspendOnMurder && pk.Kills == 1 && pk.NpcGuild == NpcGuild.ThievesGuild)
+							//{
+							//	pk.SendLocalizedMessage(501562); // You have been suspended by the Thieves Guild.
+							//}
 						}
 					}
 					break;

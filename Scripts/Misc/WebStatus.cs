@@ -170,7 +170,7 @@ namespace Server.Misc
 					op.Write(" (");
 					op.Write(m.Map);
 					op.Write(")</td><td>");
-					op.Write(m.Kills);
+					op.Write(0); // m.Kills);
 					op.Write("</td><td>");
 					op.Write(m.Karma);
 					op.Write(" / ");

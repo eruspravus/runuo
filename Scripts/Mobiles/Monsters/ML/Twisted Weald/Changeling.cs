@@ -173,7 +173,7 @@ namespace Server.Mobiles
 			Name = m.Name;
 			NameHue = m.NameHue;
 			Title = m.Title;
-			Kills = m.Kills;
+			Karma = m.Karma;
 			HairItemID = m.HairItemID;
 			HairHue = m.HairHue;
 			FacialHairItemID = m.FacialHairItemID;
@@ -199,7 +199,7 @@ namespace Server.Mobiles
 			Name = DefaultName;
 			NameHue = -1;
 			Title = null;
-			Kills = 0;
+			Karma = 0;
 			HairItemID = 0;
 			HairHue = 0;
 			FacialHairItemID = 0;

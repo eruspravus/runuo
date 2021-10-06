@@ -188,7 +188,7 @@ namespace Server.Engines.Events
 
 					twin.Hue = m_From.Hue;
 					twin.BodyValue = m_From.BodyValue;
-					twin.Kills = m_From.Kills;
+					twin.Karma = m_From.Karma;
 
 					Point3D point = RandomPointOneAway( m_From.X, m_From.Y, m_From.Z, m_From.Map );
 

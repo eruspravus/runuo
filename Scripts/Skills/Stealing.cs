@@ -22,8 +22,8 @@ namespace Server.SkillHandlers
 			SkillInfo.Table[33].Callback = new SkillUseCallback( OnUse );
 		}
 
-		public static readonly bool ClassicMode = false;
-		public static readonly bool SuspendOnMurder = false;
+		public static readonly bool ClassicMode = true;
+		//public static readonly bool SuspendOnMurder = false;
 
 		public static bool IsInGuild( Mobile m )
 		{
@@ -68,10 +68,10 @@ namespace Server.SkillHandlers
 				{
 					m_Thief.SendLocalizedMessage( 1005596 ); // You must be in the thieves guild to steal from other players.
 				}
-				else if ( SuspendOnMurder && root is Mobile && ((Mobile)root).Player && IsInGuild( m_Thief ) && m_Thief.Kills > 0 )
-				{
-					m_Thief.SendLocalizedMessage( 502706 ); // You are currently suspended from the thieves guild.
-				}
+				//else if ( SuspendOnMurder && root is Mobile && ((Mobile)root).Player && IsInGuild( m_Thief ) && m_Thief.Kills > 0 )
+				//{
+				//	m_Thief.SendLocalizedMessage( 502706 ); // You are currently suspended from the thieves guild.
+				//}
 				else if ( root is BaseVendor && ((BaseVendor)root).IsInvulnerable )
 				{
 					m_Thief.SendLocalizedMessage( 1005598 ); // You can't steal from shopkeepers.
