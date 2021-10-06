@@ -74,7 +74,36 @@ namespace Server.SkillHandlers
 					}
 					else if (!m.Alive)
 					{
-						//Todo: Send Ghost to graveyard.
+						if (m.CheckSkill(SkillName.SpiritSpeak, 0, 100))
+						{
+							var graveLocations = new Point3D[] { new Point3D(1351, 1500, 20) };
+
+							Point3D fromLocation = m.Location;
+							Point3D toLocation = graveLocations[0];
+							double distance = double.MaxValue;
+							foreach (var graveLoc in graveLocations)
+							{
+								double result = Math.Sqrt(graveLoc.X * m.Location.X + graveLoc.Y * m.Location.Y);
+								if (result < distance)
+								{
+									distance = result;
+									toLocation = graveLoc;
+								}
+							}
+
+							m.Location = toLocation;
+
+							Effects.SendLocationParticles(EffectItem.Create(fromLocation, m.Map, EffectItem.DefaultDuration), 0x3728, 10, 10, 2023);
+							Effects.SendLocationParticles(EffectItem.Create(toLocation, m.Map, EffectItem.DefaultDuration), 0x3728, 10, 10, 5023);
+
+							m.PlaySound(0x1FE);
+							from.PlaySound(0x24A);
+							from.SendLocalizedMessage(502444);//You contact the neitherworld.
+						}
+						else
+						{
+							from.SendLocalizedMessage(502443);//You fail to contact the neitherworld.
+						}
 					}
 				}
 				else if (target is Corpse)
@@ -179,7 +208,6 @@ namespace Server.SkillHandlers
 
 			public override void OnCast()
 			{
-
 				int cost = 10;
 				if (Caster.Mana < cost)
 				{
@@ -216,7 +244,7 @@ namespace Server.SkillHandlers
 								if (SpellHelper.FindValidSpawnLocation(corpse.Map, ref p, true))
 								{
 									if (corpse.Owner.Skills[SkillName.Magery].Value > 60 && corpse.Owner.Str > 120 && Caster.Skills[SkillName.SpiritSpeak].Value > 80)
-										BaseCreature.Summon(new SummonedSkeletalKnight(), Caster, p, 0x217, duration);
+										BaseCreature.Summon(new SummonedSkeletalMage(), Caster, p, 0x217, duration);
 									else if (corpse.Owner.Str > 120 && Caster.Skills[SkillName.SpiritSpeak].Value > 60)
 										BaseCreature.Summon(new SummonedSkeletalKnight(), Caster, p, 0x217, duration);
 									else
