@@ -29,7 +29,7 @@ namespace Server.Ethics.Hero
 
 		public override bool IsEligible( Mobile mob )
 		{
-			if ( mob.Kills >= 5 )
+			if ( mob.Karma > Misc.Titles.RedKarma )
 				return false;
 
 			Faction fac = Faction.Find( mob );

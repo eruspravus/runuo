@@ -79,7 +79,7 @@ namespace Server.Items
 			{
 				from.SendLocalizedMessage( 1049543 ); // You decide against traveling to Felucca while you are still young.
 			}
-			else if ( from.Kills >= 5 )
+			else if ( from.Karma > Misc.Titles.RedKarma )
 			{
 				from.SendLocalizedMessage( 1005402 ); // The magic of the stone cannot be evoked by someone with blood on their hands.
 			}

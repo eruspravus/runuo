@@ -10504,7 +10504,7 @@ namespace Server
 		//			if( m_Kills < 0 )
 		//				m_Kills = 0;
 
-		//			if( (oldValue >= 5) != (m_Kills >= 5) )
+		//			if( (oldValue >= 5) != (m_Karma > Titles.RedKarma) )
 		//			{
 		//				Delta( MobileDelta.Noto );
 		//				InvalidateProperties();

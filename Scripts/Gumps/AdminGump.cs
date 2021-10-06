@@ -152,7 +152,7 @@ namespace Server.Gumps
 				case AccessLevel.Counselor: return 0x2;
 				case AccessLevel.Player: default:
 				{
-					if ( m.Kills >= 5 )
+					if ( m.Karma > Titles.RedKarma )
 						return 0x21;
 					else if ( m.Criminal )
 						return 0x3B1;

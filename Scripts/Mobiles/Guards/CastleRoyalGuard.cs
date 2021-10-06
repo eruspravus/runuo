@@ -242,7 +242,7 @@ namespace Server.Mobiles
 				}
 
 				m_Owner.Criminal = false;
-				m_Owner.Kills = 0;
+				m_Owner.Karma = 0;
 				m_Owner.Stam = m_Owner.StamMax;
 				m_Owner.Mana = m_Owner.ManaMax;
 				m_Owner.Poison = null;
@@ -340,7 +340,7 @@ namespace Server.Mobiles
 				if (m is BaseGuard || !m.Alive || m.AccessLevel > AccessLevel.Player || m.Blessed || (m is BaseCreature && ((BaseCreature)m).IsInvulnerable))
 					return false;
 
-				return (m.Kills >= 5) || m.Criminal;
+				return (m.Karma > Titles.RedKarma) || m.Criminal;
 			}
 		}
 	}

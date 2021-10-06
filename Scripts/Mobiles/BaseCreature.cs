@@ -3667,7 +3667,7 @@ namespace Server.Mobiles
 			if ( m_NoDupeGuards == m )
 				return;
 
-			if ( !Body.IsHuman || Kills >= 5 || AlwaysMurderer || AlwaysAttackable || m.Kills < 5 || !m.InRange( Location, 12 ) || !m.Alive )
+			if ( !Body.IsHuman || Karma > Titles.RedKarma || AlwaysMurderer || AlwaysAttackable || m.Karma <= Titles.RedKarma || !m.InRange( Location, 12 ) || !m.Alive )
 				return;
 
 			GuardedRegion guardedRegion = (GuardedRegion) this.Region.GetRegion( typeof( GuardedRegion ) );

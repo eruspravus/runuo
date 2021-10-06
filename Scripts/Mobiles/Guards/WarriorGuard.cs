@@ -249,7 +249,6 @@ namespace Server.Mobiles
 				}
 
 				m_Owner.Criminal = false;
-				m_Owner.Kills = 0;
 				m_Owner.Stam = m_Owner.StamMax;
 				m_Owner.Mana = m_Owner.ManaMax;
 

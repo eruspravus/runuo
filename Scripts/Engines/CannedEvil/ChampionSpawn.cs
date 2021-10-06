@@ -6,6 +6,7 @@ using Server.Items;
 using Server.Mobiles;
 using Server.Regions;
 using System.Collections.Generic;
+using Server.Misc;
 
 namespace Server.Engines.CannedEvil
 {
@@ -444,7 +445,7 @@ namespace Server.Engines.CannedEvil
 			{
 				Mobile prot = (Mobile)pm.JusticeProtectors[j];
 				
-				if ( prot.Map != killer.Map || prot.Kills >= 5 || prot.Criminal || !JusticeVirtue.CheckMapRegion( killer, prot ) )
+				if ( prot.Map != killer.Map || prot.Karma > Titles.RedKarma || prot.Criminal || !JusticeVirtue.CheckMapRegion( killer, prot ) )
 					continue;
 
 				int chance = 0;

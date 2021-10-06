@@ -28,7 +28,7 @@ namespace Server.Items
 
 		public override void CheckGate( Mobile m, int range )
 		{
-			if ( m.Kills >= 5 )
+			if ( m.Karma > Misc.Titles.RedKarma )
 				return;
 
 			Party casterParty = Party.Get( m_Caster );
@@ -40,7 +40,7 @@ namespace Server.Items
 
 		public override void UseGate( Mobile m )
 		{
-			if ( m.Kills >= 5 )
+			if ( m.Karma > Misc.Titles.RedKarma )
 				return;
 
 			Party casterParty = Party.Get( m_Caster );
