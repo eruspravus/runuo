@@ -4,7 +4,7 @@ using Server.Items;
 using Server.Spells;
 using Server.Network;
 using Server.Targeting;
-using Server.Mobiles.Monsters.Summons;
+using Server.Mobiles;
 
 namespace Server.SkillHandlers
 {
@@ -80,14 +80,8 @@ namespace Server.SkillHandlers
 				else if (target is Corpse)
 				{
 					Corpse c = (Corpse)target;
-					if (!c.Channeled)
-					{
-						c.Channeled = true;
-						c.Hue = 0x835;
-
-						SpiritSpeakSpell spell = new SpiritSpeakSpell(from);
-						spell.Cast();
-					}
+					SpiritSpeakSpell spell = new SpiritSpeakSpell(from, c);
+					spell.Cast();
 				}
 			}
 		}
@@ -111,11 +105,13 @@ namespace Server.SkillHandlers
 		private class SpiritSpeakSpell : Spell
 		{
 			private static SpellInfo m_Info = new SpellInfo("Spirit Speak", "", 269);
+			private Corpse corpse;
 
 			public override bool BlockedByHorrificBeast { get { return false; } }
 
-			public SpiritSpeakSpell(Mobile caster) : base(caster, null, m_Info)
+			public SpiritSpeakSpell(Mobile caster, Corpse target) : base(caster, null, m_Info)
 			{
+				corpse = target;
 			}
 
 			public override bool ClearHandsOnCast { get { return false; } }
@@ -203,15 +199,31 @@ namespace Server.SkillHandlers
 					}
 					else
 					{
-						if (CheckSequence())
+						if (!corpse.Channeled)
 						{
-							TimeSpan duration = TimeSpan.FromSeconds((2 * Caster.Skills.SpiritSpeak.Fixed) / 5);
+							if (CheckSequence())
+							{
+								TimeSpan duration = TimeSpan.FromSeconds((2 * Caster.Skills.SpiritSpeak.Fixed) / 5);
+								corpse.Channeled = true;
+								corpse.Hue = 0x835;
 
-							SpellHelper.Summon(new SummonedZombie(), Caster, 0x217, duration, false, false);
-							Caster.Hits -= 10;
-							Caster.Mana -= 10;
-							Caster.Stam -= 10;
-							Caster.FixedParticles(0x375A, 1, 15, 9501, 2100, 4, EffectLayer.Waist);
+								Caster.Hits -= 10;
+								Caster.Mana -= 10;
+								Caster.Stam -= 10;
+
+								Point3D p = new Point3D(corpse);
+
+								if (SpellHelper.FindValidSpawnLocation(corpse.Map, ref p, true))
+								{
+									if (corpse.Owner.Skills[SkillName.Magery].Value > 60 && corpse.Owner.Str > 120 && Caster.Skills[SkillName.SpiritSpeak].Value > 80)
+										BaseCreature.Summon(new SummonedSkeletalKnight(), Caster, p, 0x217, duration);
+									else if (corpse.Owner.Str > 120 && Caster.Skills[SkillName.SpiritSpeak].Value > 60)
+										BaseCreature.Summon(new SummonedSkeletalKnight(), Caster, p, 0x217, duration);
+									else
+										BaseCreature.Summon(new SummonedZombie(), Caster, p, 0x217, duration);
+								}
+								Caster.FixedParticles(0x375A, 1, 15, 9501, 2100, 4, EffectLayer.Waist);
+							}
 						}
 						FinishSequence();
 

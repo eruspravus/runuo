@@ -785,7 +785,7 @@ namespace Server.Items
 			typeof( SummonedBogling ),
 			typeof( SummonedBakeKitsune ),
 			typeof( SummonedSheep ),
-			typeof( SummonedSkeletalKnight ),
+			typeof( SummonedTalismanSkeletalKnight ),
 			typeof( SummonedWailingBanshee ),
 			typeof( SummonedChicken ),
 			typeof( SummonedVorpalBunny ),

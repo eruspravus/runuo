@@ -515,17 +515,17 @@ namespace Server.Mobiles
 		}
 	}
 
-	public class SummonedSkeletalKnight : BaseTalismanSummon
+	public class SummonedTalismanSkeletalKnight : BaseTalismanSummon
 	{
 		[Constructable]
-		public SummonedSkeletalKnight() : base()
+		public SummonedTalismanSkeletalKnight() : base()
 		{
 			Name = "a skeletal knight";
 			Body = 147;
 			BaseSoundID = 451;
 		}
 
-		public SummonedSkeletalKnight( Serial serial ) : base( serial )
+		public SummonedTalismanSkeletalKnight( Serial serial ) : base( serial )
 		{
 		}
 

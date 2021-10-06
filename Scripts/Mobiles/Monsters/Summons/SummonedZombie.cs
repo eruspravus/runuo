@@ -4,11 +4,14 @@ using Server.Items;
 using Server.Targeting;
 
 
-namespace Server.Mobiles.Monsters.Summons
+namespace Server.Mobiles
 {
 	[CorpseName("a rotting corpse")]
 	public class SummonedZombie : BaseCreature
 	{
+		public override double DispelDifficulty { get { return 30.0; } }
+		public override double DispelFocus { get { return 20.0; } }
+
 		[Constructable]
 		public SummonedZombie() : base(AIType.AI_Melee, FightMode.Closest, 10, 1, 0.2, 0.4)
 		{
@@ -36,6 +39,7 @@ namespace Server.Mobiles.Monsters.Summons
 
 			Fame = 600;
 			Karma = -600;
+			ControlSlots = 1;
 
 			VirtualArmor = 18;
 
@@ -54,10 +58,6 @@ namespace Server.Mobiles.Monsters.Summons
 			}
 		}
 
-		public override void GenerateLoot()
-		{
-			AddLoot(LootPack.Meager);
-		}
 
 		public override bool BleedImmune { get { return true; } }
 		public override Poison PoisonImmune { get { return Poison.Regular; } }
