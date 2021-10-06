@@ -2582,6 +2582,7 @@
     <Compile Include="Mobiles\Monsters\Summons\SummonedEarthElemental.cs" />
     <Compile Include="Mobiles\Monsters\Summons\SummonedFireElemental.cs" />
     <Compile Include="Mobiles\Monsters\Summons\SummonedWaterElemental.cs" />
+    <Compile Include="Mobiles\Monsters\Summons\SummonedZombie.cs" />
     <Compile Include="Mobiles\PlayerMobile.cs" />
     <Compile Include="Mobiles\Special\Barracoon.cs" />
     <Compile Include="Mobiles\Special\BaseChampion.cs" />

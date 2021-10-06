@@ -1247,7 +1247,7 @@ namespace Server
 				return DeathMoveResult.MoveToBackpack;
 			else if ( CheckBlessed( parent ) )
 				return DeathMoveResult.MoveToBackpack;
-			else if ( CheckNewbied() && parent.Kills < 5 )
+			else if ( CheckNewbied() && parent.Karma < 0 )
 				return DeathMoveResult.MoveToBackpack;
 			else if( parent.Player && Nontransferable )
 				return DeathMoveResult.MoveToBackpack;
@@ -1263,7 +1263,7 @@ namespace Server
 				return DeathMoveResult.MoveToBackpack;
 			else if ( CheckBlessed( parent ) )
 				return DeathMoveResult.MoveToBackpack;
-			else if ( CheckNewbied() && parent.Kills < 5 )
+			else if ( CheckNewbied() && parent.Karma < 0 )
 				return DeathMoveResult.MoveToBackpack;
 			else if( parent.Player && Nontransferable )
 				return DeathMoveResult.MoveToBackpack;
