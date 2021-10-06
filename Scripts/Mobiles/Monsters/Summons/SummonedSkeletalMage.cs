@@ -7,6 +7,9 @@ namespace Server.Mobiles
 	[CorpseName( "a skeletal corpse" )]
 	public class SummonedSkeletalMage : BaseCreature
 	{
+		public override double DispelDifficulty { get { return 125.0; } }
+		public override double DispelFocus { get { return 45.0; } }
+
 		[Constructable]
 		public SummonedSkeletalMage() : base( AIType.AI_Mage, FightMode.Closest, 10, 1, 0.2, 0.4 )
 		{
@@ -56,7 +59,9 @@ namespace Server.Mobiles
 			get{ return OppositionGroup.FeyAndUndead; }
 		}
 
-		public override Poison PoisonImmune{ get{ return Poison.Regular; } }
+		public override Poison PoisonImmune { get{ return Poison.Regular; } }
+
+		public override bool DeleteCorpseOnDeath { get { return true; } }
 
 		public SummonedSkeletalMage( Serial serial ) : base( serial )
 		{

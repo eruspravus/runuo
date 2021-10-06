@@ -8,6 +8,9 @@ namespace Server.Mobiles
 	[CorpseName( "a skeletal corpse" )]
 	public class SummonedSkeletalKnight : BaseCreature
 	{
+		public override double DispelDifficulty { get { return 117.5; } }
+		public override double DispelFocus { get { return 45.0; } }
+
 		[Constructable]
 		public SummonedSkeletalKnight() : base( AIType.AI_Melee, FightMode.Closest, 10, 1, 0.2, 0.4 )
 		{
@@ -61,6 +64,7 @@ namespace Server.Mobiles
 		public SummonedSkeletalKnight( Serial serial ) : base( serial )
 		{
 		}
+		public override bool DeleteCorpseOnDeath { get { return true; } }
 
 		public override OppositionGroup OppositionGroup
 		{

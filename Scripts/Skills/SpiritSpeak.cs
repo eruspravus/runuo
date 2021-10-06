@@ -74,7 +74,7 @@ namespace Server.SkillHandlers
 					}
 					else if (!m.Alive)
 					{
-						if (m.CheckSkill(SkillName.SpiritSpeak, 0, 100))
+						if (from.CheckSkill(SkillName.SpiritSpeak, 0, 100))
 						{
 							var graveLocations = new Point3D[] { new Point3D(1351, 1500, 20) };
 

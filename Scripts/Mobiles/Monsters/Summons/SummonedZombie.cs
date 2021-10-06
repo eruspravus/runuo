@@ -10,7 +10,7 @@ namespace Server.Mobiles
 	public class SummonedZombie : BaseCreature
 	{
 		public override double DispelDifficulty { get { return 30.0; } }
-		public override double DispelFocus { get { return 20.0; } }
+		public override double DispelFocus { get { return 5.0; } }
 
 		[Constructable]
 		public SummonedZombie() : base(AIType.AI_Melee, FightMode.Closest, 10, 1, 0.2, 0.4)
@@ -66,6 +66,7 @@ namespace Server.Mobiles
 		{
 		}
 
+		public override bool DeleteCorpseOnDeath { get { return true; } }
 		public override OppositionGroup OppositionGroup
 		{
 			get { return OppositionGroup.FeyAndUndead; }
