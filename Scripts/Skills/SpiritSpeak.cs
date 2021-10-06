@@ -243,9 +243,11 @@ namespace Server.SkillHandlers
 
 								if (SpellHelper.FindValidSpawnLocation(corpse.Map, ref p, true))
 								{
-									if (corpse.Owner.Skills[SkillName.Magery].Value > 60 && corpse.Owner.Str > 120 && Caster.Skills[SkillName.SpiritSpeak].Value > 80)
+									if (corpse.Owner is Dragon || corpse.Owner is SkeletalDragon || corpse.Owner is SerpentineDragon || corpse.Owner is AncientWyrm)
+										BaseCreature.Summon(new SummonedSkeletalDragon(), Caster, p, 0x217, duration);
+									else if (corpse.Owner.Skills[SkillName.Magery].Value > 60 && corpse.Owner.Str > 80 && Caster.Skills[SkillName.SpiritSpeak].Value > 80)
 										BaseCreature.Summon(new SummonedSkeletalMage(), Caster, p, 0x217, duration);
-									else if (corpse.Owner.Str > 120 && Caster.Skills[SkillName.SpiritSpeak].Value > 60)
+									else if (corpse.Owner.Str > 80 && Caster.Skills[SkillName.SpiritSpeak].Value > 60)
 										BaseCreature.Summon(new SummonedSkeletalKnight(), Caster, p, 0x217, duration);
 									else
 										BaseCreature.Summon(new SummonedZombie(), Caster, p, 0x217, duration);

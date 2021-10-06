@@ -9,7 +9,7 @@ namespace Server.Mobiles
 	[CorpseName("a rotting corpse")]
 	public class SummonedZombie : BaseCreature
 	{
-		public override double DispelDifficulty { get { return 30.0; } }
+		public override double DispelDifficulty { get { return 50.0; } }
 		public override double DispelFocus { get { return 5.0; } }
 
 		[Constructable]

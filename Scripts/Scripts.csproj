@@ -2577,6 +2577,7 @@
     <Compile Include="Mobiles\Monsters\SE\YomotsuElder.cs" />
     <Compile Include="Mobiles\Monsters\SE\YomotsuPriest.cs" />
     <Compile Include="Mobiles\Monsters\SE\YomotsuWarrior.cs" />
+    <Compile Include="Mobiles\Monsters\Summons\SummonedSkeletalDragon.cs" />
     <Compile Include="Mobiles\Monsters\Summons\SummonedSkeletalMage.cs" />
     <Compile Include="Mobiles\Monsters\Summons\SummonedSkeletalKnight.cs" />
     <Compile Include="Mobiles\Monsters\Summons\SummonedAirElemental.cs" />

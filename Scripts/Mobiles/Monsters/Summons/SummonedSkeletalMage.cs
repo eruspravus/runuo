@@ -7,7 +7,7 @@ namespace Server.Mobiles
 	[CorpseName( "a skeletal corpse" )]
 	public class SummonedSkeletalMage : BaseCreature
 	{
-		public override double DispelDifficulty { get { return 125.0; } }
+		public override double DispelDifficulty { get { return 115.0; } }
 		public override double DispelFocus { get { return 45.0; } }
 
 		[Constructable]
