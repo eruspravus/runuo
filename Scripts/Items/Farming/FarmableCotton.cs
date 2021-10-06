@@ -11,7 +11,7 @@ namespace Server.Items
 			return Utility.Random( 3153, 4 );
 		}
 
-		public override Item GetCropObject()
+		public override Item GetCropObject(Mobile from)
 		{
 			return new Cotton();
 		}

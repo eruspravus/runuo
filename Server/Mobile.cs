@@ -715,7 +715,7 @@ namespace Server
 		private string m_GuildTitle;
 		private bool m_Criminal;
 		private string m_Name;
-		private int m_Kills, m_ShortTermMurders;
+		//private int m_Kills, m_ShortTermMurders;
 		private int m_SpeechHue, m_EmoteHue, m_WhisperHue, m_YellHue;
 		private string m_Language;
 		private NetState m_NetState;
@@ -761,7 +761,9 @@ namespace Server
 		private bool m_Paralyzed;
 		private ParalyzedTimer m_ParaTimer;
 		private bool m_Frozen;
+		private bool m_Snared;
 		private FrozenTimer m_FrozenTimer;
+		private SnaredTimer m_SnaredTimer;
 		private int m_AllowedStealthSteps;
 		private int m_Hunger;
 		private int m_NameHue = -1;
@@ -1748,6 +1750,29 @@ namespace Server
 			}
 		}
 
+		[CommandProperty(AccessLevel.GameMaster)]
+		public bool Snared
+		{
+			get
+			{
+				return m_Snared;
+			}
+			set
+			{
+				if (m_Snared != value)
+				{
+					m_Snared = value;
+					Delta(MobileDelta.Flags);
+
+					if (m_SnaredTimer != null)
+					{
+						m_SnaredTimer.Stop();
+						m_SnaredTimer = null;
+					}
+				}
+			}
+		}
+
 		public void Paralyze( TimeSpan duration )
 		{
 			if( !m_Paralyzed )
@@ -1767,6 +1792,17 @@ namespace Server
 
 				m_FrozenTimer = new FrozenTimer( this, duration );
 				m_FrozenTimer.Start();
+			}
+		}
+
+		public void Snare(TimeSpan duration)
+        {
+			if (!m_Snared)
+			{
+				Snared = true;
+
+				m_SnaredTimer = new SnaredTimer(this, duration);
+				m_SnaredTimer.Start();
 			}
 		}
 
@@ -1924,7 +1960,7 @@ namespace Server
 		public virtual bool RegenThroughPoison { get { return m_GlobalRegenThroughPoison; } }
 
 		public virtual bool CanRegenHits { get { return this.Alive && (RegenThroughPoison || !this.Poisoned); } }
-		public virtual bool CanRegenStam { get { return this.Alive; } }
+		public virtual bool CanRegenStam { get { return this.Alive && !this.Snared; } }
 		public virtual bool CanRegenMana { get { return this.Alive; } }
 
 		#region Timers
@@ -2045,6 +2081,23 @@ namespace Server
 			protected override void OnTick()
 			{
 				m_Mobile.Frozen = false;
+			}
+		}
+		private class SnaredTimer : Timer
+		{
+			private Mobile m_Mobile;
+
+			public SnaredTimer(Mobile m, TimeSpan duration)
+				: base(duration)
+			{
+				this.Priority = TimerPriority.TwentyFiveMS;
+				m_Mobile = m;
+			}
+
+			protected override void OnTick()
+			{
+				m_Mobile.Snared = false;
+				m_Mobile.Stam = 5;
 			}
 		}
 
@@ -5499,9 +5552,10 @@ namespace Server
 					}
 				case 16:
 					{
-						m_ShortTermMurders = reader.ReadInt();
+						//m_ShortTermMurders = reader.ReadInt();
+						var old_ShortTermMurders = reader.ReadInt();
 
-						if( version <= 24 )
+						if ( version <= 24 )
 						{
 							reader.ReadDateTime();
 							reader.ReadDateTime();
@@ -5631,7 +5685,8 @@ namespace Server
 						m_Name = reader.ReadString();
 						m_GuildTitle = reader.ReadString();
 						m_Criminal = reader.ReadBool();
-						m_Kills = reader.ReadInt();
+						//m_Kills = reader.ReadInt();
+						var oldKillVal = reader.ReadInt();
 						m_SpeechHue = reader.ReadInt();
 						m_EmoteHue = reader.ReadInt();
 						m_WhisperHue = reader.ReadInt();
@@ -5886,7 +5941,8 @@ namespace Server
 			writer.Write( m_Thirst );
 			writer.Write( m_BAC );
 
-			writer.Write( m_ShortTermMurders );
+			//writer.Write( m_ShortTermMurders );
+			writer.Write( 0 );
 			//writer.Write( m_ShortTermElapse );
 			//writer.Write( m_LongTermElapse );
 
@@ -5927,7 +5983,7 @@ namespace Server
 			writer.Write( m_Name );
 			writer.Write( m_GuildTitle );
 			writer.Write( m_Criminal );
-			writer.Write( m_Kills );
+			writer.Write(0);  //writer.Write( m_Kills );
 			writer.Write( m_SpeechHue );
 			writer.Write( m_EmoteHue );
 			writer.Write( m_WhisperHue );
@@ -7615,6 +7671,9 @@ namespace Server
 		{
 			get
 			{
+				if (Snared)
+					return 0;
+
 				return m_Stam;
 			}
 			set
@@ -10427,57 +10486,57 @@ namespace Server
 			while (m_DeltaQueueR.Count > 0) m_DeltaQueueR.Dequeue().ProcessDelta();
 		}
 
-		[CommandProperty( AccessLevel.Counselor, AccessLevel.GameMaster )]
-		public int Kills
-		{
-			get
-			{
-				return m_Kills;
-			}
-			set
-			{
-				int oldValue = m_Kills;
+		//[CommandProperty( AccessLevel.Counselor, AccessLevel.GameMaster )]
+		//public int Kills
+		//{
+		//	get
+		//	{
+		//		return m_Kills;
+		//	}
+		//	set
+		//	{
+		//		int oldValue = m_Kills;
 
-				if( m_Kills != value )
-				{
-					m_Kills = value;
+		//		if( m_Kills != value )
+		//		{
+		//			m_Kills = value;
 
-					if( m_Kills < 0 )
-						m_Kills = 0;
+		//			if( m_Kills < 0 )
+		//				m_Kills = 0;
 
-					if( (oldValue >= 5) != (m_Kills >= 5) )
-					{
-						Delta( MobileDelta.Noto );
-						InvalidateProperties();
-					}
+		//			if( (oldValue >= 5) != (m_Kills >= 5) )
+		//			{
+		//				Delta( MobileDelta.Noto );
+		//				InvalidateProperties();
+		//			}
 
-					OnKillsChange( oldValue );
-				}
-			}
-		}
+		//			OnKillsChange( oldValue );
+		//		}
+		//	}
+		//}
 
-		public virtual void OnKillsChange( int oldValue )
-		{
-		}
+		//public virtual void OnKillsChange( int oldValue )
+		//{
+		//}
 
-		[CommandProperty( AccessLevel.GameMaster )]
-		public int ShortTermMurders
-		{
-			get
-			{
-				return m_ShortTermMurders;
-			}
-			set
-			{
-				if( m_ShortTermMurders != value )
-				{
-					m_ShortTermMurders = value;
+		//[CommandProperty( AccessLevel.GameMaster )]
+		//public int ShortTermMurders
+		//{
+		//	get
+		//	{
+		//		return m_ShortTermMurders;
+		//	}
+		//	set
+		//	{
+		//		if( m_ShortTermMurders != value )
+		//		{
+		//			m_ShortTermMurders = value;
 
-					if( m_ShortTermMurders < 0 )
-						m_ShortTermMurders = 0;
-				}
-			}
-		}
+		//			if( m_ShortTermMurders < 0 )
+		//				m_ShortTermMurders = 0;
+		//		}
+		//	}
+		//}
 
 		[CommandProperty( AccessLevel.Counselor, AccessLevel.GameMaster )]
 		public bool Criminal

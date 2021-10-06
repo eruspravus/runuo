@@ -409,7 +409,7 @@ namespace Server.Misc
 					return Notoriety.Enemy;
 			}
 
-			if ( target.Kills >= 5 || ( target.Body.IsMonster && IsSummoned( target as BaseCreature ) && !( target is BaseFamiliar ) && !( target is ArcaneFey ) && !( target is Golem ) ) || ( target is BaseCreature && ( ( (BaseCreature)target ).AlwaysMurderer || ( (BaseCreature)target ).IsAnimatedDead ) ) )
+			if ( target.Karma <= Titles.RedKarma || ( target.Body.IsMonster && IsSummoned( target as BaseCreature ) && !( target is BaseFamiliar ) && !( target is ArcaneFey ) && !( target is Golem ) ) || ( target is BaseCreature && ( ( (BaseCreature)target ).AlwaysMurderer || ( (BaseCreature)target ).IsAnimatedDead ) ) )
 				return Notoriety.Murderer;
 
 			if( target.Criminal )
@@ -453,7 +453,10 @@ namespace Server.Misc
 			if( CheckAggressed( source.Aggressed, target ) )
 				return Notoriety.CanBeAttacked;
 
-			if( target is BaseCreature )
+			if (target.Karma <= Titles.GrayKarma)
+				return Notoriety.CanBeAttacked;
+
+			if ( target is BaseCreature )
 			{
 				BaseCreature bc = (BaseCreature)target;
 

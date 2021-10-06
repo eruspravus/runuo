@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using System.Xml;
 using Server;
 using Server.Commands;
+using Server.Misc;
 using Server.Mobiles;
 using Server.Spells;
 
@@ -109,7 +110,7 @@ namespace Server.Regions
 			if ( from.AccessLevel >= AccessLevel.GameMaster || IsDisabled() )
 				return true;
 
-			return ( from.Kills < 5 );
+			return ( from.Karma > Titles.RedKarma);
 		}
 
 		public virtual Type DefaultGuardType
@@ -210,7 +211,7 @@ namespace Server.Regions
 			if ( IsDisabled() )
 				return;
 
-			if (!AllowReds && m.Kills >= 5)
+			if (!AllowReds && m.Karma > Titles.RedKarma)
 			{
 				CheckGuardCandidate(m);
 			}
@@ -269,6 +270,7 @@ namespace Server.Regions
 		}
 
 		private Dictionary<Mobile, GuardTimer> m_GuardCandidates = new Dictionary<Mobile, GuardTimer>();
+		private Dictionary<Mobile, ScreamTimer> screamTimer = new Dictionary<Mobile, ScreamTimer>();
 
 		public void CheckGuardCandidate( Mobile m )
 		{
@@ -299,12 +301,14 @@ namespace Server.Regions
 						{
 							if (v is BaseGuard)
 								continue;
+							if (screamTimer.ContainsKey(v))
+								continue;
 
 							if( !v.Player && v != m  && !IsGuardCandidate( v ) && ((v is BaseCreature)? ((BaseCreature)v).IsHumanInTown() : (v.Body.IsHuman && v.Region.IsPartOf( this ))) )
 							{
 								double dist = m.GetDistanceToSqrt( v );
 
-								if ( fakeCall == null || dist < prio )
+								if ( fakeCall == null || dist < prio)
 								{
 									fakeCall = v;
 									prio = dist;
@@ -314,11 +318,14 @@ namespace Server.Regions
 
 						if ( fakeCall != null )
 						{
+							
 							fakeCall.Say( Utility.RandomList( 1007037, 501603, 1013037, 1013038, 1013039, 1013041, 1013042, 1013043, 1013052 ) );
-							MakeGuard( m );
-							timer.Stop();
-							m_GuardCandidates.Remove( m );
-							m.SendLocalizedMessage( 502276 ); // Guards can no longer be called on you.
+							//MakeGuard( m );
+							CallGuards(fakeCall.Location);
+							screamTimer.Add(fakeCall, new ScreamTimer(fakeCall, screamTimer));
+							//timer.Stop();
+							//m_GuardCandidates.Remove( m );
+							//m.SendLocalizedMessage( 502276 ); // Guards can no longer be called on you.
 						}
 					}
 				}
@@ -339,19 +346,24 @@ namespace Server.Regions
 
 			foreach ( Mobile m in eable )
 			{
-				if ( IsGuardCandidate( m ) && ( ( !AllowReds && m.Kills >= 5 && m.Region.IsPartOf( this ) ) || m_GuardCandidates.ContainsKey( m ) ) )
+				if ( IsGuardCandidate( m ) && ( ( !AllowReds && m.Karma > Titles.RedKarma && m.Region.IsPartOf( this ) ) || m_GuardCandidates.ContainsKey( m ) ) )
 				{
 					GuardTimer timer = null;
 					m_GuardCandidates.TryGetValue( m, out timer );
 
 					if ( timer != null )
 					{
-						timer.Stop();
-						m_GuardCandidates.Remove( m );
+						bool makeGuard = true;
+						foreach (var aggressor in m.Aggressors)
+						{
+							if (aggressor.Attacker is BaseGuard)
+								makeGuard = false;
+						}
+						if (makeGuard)
+							MakeGuard(m);
 					}
 
-					MakeGuard( m );
-					m.SendLocalizedMessage( 502276 ); // Guards can no longer be called on you.
+					//m.SendLocalizedMessage( 502276 ); // Guards can no longer be called on you.
 					break;
 				}
 			}
@@ -364,7 +376,7 @@ namespace Server.Regions
 			if ( m is BaseGuard || !m.Alive || m.AccessLevel > AccessLevel.Player || m.Blessed || ( m is BaseCreature && ((BaseCreature)m).IsInvulnerable ) || IsDisabled() )
 				return false;
 
-			return (!AllowReds && m.Kills >= 5) || m.Criminal;
+			return (!AllowReds && m.Karma > Titles.RedKarma) || m.Criminal;
 		}
 
 		private class GuardTimer : Timer
@@ -386,6 +398,27 @@ namespace Server.Regions
 				{
 					m_Table.Remove( m_Mobile );
 					m_Mobile.SendLocalizedMessage( 502276 ); // Guards can no longer be called on you.
+				}
+			}
+		}
+		private class ScreamTimer : Timer
+		{
+			private Mobile m_Mobile;
+			private Dictionary<Mobile, ScreamTimer> m_Table;
+
+			public ScreamTimer(Mobile m, Dictionary<Mobile, ScreamTimer> table) : base(TimeSpan.FromSeconds(15.0))
+			{
+				Priority = TimerPriority.TwoFiftyMS;
+
+				m_Mobile = m;
+				m_Table = table;
+			}
+
+			protected override void OnTick()
+			{
+				if (m_Table.ContainsKey(m_Mobile))
+				{
+					m_Table.Remove(m_Mobile);
 				}
 			}
 		}

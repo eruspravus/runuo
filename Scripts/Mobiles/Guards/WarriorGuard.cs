@@ -24,7 +24,7 @@ namespace Server.Mobiles
 
 		public WarriorGuard( Mobile target ) : base( target )
 		{
-			InitStats( 1000, 1000, 1000 );
+			InitStats( 500, 160, 50 );
 			Title = "the guard";			
 
 			SpeechHue = Utility.RandomDyedHue();

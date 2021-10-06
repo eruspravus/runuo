@@ -19,7 +19,7 @@ namespace Server.Mobiles
 
 		public ArcherGuard( Mobile target ) : base( target )
 		{
-			InitStats( 100, 125, 25 );
+			InitStats( 300, 125, 25 );
 			Title = "the guard";
 
 			SpeechHue = Utility.RandomDyedHue();

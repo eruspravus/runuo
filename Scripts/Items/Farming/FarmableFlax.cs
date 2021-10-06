@@ -11,7 +11,7 @@ namespace Server.Items
 			return Utility.Random( 6809, 3 );
 		}
 
-		public override Item GetCropObject()
+		public override Item GetCropObject(Mobile from)
 		{
 			Flax flax = new Flax();
 

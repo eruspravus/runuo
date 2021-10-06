@@ -983,10 +983,10 @@ namespace Server.Mobiles
 			if ( pl != null && pl.IsShielded && ( ourEthic == null || ourEthic == pl.Ethic ) )
 				return false;
 
-			//if ( !(m is BaseCreature) || m is Server.Engines.Quests.Haven.MilitiaFighter )
-			//	return true;
+			if (!(m is BaseCreature)) // || m is Server.Engines.Quests.Haven.MilitiaFighter )
+				return true;
 
-			if( TransformationSpellHelper.UnderTransformation( m, typeof( EtherealVoyageSpell ) ) )
+			if ( TransformationSpellHelper.UnderTransformation( m, typeof( EtherealVoyageSpell ) ) )
 				return false;
 
 			if ( m is PlayerMobile && ( (PlayerMobile)m ).HonorActive )

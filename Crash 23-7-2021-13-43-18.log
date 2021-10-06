@@ -1,0 +1,20 @@
+Server Crash Report
+===================
+
+RunUO Version 2.7, Build 0.28269
+Operating System: Microsoft Windows NT 6.2.9200.0
+.NET Framework: 4.0.30319.42000
+Time: 2021-07-23 13:43:18
+Mobiles: 39
+Items: 838
+Exception:
+System.IO.IOException: The process cannot access the file 'D:\Ultima Online Anarchy\map0.mul' because it is being used by another process.
+   at System.IO.__Error.WinIOError(Int32 errorCode, String maybeFullPath)
+   at System.IO.FileStream.Init(String path, FileMode mode, FileAccess access, Int32 rights, Boolean useRights, FileShare share, Int32 bufferSize, FileOptions options, SECURITY_ATTRIBUTES secAttrs, String msgPath, Boolean bFromProxy, Boolean useLongPath, Boolean checkHost)
+   at System.IO.FileStream..ctor(String path, FileMode mode, FileAccess access, FileShare share)
+   at Server.TileMatrix..ctor(Map owner, Int32 fileIndex, Int32 mapID, Int32 width, Int32 height) in C:\Users\Mattias\Source\Repos\runuo\Server\TileMatrix.cs:line 175
+   at Server.Map.get_Tiles() in C:\Users\Mattias\Source\Repos\runuo\Server\Map.cs:line 1572
+   at Server.Core.Main(String[] args) in C:\Users\Mattias\Source\Repos\runuo\Server\Main.cs:line 514
+
+Clients:
+- Count: 0

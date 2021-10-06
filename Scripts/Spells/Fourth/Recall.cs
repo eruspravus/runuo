@@ -45,6 +45,11 @@ namespace Server.Spells.Fourth
 				base.GetCastSkills( out min, out max );
 		}
 
+		public override TimeSpan GetCastDelay()
+		{
+			return base.GetCastDelay() + TimeSpan.FromSeconds(4);
+		}
+
 		public override void OnCast()
 		{
 			if ( m_Entry == null )

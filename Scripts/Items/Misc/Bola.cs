@@ -73,33 +73,34 @@ namespace Server.Items
 			if ( Core.AOS )
 				new Bola().MoveToWorld( to.Location, to.Map );
 
-			if ( to is ChaosDragoon || to is ChaosDragoonElite )
-				from.SendLocalizedMessage( 1042047 ); // You fail to knock the rider from its mount.
+			//if ( to is ChaosDragoon || to is ChaosDragoonElite )
+			//	from.SendLocalizedMessage( 1042047 ); // You fail to knock the rider from its mount.
 
-			IMount mt = to.Mount;
-			if ( mt != null && !( to is ChaosDragoon || to is ChaosDragoonElite ) )
-				mt.Rider = null;
+			//IMount mt = to.Mount;
+			//if ( mt != null && !( to is ChaosDragoon || to is ChaosDragoonElite ) )
+			//	mt.Rider = null;
 
-			if (to is PlayerMobile)
-			{
-				if (Server.Spells.Ninjitsu.AnimalForm.UnderTransformation(to))
-				{
-					to.SendLocalizedMessage(1114066, from.Name); // ~1_NAME~ knocked you out of animal form!
-				}
-				else if (to.Mounted)
-				{
-					to.SendLocalizedMessage(1040023); // You have been knocked off of your mount!
-				}
+			//if (to is PlayerMobile)
+			//{
+			//	if (Server.Spells.Ninjitsu.AnimalForm.UnderTransformation(to))
+			//	{
+			//		to.SendLocalizedMessage(1114066, from.Name); // ~1_NAME~ knocked you out of animal form!
+			//	}
+			//	else if (to.Mounted)
+			//	{
+			//		to.SendLocalizedMessage(1040023); // You have been knocked off of your mount!
+			//	}
 
-				(to as PlayerMobile).SetMountBlock(BlockMountType.Dazed, TimeSpan.FromSeconds( Core.ML ? 10 : 3 ), true);
-			}
+			//	(to as PlayerMobile).SetMountBlock(BlockMountType.Dazed, TimeSpan.FromSeconds( Core.ML ? 10 : 3 ), true);
+			//}
 
-			if (Core.AOS && from is PlayerMobile) /* only failsafe, attacker should already be dismounted */
-			{
-				(from as PlayerMobile).SetMountBlock( BlockMountType.BolaRecovery, TimeSpan.FromSeconds( Core.ML ? 10 : 3 ), true );
-			}
+			//if (Core.AOS && from is PlayerMobile) /* only failsafe, attacker should already be dismounted */
+			////{
+			//	(from as PlayerMobile).SetMountBlock( BlockMountType.BolaRecovery, TimeSpan.FromSeconds( Core.ML ? 10 : 3 ), true );
+			//}
 
 			to.Damage(1);
+			to.Snare(TimeSpan.FromSeconds(3));
 
 			Timer.DelayCall( TimeSpan.FromSeconds( 2.0 ), new TimerStateCallback( ReleaseBolaLock ), from );
 		}
@@ -172,18 +173,18 @@ namespace Server.Items
 					{
 						from.SendLocalizedMessage( 1040015 ); // Your hands must be free to use this
 					}
-					else if ( from.Mounted )
-					{
-						from.SendLocalizedMessage( 1040016 ); // You cannot use this while riding a mount
-					}
+					//else if ( from.Mounted )
+					//{
+					//	from.SendLocalizedMessage( 1040016 ); // You cannot use this while riding a mount
+					//}
 					else if ( Server.Spells.Ninjitsu.AnimalForm.UnderTransformation( from ) )
 					{
 						from.SendLocalizedMessage( 1070902 ); // You can't use this while in an animal form!
 					}
-					else if (!to.Mounted && !Server.Spells.Ninjitsu.AnimalForm.UnderTransformation(to))
-					{
-						from.SendLocalizedMessage( 1049628 ); // You have no reason to throw a bola at that.
-					}
+					//else if (!to.Mounted && !Server.Spells.Ninjitsu.AnimalForm.UnderTransformation(to))
+					//{
+					//	from.SendLocalizedMessage( 1049628 ); // You have no reason to throw a bola at that.
+					//}
 					else if ( !from.CanBeHarmful( to ) )
 					{
 					}

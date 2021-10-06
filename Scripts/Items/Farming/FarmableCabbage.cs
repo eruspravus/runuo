@@ -11,7 +11,7 @@ namespace Server.Items
 			return 3254;
 		}
 
-		public override Item GetCropObject()
+		public override Item GetCropObject(Mobile from)
 		{
 			Cabbage cabbage = new Cabbage();
 

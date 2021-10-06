@@ -9,7 +9,7 @@ namespace Server.Items
 	{
 		private bool m_Picked;
 
-		public abstract Item GetCropObject();
+		public abstract Item GetCropObject(Mobile from);
 		public abstract int GetPickedID();
 
 		public FarmableCrop( int itemID ) : base( itemID )
@@ -35,7 +35,7 @@ namespace Server.Items
 		{
 			ItemID = GetPickedID();
 
-			Item spawn = GetCropObject();
+			Item spawn = GetCropObject(from);
 
 			if ( spawn != null )
 				spawn.MoveToWorld( loc, map );
@@ -45,6 +45,10 @@ namespace Server.Items
 			Unlink();
 
 			Timer.DelayCall( TimeSpan.FromMinutes( 5.0 ), new TimerCallback( Delete ) );
+		}
+		protected int GetForencicsCount(double skillValue, int min, int max)
+		{
+			return min + (int)((max-min) * (skillValue * .01));
 		}
 
 		public void Unlink()

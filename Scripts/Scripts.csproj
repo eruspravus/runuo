@@ -1206,6 +1206,7 @@
     <Compile Include="Items\Facial\Hair.cs" />
     <Compile Include="Items\Farming\FarmableCabbage.cs" />
     <Compile Include="Items\Farming\FarmableCarrot.cs" />
+    <Compile Include="Items\Farming\FarmableRegs.cs" />
     <Compile Include="Items\Farming\FarmableCotton.cs" />
     <Compile Include="Items\Farming\FarmableCrop.cs" />
     <Compile Include="Items\Farming\FarmableFlax.cs" />

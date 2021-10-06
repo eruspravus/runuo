@@ -31,7 +31,7 @@ namespace Server.Mobiles
 		public MageGuard(Mobile target) : base(target)
 		{
 			Console.WriteLine("Guard Created");
-			InitStats(1000, 1000, 1000);
+			InitStats(200, 50, 1000);
 			Title = "the mage-guard";
 
 			SpeechHue = Utility.RandomDyedHue();

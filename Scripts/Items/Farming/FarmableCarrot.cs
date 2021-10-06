@@ -11,7 +11,7 @@ namespace Server.Items
 			return 3190;
 		}
 
-		public override Item GetCropObject()
+		public override Item GetCropObject(Mobile from)
 		{
 			Carrot carrot = new Carrot();
 

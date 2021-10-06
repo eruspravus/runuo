@@ -1,0 +1,25 @@
+Server Crash Report
+===================
+
+RunUO Version 2.7, Build 0.29747
+Operating System: Microsoft Windows NT 6.2.9200.0
+.NET Framework: 4.0.30319.42000
+Time: 2021-07-25 13:59:43
+Mobiles: 33
+Items: 289
+Exception:
+System.InvalidCastException: Unable to cast object of type 'Server.Mobiles.PlayerMobile' to type 'Server.Mobiles.BaseCreature'.
+   at Server.Mobiles.BaseCreature.IsEnemy(Mobile m)
+   at Server.Mobiles.BaseCreature.AggressiveAction(Mobile aggressor, Boolean criminal)
+   at Server.Mobile.DoHarmful(Mobile target, Boolean indirect) in C:\Users\Mattias\Source\Repos\runuo\Server\Mobile.cs:line 7198
+   at Server.Mobile.DoHarmful(Mobile target) in C:\Users\Mattias\Source\Repos\runuo\Server\Mobile.cs:line 7187
+   at Server.Mobile.set_Combatant(Mobile value) in C:\Users\Mattias\Source\Repos\runuo\Server\Mobile.cs:line 2316
+   at Server.Mobile.Attack(Mobile m) in C:\Users\Mattias\Source\Repos\runuo\Server\Mobile.cs:line 2249
+   at Server.Network.PacketHandlers.AttackReq(NetState state, PacketReader pvSrc) in C:\Users\Mattias\Source\Repos\runuo\Server\Network\PacketHandlers.cs:line 594
+   at Server.Network.MessagePump.HandleReceive(NetState ns) in C:\Users\Mattias\Source\Repos\runuo\Server\Network\MessagePump.cs:line 260
+   at Server.Network.MessagePump.Slice() in C:\Users\Mattias\Source\Repos\runuo\Server\Network\MessagePump.cs:line 127
+   at Server.Core.Main(String[] args) in C:\Users\Mattias\Source\Repos\runuo\Server\Main.cs:line 537
+
+Clients:
+- Count: 1
++ 127.0.0.1: (account = ErusAdmin) (mobile = 0x1 'ErusAdminus')

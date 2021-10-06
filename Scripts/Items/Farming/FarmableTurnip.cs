@@ -11,7 +11,7 @@ namespace Server.Items
 			return Utility.Random( 3169, 3 );
 		}
 
-		public override Item GetCropObject()
+		public override Item GetCropObject(Mobile from)
 		{
 			Turnip turnip = new Turnip();
 

@@ -11,6 +11,9 @@ namespace Server.Misc
 		public const int MinFame = 0;
 		public const int MaxFame = 15000;
 
+		public static readonly int RedKarma = -5000;
+		public static readonly int GrayKarma = -1250;
+
 		public static void AwardFame( Mobile m, int offset, bool message )
 		{
 			if ( offset > 0 )
