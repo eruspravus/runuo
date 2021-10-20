@@ -110,16 +110,18 @@ namespace Server.Menus.Questions
 
 		private static bool IsInSecondAgeArea( Mobile m )
 		{
-			if ( m.Map != Map.Trammel && m.Map != Map.Felucca )
-				return false;
-
-			if ( m.X >= 5120 && m.Y >= 2304 )
-				return true;
-
-			if ( m.Region.IsPartOf( "Terathan Keep" ) )
-				return true;
-
 			return false;
+
+			//if ( m.Map != Map.Trammel && m.Map != Map.Felucca )
+			//	return false;
+
+			//if ( m.X >= 5120 && m.Y >= 2304 )
+			//	return true;
+
+			//if ( m.Region.IsPartOf( "Terathan Keep" ) )
+			//	return true;
+
+			//return false;
 		}
 
 		private Mobile m_Mobile, m_Sender;
@@ -275,13 +277,13 @@ namespace Server.Menus.Questions
 					int idx = Utility.Random( m_Destination.Locations.Length );
 					Point3D dest = m_Destination.Locations[idx];
 
-					Map destMap;
-					if ( m_Mobile.Map == Map.Trammel )
-						destMap = Map.Trammel;
-					else if ( m_Mobile.Map == Map.Felucca )
-						destMap = Map.Felucca;
-					else
-						destMap = m_Mobile.Karma > Misc.Titles.RedKarma ? Map.Felucca : Map.Trammel;
+					Map destMap = Map.Felucca;
+					//if ( m_Mobile.Map == Map.Trammel )
+					//	destMap = Map.Trammel;
+					//else if ( m_Mobile.Map == Map.Felucca )
+					//	destMap = Map.Felucca;
+					//else
+					//	destMap = m_Mobile.Karma > Misc.Titles.RedKarma ? Map.Felucca : Map.Trammel;
 
 					Mobiles.BaseCreature.TeleportPets( m_Mobile, dest, destMap );
 					m_Mobile.MoveToWorld( dest, destMap );

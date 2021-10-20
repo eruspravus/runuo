@@ -64,8 +64,8 @@ namespace Server.Misc
 
 			// The new AOS bankboxes don't have powerscrolls, they are automatically 'applied':
 
-			for ( int i = 0; i < PowerScroll.Skills.Count; ++i )
-				m.Skills[PowerScroll.Skills[ i ]].Cap = 120.0;
+			//for ( int i = 0; i < PowerScroll.Skills.Count; ++i )
+			//	m.Skills[PowerScroll.Skills[ i ]].Cap = 120.0;
 
 			m.StatCap = 250;
 
@@ -154,19 +154,19 @@ namespace Server.Misc
 			cont = new Bag();
 			cont.Name = "Bag Of Treasure Maps";
 
-			PlaceItemIn( cont, 30, 35, new TreasureMap( 1, Map.Trammel ) );
-			PlaceItemIn( cont, 45, 35, new TreasureMap( 2, Map.Trammel ) );
-			PlaceItemIn( cont, 60, 35, new TreasureMap( 3, Map.Trammel ) );
-			PlaceItemIn( cont, 75, 35, new TreasureMap( 4, Map.Trammel ) );
-			PlaceItemIn( cont, 90, 35, new TreasureMap( 5, Map.Trammel ) );
-			PlaceItemIn( cont, 90, 35, new TreasureMap( 6, Map.Trammel ) );
+			PlaceItemIn( cont, 30, 35, new TreasureMap( 1, Map.Felucca ) );
+			PlaceItemIn( cont, 45, 35, new TreasureMap( 2, Map.Felucca) );
+			PlaceItemIn( cont, 60, 35, new TreasureMap( 3, Map.Felucca) );
+			PlaceItemIn( cont, 75, 35, new TreasureMap( 4, Map.Felucca) );
+			PlaceItemIn( cont, 90, 35, new TreasureMap( 5, Map.Felucca) );
+			PlaceItemIn( cont, 90, 35, new TreasureMap( 6, Map.Felucca) );
 
-			PlaceItemIn( cont, 30, 50, new TreasureMap( 1, Map.Trammel ) );
-			PlaceItemIn( cont, 45, 50, new TreasureMap( 2, Map.Trammel ) );
-			PlaceItemIn( cont, 60, 50, new TreasureMap( 3, Map.Trammel ) );
-			PlaceItemIn( cont, 75, 50, new TreasureMap( 4, Map.Trammel ) );
-			PlaceItemIn( cont, 90, 50, new TreasureMap( 5, Map.Trammel ) );
-			PlaceItemIn( cont, 90, 50, new TreasureMap( 6, Map.Trammel ) );
+			PlaceItemIn( cont, 30, 50, new TreasureMap( 1, Map.Felucca) );
+			PlaceItemIn( cont, 45, 50, new TreasureMap( 2, Map.Felucca) );
+			PlaceItemIn( cont, 60, 50, new TreasureMap( 3, Map.Felucca) );
+			PlaceItemIn( cont, 75, 50, new TreasureMap( 4, Map.Felucca) );
+			PlaceItemIn( cont, 90, 50, new TreasureMap( 5, Map.Felucca) );
+			PlaceItemIn( cont, 90, 50, new TreasureMap( 6, Map.Felucca) );
 
 			PlaceItemIn( cont, 55, 100, new Lockpick( 30 ) );
 			PlaceItemIn( cont, 60, 100, new Pickaxe() );
@@ -357,7 +357,7 @@ namespace Server.Misc
 			//PlaceItemIn( cont, 93, 66, new PixieSwatter() );
 
 			for( int i = 0; i < 10; i++ )
-				PlaceItemIn( cont, 117, 128, new MessageInABottle( Utility.RandomBool() ? Map.Trammel : Map.Felucca, 4 ) );
+				PlaceItemIn( cont, 117, 128, new MessageInABottle( Map.Felucca, 4 ) );
 
 			PlaceItemIn( bank, 18, 124, cont );
 
@@ -439,26 +439,26 @@ namespace Server.Misc
 
 			Bag bag = new Bag();
 
-			for ( int i = 0; i < 5; ++i )
-				bag.DropItem( new Moonstone( MoonstoneType.Felucca ) );
+			//for ( int i = 0; i < 5; ++i )
+			//	bag.DropItem( new Moonstone( MoonstoneType.Felucca ) );
 
 			// Felucca moonstones
 			bank.DropItem( bag );
 
 			bag = new Bag();
 
-			for ( int i = 0; i < 5; ++i )
-				bag.DropItem( new Moonstone( MoonstoneType.Trammel ) );
+			//for ( int i = 0; i < 5; ++i )
+			//	bag.DropItem( new Moonstone( MoonstoneType.Trammel ) );
 
 			// Trammel moonstones
 			bank.DropItem( bag );
 
 			// Treasure maps
-			bank.DropItem( new TreasureMap( 1, Map.Trammel ) );
-			bank.DropItem( new TreasureMap( 2, Map.Trammel ) );
-			bank.DropItem( new TreasureMap( 3, Map.Trammel ) );
-			bank.DropItem( new TreasureMap( 4, Map.Trammel ) );
-			bank.DropItem( new TreasureMap( 5, Map.Trammel ) );
+			bank.DropItem( new TreasureMap( 1, Map.Felucca ) );
+			bank.DropItem( new TreasureMap( 2, Map.Felucca) );
+			bank.DropItem( new TreasureMap( 3, Map.Felucca) );
+			bank.DropItem( new TreasureMap( 4, Map.Felucca) );
+			bank.DropItem( new TreasureMap( 5, Map.Felucca) );
 
 			// Bag containing 50 of each reagent
 			bank.DropItem( new BagOfReagents( 50 ) );
@@ -525,20 +525,20 @@ namespace Server.Misc
 			for ( int i = 0; i < 5; ++i )
 				bank.DropItem( MakeNewbie( new RecallRune() ) );
 
-			AddPowerScrolls( bank );
+			//AddPowerScrolls( bank );
 		}
 
-		private static void AddPowerScrolls( BankBox bank )
-		{
-			Bag bag = new Bag();
+		//private static void AddPowerScrolls( BankBox bank )
+		//{
+		//	Bag bag = new Bag();
 
-			for ( int i = 0; i < PowerScroll.Skills.Count; ++i )
-				bag.DropItem( new PowerScroll( PowerScroll.Skills[i], 120.0 ) );
+		//	for ( int i = 0; i < PowerScroll.Skills.Count; ++i )
+		//		bag.DropItem( new PowerScroll( PowerScroll.Skills[i], 120.0 ) );
 
-			bag.DropItem( new StatCapScroll( 250 ) );
+		//	bag.DropItem( new StatCapScroll( 250 ) );
 
-			bank.DropItem( bag );
-		}
+		//	bank.DropItem( bag );
+		//}
 
 		private static void AddShirt( Mobile m, int shirtHue )
 		{
@@ -738,7 +738,7 @@ namespace Server.Misc
 			}
 		}
 
-		private static readonly CityInfo m_NewHavenInfo = new CityInfo( "New Haven", "The Bountiful Harvest Inn", 3503, 2574, 14, Map.Trammel );
+		private static readonly CityInfo m_NewHavenInfo = new CityInfo("New Haven", "The Bountiful Harvest Inn", 3503, 2574, 14, Map.Felucca);
 		private static readonly CityInfo britainClassicInn = new CityInfo( "New Haven", "The Bountiful Harvest Inn", 1495, 1630, 10, Map.Felucca );
 
 		private static CityInfo GetStartLocation( CharacterCreatedEventArgs args, bool isYoung )

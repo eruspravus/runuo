@@ -37,7 +37,7 @@ namespace Server.Items
 
 			if ( Sextant.Format( from.Location, from.Map, ref xLong, ref yLat, ref xMins, ref yMins, ref xEast, ref ySouth ) )
 			{
-				string location = String.Format( "{0}° {1}'{2}, {3}° {4}'{5}", yLat, yMins, ySouth ? "S" : "N", xLong, xMins, xEast ? "E" : "W" );
+				string location = String.Format( "{0}Â° {1}'{2}, {3}Â° {4}'{5}", yLat, yMins, ySouth ? "S" : "N", xLong, xMins, xEast ? "E" : "W" );
 				from.LocalOverheadMessage( MessageType.Regular, from.SpeechHue, false, location );
 			}
 		}
@@ -46,7 +46,7 @@ namespace Server.Items
 		{
 			xWidth = 5120; yHeight = 4096;
 
-			if ( map == Map.Trammel || map == Map.Felucca )
+			if ( map == Map.Felucca )
 			{
 				if ( x >= 0 && y >= 0 && x < 5120 && y < 4096 )
 				{

@@ -217,7 +217,7 @@ namespace Server.Engines.Harvest
 				{
 					SOS sos = messages[i];
 
-					if ( ( from.Map == Map.Felucca || from.Map == Map.Trammel ) && from.InRange( sos.TargetLocation, 60 ) )
+					if ( ( from.Map == Map.Felucca ) && from.InRange( sos.TargetLocation, 60 ) )
 						return true;
 				}
 			}
@@ -230,16 +230,16 @@ namespace Server.Engines.Harvest
 			if ( type == typeof( TreasureMap ) )
 			{
 				int level;
-				if ( from is PlayerMobile && ((PlayerMobile)from).Young && from.Map == Map.Trammel && TreasureMap.IsInHavenIsland( from ) )
+				if ( from is PlayerMobile && ((PlayerMobile)from).Young && from.Map == Map.Felucca && TreasureMap.IsInHavenIsland( from ) )
 					level = 0;
 				else
 					level = 1;
 
-				return new TreasureMap( level, from.Map == Map.Felucca ? Map.Felucca : Map.Trammel );
+				return new TreasureMap( level, Map.Felucca);
 			}
 			else if ( type == typeof( MessageInABottle ) )
 			{
-				return new MessageInABottle( from.Map == Map.Felucca ? Map.Felucca : Map.Trammel );
+				return new MessageInABottle(Map.Felucca);
 			}
 
 			Container pack = from.Backpack;
@@ -252,7 +252,7 @@ namespace Server.Engines.Harvest
 				{
 					SOS sos = messages[i];
 
-					if ( ( from.Map == Map.Felucca || from.Map == Map.Trammel ) && from.InRange( sos.TargetLocation, 60 ) )
+					if ( ( from.Map == Map.Felucca ) && from.InRange( sos.TargetLocation, 60 ) )
 					{
 						Item preLoot = null;
 

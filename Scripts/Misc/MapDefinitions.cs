@@ -15,7 +15,7 @@ namespace Server.Misc
 			 * 4) Changing or removing any predefined maps may cause server instability.
 			 */
 
-			RegisterMap( 0, 0, 0, 7168, 4096, 4, "Felucca",		MapRules.FeluccaRules);
+			RegisterMap( 0, 0, 0, 7168, 4096, 1, "Felucca",		MapRules.FeluccaRules);
 			//RegisterMap( 1, 1, 0, 7168, 4096, 4, "Trammel",		MapRules.FeluccaRules);
 			//RegisterMap( 2, 2, 2, 2304, 1600, 1, "Ilshenar",	MapRules.FeluccaRules);
 			//RegisterMap( 3, 3, 3, 2560, 2048, 1, "Malas",		MapRules.FeluccaRules);
@@ -23,6 +23,13 @@ namespace Server.Misc
 			//RegisterMap( 5, 5, 5, 1280, 4096, 1, "TerMur",		MapRules.FeluccaRules);
 
 			RegisterMap( 0x7F, 0x7F, 0x7F, Map.SectorSize, Map.SectorSize, 1, "Internal", MapRules.Internal );
+
+
+			RegisterMap(32, 1, 1, 7168, 4096, 1, "Arena", MapRules.FeluccaRules);
+			//for (int i = 0; i < 32; i++)
+			//{
+			//	RegisterMap(32 + i, 1, 1, 1448, 1448, 1, "Arena", MapRules.FeluccaRules);
+			//}
 
 			/* Example of registering a custom map:
 			 * RegisterMap( 32, 0, 0, 6144, 4096, 3, "Iceland", MapRules.FeluccaRules );

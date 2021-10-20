@@ -33,7 +33,7 @@ namespace Server.Engines.MLQuests.Definitions
 		{
 			base.Generate();
 
-			PutSpawner( new Spawner( 1, 5, 10, 0, 0, "Andric" ), new Point3D( 3742, 2582, 40 ), Map.Trammel );
+			//PutSpawner( new Spawner( 1, 5, 10, 0, 0, "Andric" ), new Point3D( 3742, 2582, 40 ), Map.Trammel );
 		}
 	}
 
@@ -56,7 +56,7 @@ namespace Server.Engines.MLQuests.Definitions
 		{
 			base.Generate();
 
-			PutSpawner( new Spawner( 1, 5, 10, 0, 0, "Kashiel" ), new Point3D( 3744, 2586, 40 ), Map.Trammel );
+			//PutSpawner( new Spawner( 1, 5, 10, 0, 0, "Kashiel" ), new Point3D( 3744, 2586, 40 ), Map.Trammel );
 		}
 	}
 
@@ -81,7 +81,7 @@ namespace Server.Engines.MLQuests.Definitions
 		{
 			base.Generate();
 
-			PutSpawner( new Spawner( 1, 5, 10, 0, 0, "Asandos" ), new Point3D( 3505, 2513, 27 ), Map.Trammel );
+			//PutSpawner( new Spawner( 1, 5, 10, 0, 0, "Asandos" ), new Point3D( 3505, 2513, 27 ), Map.Trammel );
 		}
 	}
 
@@ -107,7 +107,7 @@ namespace Server.Engines.MLQuests.Definitions
 		{
 			base.Generate();
 
-			PutSpawner( new Spawner( 1, 5, 10, 0, 0, "Clairesse" ), new Point3D( 3492, 2546, 20 ), Map.Trammel );
+			//PutSpawner( new Spawner( 1, 5, 10, 0, 0, "Clairesse" ), new Point3D( 3492, 2546, 20 ), Map.Trammel );
 		}
 	}
 
@@ -132,7 +132,7 @@ namespace Server.Engines.MLQuests.Definitions
 		{
 			base.Generate();
 
-			PutSpawner( new Spawner( 1, 5, 10, 0, 0, "Gervis" ), new Point3D( 3505, 2749, 0 ), Map.Trammel );
+			//PutSpawner( new Spawner( 1, 5, 10, 0, 0, "Gervis" ), new Point3D( 3505, 2749, 0 ), Map.Trammel );
 		}
 	}
 
@@ -157,7 +157,7 @@ namespace Server.Engines.MLQuests.Definitions
 		{
 			base.Generate();
 
-			PutSpawner( new Spawner( 1, 5, 10, 0, 0, "Mugg" ), new Point3D( 3507, 2747, 0 ), Map.Trammel );
+			//PutSpawner( new Spawner( 1, 5, 10, 0, 0, "Mugg" ), new Point3D( 3507, 2747, 0 ), Map.Trammel );
 		}
 
 		private class InternalObjective : CollectObjective
@@ -196,7 +196,7 @@ namespace Server.Engines.MLQuests.Definitions
 		{
 			base.Generate();
 
-			PutSpawner( new Spawner( 1, 5, 10, 0, 0, "Lowel" ), new Point3D( 3440, 2645, 27 ), Map.Trammel );
+			//PutSpawner( new Spawner( 1, 5, 10, 0, 0, "Lowel" ), new Point3D( 3440, 2645, 27 ), Map.Trammel );
 		}
 	}
 
@@ -221,7 +221,7 @@ namespace Server.Engines.MLQuests.Definitions
 		{
 			base.Generate();
 
-			PutSpawner( new Spawner( 1, 5, 10, 0, 0, "Lyle" ), new Point3D( 3503, 2584, 14 ), Map.Trammel );
+			//PutSpawner( new Spawner( 1, 5, 10, 0, 0, "Lyle" ), new Point3D( 3503, 2584, 14 ), Map.Trammel );
 		}
 	}
 
@@ -246,7 +246,7 @@ namespace Server.Engines.MLQuests.Definitions
 		{
 			base.Generate();
 
-			PutSpawner( new Spawner( 1, 5, 10, 0, 0, "Nibbet" ), new Point3D( 3459, 2525, 53 ), Map.Trammel );
+			//PutSpawner( new Spawner( 1, 5, 10, 0, 0, "Nibbet" ), new Point3D( 3459, 2525, 53 ), Map.Trammel );
 		}
 	}
 
@@ -271,7 +271,7 @@ namespace Server.Engines.MLQuests.Definitions
 		{
 			base.Generate();
 
-			PutSpawner( new Spawner( 1, 5, 10, 0, 0, "Norton" ), new Point3D( 3502, 2603, 1 ), Map.Trammel );
+			//PutSpawner( new Spawner( 1, 5, 10, 0, 0, "Norton" ), new Point3D( 3502, 2603, 1 ), Map.Trammel );
 		}
 	}
 
@@ -296,7 +296,7 @@ namespace Server.Engines.MLQuests.Definitions
 		{
 			base.Generate();
 
-			PutSpawner( new Spawner( 1, 5, 10, 0, 0, "Sadrah" ), new Point3D( 3742, 2731, 7 ), Map.Trammel );
+			//PutSpawner( new Spawner( 1, 5, 10, 0, 0, "Sadrah" ), new Point3D( 3742, 2731, 7 ), Map.Trammel );
 		}
 	}
 
@@ -321,7 +321,7 @@ namespace Server.Engines.MLQuests.Definitions
 		{
 			base.Generate();
 
-			PutSpawner( new Spawner( 1, 5, 10, 0, 0, "Hargrove" ), new Point3D( 3445, 2633, 28 ), Map.Trammel );
+			//PutSpawner( new Spawner( 1, 5, 10, 0, 0, "Hargrove" ), new Point3D( 3445, 2633, 28 ), Map.Trammel );
 		}
 	}
 

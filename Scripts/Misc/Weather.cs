@@ -14,7 +14,7 @@ namespace Server.Misc
 
 		public static void Initialize()
 		{
-			m_Facets = new Map[]{ Map.Felucca, Map.Trammel };
+			m_Facets = new Map[]{ Map.Felucca, Map.Felucca };
 
 			/* Static weather:
 			 * 

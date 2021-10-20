@@ -573,7 +573,7 @@ namespace Server.Spells
 				new TravelValidator( IsTrammelWind ),
 				new TravelValidator( IsFeluccaWind ),
 				new TravelValidator( IsFeluccaDungeon ),
-				new TravelValidator( IsTrammelSolenHive ),
+				new TravelValidator( IsFeluccaSolenHive ),
 				new TravelValidator( IsFeluccaSolenHive ),
 				new TravelValidator( IsCrystalCave ),
 				new TravelValidator( IsDoomGauntlet ),
@@ -694,10 +694,10 @@ namespace Server.Spells
 			return (x >= 5640 && y >= 1776 && x < 5935 && y < 2039);
 		}
 
-		public static bool IsTrammelSolenHive( Map map, Point3D loc )
-		{
-			return (map == Map.Trammel && IsSolenHiveLoc( loc ));
-		}
+		//public static bool IsTrammelSolenHive( Map map, Point3D loc )
+		//{
+		//	return (map == Map.Trammel && IsSolenHiveLoc( loc ));
+		//}
 
 		public static bool IsFeluccaSolenHive( Map map, Point3D loc )
 		{
@@ -715,7 +715,7 @@ namespace Server.Spells
 		{
 			int x = loc.X, y = loc.Y;
 
-			return ((map == Map.Trammel || map == Map.Felucca) && x >= 5120 && y >= 2304 && x < 6144 && y < 4096);
+			return ((map == Map.Felucca) && x >= 5120 && y >= 2304 && x < 6144 && y < 4096);
 		}
 
 		public static bool IsFeluccaDungeon( Map map, Point3D loc )
@@ -843,7 +843,7 @@ namespace Server.Spells
 		{
 			int x = loc.X, y = loc.Y;
 
-			return (map == Map.Trammel || map == Map.Felucca) && (x >= 6911 && y >= 254 && x < 7167 && y < 511);
+			return (map == Map.Felucca) && (x >= 6911 && y >= 254 && x < 7167 && y < 511);
 		}
 
 		public static bool IsMLDungeon( Map map, Point3D loc )

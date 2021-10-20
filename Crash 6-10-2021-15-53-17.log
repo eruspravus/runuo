@@ -1,0 +1,20 @@
+Server Crash Report
+===================
+
+RunUO Version 2.7, Build 0.29276
+Operating System: Microsoft Windows NT 6.2.9200.0
+.NET Framework: 4.0.30319.42000
+Time: 2021-10-06 15:53:17
+Mobiles: 45
+Items: 394
+Exception:
+System.InvalidCastException: Unable to cast object of type 'Server.Mobiles.PlayerMobile' to type 'Server.Mobiles.BaseCreature'.
+   at Server.SkillHandlers.SpiritSpeak.SpiritSpeakSpell.OnCast()
+   at Server.Spells.Spell.CastTimer.OnTick()
+   at Server.Timer.Slice() in C:\Users\Mattias\Source\Repos\runuo\Server\Timer.cs:line 393
+   at Server.Core.Main(String[] args) in C:\Users\Mattias\Source\Repos\runuo\Server\Main.cs:line 536
+
+Clients:
+- Count: 2
++ 127.0.0.1: (account = ErusTestus) (mobile = 0x2C 'Test')
++ 127.0.0.1: (account = ErusAdmin) (mobile = 0x1 'ErusAdminus')

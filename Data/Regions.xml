@@ -1,8 +1,8 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <ServerRegions>
   <Facet name="Felucca">
     <region type="GuardedRegion" priority="50" name="Moongates">
-	<rect x="1330" y="1991" width="13" height="13" />
+      <rect x="1330" y="1991" width="13" height="13" />
       <rect x="1494" y="3767" width="12" height="11" />
       <rect x="2694" y="685" width="15" height="16" />
       <rect x="1823" y="2943" width="11" height="11" />
@@ -127,7 +127,7 @@
           <object id="423" type="FarmableCarrot" minSpawnTime="PT10S" maxSpawnTime="PT30S" amount="6" />
         </spawning>
       </region>
-      <region type="AllowedHousingRegion" priority="50" name="HouseTest" allowedHouseTypes="Town">
+      <region type="AllowedHousingRegion" priority="50" name="HouseTest">
         <rect x="1427" y="1600" width="51" height="21" />
         <go x="1424" y="1619" z="0" />
       </region>
@@ -454,6 +454,74 @@
       <go x="5243" y="1004" z="0" />
       <entrance x="1176" y="2635" />
       <music name="Dungeon9" />
+      <region type="DungeonRegion" name="Destard Level 3">
+        <rune name="Destard Level 3" />
+        <rect x="5130" y="957" width="26" height="56" />
+        <rect x="5153" y="988" width="43" height="32" />
+        <region type="DungeonRegion" name="Ancient Wyrm">
+          <rune name="Ancient Wyrm" />
+          <rect x="5177" y="1002" width="15" height="12" />
+          <spawning>
+            <object id="131" type="AncientWyrm" minSpawnTime="PT15S" maxSpawnTime="PT30S" amount="1" />
+          </spawning>
+        </region>
+      </region>
+      <region type="DungeonRegion" name="Destard Level 2">
+        <rect x="5123" y="796" width="60" height="88" />
+        <region type="DungeonRegion" name="Shadow Wyrm">
+          <rect x="5147" y="862" width="11" height="19" />
+          <spawning>
+            <object id="121" type="ShadowWyrm" minSpawnTime="PT15S" maxSpawnTime="PT30S" amount="3" />
+          </spawning>
+        </region>
+      </region>
+      <region type="DungeonRegion" name="Destard Level 1">
+        <rune name="Destard Level 1" />
+        <rect x="5186" y="769" width="148" height="112" />
+        <rect x="5199" y="875" width="170" height="140" />
+        <rect x="5121" y="888" width="79" height="68" />
+        <rect x="5153" y="952" width="56" height="21" />
+        <rect x="5185" y="965" width="30" height="30" />
+        <music name="Dungeon9" />
+        <region type="DungeonRegion" name="Rikktors Lair">
+          <rune name="Rikktors Lair" />
+          <rect x="5186" y="769" width="148" height="108" />
+        </region>
+        <region type="DungeonRegion" name="Center Lake">
+          <rect x="5223" y="910" width="11" height="4" />
+          <spawning>
+            <object id="101" type="WaterElemental" minSpawnTime="PT15S" maxSpawnTime="PT120S" amount="2" />
+          </spawning>
+        </region>
+        <region type="DungeonRegion" name="East Lake">
+          <rect x="5345" y="924" width="17" height="22" />
+          <spawning>
+            <object id="102" type="WaterElemental" minSpawnTime="PT15S" maxSpawnTime="PT30S" amount="5" />
+          </spawning>
+        </region>
+        <region type="DungeonRegion" name="Dragon Spawn">
+          <rect x="5237" y="920" width="15" height="12" />
+          <rect x="5266" y="915" width="13" height="13" />
+          <rect x="5206" y="929" width="21" height="15" />
+          <spawning>
+            <object id="103" type="Dragon" minSpawnTime="PT15S" maxSpawnTime="PT60S" amount="3" />
+          </spawning>
+        </region>
+        <region type="DungeonRegion" name="Drake Spawn">
+          <rect x="5201" y="904" width="84" height="72" />
+          <spawning>
+            <object id="104" type="Drake" minSpawnTime="PT60S" maxSpawnTime="PT90S" amount="5" />
+          </spawning>
+        </region>
+        <region type="DungeonRegion" name="Wyvern Spawn">
+          <rect x="5161" y="936" width="14" height="30" />
+          <rect x="5145" y="902" width="12" height="13" />
+          <rect x="5312" y="955" width="17" height="30" />
+          <spawning>
+            <object id="105" type="Wyvern" minSpawnTime="PT20S" maxSpawnTime="PT40S" amount="3" />
+          </spawning>
+        </region>
+      </region>
     </region>
     <region type="DungeonRegion" priority="50" name="Hythloth">
       <rect x="5898" y="2" width="238" height="244" />
@@ -662,28 +730,28 @@
         <object id="312" type="FarmableCotton" minSpawnTime="PT10S" maxSpawnTime="PT30S" amount="6" />
       </spawning>
     </region>
-	<region priority="50" name="MandrakeRoot Forest 1">
+    <region priority="50" name="MandrakeRoot Forest 1">
       <rect x="1858" y="575" width="64" height="64" />
       <go x="1858" y="575" z="0" />
       <spawning>
         <object id="313" type="FarmableMandrakeRoot" minSpawnTime="PT10S" maxSpawnTime="PT30S" amount="14" />
       </spawning>
     </region>
-	<region priority="50" name="MandrakeRoot Forest 2">
+    <region priority="50" name="MandrakeRoot Forest 2">
       <rect x="1945" y="660" width="64" height="64" />
       <go x="1945" y="660" z="0" />
       <spawning>
         <object id="314" type="FarmableMandrakeRoot" minSpawnTime="PT10S" maxSpawnTime="PT30S" amount="14" />
       </spawning>
     </region>
-	<region priority="50" name="Bog of Desolation">
+    <region priority="50" name="Bog of Desolation">
       <rect x="1980" y="950" width="74" height="90" />
       <go x="2035" y="1005" z="0" />
       <spawning>
         <object id="315" type="FarmableNightshade" minSpawnTime="PT10S" maxSpawnTime="PT30S" amount="14" />
       </spawning>
     </region>
-	<region priority="50" name="Fens of the Dead">
+    <region priority="50" name="Fens of the Dead">
       <rect x="1800" y="2300" width="64" height="180" />
       <go x="1950" y="2320" z="0" />
       <spawning>
@@ -691,4 +759,9 @@
       </spawning>
     </region>
   </Facet>
+  <Facet name="Trammel" />
+  <Facet name="Ilshenar" />
+  <Facet name="Malas" />
+  <Facet name="Tokuno" />
+  <Facet name="TerMur" />
 </ServerRegions>

@@ -556,8 +556,8 @@ namespace Server.Engines.CannedEvil
 										}
 										else
 										{
-											PowerScroll PS = PowerScroll.CreateRandomNoCraft(5, 5);
-											GiveScrollTo( pm, (SpecialScroll)PS );
+											//PowerScroll PS = PowerScroll.CreateRandomNoCraft(5, 5);
+											//GiveScrollTo( pm, (SpecialScroll)PS );
 										}
 									}
 								}

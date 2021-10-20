@@ -136,7 +136,7 @@ namespace Server.Spells.Necromancy
 			Point3D[] locList;
 
 
-			if( map == Map.Felucca || map == Map.Trammel )
+			if( map == Map.Felucca )
 				locList = m_BritanniaLocs;
 			//else if( map == Map.Ilshenar )
 			//	locList = m_IllshLocs;

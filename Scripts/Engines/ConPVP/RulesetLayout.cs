@@ -78,63 +78,63 @@ namespace Server.Engines.ConPVP
 
 					if ( Core.AOS )
 					{
-						entries.Add( new RulesetLayout( "Chivalry", new string[]
-							{
-								"Cleanse by Fire",
-								"Close Wounds",
-								"Consecrate Weapon",
-								"Dispel Evil",
-								"Divine Fury",
-								"Enemy of One",
-								"Holy Light",
-								"Noble Sacrifice",
-								"Remove Curse",
-								"Sacred Journey"
-							} ) );
+						//entries.Add( new RulesetLayout( "Chivalry", new string[]
+						//	{
+						//		"Cleanse by Fire",
+						//		"Close Wounds",
+						//		"Consecrate Weapon",
+						//		"Dispel Evil",
+						//		"Divine Fury",
+						//		"Enemy of One",
+						//		"Holy Light",
+						//		"Noble Sacrifice",
+						//		"Remove Curse",
+						//		"Sacred Journey"
+						//	} ) );
 
-						entries.Add( new RulesetLayout( "Necromancy", new string[]
-							{
-								"Animate Dead",
-								"Blood Oath",
-								"Corpse Skin",
-								"Curse Weapon",
-								"Evil Omen",
-								"Horrific Beast",
-								"Lich Form",
-								"Mind Rot",
-								"Pain Spike",
-								"Poison Strike",
-								"Strangle",
-								"Summon Familiar",
-								"Vampiric Embrace",
-								"Vengeful Spirit",
-								"Wither",
-								"Wraith Form"
-							} ) );
+						//entries.Add( new RulesetLayout( "Necromancy", new string[]
+						//	{
+						//		"Animate Dead",
+						//		"Blood Oath",
+						//		"Corpse Skin",
+						//		"Curse Weapon",
+						//		"Evil Omen",
+						//		"Horrific Beast",
+						//		"Lich Form",
+						//		"Mind Rot",
+						//		"Pain Spike",
+						//		"Poison Strike",
+						//		"Strangle",
+						//		"Summon Familiar",
+						//		"Vampiric Embrace",
+						//		"Vengeful Spirit",
+						//		"Wither",
+						//		"Wraith Form"
+						//	} ) );
 
 						if ( Core.SE )
 						{
-							entries.Add( new RulesetLayout( "Bushido", new string[]
-							{
-								"Confidence",
-								"Counter Attack",
-								"Evasion",
-								"Honorable Execution",
-								"Lightning Strike",
-								"Momentum Strike"
-							} ) );
+							//entries.Add( new RulesetLayout( "Bushido", new string[]
+							//{
+							//	"Confidence",
+							//	"Counter Attack",
+							//	"Evasion",
+							//	"Honorable Execution",
+							//	"Lightning Strike",
+							//	"Momentum Strike"
+							//} ) );
 
-							entries.Add( new RulesetLayout( "Ninjitsu", new string[]
-							{
-								"Animal Form",
-								"Backstab",
-								"Death Strike",
-								"Focus Attack",
-								"Ki Attack",
-								"Mirror Image",
-								"Shadow Jump",
-								"Suprise Attack"
-							} ) );
+							//entries.Add( new RulesetLayout( "Ninjitsu", new string[]
+							//{
+							//	"Animal Form",
+							//	"Backstab",
+							//	"Death Strike",
+							//	"Focus Attack",
+							//	"Ki Attack",
+							//	"Mirror Image",
+							//	"Shadow Jump",
+							//	"Suprise Attack"
+							//} ) );
 
 							if( Core.ML )
 							{

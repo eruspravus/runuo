@@ -2921,8 +2921,8 @@ namespace Server.Mobiles
 
 		public virtual void OnGotMeleeAttack( Mobile attacker )
 		{
-			if ( AutoDispel && attacker is BaseCreature && ((BaseCreature)attacker).IsDispellable && AutoDispelChance > Utility.RandomDouble() )
-				Dispel( attacker );
+			//if ( AutoDispel && attacker is BaseCreature && ((BaseCreature)attacker).IsDispellable && AutoDispelChance > Utility.RandomDouble() )
+			//	Dispel( attacker );
 		}
 
 		public virtual void Dispel( Mobile m )
@@ -2950,8 +2950,8 @@ namespace Server.Mobiles
 					CheckSkill( SkillName.Poisoning, 0, Skills[SkillName.Poisoning].Cap );
 			}
 
-			if ( AutoDispel && defender is BaseCreature && ((BaseCreature)defender).IsDispellable && AutoDispelChance > Utility.RandomDouble() )
-				Dispel( defender );
+			//if ( AutoDispel && defender is BaseCreature && ((BaseCreature)defender).IsDispellable && AutoDispelChance > Utility.RandomDouble() )
+			//	Dispel( defender );
 		}
 
 		public override void OnAfterDelete()
@@ -4531,7 +4531,7 @@ namespace Server.Mobiles
 		{
 			int treasureLevel = TreasureMapLevel;
 
-			if ( treasureLevel == 1 && this.Map == Map.Trammel && TreasureMap.IsInHavenIsland( this ) )
+			if ( treasureLevel == 1 && TreasureMap.IsInHavenIsland( this ) )
 			{
 				Mobile killer = this.LastKiller;
 
@@ -4548,7 +4548,7 @@ namespace Server.Mobiles
 				{
 					if ( m_Paragon && Paragon.ChestChance > Utility.RandomDouble() )
 						PackItem( new ParagonChest( this.Name, treasureLevel ) );
-					else if ( (Map == Map.Felucca || Map == Map.Trammel) && TreasureMap.LootChance >= Utility.RandomDouble() )
+					else if ( (Map == Map.Felucca) && TreasureMap.LootChance >= Utility.RandomDouble() )
 						PackItem( new TreasureMap( treasureLevel, Map ) );
 				}
 

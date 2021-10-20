@@ -101,7 +101,7 @@ namespace Server.Misc
 			if ( map == null )
 				return false;
 			
-			if ( map == Map.Felucca || map == Map.Trammel )
+			if ( map == Map.Felucca )
 				if ( from.X >= 5189 && from.Y >= 696 && from.X <= 5192 && from.Y <= 698 )
 					return false;
 
@@ -134,8 +134,8 @@ namespace Server.Misc
 
 			if( map == Map.Felucca )
 				list = m_Felucca;
-			else if( map == Map.Trammel )
-				list = m_Trammel;
+			//else if( map == Map.Trammel )
+			//	list = m_Trammel;
 			//else if( map == Map.Ilshenar )
 			//	list = m_Ilshenar;
 			//else if( map == Map.Tokuno )

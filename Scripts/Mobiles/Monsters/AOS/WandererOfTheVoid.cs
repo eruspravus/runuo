@@ -46,8 +46,8 @@ namespace Server.Mobiles
 
 			int count = Utility.RandomMinMax( 2, 3 );
 
-			for ( int i = 0; i < count; ++i )
-				PackItem( new TreasureMap( 3, Map.Trammel ) );
+			//for ( int i = 0; i < count; ++i )
+			//	PackItem( new TreasureMap( 3, Map.Trammel ) );
 		}
 
 		public override bool BleedImmune{ get{ return true; } }

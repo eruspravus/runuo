@@ -79,143 +79,143 @@ namespace Server.Mobiles
 			return artifact;
 		}
 
-		private PowerScroll CreateRandomPowerScroll()
-		{
-			int level;
-			double random = Utility.RandomDouble();
+		//private PowerScroll CreateRandomPowerScroll()
+		//{
+		//	int level;
+		//	double random = Utility.RandomDouble();
 
-			if ( 0.05 >= random )
-				level = 20;
-			else if ( 0.4 >= random )
-				level = 15;
-			else
-				level = 10;
+		//	if ( 0.05 >= random )
+		//		level = 20;
+		//	else if ( 0.4 >= random )
+		//		level = 15;
+		//	else
+		//		level = 10;
 
-			return PowerScroll.CreateRandomNoCraft( level, level );
-		}
+		//	return PowerScroll.CreateRandomNoCraft( level, level );
+		//}
 
-		public void GivePowerScrolls()
-		{
-			if ( Map != Map.Felucca )
-				return;
+		//public void GivePowerScrolls()
+		//{
+		//	if ( Map != Map.Felucca )
+		//		return;
 
-			List<Mobile> toGive = new List<Mobile>();
-			List<DamageStore> rights = BaseCreature.GetLootingRights( this.DamageEntries, this.HitsMax );
+		//	List<Mobile> toGive = new List<Mobile>();
+		//	List<DamageStore> rights = BaseCreature.GetLootingRights( this.DamageEntries, this.HitsMax );
 
-			for ( int i = rights.Count - 1; i >= 0; --i )
-			{
-				DamageStore ds = rights[i];
+		//	for ( int i = rights.Count - 1; i >= 0; --i )
+		//	{
+		//		DamageStore ds = rights[i];
 
-				if ( ds.m_HasRight )
-					toGive.Add( ds.m_Mobile );
-			}
+		//		if ( ds.m_HasRight )
+		//			toGive.Add( ds.m_Mobile );
+		//	}
 
-			if ( toGive.Count == 0 )
-				return;
+		//	if ( toGive.Count == 0 )
+		//		return;
 
-			for( int i = 0; i < toGive.Count; i++ )
-			{
-				Mobile m = toGive[i];
+		//	for( int i = 0; i < toGive.Count; i++ )
+		//	{
+		//		Mobile m = toGive[i];
 
-				if( !(m is PlayerMobile) )
-					continue;
+		//		if( !(m is PlayerMobile) )
+		//			continue;
 
-				bool gainedPath = false;
+		//		bool gainedPath = false;
 
-				int pointsToGain = 800;
+		//		int pointsToGain = 800;
 
-				if( VirtueHelper.Award( m, VirtueName.Valor, pointsToGain, ref gainedPath ) )
-				{
-					if( gainedPath )
-						m.SendLocalizedMessage( 1054032 ); // You have gained a path in Valor!
-					else
-						m.SendLocalizedMessage( 1054030 ); // You have gained in Valor!
+		//		if( VirtueHelper.Award( m, VirtueName.Valor, pointsToGain, ref gainedPath ) )
+		//		{
+		//			if( gainedPath )
+		//				m.SendLocalizedMessage( 1054032 ); // You have gained a path in Valor!
+		//			else
+		//				m.SendLocalizedMessage( 1054030 ); // You have gained in Valor!
 
-					//No delay on Valor gains
-				}
-			}
+		//			//No delay on Valor gains
+		//		}
+		//	}
 
-			// Randomize
-			for ( int i = 0; i < toGive.Count; ++i )
-			{
-				int rand = Utility.Random( toGive.Count );
-				Mobile hold = toGive[i];
-				toGive[i] = toGive[rand];
-				toGive[rand] = hold;
-			}
+		//	// Randomize
+		//	for ( int i = 0; i < toGive.Count; ++i )
+		//	{
+		//		int rand = Utility.Random( toGive.Count );
+		//		Mobile hold = toGive[i];
+		//		toGive[i] = toGive[rand];
+		//		toGive[rand] = hold;
+		//	}
 
-			for ( int i = 0; i < 6; ++i )
-			{
-				Mobile m = toGive[i % toGive.Count];
+		//	//for ( int i = 0; i < 6; ++i )
+		//	//{
+		//	//	Mobile m = toGive[i % toGive.Count];
 
-				PowerScroll ps = CreateRandomPowerScroll();
+		//	//	PowerScroll ps = CreateRandomPowerScroll();
 
-				GivePowerScrollTo( m, ps );
-			}
-		}
+		//	//	GivePowerScrollTo( m, ps );
+		//	//}
+		//}
 
-		public static void GivePowerScrollTo( Mobile m, PowerScroll ps )
-		{
-			if( ps == null || m == null )	//sanity
-				return;
+		//public static void GivePowerScrollTo( Mobile m, PowerScroll ps )
+		//{
+		//	if( ps == null || m == null )	//sanity
+		//		return;
 
-			m.SendLocalizedMessage( 1049524 ); // You have received a scroll of power!
+		//	m.SendLocalizedMessage( 1049524 ); // You have received a scroll of power!
 
-			if( !Core.SE || m.Alive )
-				m.AddToBackpack( ps );
-			else
-			{
-				if( m.Corpse != null && !m.Corpse.Deleted )
-					m.Corpse.DropItem( ps );
-				else
-					m.AddToBackpack( ps );
-			}
+		//	if( !Core.SE || m.Alive )
+		//		m.AddToBackpack( ps );
+		//	else
+		//	{
+		//		if( m.Corpse != null && !m.Corpse.Deleted )
+		//			m.Corpse.DropItem( ps );
+		//		else
+		//			m.AddToBackpack( ps );
+		//	}
 
-			if( m is PlayerMobile )
-			{
-				PlayerMobile pm = (PlayerMobile)m;
+		//	if( m is PlayerMobile )
+		//	{
+		//		PlayerMobile pm = (PlayerMobile)m;
 
-				for( int j = 0; j < pm.JusticeProtectors.Count; ++j )
-				{
-					Mobile prot = pm.JusticeProtectors[j];
+		//		for( int j = 0; j < pm.JusticeProtectors.Count; ++j )
+		//		{
+		//			Mobile prot = pm.JusticeProtectors[j];
 
-					if( prot.Map != m.Map || prot.Karma > Misc.Titles.RedKarma || prot.Criminal || !JusticeVirtue.CheckMapRegion( m, prot ) )
-						continue;
+		//			if( prot.Map != m.Map || prot.Karma > Misc.Titles.RedKarma || prot.Criminal || !JusticeVirtue.CheckMapRegion( m, prot ) )
+		//				continue;
 
-					int chance = 0;
+		//			int chance = 0;
 
-					switch( VirtueHelper.GetLevel( prot, VirtueName.Justice ) )
-					{
-						case VirtueLevel.Seeker: chance = 60; break;
-						case VirtueLevel.Follower: chance = 80; break;
-						case VirtueLevel.Knight: chance = 100; break;
-					}
+		//			switch( VirtueHelper.GetLevel( prot, VirtueName.Justice ) )
+		//			{
+		//				case VirtueLevel.Seeker: chance = 60; break;
+		//				case VirtueLevel.Follower: chance = 80; break;
+		//				case VirtueLevel.Knight: chance = 100; break;
+		//			}
 
-					if( chance > Utility.Random( 100 ) )
-					{
-						PowerScroll powerScroll = new PowerScroll( ps.Skill, ps.Value );
+		//			if( chance > Utility.Random( 100 ) )
+		//			{
+		//				PowerScroll powerScroll = new PowerScroll( ps.Skill, ps.Value );
 
-						prot.SendLocalizedMessage( 1049368 ); // You have been rewarded for your dedication to Justice!
+		//				prot.SendLocalizedMessage( 1049368 ); // You have been rewarded for your dedication to Justice!
 
-						if( !Core.SE || prot.Alive )
-							prot.AddToBackpack( powerScroll );
-						else
-						{
-							if( prot.Corpse != null && !prot.Corpse.Deleted )
-								prot.Corpse.DropItem( powerScroll );
-							else
-								prot.AddToBackpack( powerScroll );
-						}
-					}
-				}
-			}
-		}
+		//				if( !Core.SE || prot.Alive )
+		//					prot.AddToBackpack( powerScroll );
+		//				else
+		//				{
+		//					if( prot.Corpse != null && !prot.Corpse.Deleted )
+		//						prot.Corpse.DropItem( powerScroll );
+		//					else
+		//						prot.AddToBackpack( powerScroll );
+		//				}
+		//			}
+		//		}
+		//	}
+		//}
 
 		public override bool OnBeforeDeath()
 		{
 			if ( !NoKillAwards )
 			{
-				GivePowerScrolls();
+				//GivePowerScrolls();
 
 				if( NoGoodies )
 					return base.OnBeforeDeath();
