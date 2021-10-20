@@ -136,28 +136,28 @@ namespace Server.Engines.ConPVP
 							//	"Suprise Attack"
 							//} ) );
 
-							if( Core.ML )
-							{
-								entries.Add( new RulesetLayout( "Spellweaving", new string[]
-									{
-										"Arcane Circle",
-										"Arcane Empowerment",
-										"Attune Weapon",
-										"Dryad Allure",
-										"Essence of Wind",
-										"Ethereal Voyage",
-										"Gift of Life",
-										"Gift of Renewal",
-										"Immolating Weapon",
-										"Nature's Fury",
-										"Reaper Form",
-										"Summon Fey",
-										"Summon Fiend",
-										"Thunderstorm",
-										"Wildfire",
-										"Word of Death"
-									} ) );
-							}
+							//if( Core.ML )
+							//{
+							//	entries.Add( new RulesetLayout( "Spellweaving", new string[]
+							//		{
+							//			"Arcane Circle",
+							//			"Arcane Empowerment",
+							//			"Attune Weapon",
+							//			"Dryad Allure",
+							//			"Essence of Wind",
+							//			"Ethereal Voyage",
+							//			"Gift of Life",
+							//			"Gift of Renewal",
+							//			"Immolating Weapon",
+							//			"Nature's Fury",
+							//			"Reaper Form",
+							//			"Summon Fey",
+							//			"Summon Fiend",
+							//			"Thunderstorm",
+							//			"Wildfire",
+							//			"Word of Death"
+							//		} ) );
+							//}
 						}
 					}
 
@@ -342,166 +342,166 @@ namespace Server.Engines.ConPVP
 
 					// Set up default rulesets
 
-					if( !Core.AOS )
-					{
-						#region Mage 5x
-						Ruleset m5x = new Ruleset( m_Root );
+					//if( !Core.AOS )
+					//{
+					//	#region Mage 5x
+					//	Ruleset m5x = new Ruleset( m_Root );
 
-						m5x.Title = "Mage 5x";
+					//	m5x.Title = "Mage 5x";
 
-						m5x.SetOptionRange( "Spells", true );
+					//	m5x.SetOptionRange( "Spells", true );
 
-						m5x.SetOption( "Spells", "Wall of Stone", false );
-						m5x.SetOption( "Spells", "Fire Field", false );
-						m5x.SetOption( "Spells", "Poison Field", false );
-						m5x.SetOption( "Spells", "Energy Field", false );
-						m5x.SetOption( "Spells", "Reactive Armor", false );
-						m5x.SetOption( "Spells", "Protection", false );
-						m5x.SetOption( "Spells", "Teleport", false );
-						m5x.SetOption( "Spells", "Wall of Stone", false );
-						m5x.SetOption( "Spells", "Arch Protection", false );
-						m5x.SetOption( "Spells", "Recall", false );
-						m5x.SetOption( "Spells", "Blade Spirits", false );
-						m5x.SetOption( "Spells", "Incognito", false );
-						m5x.SetOption( "Spells", "Magic Reflection", false );
-						m5x.SetOption( "Spells", "Paralyze", false );
-						m5x.SetOption( "Spells", "Summon Creature", false );
-						m5x.SetOption( "Spells", "Invisibility", false );
-						m5x.SetOption( "Spells", "Mark", false );
-						m5x.SetOption( "Spells", "Paralyze Field", false );
-						m5x.SetOption( "Spells", "Energy Field", false );
-						m5x.SetOption( "Spells", "Gate Travel", false );
-						m5x.SetOption( "Spells", "Polymorph", false );
-						m5x.SetOption( "Spells", "Energy Vortex", false );
-						m5x.SetOption( "Spells", "Air Elemental", false );
-						m5x.SetOption( "Spells", "Summon Daemon", false );
-						m5x.SetOption( "Spells", "Earth Elemental", false );
-						m5x.SetOption( "Spells", "Fire Elemental", false );
-						m5x.SetOption( "Spells", "Water Elemental", false );
-						m5x.SetOption( "Spells", "Earthquake", false );
-						m5x.SetOption( "Spells", "Meteor Swarm", false );
-						m5x.SetOption( "Spells", "Chain Lightning", false );
-						m5x.SetOption( "Spells", "Resurrection", false );
+					//	m5x.SetOption( "Spells", "Wall of Stone", false );
+					//	m5x.SetOption( "Spells", "Fire Field", false );
+					//	m5x.SetOption( "Spells", "Poison Field", false );
+					//	m5x.SetOption( "Spells", "Energy Field", false );
+					//	m5x.SetOption( "Spells", "Reactive Armor", false );
+					//	m5x.SetOption( "Spells", "Protection", false );
+					//	m5x.SetOption( "Spells", "Teleport", false );
+					//	m5x.SetOption( "Spells", "Wall of Stone", false );
+					//	m5x.SetOption( "Spells", "Arch Protection", false );
+					//	m5x.SetOption( "Spells", "Recall", false );
+					//	m5x.SetOption( "Spells", "Blade Spirits", false );
+					//	m5x.SetOption( "Spells", "Incognito", false );
+					//	m5x.SetOption( "Spells", "Magic Reflection", false );
+					//	m5x.SetOption( "Spells", "Paralyze", false );
+					//	m5x.SetOption( "Spells", "Summon Creature", false );
+					//	m5x.SetOption( "Spells", "Invisibility", false );
+					//	m5x.SetOption( "Spells", "Mark", false );
+					//	m5x.SetOption( "Spells", "Paralyze Field", false );
+					//	m5x.SetOption( "Spells", "Energy Field", false );
+					//	m5x.SetOption( "Spells", "Gate Travel", false );
+					//	m5x.SetOption( "Spells", "Polymorph", false );
+					//	m5x.SetOption( "Spells", "Energy Vortex", false );
+					//	m5x.SetOption( "Spells", "Air Elemental", false );
+					//	m5x.SetOption( "Spells", "Summon Daemon", false );
+					//	m5x.SetOption( "Spells", "Earth Elemental", false );
+					//	m5x.SetOption( "Spells", "Fire Elemental", false );
+					//	m5x.SetOption( "Spells", "Water Elemental", false );
+					//	m5x.SetOption( "Spells", "Earthquake", false );
+					//	m5x.SetOption( "Spells", "Meteor Swarm", false );
+					//	m5x.SetOption( "Spells", "Chain Lightning", false );
+					//	m5x.SetOption( "Spells", "Resurrection", false );
 
-						m5x.SetOption( "Weapons", "Wrestling", true );
+					//	m5x.SetOption( "Weapons", "Wrestling", true );
 
-						m5x.SetOption( "Skills", "Anatomy", true );
-						m5x.SetOption( "Skills", "Detect Hidden", true );
-						m5x.SetOption( "Skills", "Evaluating Intelligence", true );
+					//	m5x.SetOption( "Skills", "Anatomy", true );
+					//	m5x.SetOption( "Skills", "Detect Hidden", true );
+					//	m5x.SetOption( "Skills", "Evaluating Intelligence", true );
 
-						m5x.SetOption( "Items", "Trapped Containers", true );
-						#endregion
+					//	m5x.SetOption( "Items", "Trapped Containers", true );
+					//	#endregion
 
-						#region Mage 7x
-						Ruleset m7x = new Ruleset( m_Root );
+					//	#region Mage 7x
+					//	Ruleset m7x = new Ruleset( m_Root );
 
-						m7x.Title = "Mage 7x";
+					//	m7x.Title = "Mage 7x";
 
-						m7x.SetOptionRange( "Spells", true );
+					//	m7x.SetOptionRange( "Spells", true );
 
-						m7x.SetOption( "Spells", "Wall of Stone", false );
-						m7x.SetOption( "Spells", "Fire Field", false );
-						m7x.SetOption( "Spells", "Poison Field", false );
-						m7x.SetOption( "Spells", "Energy Field", false );
-						m7x.SetOption( "Spells", "Reactive Armor", false );
-						m7x.SetOption( "Spells", "Protection", false );
-						m7x.SetOption( "Spells", "Teleport", false );
-						m7x.SetOption( "Spells", "Wall of Stone", false );
-						m7x.SetOption( "Spells", "Arch Protection", false );
-						m7x.SetOption( "Spells", "Recall", false );
-						m7x.SetOption( "Spells", "Blade Spirits", false );
-						m7x.SetOption( "Spells", "Incognito", false );
-						m7x.SetOption( "Spells", "Magic Reflection", false );
-						m7x.SetOption( "Spells", "Paralyze", false );
-						m7x.SetOption( "Spells", "Summon Creature", false );
-						m7x.SetOption( "Spells", "Invisibility", false );
-						m7x.SetOption( "Spells", "Mark", false );
-						m7x.SetOption( "Spells", "Paralyze Field", false );
-						m7x.SetOption( "Spells", "Energy Field", false );
-						m7x.SetOption( "Spells", "Gate Travel", false );
-						m7x.SetOption( "Spells", "Polymorph", false );
-						m7x.SetOption( "Spells", "Energy Vortex", false );
-						m7x.SetOption( "Spells", "Air Elemental", false );
-						m7x.SetOption( "Spells", "Summon Daemon", false );
-						m7x.SetOption( "Spells", "Earth Elemental", false );
-						m7x.SetOption( "Spells", "Fire Elemental", false );
-						m7x.SetOption( "Spells", "Water Elemental", false );
-						m7x.SetOption( "Spells", "Earthquake", false );
-						m7x.SetOption( "Spells", "Meteor Swarm", false );
-						m7x.SetOption( "Spells", "Chain Lightning", false );
-						m7x.SetOption( "Spells", "Resurrection", false );
+					//	m7x.SetOption( "Spells", "Wall of Stone", false );
+					//	m7x.SetOption( "Spells", "Fire Field", false );
+					//	m7x.SetOption( "Spells", "Poison Field", false );
+					//	m7x.SetOption( "Spells", "Energy Field", false );
+					//	m7x.SetOption( "Spells", "Reactive Armor", false );
+					//	m7x.SetOption( "Spells", "Protection", false );
+					//	m7x.SetOption( "Spells", "Teleport", false );
+					//	m7x.SetOption( "Spells", "Wall of Stone", false );
+					//	m7x.SetOption( "Spells", "Arch Protection", false );
+					//	m7x.SetOption( "Spells", "Recall", false );
+					//	m7x.SetOption( "Spells", "Blade Spirits", false );
+					//	m7x.SetOption( "Spells", "Incognito", false );
+					//	m7x.SetOption( "Spells", "Magic Reflection", false );
+					//	m7x.SetOption( "Spells", "Paralyze", false );
+					//	m7x.SetOption( "Spells", "Summon Creature", false );
+					//	m7x.SetOption( "Spells", "Invisibility", false );
+					//	m7x.SetOption( "Spells", "Mark", false );
+					//	m7x.SetOption( "Spells", "Paralyze Field", false );
+					//	m7x.SetOption( "Spells", "Energy Field", false );
+					//	m7x.SetOption( "Spells", "Gate Travel", false );
+					//	m7x.SetOption( "Spells", "Polymorph", false );
+					//	m7x.SetOption( "Spells", "Energy Vortex", false );
+					//	m7x.SetOption( "Spells", "Air Elemental", false );
+					//	m7x.SetOption( "Spells", "Summon Daemon", false );
+					//	m7x.SetOption( "Spells", "Earth Elemental", false );
+					//	m7x.SetOption( "Spells", "Fire Elemental", false );
+					//	m7x.SetOption( "Spells", "Water Elemental", false );
+					//	m7x.SetOption( "Spells", "Earthquake", false );
+					//	m7x.SetOption( "Spells", "Meteor Swarm", false );
+					//	m7x.SetOption( "Spells", "Chain Lightning", false );
+					//	m7x.SetOption( "Spells", "Resurrection", false );
 
-						m7x.SetOption( "Combat Abilities", "Stun", true );
+					//	m7x.SetOption( "Combat Abilities", "Stun", true );
 
-						m7x.SetOption( "Skills", "Anatomy", true );
-						m7x.SetOption( "Skills", "Detect Hidden", true );
-						m7x.SetOption( "Skills", "Poisoning", true );
-						m7x.SetOption( "Skills", "Evaluating Intelligence", true );
+					//	m7x.SetOption( "Skills", "Anatomy", true );
+					//	m7x.SetOption( "Skills", "Detect Hidden", true );
+					//	m7x.SetOption( "Skills", "Poisoning", true );
+					//	m7x.SetOption( "Skills", "Evaluating Intelligence", true );
 
-						m7x.SetOption( "Weapons", "Wrestling", true );
+					//	m7x.SetOption( "Weapons", "Wrestling", true );
 
-						m7x.SetOption( "Potions", "Refresh", true );
-						m7x.SetOption( "Items", "Trapped Containers", true );
-						m7x.SetOption( "Items", "Bandages", true );
-						#endregion
+					//	m7x.SetOption( "Potions", "Refresh", true );
+					//	m7x.SetOption( "Items", "Trapped Containers", true );
+					//	m7x.SetOption( "Items", "Bandages", true );
+					//	#endregion
 
-						#region Standard 7x
-						Ruleset s7x = new Ruleset( m_Root );
+					//	#region Standard 7x
+					//	Ruleset s7x = new Ruleset( m_Root );
 
-						s7x.Title = "Standard 7x";
+					//	s7x.Title = "Standard 7x";
 
-						s7x.SetOptionRange( "Spells", true );
+					//	s7x.SetOptionRange( "Spells", true );
 
-						s7x.SetOption( "Spells", "Wall of Stone", false );
-						s7x.SetOption( "Spells", "Fire Field", false );
-						s7x.SetOption( "Spells", "Poison Field", false );
-						s7x.SetOption( "Spells", "Energy Field", false );
-						s7x.SetOption( "Spells", "Teleport", false );
-						s7x.SetOption( "Spells", "Wall of Stone", false );
-						s7x.SetOption( "Spells", "Arch Protection", false );
-						s7x.SetOption( "Spells", "Recall", false );
-						s7x.SetOption( "Spells", "Blade Spirits", false );
-						s7x.SetOption( "Spells", "Incognito", false );
-						s7x.SetOption( "Spells", "Magic Reflection", false );
-						s7x.SetOption( "Spells", "Paralyze", false );
-						s7x.SetOption( "Spells", "Summon Creature", false );
-						s7x.SetOption( "Spells", "Invisibility", false );
-						s7x.SetOption( "Spells", "Mark", false );
-						s7x.SetOption( "Spells", "Paralyze Field", false );
-						s7x.SetOption( "Spells", "Energy Field", false );
-						s7x.SetOption( "Spells", "Gate Travel", false );
-						s7x.SetOption( "Spells", "Polymorph", false );
-						s7x.SetOption( "Spells", "Energy Vortex", false );
-						s7x.SetOption( "Spells", "Air Elemental", false );
-						s7x.SetOption( "Spells", "Summon Daemon", false );
-						s7x.SetOption( "Spells", "Earth Elemental", false );
-						s7x.SetOption( "Spells", "Fire Elemental", false );
-						s7x.SetOption( "Spells", "Water Elemental", false );
-						s7x.SetOption( "Spells", "Earthquake", false );
-						s7x.SetOption( "Spells", "Meteor Swarm", false );
-						s7x.SetOption( "Spells", "Chain Lightning", false );
-						s7x.SetOption( "Spells", "Resurrection", false );
+					//	s7x.SetOption( "Spells", "Wall of Stone", false );
+					//	s7x.SetOption( "Spells", "Fire Field", false );
+					//	s7x.SetOption( "Spells", "Poison Field", false );
+					//	s7x.SetOption( "Spells", "Energy Field", false );
+					//	s7x.SetOption( "Spells", "Teleport", false );
+					//	s7x.SetOption( "Spells", "Wall of Stone", false );
+					//	s7x.SetOption( "Spells", "Arch Protection", false );
+					//	s7x.SetOption( "Spells", "Recall", false );
+					//	s7x.SetOption( "Spells", "Blade Spirits", false );
+					//	s7x.SetOption( "Spells", "Incognito", false );
+					//	s7x.SetOption( "Spells", "Magic Reflection", false );
+					//	s7x.SetOption( "Spells", "Paralyze", false );
+					//	s7x.SetOption( "Spells", "Summon Creature", false );
+					//	s7x.SetOption( "Spells", "Invisibility", false );
+					//	s7x.SetOption( "Spells", "Mark", false );
+					//	s7x.SetOption( "Spells", "Paralyze Field", false );
+					//	s7x.SetOption( "Spells", "Energy Field", false );
+					//	s7x.SetOption( "Spells", "Gate Travel", false );
+					//	s7x.SetOption( "Spells", "Polymorph", false );
+					//	s7x.SetOption( "Spells", "Energy Vortex", false );
+					//	s7x.SetOption( "Spells", "Air Elemental", false );
+					//	s7x.SetOption( "Spells", "Summon Daemon", false );
+					//	s7x.SetOption( "Spells", "Earth Elemental", false );
+					//	s7x.SetOption( "Spells", "Fire Elemental", false );
+					//	s7x.SetOption( "Spells", "Water Elemental", false );
+					//	s7x.SetOption( "Spells", "Earthquake", false );
+					//	s7x.SetOption( "Spells", "Meteor Swarm", false );
+					//	s7x.SetOption( "Spells", "Chain Lightning", false );
+					//	s7x.SetOption( "Spells", "Resurrection", false );
 
-						s7x.SetOptionRange( "Combat Abilities", true );
+					//	s7x.SetOptionRange( "Combat Abilities", true );
 
-						s7x.SetOption( "Skills", "Anatomy", true );
-						s7x.SetOption( "Skills", "Detect Hidden", true );
-						s7x.SetOption( "Skills", "Poisoning", true );
-						s7x.SetOption( "Skills", "Evaluating Intelligence", true );
+					//	s7x.SetOption( "Skills", "Anatomy", true );
+					//	s7x.SetOption( "Skills", "Detect Hidden", true );
+					//	s7x.SetOption( "Skills", "Poisoning", true );
+					//	s7x.SetOption( "Skills", "Evaluating Intelligence", true );
 
-						s7x.SetOptionRange( "Weapons", true );
-						s7x.SetOption( "Weapons", "Runics", false );
-						s7x.SetOptionRange( "Armor", true );
+					//	s7x.SetOptionRange( "Weapons", true );
+					//	s7x.SetOption( "Weapons", "Runics", false );
+					//	s7x.SetOptionRange( "Armor", true );
 
-						s7x.SetOption( "Potions", "Refresh", true );
-						s7x.SetOption( "Items", "Bandages", true );
-						s7x.SetOption( "Items", "Trapped Containers", true );
-						#endregion
+					//	s7x.SetOption( "Potions", "Refresh", true );
+					//	s7x.SetOption( "Items", "Bandages", true );
+					//	s7x.SetOption( "Items", "Trapped Containers", true );
+					//	#endregion
 
-						m_Root.Defaults = new Ruleset[] { m5x, m7x, s7x };
-					}
-					else
-					{
+					//	m_Root.Defaults = new Ruleset[] { m5x, m7x, s7x };
+					//}
+					//else
+					//{
 						#region Standard All Skills
 
 						Ruleset all = new Ruleset( m_Root );
@@ -511,51 +511,51 @@ namespace Server.Engines.ConPVP
 
 						all.SetOptionRange( "Spells", true );
 
-						all.SetOption( "Spells", "Wall of Stone", false );
-						all.SetOption( "Spells", "Fire Field", false );
-						all.SetOption( "Spells", "Poison Field", false );
-						all.SetOption( "Spells", "Energy Field", false );
-						all.SetOption( "Spells", "Teleport", false );
-						all.SetOption( "Spells", "Wall of Stone", false );
-						all.SetOption( "Spells", "Arch Protection", false );
+						//all.SetOption( "Spells", "Wall of Stone", false );
+						//all.SetOption( "Spells", "Fire Field", false );
+						//all.SetOption( "Spells", "Poison Field", false );
+						//all.SetOption( "Spells", "Energy Field", false );
+						//all.SetOption( "Spells", "Teleport", false );
+						//all.SetOption( "Spells", "Wall of Stone", false );
+						//all.SetOption( "Spells", "Arch Protection", false );
 						all.SetOption( "Spells", "Recall", false );
-						all.SetOption( "Spells", "Blade Spirits", false );
-						all.SetOption( "Spells", "Incognito", false );
+						//all.SetOption( "Spells", "Blade Spirits", false );
+						//all.SetOption( "Spells", "Incognito", false );
 						all.SetOption( "Spells", "Magic Reflection", false );
 						all.SetOption( "Spells", "Paralyze", false );
-						all.SetOption( "Spells", "Summon Creature", false );
+						//all.SetOption( "Spells", "Summon Creature", false );
 						all.SetOption( "Spells", "Invisibility", false );
 						all.SetOption( "Spells", "Mark", false );
-						all.SetOption( "Spells", "Paralyze Field", false );
-						all.SetOption( "Spells", "Energy Field", false );
+						//all.SetOption( "Spells", "Paralyze Field", false );
+						//all.SetOption( "Spells", "Energy Field", false );
 						all.SetOption( "Spells", "Gate Travel", false );
-						all.SetOption( "Spells", "Polymorph", false );
-						all.SetOption( "Spells", "Energy Vortex", false );
-						all.SetOption( "Spells", "Air Elemental", false );
-						all.SetOption( "Spells", "Summon Daemon", false );
-						all.SetOption( "Spells", "Earth Elemental", false );
-						all.SetOption( "Spells", "Fire Elemental", false );
-						all.SetOption( "Spells", "Water Elemental", false );
-						all.SetOption( "Spells", "Earthquake", false );
-						all.SetOption( "Spells", "Meteor Swarm", false );
-						all.SetOption( "Spells", "Chain Lightning", false );
-						all.SetOption( "Spells", "Resurrection", false );
+						//all.SetOption( "Spells", "Polymorph", false );
+						//all.SetOption( "Spells", "Energy Vortex", false );
+						//all.SetOption( "Spells", "Air Elemental", false );
+						//all.SetOption( "Spells", "Summon Daemon", false );
+						//all.SetOption( "Spells", "Earth Elemental", false );
+						//all.SetOption( "Spells", "Fire Elemental", false );
+						//all.SetOption( "Spells", "Water Elemental", false );
+						//all.SetOption( "Spells", "Earthquake", false );
+						//all.SetOption( "Spells", "Meteor Swarm", false );
+						//all.SetOption( "Spells", "Chain Lightning", false );
+						//all.SetOption( "Spells", "Resurrection", false );
 
-						all.SetOptionRange( "Necromancy", true );
-						all.SetOption( "Necromancy", "Summon Familiar", false );
-						all.SetOption( "Necromancy", "Vengeful Spirit", false );
-						all.SetOption( "Necromancy", "Animate Dead", false );
-						all.SetOption( "Necromancy", "Wither", false );
-						all.SetOption( "Necromancy", "Poison Strike", false );
+						//all.SetOptionRange( "Necromancy", true );
+						//all.SetOption( "Necromancy", "Summon Familiar", false );
+						//all.SetOption( "Necromancy", "Vengeful Spirit", false );
+						//all.SetOption( "Necromancy", "Animate Dead", false );
+						//all.SetOption( "Necromancy", "Wither", false );
+						//all.SetOption( "Necromancy", "Poison Strike", false );
 
-						all.SetOptionRange( "Chivalry", true );
-						all.SetOption( "Chivalry", "Sacred Journey", false );
-						all.SetOption( "Chivalry", "Enemy of One", false );
-						all.SetOption( "Chivalry", "Noble Sacrifice", false );
+						//all.SetOptionRange( "Chivalry", true );
+						//all.SetOption( "Chivalry", "Sacred Journey", false );
+						//all.SetOption( "Chivalry", "Enemy of One", false );
+						//all.SetOption( "Chivalry", "Noble Sacrifice", false );
 
 						all.SetOptionRange( "Combat Abilities", true );
-						all.SetOption( "Combat Abilities", "Paralyzing Blow", false );
-						all.SetOption( "Combat Abilities", "Shadow Strike", false );
+						//all.SetOption( "Combat Abilities", "Paralyzing Blow", false );
+						//all.SetOption( "Combat Abilities", "Shadow Strike", false );
 
 						all.SetOption( "Skills", "Anatomy", true );
 						all.SetOption( "Skills", "Detect Hidden", true );
@@ -564,86 +564,85 @@ namespace Server.Engines.ConPVP
 						all.SetOption( "Skills", "Evaluating Intelligence", true );
 
 						all.SetOptionRange( "Weapons", true );
-						all.SetOption( "Weapons", "Poisoned", false );
+						//all.SetOption( "Weapons", "Poisoned", false );
 
 						all.SetOptionRange( "Armor", true );
 
-						all.SetOptionRange( "Ninjitsu", true );
-						all.SetOption( "Ninjitsu", "Animal Form", false );
-						all.SetOption( "Ninjitsu", "Mirror Image", false );
-						all.SetOption( "Ninjitsu", "Backstab", false );
-						all.SetOption( "Ninjitsu", "Suprise Attack", false );
-						all.SetOption( "Ninjitsu", "Shadow Jump", false );
+						//all.SetOptionRange( "Ninjitsu", true );
+						//all.SetOption( "Ninjitsu", "Animal Form", false );
+						//all.SetOption( "Ninjitsu", "Mirror Image", false );
+						//all.SetOption( "Ninjitsu", "Backstab", false );
+						//all.SetOption( "Ninjitsu", "Suprise Attack", false );
+						//all.SetOption( "Ninjitsu", "Shadow Jump", false );
 
-						all.SetOptionRange( "Bushido", true );
+						//all.SetOptionRange( "Bushido", true );
 
-						all.SetOptionRange( "Spellweaving", true );
-						all.SetOption( "Spellweaving", "Gift of Life", false );
-						all.SetOption( "Spellweaving", "Summon Fey", false );
-						all.SetOption( "Spellweaving", "Summon Fiend", false );
-						all.SetOption( "Spellweaving", "Nature's Fury", false );
+						//all.SetOptionRange( "Spellweaving", true );
+						//all.SetOption( "Spellweaving", "Gift of Life", false );
+						//all.SetOption( "Spellweaving", "Summon Fey", false );
+						//all.SetOption( "Spellweaving", "Summon Fiend", false );
+						//all.SetOption( "Spellweaving", "Nature's Fury", false );
 
-						all.SetOption( "Potions", "Refresh", true );
+						all.SetOptionRange( "Potions", true );
 						all.SetOption( "Items", "Bandages", true );
 						all.SetOption( "Items", "Trapped Containers", true );
 
 						m_Root.Defaults = new Ruleset[] { all };
 						#endregion
-					}
+					//}
 
 					// Set up flavors
 
 					Ruleset pots = new Ruleset( m_Root );
 
-					pots.Title = "Potions";
+					pots.Title = "Ban Potions";
 
-					pots.SetOptionRange( "Potions", true );
-					pots.SetOption( "Potions", "Explosion", false );
+					pots.SetOptionRange( "Potions", false);
 
 					Ruleset para = new Ruleset( m_Root );
 
-					para.Title = "Paralyze";
-					para.SetOption( "Spells", "Paralyze", true );
-					para.SetOption( "Spells", "Paralyze Field", true );
-					para.SetOption( "Combat Abilities", "Paralyzing Blow", true );
+					para.Title = "Ban Paralyze";
+					para.SetOption( "Spells", "Paralyze", false);
+					para.SetOption( "Spells", "Paralyze Field", false);
+					para.SetOption( "Combat Abilities", "Paralyzing Blow", false);
 
 					Ruleset fields = new Ruleset( m_Root );
 
-					fields.Title = "Fields";
-					fields.SetOption( "Spells", "Wall of Stone", true );
-					fields.SetOption( "Spells", "Fire Field", true );
-					fields.SetOption( "Spells", "Poison Field", true );
-					fields.SetOption( "Spells", "Energy Field", true );
-					fields.SetOption( "Spells", "Wildfire", true );
+					fields.Title = "Ban Fields";
+					fields.SetOption( "Spells", "Wall of Stone", false);
+					fields.SetOption( "Spells", "Fire Field", false);
+					fields.SetOption( "Spells", "Poison Field", false);
+					fields.SetOption( "Spells", "Energy Field", false);
+					fields.SetOption( "Spells", "Wildfire", false);
 
 					Ruleset area = new Ruleset( m_Root );
 
-					area.Title = "Area Effect";
-					area.SetOption( "Spells", "Earthquake", true );
-					area.SetOption( "Spells", "Meteor Swarm", true );
-					area.SetOption( "Spells", "Chain Lightning", true );
-					area.SetOption( "Necromancy", "Wither", true );
-					area.SetOption( "Necromancy", "Poison Strike", true );
+					area.Title = "Ban Area Effect";
+					area.SetOption( "Spells", "Earthquake", false);
+					area.SetOption( "Spells", "Meteor Swarm", false);
+					area.SetOption( "Spells", "Chain Lightning", false);
+					area.SetOption( "Necromancy", "Wither", false);
+					area.SetOption( "Necromancy", "Poison Strike", false);
 
 					Ruleset summons = new Ruleset( m_Root );
 
-					summons.Title = "Summons";
-					summons.SetOption( "Spells", "Blade Spirits", true );
-					summons.SetOption( "Spells", "Energy Vortex", true );
-					summons.SetOption( "Spells", "Air Elemental", true );
-					summons.SetOption( "Spells", "Summon Daemon", true );
-					summons.SetOption( "Spells", "Earth Elemental", true );
-					summons.SetOption( "Spells", "Fire Elemental", true );
-					summons.SetOption( "Spells", "Water Elemental", true );
-					summons.SetOption( "Necromancy", "Summon Familiar", true );
-					summons.SetOption( "Necromancy", "Vengeful Spirit", true );
-					summons.SetOption( "Necromancy", "Animate Dead", true );
-					summons.SetOption( "Ninjitsu", "Mirror Image", true );
-					summons.SetOption( "Spellweaving", "Summon Fey", true );
-					summons.SetOption( "Spellweaving", "Summon Fiend", true );
-					summons.SetOption( "Spellweaving", "Nature's Fury", true );
+					summons.Title = "Ban Summons";
+					summons.SetOption( "Spells", "Blade Spirits", false );
+					summons.SetOption( "Spells", "Energy Vortex", false);
+					summons.SetOption( "Spells", "Air Elemental", false);
+					summons.SetOption( "Spells", "Summon Daemon", false);
+					summons.SetOption( "Spells", "Earth Elemental", false);
+					summons.SetOption( "Spells", "Fire Elemental", false);
+					summons.SetOption( "Spells", "Water Elemental", false);
+					summons.SetOption( "Necromancy", "Summon Familiar", false);
+					summons.SetOption( "Necromancy", "Vengeful Spirit", false);
+					summons.SetOption( "Necromancy", "Animate Dead", false);
+					summons.SetOption( "Ninjitsu", "Mirror Image", false);
+					summons.SetOption( "Spellweaving", "Summon Fey", false);
+					summons.SetOption( "Spellweaving", "Summon Fiend", false);
+					summons.SetOption( "Spellweaving", "Nature's Fury", false);
 
-					m_Root.Flavors = new Ruleset[]{ pots, para, fields, area, summons };
+					m_Root.Flavors = new Ruleset[]{ pots, fields, area, summons };
 				}
 
 				return m_Root;
