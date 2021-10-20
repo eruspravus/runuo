@@ -501,7 +501,7 @@ namespace Server.Engines.ConPVP
 			{
 				case 8:
 					{
-						//m_OutsideFacet = reader.ReadMap();
+						m_OutsideFacet = reader.ReadMap();
 
 						goto case 7;
 					}
@@ -564,8 +564,6 @@ namespace Server.Engines.ConPVP
 						}
 
 						m_Active = reader.ReadBool();
-						if (version == 8)
-							m_OutsideFacet = reader.ReadMap();
 						m_Points = new ArenaStartPoints(reader);
 
 						if (m_Active)

@@ -180,7 +180,7 @@ namespace Server.Engines.ConPVP
 			}
 		}
 
-		private class ParticipantTarget : Target
+		internal class ParticipantTarget : Target
 		{
 			private DuelContext m_Context;
 			private Participant m_Participant;

@@ -1269,7 +1269,12 @@ namespace Server.Engines.ConPVP
 				}
 				else
 				{
-					pm.SendGump(new DuelContextGump(pm, new DuelContext(pm, RulesetLayout.Root)));
+					var duelContext = new DuelContext(pm, RulesetLayout.Root);
+					pm.SendGump(new DuelContextGump(pm, duelContext));
+
+					pm.Target = new ParticipantGump.ParticipantTarget(duelContext, (Participant)duelContext.Participants[1], 1);
+					pm.SendMessage("Target a opponent.");
+
 					e.Handled = true;
 				}
 			}
