@@ -1728,6 +1728,15 @@ namespace Server.Mobiles
 					}
 				}
 
+				PlayerMobile fpm = from as PlayerMobile;
+				if (fpm != null && !TournamentController.IsActive && this.CheckAlive() && !this.Region.IsPartOf(typeof(Regions.Jail)))
+				{
+					if (fpm.DuelContext == null && this.DuelContext == null)
+					{
+						list.Add(new DuelContext.DuelMenuEntry(fpm, this));
+					}
+				}
+
 				BaseHouse curhouse = BaseHouse.FindHouseAt(this);
 
 				if (curhouse != null)

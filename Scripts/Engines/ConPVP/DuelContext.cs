@@ -5,6 +5,7 @@ using System.Reflection;
 using System.Text;
 using Server;
 using Server.Commands;
+using Server.ContextMenus;
 using Server.Engines.PartySystem;
 using Server.Factions;
 using Server.Gumps;
@@ -1602,6 +1603,11 @@ namespace Server.Engines.ConPVP
 			}
 		}
 
+		public void ChallengeToDuel()
+		{
+
+		}
+
 		public void CloseAllGumps()
 		{
 			Type[] types = new Type[] { typeof(DuelContextGump), typeof(ParticipantGump), typeof(RulesetGump) };
@@ -2362,6 +2368,59 @@ namespace Server.Engines.ConPVP
 				int version = reader.ReadInt();
 
 				Delete();
+			}
+		}
+
+		public class DuelMenuEntry : ContextMenuEntry
+		{
+			PlayerMobile targetMobile, fromMobile;
+			public DuelMenuEntry(PlayerMobile from, PlayerMobile target) : base(0285, 12)
+			{
+				targetMobile = target;
+				fromMobile = from;
+			}
+
+			public override void OnClick()
+			{
+				if (targetMobile == null)
+					return;
+
+				if (!targetMobile.Player)
+				{
+					if (targetMobile.Body.IsHuman)
+						targetMobile.SayTo(fromMobile, 1005443); // Nay, I would rather stay here and watch a nail rust.
+					else
+						targetMobile.SayTo(fromMobile, 1005444); // The creature ignores your offer.
+				}
+				else if (AcceptDuelGump.IsIgnored(targetMobile, fromMobile) || targetMobile.Blessed)
+				{
+					fromMobile.SendMessage("They ignore your offer.");
+				}
+				else if(fromMobile.DuelContext != null)
+				{
+					if (fromMobile.DuelContext.Initiator == fromMobile)
+						fromMobile.SendMessage(0x22, "You have already started a duel.");
+					else
+						fromMobile.SendMessage(0x22, "You have already been challenged in a duel.");
+				}
+				else if (targetMobile.DuelContext != null && targetMobile.DuelContext != fromMobile.DuelContext)
+					fromMobile.SendMessage("{0} cannot fight because they are already assigned to another duel.", targetMobile.Name);
+				else if (targetMobile.DuelContext != null && targetMobile.DuelContext == fromMobile.DuelContext)
+					fromMobile.SendMessage("{0} are already in the duel.", targetMobile.Name);
+				else if (DuelContext.CheckCombat(fromMobile))
+					fromMobile.SendMessage(0x22, "You have recently been in combat with another player and must wait before starting a duel.");
+				else if (DuelContext.CheckCombat(targetMobile))
+					fromMobile.SendMessage("{0} cannot fight because they have recently been in combat with another player.", targetMobile.Name);
+				else if (targetMobile.HasGump(typeof(AcceptDuelGump)))
+					fromMobile.SendMessage("{0} has already been offered a duel.");
+				else
+				{
+					var duelContext = new DuelContext(fromMobile, RulesetLayout.Root);
+					fromMobile.SendMessage("You challenge {0} to a duel.", targetMobile.Name);
+					var participant = (Participant)duelContext.Participants[1];
+					targetMobile.SendGump(new AcceptDuelGump(fromMobile, targetMobile, duelContext, participant, 0));
+					fromMobile.SendGump(new DuelContextGump(fromMobile, duelContext));
+				}
 			}
 		}
 

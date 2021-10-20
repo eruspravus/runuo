@@ -185,12 +185,14 @@ namespace Server.Engines.ConPVP
 			private DuelContext m_Context;
 			private Participant m_Participant;
 			private int m_Index;
+			private bool isFirstInvite = false;
 
-			public ParticipantTarget( DuelContext context, Participant p, int index ) : base( 12, false, TargetFlags.None )
+			public ParticipantTarget( DuelContext context, Participant p, int index, bool firstInvite = false ) : base( 12, false, TargetFlags.None )
 			{
 				m_Context = context;
 				m_Participant = p;
 				m_Index = index;
+				isFirstInvite = firstInvite;
 			}
 
 			protected override void OnTarget( Mobile from, object targeted )
@@ -243,8 +245,10 @@ namespace Server.Engines.ConPVP
 
 			protected override void OnTargetFinish( Mobile from )
 			{
-				from.SendGump(new DuelContextGump(from, m_Context));
-				//from.SendGump( new ParticipantGump( from, m_Context, m_Participant ) );
+				if (isFirstInvite)
+					from.SendGump(new DuelContextGump(from, m_Context));
+				else
+					from.SendGump( new ParticipantGump( from, m_Context, m_Participant ) );
 			}
 		}
 	}
