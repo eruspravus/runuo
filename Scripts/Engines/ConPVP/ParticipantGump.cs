@@ -243,7 +243,8 @@ namespace Server.Engines.ConPVP
 
 			protected override void OnTargetFinish( Mobile from )
 			{
-				from.SendGump( new ParticipantGump( from, m_Context, m_Participant ) );
+				from.SendGump(new DuelContextGump(from, m_Context));
+				//from.SendGump( new ParticipantGump( from, m_Context, m_Participant ) );
 			}
 		}
 	}
