@@ -636,7 +636,7 @@ namespace Server.Items
 					m.AddStatMod(new StatMod(StatType.Int, modName + "Int", intBonus, TimeSpan.Zero));
 			}
 
-			from.NextCombatTime = Core.TickCount + (int)GetDelay( from ).TotalMilliseconds;
+			//from.NextCombatTime = Core.TickCount + (int)GetDelay( from ).TotalMilliseconds;
 
 			if ( UseSkillMod && m_AccuracyLevel != WeaponAccuracyLevel.Regular )
 			{
@@ -877,106 +877,106 @@ namespace Server.Items
 
 			double delayInSeconds;
 
-			if ( Core.SE )
-			{
-				/*
-				 * This is likely true for Core.AOS as well... both guides report the same
-				 * formula, and both are wrong.
-				 * The old formula left in for AOS for legacy & because we aren't quite 100%
-				 * Sure that AOS has THIS formula
-				 */
-				int bonus = 0; // AosAttributes.GetValue( m, AosAttribute.WeaponSpeed );
+			//if ( Core.SE )
+			//{
+			//	/*
+			//	 * This is likely true for Core.AOS as well... both guides report the same
+			//	 * formula, and both are wrong.
+			//	 * The old formula left in for AOS for legacy & because we aren't quite 100%
+			//	 * Sure that AOS has THIS formula
+			//	 */
+			//	int bonus = 0; // AosAttributes.GetValue( m, AosAttribute.WeaponSpeed );
 
-				if ( Spells.Chivalry.DivineFurySpell.UnderEffect( m ) )
-					bonus += 10;
+			//	if ( Spells.Chivalry.DivineFurySpell.UnderEffect( m ) )
+			//		bonus += 10;
 
-				// Bonus granted by successful use of Honorable Execution.
-				bonus += HonorableExecution.GetSwingBonus( m );
+			//	// Bonus granted by successful use of Honorable Execution.
+			//	bonus += HonorableExecution.GetSwingBonus( m );
 
-				if( DualWield.Registry.Contains( m ) )
-					bonus += ((DualWield.DualWieldTimer)DualWield.Registry[m]).BonusSwingSpeed;
+			//	if( DualWield.Registry.Contains( m ) )
+			//		bonus += ((DualWield.DualWieldTimer)DualWield.Registry[m]).BonusSwingSpeed;
 
-				if( Feint.Registry.Contains( m ) )
-					bonus -= ((Feint.FeintTimer)Feint.Registry[m]).SwingSpeedReduction;
+			//	if( Feint.Registry.Contains( m ) )
+			//		bonus -= ((Feint.FeintTimer)Feint.Registry[m]).SwingSpeedReduction;
 
-				TransformContext context = TransformationSpellHelper.GetContext( m );
+			//	TransformContext context = TransformationSpellHelper.GetContext( m );
 
-				if( context != null && context.Spell is ReaperFormSpell )
-					bonus += ((ReaperFormSpell)context.Spell).SwingSpeedBonus;
+			//	if( context != null && context.Spell is ReaperFormSpell )
+			//		bonus += ((ReaperFormSpell)context.Spell).SwingSpeedBonus;
 
-				int discordanceEffect = 0;
+			//	int discordanceEffect = 0;
 
-				// Discordance gives a malus of -0/-28% to swing speed.
-				if ( SkillHandlers.Discordance.GetEffect( m, ref discordanceEffect ) )
-					bonus -= discordanceEffect;
+			//	// Discordance gives a malus of -0/-28% to swing speed.
+			//	if ( SkillHandlers.Discordance.GetEffect( m, ref discordanceEffect ) )
+			//		bonus -= discordanceEffect;
 
-				if( EssenceOfWindSpell.IsDebuffed( m ) )
-					bonus -= EssenceOfWindSpell.GetSSIMalus( m );
+			//	if( EssenceOfWindSpell.IsDebuffed( m ) )
+			//		bonus -= EssenceOfWindSpell.GetSSIMalus( m );
 
-				if ( bonus > 60 )
-					bonus = 60;
+			//	if ( bonus > 60 )
+			//		bonus = 60;
 				
-				double ticks;
+			//	double ticks;
 
-				if ( Core.ML )
-				{
-					int stamTicks = m.Stam / 30;
+			//	if ( Core.ML )
+			//	{
+			//		int stamTicks = m.Stam / 30;
 
-					ticks = speed * 4;
-					ticks = Math.Floor( ( ticks - stamTicks ) * ( 100.0 / ( 100 + bonus ) ) );
-				}
-				else
-				{
-					speed = Math.Floor( speed * ( bonus + 100.0 ) / 100.0 );
+			//		ticks = speed * 4;
+			//		ticks = Math.Floor( ( ticks - stamTicks ) * ( 100.0 / ( 100 + bonus ) ) );
+			//	}
+			//	else
+			//	{
+			//		speed = Math.Floor( speed * ( bonus + 100.0 ) / 100.0 );
 
-					if ( speed <= 0 )
-						speed = 1;
+			//		if ( speed <= 0 )
+			//			speed = 1;
 
-					ticks = Math.Floor( ( 80000.0 / ( ( m.Stam + 100 ) * speed ) ) - 2 );
-				}
+			//		ticks = Math.Floor( ( 80000.0 / ( ( m.Stam + 100 ) * speed ) ) - 2 );
+			//	}
 				
-				// Swing speed currently capped at one swing every 1.25 seconds (5 ticks).
-				if ( ticks < 5 )
-					ticks = 5;
+			//	// Swing speed currently capped at one swing every 1.25 seconds (5 ticks).
+			//	if ( ticks < 5 )
+			//		ticks = 5;
 
-				delayInSeconds = ticks * 0.25;
-			}
-			else if ( Core.AOS )
-			{
-				int v = (m.Stam + 100) * (int) speed;
+			//	delayInSeconds = ticks * 0.25;
+			//}
+			//else if ( Core.AOS )
+			//{
+			//	int v = (m.Stam + 100) * (int) speed;
 
-				int bonus = 0; //AosAttributes.GetValue( m, AosAttribute.WeaponSpeed );
+			//	int bonus = 0; //AosAttributes.GetValue( m, AosAttribute.WeaponSpeed );
 
-				if ( Spells.Chivalry.DivineFurySpell.UnderEffect( m ) )
-					bonus += 10;
+			//	if ( Spells.Chivalry.DivineFurySpell.UnderEffect( m ) )
+			//		bonus += 10;
 
-				int discordanceEffect = 0;
+			//	int discordanceEffect = 0;
 
-				// Discordance gives a malus of -0/-28% to swing speed.
-				if ( SkillHandlers.Discordance.GetEffect( m, ref discordanceEffect ) )
-					bonus -= discordanceEffect;
+			//	// Discordance gives a malus of -0/-28% to swing speed.
+			//	if ( SkillHandlers.Discordance.GetEffect( m, ref discordanceEffect ) )
+			//		bonus -= discordanceEffect;
 
-				v += AOS.Scale( v, bonus );
+			//	v += AOS.Scale( v, bonus );
 
-				if ( v <= 0 )
-					v = 1;
+			//	if ( v <= 0 )
+			//		v = 1;
 
-				delayInSeconds = Math.Floor( 40000.0 / v ) * 0.5;
+			//	delayInSeconds = Math.Floor( 40000.0 / v ) * 0.5;
 
-				// Maximum swing rate capped at one swing per second 
-				// OSI dev said that it has and is supposed to be 1.25
-				if ( delayInSeconds < 1.25 )
-					delayInSeconds = 1.25;
-			}
-			else
-			{
+			//	// Maximum swing rate capped at one swing per second 
+			//	// OSI dev said that it has and is supposed to be 1.25
+			//	if ( delayInSeconds < 1.25 )
+			//		delayInSeconds = 1.25;
+			//}
+			//else
+			//{
 				int v = (m.Stam + 100) * (int) speed;
 
 				if ( v <= 0 )
 					v = 1;
 
 				delayInSeconds = 15000.0 / v;
-			}
+			//}
 
 			return TimeSpan.FromSeconds( delayInSeconds );
 		}
@@ -996,6 +996,7 @@ namespace Server.Items
 
 		public virtual TimeSpan OnSwing( Mobile attacker, Mobile defender )
 		{
+			attacker.NextCombatTime = Core.TickCount + (int)GetDelay(attacker).TotalMilliseconds;
 			return OnSwing( attacker, defender, 1.0 );
 		}
 

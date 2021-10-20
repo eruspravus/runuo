@@ -3051,8 +3051,6 @@
     <Folder Include="Items\New Haven Quest Rewards\" />
     <Folder Include="Items\Shields\Artifacts\" />
     <Folder Include="Items\Weapons\Artifacts\" />
-    <Folder Include="Items\Weapons\ML Weapons\Artifacts\" />
-    <Folder Include="Items\Weapons\SE Weapons\" />
     <Folder Include="Items\Weapons\Wooden\" />
     <Folder Include="Reputation\" />
   </ItemGroup>
