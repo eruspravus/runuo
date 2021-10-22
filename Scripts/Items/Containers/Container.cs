@@ -325,6 +325,8 @@ namespace Server.Items
 
 	public class Pouch : TrapableContainer
 	{
+		public static int TrapHue = 1157;
+
 		[Constructable]
 		public Pouch() : base( 0xE79 )
 		{
@@ -347,6 +349,31 @@ namespace Server.Items
 			base.Deserialize( reader );
 
 			int version = reader.ReadInt();
+		}
+
+		[CommandProperty(AccessLevel.GameMaster)]
+		public override TrapType TrapType
+		{
+			get
+			{
+				return base.TrapType;
+			}
+			set
+			{
+				base.TrapType = value;
+				if (base.TrapType == TrapType.MagicTrap)
+					this.Hue = TrapHue;
+				else
+					this.Hue = 0;
+			}
+		}
+
+		public override bool ExecuteTrap(Mobile from)
+		{
+			bool execued = base.ExecuteTrap(from);
+			if (execued)
+				this.Hue = 0;
+			return execued;
 		}
 	}
 

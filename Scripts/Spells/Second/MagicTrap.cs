@@ -2,6 +2,7 @@ using System;
 using Server.Targeting;
 using Server.Network;
 using Server.Items;
+using System.Collections.Generic;
 
 namespace Server.Spells.Second
 {
@@ -42,7 +43,7 @@ namespace Server.Spells.Second
 				SpellHelper.Turn( Caster, item );
 
 				item.TrapType = TrapType.MagicTrap;
-				item.TrapPower = Core.AOS ? Utility.RandomMinMax( 10, 50 ) : 1;
+				item.TrapPower = 1; //Core.AOS ? Utility.RandomMinMax( 10, 50 ) : 1;
 				item.TrapLevel = 0;
 
 				Point3D loc = item.GetWorldLocation();
@@ -57,6 +58,58 @@ namespace Server.Spells.Second
 			}
 
 			FinishSequence();
+		}
+		public void Target( Mobile player )
+		{
+			if (Caster != player)
+			{
+				Caster.SendMessage("You can't trap that");
+				return;
+			}
+
+			Pouch pouchToTrap = FindPouch(player.Backpack);
+			if (pouchToTrap == null)
+			{
+				Caster.SendMessage("No non-trapped pouch found.");
+				base.DoFizzle();
+			}
+			else
+			{
+				this.Target(pouchToTrap);
+			}
+		}
+		public Pouch FindPouch(Container toSearch)
+		{
+			return RecurseFindPouch(toSearch);
+		}
+
+		private Pouch RecurseFindPouch(Item current)
+		{
+			if (current != null && current.Items.Count > 0)
+			{
+				List<Item> list = current.Items;
+
+				for (int i = 0; i < list.Count; ++i)
+				{
+					Item item = list[i];
+
+					if (item is Pouch)
+					{
+						Pouch pouch = item as Pouch;
+						if (pouch.TrapType == TrapType.None)
+							return pouch;
+					}
+					else if (item is Container)
+					{
+						Pouch check = RecurseFindPouch(item);
+
+						if (check != null)
+							return check;
+					}
+				}
+			}
+
+			return null;
 		}
 
 		private class InternalTarget : Target
@@ -73,6 +126,10 @@ namespace Server.Spells.Second
 				if ( o is TrapableContainer )
 				{
 					m_Owner.Target( (TrapableContainer)o );
+				}
+				else if (o == from)
+				{
+					m_Owner.Target((Mobile)o);
 				}
 				else
 				{

@@ -18,7 +18,7 @@ namespace Server.Items
 		private int m_TrapLevel;
 
 		[CommandProperty( AccessLevel.GameMaster )]
-		public TrapType TrapType
+		public virtual TrapType TrapType
 		{
 			get
 			{
@@ -251,7 +251,7 @@ namespace Server.Items
 				}
 				case 0:
 				{
-					m_TrapType = (TrapType)reader.ReadInt();
+						TrapType = (TrapType)reader.ReadInt();
 					break;
 				}
 			}
