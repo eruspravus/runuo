@@ -326,6 +326,38 @@ namespace Server.Items
 	public class Pouch : TrapableContainer
 	{
 		public static int TrapHue = 1157;
+		public static Pouch FindPouch(Container toSearch, bool trapped)
+		{
+			return RecurseFindPouch(toSearch, trapped);
+		}
+		private static Pouch RecurseFindPouch(Item current, bool trapped)
+		{
+			if (current != null && current.Items.Count > 0)
+			{
+				List<Item> list = current.Items;
+
+				for (int i = 0; i < list.Count; ++i)
+				{
+					Item item = list[i];
+
+					if (item is Pouch)
+					{
+						Pouch pouch = item as Pouch;
+						if ((pouch.TrapType == TrapType.None && !trapped) || (pouch.TrapType == TrapType.MagicTrap && trapped))
+							return pouch;
+					}
+					else if (item is Container)
+					{
+						Pouch check = RecurseFindPouch(item, trapped);
+
+						if (check != null)
+							return check;
+					}
+				}
+			}
+
+			return null;
+		}
 
 		[Constructable]
 		public Pouch() : base( 0xE79 )

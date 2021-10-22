@@ -119,6 +119,7 @@
     <Compile Include="Commands\Handlers.cs" />
     <Compile Include="Commands\HelpInfo.cs" />
     <Compile Include="Commands\Logging.cs" />
+    <Compile Include="Commands\Pouch.cs" />
     <Compile Include="Commands\Profiling.cs" />
     <Compile Include="Commands\Properties.cs" />
     <Compile Include="Commands\ShardTime.cs" />

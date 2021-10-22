@@ -67,7 +67,7 @@ namespace Server.Spells.Second
 				return;
 			}
 
-			Pouch pouchToTrap = FindPouch(player.Backpack);
+			Pouch pouchToTrap = Pouch.FindPouch(player.Backpack, false);
 			if (pouchToTrap == null)
 			{
 				Caster.SendMessage("No non-trapped pouch found.");
@@ -77,39 +77,6 @@ namespace Server.Spells.Second
 			{
 				this.Target(pouchToTrap);
 			}
-		}
-		public Pouch FindPouch(Container toSearch)
-		{
-			return RecurseFindPouch(toSearch);
-		}
-
-		private Pouch RecurseFindPouch(Item current)
-		{
-			if (current != null && current.Items.Count > 0)
-			{
-				List<Item> list = current.Items;
-
-				for (int i = 0; i < list.Count; ++i)
-				{
-					Item item = list[i];
-
-					if (item is Pouch)
-					{
-						Pouch pouch = item as Pouch;
-						if (pouch.TrapType == TrapType.None)
-							return pouch;
-					}
-					else if (item is Container)
-					{
-						Pouch check = RecurseFindPouch(item);
-
-						if (check != null)
-							return check;
-					}
-				}
-			}
-
-			return null;
 		}
 
 		private class InternalTarget : Target
