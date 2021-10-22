@@ -10,6 +10,7 @@ namespace Server.Engines.ConPVP
 	{
 		private Mobile m_From;
 		private DuelContext m_Context;
+		private int m_Count;
 
 		public string Center( string text )
 		{
@@ -22,10 +23,11 @@ namespace Server.Engines.ConPVP
 			AddButton( x+3, y+3, 0xD8, 0xD8, bid, GumpButtonType.Reply, 0 );
 		}
 
-		public ReadyUpGump( Mobile from, DuelContext context ) : base( 50, 50 )
+		public ReadyUpGump( Mobile from, DuelContext context, int count ) : base( 50, 50 )
 		{
 			m_From = from;
 			m_Context = context;
+			m_Count = count;
 
 			Closable = false;
 			AddPage( 0 );
@@ -71,6 +73,7 @@ namespace Server.Engines.ConPVP
 				AddHtml( 35, 25, 190, 20, Center( "Participants" ), false, false );
 
 				int y = 20 + 25;
+				bool isAllReady = true;
 
 				for ( int i = 0; i < parts.Count; ++i )
 				{
@@ -91,9 +94,19 @@ namespace Server.Engines.ConPVP
 					{
 						DuelPlayer pl = p.Players[j];
 
+						if (pl != null && pl.Ready)
+						{
+							AddImage(35 + offset, y + 4, 0x939);
+						}
+						else
+						{
+							AddImage(35 + offset, y + 4, 0x938);
+							isAllReady = false;
+						}
+
 						string name = ( pl == null ? "(Empty)" : pl.Mobile.Name );
 
-						AddHtml( 35 + offset, y, 166, 20, name, false, false );
+						AddHtml( 35 + offset + 14, y, 166, 20, name, false, false );
 
 						y += 22;
 					}
@@ -194,7 +207,12 @@ namespace Server.Engines.ConPVP
 
 				y -= 2;
 
-				AddButton( 102, y, 247, 248, 1, GumpButtonType.Reply, 0 );
+				PlayerMobile pm = m_From as PlayerMobile;
+				if (!pm.DuelPlayer.Ready)
+					AddButton( 102, y, 247, 248, 1, GumpButtonType.Reply, 0 );
+				else
+					AddButton( 102, y, 242, 241, 1, GumpButtonType.Reply, 0 );
+
 				AddButton( 169, y, 242, 241, 3, GumpButtonType.Reply, 0 );
 				#endregion
 			}
@@ -214,7 +232,7 @@ namespace Server.Engines.ConPVP
 					if ( pm == null )
 						break;
 
-					pm.DuelPlayer.Ready = true;
+					pm.DuelPlayer.Ready = !pm.DuelPlayer.Ready;
 					m_Context.SendReadyGump();
 
 					break;

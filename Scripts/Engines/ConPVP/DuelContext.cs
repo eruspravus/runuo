@@ -1198,7 +1198,7 @@ namespace Server.Engines.ConPVP
 			else if (dc.ReadyWait && !dc.StartedBeginCountdown && !dc.Started && !dc.Finished)
 			{
 				if (dc.m_Tournament == null)
-					pm.SendGump(new ReadyUpGump(pm, dc));
+					pm.SendGump(new ReadyUpGump(pm, dc, -1));
 			}
 			else if (dc.Initiator == pm && !dc.ReadyWait && !dc.StartedBeginCountdown && !dc.Started && !dc.Finished)
 				pm.SendGump(new DuelContextGump(pm, dc));
@@ -1276,6 +1276,11 @@ namespace Server.Engines.ConPVP
 
 					e.Handled = true;
 				}
+			}
+			else if (Insensitive.Contains(e.Speech, "testuel"))
+			{
+				var duelContext = new DuelContext(pm, RulesetLayout.Root);
+				pm.SendGump( new DuelGump(pm, duelContext) );
 			}
 			else if (Insensitive.Equals(e.Speech, "change arena preferences"))
 			{
@@ -2471,7 +2476,7 @@ namespace Server.Engines.ConPVP
 					if (mob != null)
 					{
 						if (m_Tournament == null)
-							CloseAndSendGump(mob, new ReadyUpGump(mob, this), types);
+							CloseAndSendGump(mob, new ReadyUpGump(mob, this, -1), types);
 					}
 				}
 			}
@@ -2691,7 +2696,7 @@ namespace Server.Engines.ConPVP
 
 			bool isAllReady = true;
 
-			Type[] types = new Type[] { typeof(ReadyGump) };
+			Type[] types = new Type[] { typeof(ReadyUpGump) };
 
 			for (int i = 0; i < m_Participants.Count; ++i)
 			{
@@ -2709,7 +2714,7 @@ namespace Server.Engines.ConPVP
 					if (pl.Ready)
 					{
 						if (m_Tournament == null)
-							CloseAndSendGump(mob, new ReadyGump(mob, this, count), types);
+							CloseAndSendGump(mob, new ReadyUpGump(mob, this, count), types);
 					}
 					else
 					{

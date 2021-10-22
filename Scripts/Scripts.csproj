@@ -189,6 +189,7 @@
     <Compile Include="Engines\ConPVP\BeginGump.cs" />
     <Compile Include="Engines\ConPVP\DuelContext.cs" />
     <Compile Include="Engines\ConPVP\DuelContextGump.cs" />
+    <Compile Include="Engines\ConPVP\DuelGump.cs" />
     <Compile Include="Engines\ConPVP\DuelTeleporterAddon.cs" />
     <Compile Include="Engines\ConPVP\Games\BombingRun.cs" />
     <Compile Include="Engines\ConPVP\Games\CTF.cs" />

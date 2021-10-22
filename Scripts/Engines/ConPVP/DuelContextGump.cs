@@ -61,7 +61,7 @@ namespace Server.Engines.ConPVP
 			AddGoldenButtonLabeled( x, y, 2, "Start" ); y += 22;
 			AddGoldenButtonLabeled( x, y, 3, "Add Participant" ); y += 30;
 
-			AddHtml( 35, y, 230, 20, Center( "Participants" ), false, false ); y += 22;
+			AddHtml( x, y, 230, 20, Center( "Participants" ), false, false ); y += 22;
 
 			for ( int i = 0; i < context.Participants.Count; ++i )
 			{
