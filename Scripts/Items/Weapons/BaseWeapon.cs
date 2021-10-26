@@ -580,9 +580,9 @@ namespace Server.Items
 
 			if( RequiredRace != null && from.Race != RequiredRace )
 			{
-				if( RequiredRace == Race.Elf )
-					from.SendLocalizedMessage( 1072203 ); // Only Elves may use this.
-				else
+				//if( RequiredRace == Race.Elf )
+				//	from.SendLocalizedMessage( 1072203 ); // Only Elves may use this.
+				//else
 					from.SendMessage( "Only {0} may use this.", RequiredRace.PluralName );
 
 				return false;
@@ -3152,8 +3152,8 @@ namespace Server.Items
 			if ( m_Quality == WeaponQuality.Exceptional )
 				list.Add( 1060636 ); // exceptional
 
-			if( RequiredRace == Race.Elf )
-				list.Add( 1075086 ); // Elves Only
+			//if( RequiredRace == Race.Elf )
+			//	list.Add( 1075086 ); // Elves Only
 
 			if ( ArtifactRarity > 0 )
 				list.Add( 1061078, ArtifactRarity.ToString() ); // artifact rarity ~1_val~

@@ -544,7 +544,7 @@ namespace Server.Misc
 		{
 			int hue = Utility.ClipDyedHue( shirtHue & 0x3FFF );
 
-			if ( m.Race == Race.Elf )
+			if ( false ) //m.Race == Race.Elf )
 			{
 				EquipItem( new ElvenShirt( hue ), true );
 			}
@@ -563,7 +563,7 @@ namespace Server.Misc
 		{
 			int hue = Utility.ClipDyedHue( pantsHue & 0x3FFF );
 
-			if ( m.Race == Race.Elf )
+			if ( false ) // m.Race == Race.Elf )
 			{
 				EquipItem( new ElvenPants( hue ), true );
 			}
@@ -590,9 +590,9 @@ namespace Server.Misc
 
 		private static void AddShoes( Mobile m )
 		{
-			if( m.Race == Race.Elf )
-				EquipItem( new ElvenBoots(), true );
-			else
+			//if( m.Race == Race.Elf )
+			//	EquipItem( new ElvenBoots(), true );
+			//else
 				EquipItem( new Shoes( Utility.RandomYellowHue() ), true );
 		}
 
@@ -1032,7 +1032,7 @@ namespace Server.Misc
 			}
 
 			bool addSkillItems = true;
-			bool elf = (m.Race == Race.Elf);
+			bool elf = false; // (m.Race == Race.Elf);
 
 			switch ( prof )
 			{
@@ -1284,7 +1284,7 @@ namespace Server.Misc
 
 		private static void AddSkillItems( SkillName skill, Mobile m )
 		{
-			bool elf = (m.Race == Race.Elf);
+			bool elf = false; // (m.Race == Race.Elf);
 
 			switch ( skill )
 			{
@@ -1295,17 +1295,17 @@ namespace Server.Misc
 
 					int hue = Utility.RandomPinkHue();
 
-					if ( elf )
-					{
-						if ( m.Female )
-							EquipItem( new FemaleElvenRobe( hue ) );
-						else
-							EquipItem( new MaleElvenRobe( hue ) );
-					}
-					else
-					{
+					//if ( elf )
+					//{
+					//	if ( m.Female )
+					//		EquipItem( new FemaleElvenRobe( hue ) );
+					//	else
+					//		EquipItem( new MaleElvenRobe( hue ) );
+					//}
+					//else
+					//{
 						EquipItem( new Robe( Utility.RandomPinkHue() ) );
-					}
+					//}
 					break;
 				}
 				case SkillName.Anatomy:

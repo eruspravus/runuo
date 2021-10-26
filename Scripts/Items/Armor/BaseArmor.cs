@@ -613,9 +613,9 @@ namespace Server.Items
 
 					if( armor.RequiredRace != null && m.Race != armor.RequiredRace )
 					{
-						if( armor.RequiredRace == Race.Elf )
-							m.SendLocalizedMessage( 1072203 ); // Only Elves may use this.
-						else
+						//if( armor.RequiredRace == Race.Elf )
+						//	m.SendLocalizedMessage( 1072203 ); // Only Elves may use this.
+						//else
 							m.SendMessage( "Only {0} may use this.", armor.RequiredRace.PluralName );
 
 						m.AddToBackpack( armor );
@@ -1172,9 +1172,9 @@ namespace Server.Items
 			{
 				if( RequiredRace != null && from.Race != RequiredRace )
 				{
-					if( RequiredRace == Race.Elf )
-						from.SendLocalizedMessage( 1072203 ); // Only Elves may use this.
-					else
+					//if( RequiredRace == Race.Elf )
+					//	from.SendLocalizedMessage( 1072203 ); // Only Elves may use this.
+					//else
 						from.SendMessage( "Only {0} may use this.", RequiredRace.PluralName );
 
 					return false;
@@ -1444,8 +1444,8 @@ namespace Server.Items
 				list.Add( 1041350 ); // faction item
 			#endregion
 
-			if( RequiredRace == Race.Elf )
-				list.Add( 1075086 ); // Elves Only
+			//if( RequiredRace == Race.Elf )
+			//	list.Add( 1075086 ); // Elves Only
 
 			m_AosSkillBonuses.GetProperties( list );
 

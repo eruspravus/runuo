@@ -186,18 +186,18 @@ namespace Server.Engines.Craft
 						|| ( armor is HidePants )
 						|| ( armor is HidePauldrons );
 				}
-				else if ( m_CraftSystem is DefCarpentry )
-				{
-					return
-						//( armor is WingedHelm )
-						//|| ( armor is RavenHelm )
-						//|| ( armor is VultureHelm )
-						( armor is WoodlandArms )
-						|| ( armor is WoodlandChest )
-						|| ( armor is WoodlandGloves )
-						|| ( armor is WoodlandGorget )
-						|| ( armor is WoodlandLegs );
-				}
+				//else if ( m_CraftSystem is DefCarpentry )
+				//{
+				//	return
+				//		//( armor is WingedHelm )
+				//		//|| ( armor is RavenHelm )
+				//		//|| ( armor is VultureHelm )
+				//		//( armor is WoodlandArms )
+				//		//|| ( armor is WoodlandChest )
+				//		//|| ( armor is WoodlandGloves )
+				//		//|| ( armor is WoodlandGorget )
+				//		//|| ( armor is WoodlandLegs );
+				//}
 				//else if ( m_CraftSystem is DefBlacksmithy )
 				//{
 				//	return ( armor is Circlet )

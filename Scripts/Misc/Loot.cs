@@ -34,8 +34,9 @@ namespace Server
 				//typeof( RavenHelm ),			typeof( RoyalCirclet ),			typeof( VultureHelm ),
 				//typeof( WingedHelm ),			typeof( LeafArms ),				typeof( LeafChest ),
 				//typeof( LeafGloves ),			typeof( LeafGorget ),			typeof( LeafLegs ),
-				typeof( WoodlandArms ),			typeof( WoodlandChest ),		typeof( WoodlandGloves ),
-				typeof( WoodlandGorget ),		typeof( WoodlandLegs ),			typeof( HideChest ),
+				//typeof( WoodlandArms ),			typeof( WoodlandChest ),		typeof( WoodlandGloves ),
+				//typeof( WoodlandGorget ),		typeof( WoodlandLegs ),
+				typeof( HideChest ),
 				typeof( HideGloves ),			typeof( HideGorget ),			typeof( HidePants ),
 				typeof( HidePauldrons )
 			};
@@ -46,7 +47,7 @@ namespace Server
 			{
 				typeof( MaleElvenRobe ),		typeof( FemaleElvenRobe ),		typeof( ElvenPants ),
 				typeof( ElvenShirt ),			typeof( ElvenDarkShirt ),		typeof( ElvenBoots ),
-				typeof( WoodlandBelt )
+				//typeof( WoodlandBelt )
 			};
 
 		public static Type[] MLClothingTypes{ get{ return m_MLClothingTypes; } }

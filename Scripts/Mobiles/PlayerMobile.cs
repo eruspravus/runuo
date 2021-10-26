@@ -89,7 +89,7 @@ namespace Server.Mobiles
 		#region Stygian Abyss
 		public override void ToggleFlying()
 		{
-			if (Race != Race.Gargoyle)
+			if (true) //(Race != Race.Gargoyle)
 			{
 				return;
 			}
@@ -814,8 +814,8 @@ namespace Server.Mobiles
 			if (type != ResistanceType.Physical && 60 < max && Spells.Fourth.CurseSpell.UnderEffect(this))
 				max = 60;
 
-			if (Core.ML && this.Race == Race.Elf && type == ResistanceType.Energy)
-				max += 5; //Intended to go after the 60 max from curse
+			//if (Core.ML && this.Race == Race.Elf && type == ResistanceType.Energy)
+			//	max += 5; //Intended to go after the 60 max from curse
 
 			return max;
 		}
@@ -840,9 +840,9 @@ namespace Server.Mobiles
 		{
 			global = LightCycle.ComputeLevelFor(this);
 
-			bool racialNightSight = (Core.ML && this.Race == Race.Elf);
+			//bool racialNightSight = (Core.ML && this.Race == Race.Elf);
 
-			if (this.LightLevel < 21 && (AosAttributes.GetValue(this, AosAttribute.NightSight) > 0 || racialNightSight))
+			if (this.LightLevel < 21 && (AosAttributes.GetValue(this, AosAttribute.NightSight) > 0)) // || racialNightSight))
 				personal = 21;
 			else
 				personal = this.LightLevel;

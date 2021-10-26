@@ -75,8 +75,8 @@ namespace Server.Engines.Harvest
 				m_Current = m_Maximum - amount;
 
 				double minutes = min + (rnd * (max - min));
-				if ( m_Definition.RaceBonus && from.Race == Race.Elf )	//def.RaceBonus = Core.ML
-					minutes *= .75;	//25% off the time.  
+				//if ( m_Definition.RaceBonus && from.Race == Race.Elf )	//def.RaceBonus = Core.ML
+				//	minutes *= .75;	//25% off the time.  
 
 				m_NextRespawn = DateTime.UtcNow + TimeSpan.FromMinutes( minutes );
 			}

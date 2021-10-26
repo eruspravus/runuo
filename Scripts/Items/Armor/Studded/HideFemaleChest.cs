@@ -6,7 +6,7 @@ namespace Server.Items
 	[FlipableAttribute( 0x2B79, 0x3170 )]
 	public class HideFemaleChest : BaseArmor
 	{
-		public override Race RequiredRace { get { return Race.Elf; } }
+		//public override Race RequiredRace { get { return Race.Elf; } }
 
 		public override int BasePhysicalResistance{ get{ return 3; } }
 		public override int BaseFireResistance{ get{ return 3; } }

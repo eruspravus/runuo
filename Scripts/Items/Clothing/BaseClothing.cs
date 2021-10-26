@@ -188,9 +188,9 @@ namespace Server.Items
 			{
 				if( RequiredRace != null && from.Race != RequiredRace )
 				{
-					if( RequiredRace == Race.Elf )
-						from.SendLocalizedMessage( 1072203 ); // Only Elves may use this.
-					else
+					//if( RequiredRace == Race.Elf )
+					//	from.SendLocalizedMessage( 1072203 ); // Only Elves may use this.
+					//else
 						from.SendMessage( "Only {0} may use this.", RequiredRace.PluralName );
 
 					return false;
@@ -298,9 +298,9 @@ namespace Server.Items
 
 					if( clothing.RequiredRace != null && m.Race != clothing.RequiredRace )
 					{
-						if( clothing.RequiredRace == Race.Elf )
-							m.SendLocalizedMessage( 1072203 ); // Only Elves may use this.
-						else
+						//if( clothing.RequiredRace == Race.Elf )
+						//	m.SendLocalizedMessage( 1072203 ); // Only Elves may use this.
+						//else
 							m.SendMessage( "Only {0} may use this.", clothing.RequiredRace.PluralName );
 
 						m.AddToBackpack( clothing );
@@ -568,8 +568,8 @@ namespace Server.Items
 			if ( m_Quality == ClothingQuality.Exceptional )
 				list.Add( 1060636 ); // exceptional
 
-			if( RequiredRace == Race.Elf )
-				list.Add( 1075086 ); // Elves Only
+			//if( RequiredRace == Race.Elf )
+			//	list.Add( 1075086 ); // Elves Only
 
 			if ( m_AosSkillBonuses != null )
 				m_AosSkillBonuses.GetProperties( list );

@@ -39,11 +39,11 @@ namespace Server.Engines.MLQuests.Gumps
 			AddPage( 0 );
 			AddBackground( 0, 0, 240, 135, 0x2422 );
 
-			if ( targetRace == Race.Human )
-				AddHtmlLocalized( 15, 15, 210, 75, 1073643, 0, false, false ); // Are you sure you wish to embrace your humanity?
-			else if ( targetRace == Race.Elf )
-				AddHtmlLocalized( 15, 15, 210, 75, 1073642, 0, false, false ); // Are you sure you want to follow the elven ways?
-			else
+			//if ( targetRace == Race.Human )
+			//	AddHtmlLocalized( 15, 15, 210, 75, 1073643, 0, false, false ); // Are you sure you wish to embrace your humanity?
+			//else if ( targetRace == Race.Elf )
+			//	AddHtmlLocalized( 15, 15, 210, 75, 1073642, 0, false, false ); // Are you sure you want to follow the elven ways?
+			//else
 				AddHtml( 15, 15, 210, 75, String.Format( "Are you sure you want to change your race to {0}?", targetRace.Name ), false, false );
 
 			AddButton( 160, 95, 0xF7, 0xF8, 1, GumpButtonType.Reply, 0 );
@@ -247,8 +247,8 @@ namespace Server.Engines.MLQuests.Gumps
 
 			if ( targetRace == Race.Human )
 				pm.SendLocalizedMessage( 1073654 ); // You are now fully human.
-			else if ( targetRace == Race.Elf )
-				pm.SendLocalizedMessage( 1073653 ); // You are now fully initiated into the Elven culture.
+			//else if ( targetRace == Race.Elf )
+			//	pm.SendLocalizedMessage( 1073653 ); // You are now fully initiated into the Elven culture.
 			else
 				pm.SendMessage( "You have fully changed your race to {0}.", targetRace.Name );
 
@@ -328,8 +328,8 @@ namespace Server.Engines.MLQuests.Gumps
 			if ( pm == null )
 				return;
 
-			if ( CheckComplete( pm ) )
-				pm.SendGump( new RaceChangeConfirmGump( this, pm, ( pm.Race == Race.Human ) ? Race.Elf : Race.Human ) );
+			//if ( CheckComplete( pm ) )
+				//pm.SendGump( new RaceChangeConfirmGump( this, pm, ( pm.Race == Race.Human ) ? Race.Elf : Race.Human ) );
 		}
 
 		public RaceChangeDeed( Serial serial )

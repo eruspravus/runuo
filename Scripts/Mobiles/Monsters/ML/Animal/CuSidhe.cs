@@ -74,18 +74,18 @@ namespace Server.Mobiles
 
 		public override void OnDoubleClick( Mobile from )
 		{
-			if ( from.Race != Race.Elf && from == ControlMaster && from.AccessLevel == AccessLevel.Player )
-			{
-				//Item pads = from.FindItemOnLayer( Layer.Shoes );
+			//if ( from.Race != Race.Elf && from == ControlMaster && from.AccessLevel == AccessLevel.Player )
+			//{
+			//	//Item pads = from.FindItemOnLayer( Layer.Shoes );
 
-				//if ( pads is PadsOfTheCuSidhe )
-				//	from.SendLocalizedMessage( 1071981 ); // Your boots allow you to mount the Cu Sidhe.
-				//else
-				//{
-					from.SendLocalizedMessage( 1072203 ); // Only Elves may use this.
-					return;
-				//}
-			}
+			//	//if ( pads is PadsOfTheCuSidhe )
+			//	//	from.SendLocalizedMessage( 1071981 ); // Your boots allow you to mount the Cu Sidhe.
+			//	//else
+			//	//{
+			//		from.SendLocalizedMessage( 1072203 ); // Only Elves may use this.
+			//		return;
+			//	//}
+			//}
 
 			base.OnDoubleClick( from );
 		}
