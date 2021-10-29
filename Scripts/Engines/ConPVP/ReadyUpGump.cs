@@ -29,6 +29,8 @@ namespace Server.Engines.ConPVP
 			m_Context = context;
 			m_Count = count;
 
+			Console.WriteLine("ReadyUpGump " + count.ToString());
+
 			Closable = false;
 			AddPage( 0 );
 

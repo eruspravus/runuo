@@ -274,6 +274,17 @@ namespace Server.Engines.ConPVP
 										break;
 									}
 								}
+								else if (g is DuelGump)
+								{
+									DuelGump dcg = (DuelGump)g;
+
+									if (dcg.Context == m_Context)
+									{
+										m_Challenger.SendGump(new DuelGump(m_Challenger, m_Context));
+										m_Challenged.SendGump(new DuelGump(m_Challenged, m_Context));
+										break;
+									}
+								}
 							}
 						}
 					}
