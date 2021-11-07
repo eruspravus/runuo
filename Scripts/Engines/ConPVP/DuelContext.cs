@@ -770,7 +770,7 @@ namespace Server.Engines.ConPVP
 
 			StopSDTimers();
 
-			Type[] types = new Type[] { typeof(BeginGump), typeof(DuelContextGump), typeof(ParticipantGump), typeof(PickRulesetGump), typeof(ReadyGump), typeof(ReadyUpGump), typeof(RulesetGump) };
+			Type[] types = new Type[] { typeof(DuelGump) }; // { typeof(BeginGump), typeof(DuelContextGump), typeof(ParticipantGump), typeof(PickRulesetGump), typeof(ReadyGump), typeof(ReadyUpGump), typeof(RulesetGump) };
 
 			for (int i = 0; i < m_Participants.Count; ++i)
 			{
@@ -821,7 +821,7 @@ namespace Server.Engines.ConPVP
 			}
 
 			dc.CloseAllGumps();
-			dc.SendReadyUpGump();
+			dc.SendDuelGump(); // dc.SendReadyUpGump();
 		}
 
 		public DuelPlayer Find(Mobile mob)
@@ -1193,15 +1193,15 @@ namespace Server.Engines.ConPVP
 			if (dc.ReadyWait && pm.DuelPlayer.Ready && !dc.Started && !dc.StartedBeginCountdown && !dc.Finished)
 			{
 				if (dc.m_Tournament == null)
-					pm.SendGump(new ReadyGump(pm, dc, dc.m_ReadyCount));
+					pm.SendGump(new DuelGump(pm, dc, dc.ReadyCount)); // ReadyGump(pm, dc, dc.m_ReadyCount));
 			}
 			else if (dc.ReadyWait && !dc.StartedBeginCountdown && !dc.Started && !dc.Finished)
 			{
 				if (dc.m_Tournament == null)
-					pm.SendGump(new ReadyUpGump(pm, dc, -1));
+					pm.SendGump(new DuelGump(pm, dc)); // ReadyUpGump(pm, dc, -1));
 			}
 			else if (dc.Initiator == pm && !dc.ReadyWait && !dc.StartedBeginCountdown && !dc.Started && !dc.Finished)
-				pm.SendGump(new DuelContextGump(pm, dc));
+				pm.SendGump(new DuelGump(pm, dc)); //DuelContextGump(pm, dc));
 		}
 
 		private static void ViewLadder_OnTarget(Mobile from, object obj, object state)
@@ -1270,17 +1270,15 @@ namespace Server.Engines.ConPVP
 				}
 				else
 				{
+					//var duelContext = new DuelContext(pm, RulesetLayout.Root);
+					//pm.Target = new ParticipantGump.ParticipantTarget(duelContext, (Participant)duelContext.Participants[1], 0);
+					//pm.SendMessage("Target a opponent.");
+
 					var duelContext = new DuelContext(pm, RulesetLayout.Root);
-					pm.Target = new ParticipantGump.ParticipantTarget(duelContext, (Participant)duelContext.Participants[1], 0);
-					pm.SendMessage("Target a opponent.");
+					pm.SendGump(new DuelGump(pm, duelContext));
 
 					e.Handled = true;
 				}
-			}
-			else if (Insensitive.Contains(e.Speech, "testuel"))
-			{
-				var duelContext = new DuelContext(pm, RulesetLayout.Root);
-				pm.SendGump( new DuelGump(pm, duelContext) );
 			}
 			else if (Insensitive.Equals(e.Speech, "change arena preferences"))
 			{
@@ -2424,7 +2422,7 @@ namespace Server.Engines.ConPVP
 					fromMobile.SendMessage("You challenge {0} to a duel.", targetMobile.Name);
 					var participant = (Participant)duelContext.Participants[1];
 					targetMobile.SendGump(new AcceptDuelGump(fromMobile, targetMobile, duelContext, participant, 0));
-					fromMobile.SendGump(new DuelContextGump(fromMobile, duelContext));
+					fromMobile.SendGump(new DuelGump(fromMobile, duelContext));
 				}
 			}
 		}
@@ -2477,6 +2475,37 @@ namespace Server.Engines.ConPVP
 					{
 						if (m_Tournament == null)
 							CloseAndSendGump(mob, new ReadyUpGump(mob, this, -1), types);
+					}
+				}
+			}
+		}
+		public void SendDuelGump()
+		{
+			if (!m_Registered)
+				return;
+
+			m_ReadyWait = true;
+			m_ReadyCount = -1;
+
+			Type[] types = new Type[] { typeof(DuelGump) };
+
+			for (int i = 0; i < m_Participants.Count; ++i)
+			{
+				Participant p = (Participant)m_Participants[i];
+
+				for (int j = 0; j < p.Players.Length; ++j)
+				{
+					DuelPlayer pl = p.Players[j];
+
+					if (pl == null)
+						continue;
+
+					Mobile mob = pl.Mobile;
+
+					if (mob != null)
+					{
+						if (m_Tournament == null)
+							CloseAndSendGump(mob, new DuelGump(mob, this, -1), types);
 					}
 				}
 			}
@@ -2766,12 +2795,10 @@ namespace Server.Engines.ConPVP
 
 					Mobile mob = pl.Mobile;
 
-					if (pl.Ready)
-					{
-						if (m_Tournament == null)
-							CloseAndSendGump(mob, new DuelGump(mob, this, count), types);
-					}
-					else
+					if (m_Tournament == null)
+
+						CloseAndSendGump(mob, new DuelGump(mob, this, count), types);
+					if (!pl.Ready)
 					{
 						isAllReady = false;
 					}
