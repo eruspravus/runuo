@@ -41,7 +41,7 @@ namespace Server.Mobiles
 
 		public virtual bool IsNecromancer
 		{
-			get { return ( Core.AOS && m_Mobile.Skills[ SkillName.Necromancy ].Value > 50 ); }
+			get { return ( Core.AOS && m_Mobile.Skills[ SkillName.SpiritSpeak].Value > 50 ); }
 		}
 
 		private const double HealChance = 0.10; // 10% chance to heal at gm magery
@@ -120,17 +120,17 @@ namespace Server.Mobiles
 
 			if( m_Mobile.Hits < ( m_Mobile.HitsMax - 50 ) )
 			{
-				if ( UseNecromancy() )
-				{
-					m_Mobile.UseSkill( SkillName.SpiritSpeak );
-				}
-				else
-				{
+				//if ( UseNecromancy() )
+				//{
+				//	m_Mobile.UseSkill( SkillName.SpiritSpeak );
+				//}
+				//else
+				//{
 					spell = new GreaterHealSpell( m_Mobile, null );
 
 					if( spell == null )
 						spell = new HealSpell( m_Mobile, null );
-				}
+				//}
 			}
 			else if( m_Mobile.Hits < ( m_Mobile.HitsMax - 10 ) )
 			{
@@ -220,13 +220,13 @@ namespace Server.Mobiles
 				OnFailedMove();
 		}
 
-		public virtual bool UseNecromancy()
-		{
-			if ( IsNecromancer )
-				return ( Utility.Random( m_Mobile.Skills[ SkillName.Magery ].BaseFixedPoint + m_Mobile.Skills[ SkillName.Necromancy ].BaseFixedPoint ) >= m_Mobile.Skills[ SkillName.Magery ].BaseFixedPoint );
+		//public virtual bool UseNecromancy()
+		//{
+		//	if ( IsNecromancer )
+		//		return ( Utility.Random( m_Mobile.Skills[ SkillName.Magery ].BaseFixedPoint + m_Mobile.Skills[ SkillName.SpiritSpeak].BaseFixedPoint ) >= m_Mobile.Skills[ SkillName.Magery ].BaseFixedPoint );
 
-			return false;
-		}
+		//	return false;
+		//}
 
 		public virtual Spell GetRandomDamageSpell()
 		{
