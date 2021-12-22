@@ -12,9 +12,9 @@ using Server.Network;
 using Server.Spells;
 using Server.Spells.Fifth;
 using Server.Spells.Seventh;
-using Server.Spells.Necromancy;
-using Server.Spells.Ninjitsu;
-using Server.Spells.Bushido;
+//using Server.Spells.Necromancy;
+//using Server.Spells.Ninjitsu;
+//using Server.Spells.Bushido;
 using Server.Targeting;
 using Server.Engines.Quests;
 using Server.Factions;
@@ -22,9 +22,9 @@ using Server.Regions;
 using Server.Accounting;
 using Server.Engines.CannedEvil;
 using Server.Engines.Craft;
-using Server.Spells.Spellweaving;
+//using Server.Spells.Spellweaving;
 using Server.Engines.PartySystem;
-using Server.Engines.MLQuests;
+//using Server.Engines.MLQuests;
 
 namespace Server.Mobiles
 {
@@ -786,10 +786,10 @@ namespace Server.Mobiles
 				{
 					this.Mount.Rider = null;
 				}
-				else if (AnimalForm.UnderTransformation(this))
-				{
-					AnimalForm.RemoveContext(this, true);
-				}
+				//else if (AnimalForm.UnderTransformation(this))
+				//{
+				//	AnimalForm.RemoveContext(this, true);
+				//}
 			}
 
 			if ((m_MountBlock == null) || !m_MountBlock.m_Timer.Running || (m_MountBlock.m_Timer.Next < (DateTime.UtcNow + duration)))
@@ -896,13 +896,13 @@ namespace Server.Mobiles
 		public override void OnManaChange(int oldValue)
 		{
 			base.OnManaChange(oldValue);
-			if (m_ExecutesLightningStrike > 0)
-			{
-				if (Mana < m_ExecutesLightningStrike)
-				{
-					LightningStrike.ClearCurrentMove(this);
-				}
-			}
+			//if (m_ExecutesLightningStrike > 0)
+			//{
+			//	if (Mana < m_ExecutesLightningStrike)
+			//	{
+			//		//LightningStrike.ClearCurrentMove(this);
+			//	}
+			//}
 		}
 
 		private static void OnLogin(LoginEventArgs e)
@@ -1418,8 +1418,8 @@ namespace Server.Mobiles
 					if (Core.ML && strOffs > 25 && AccessLevel <= AccessLevel.Player)
 						strOffs = 25;
 
-					if (AnimalForm.UnderTransformation(this, typeof(BakeKitsune)) || AnimalForm.UnderTransformation(this, typeof(GreyWolf)))
-						strOffs += 20;
+					//if (AnimalForm.UnderTransformation(this, typeof(BakeKitsune)) || AnimalForm.UnderTransformation(this, typeof(GreyWolf)))
+					//	strOffs += 20;
 				}
 				else
 				{
@@ -1578,17 +1578,17 @@ namespace Server.Mobiles
 
 		public override bool AllowSkillUse(SkillName skill)
 		{
-			if (AnimalForm.UnderTransformation(this))
-			{
-				for (int i = 0; i < m_AnimalFormRestrictedSkills.Length; i++)
-				{
-					if (m_AnimalFormRestrictedSkills[i] == skill)
-					{
-						SendLocalizedMessage(1070771); // You cannot use that skill in this form.
-						return false;
-					}
-				}
-			}
+			//if (AnimalForm.UnderTransformation(this))
+			//{
+			//	for (int i = 0; i < m_AnimalFormRestrictedSkills.Length; i++)
+			//	{
+			//		if (m_AnimalFormRestrictedSkills[i] == skill)
+			//		{
+			//			SendLocalizedMessage(1070771); // You cannot use that skill in this form.
+			//			return false;
+			//		}
+			//	}
+			//}
 
 			#region Dueling
 			if (m_DuelContext != null && !m_DuelContext.AllowSkillUse(this, skill))
@@ -1670,8 +1670,8 @@ namespace Server.Mobiles
 						}
 					}
 
-					if (MLQuestSystem.Enabled)
-						list.Add(new CallbackEntry(6169, new ContextCallback(ToggleQuestItem))); // Toggle Quest Item
+					//if (MLQuestSystem.Enabled)
+					//	list.Add(new CallbackEntry(6169, new ContextCallback(ToggleQuestItem))); // Toggle Quest Item
 				}
 
 				BaseHouse house = BaseHouse.FindHouseAt(this);
@@ -2198,61 +2198,61 @@ namespace Server.Mobiles
 
 		#endregion
 
-		#region Toggle Quest Item
+		//#region Toggle Quest Item
 
-		private void ToggleQuestItem()
-		{
-			if (!CheckAlive())
-				return;
+		//private void ToggleQuestItem()
+		//{
+		//	if (!CheckAlive())
+		//		return;
 
-			ToggleQuestItemTarget();
-		}
+		//	ToggleQuestItemTarget();
+		//}
 
-		private void ToggleQuestItemTarget()
-		{
-			Server.Engines.MLQuests.Gumps.BaseQuestGump.CloseOtherGumps(this);
-			CloseGump(typeof(Server.Engines.MLQuests.Gumps.QuestLogDetailedGump));
-			CloseGump(typeof(Server.Engines.MLQuests.Gumps.QuestLogGump));
-			CloseGump(typeof(Server.Engines.MLQuests.Gumps.QuestOfferGump));
-			//CloseGump( typeof( UnknownGump802 ) );
-			//CloseGump( typeof( UnknownGump804 ) );
+		//private void ToggleQuestItemTarget()
+		//{
+		//	Server.Engines.MLQuests.Gumps.BaseQuestGump.CloseOtherGumps(this);
+		//	CloseGump(typeof(Server.Engines.MLQuests.Gumps.QuestLogDetailedGump));
+		//	CloseGump(typeof(Server.Engines.MLQuests.Gumps.QuestLogGump));
+		//	CloseGump(typeof(Server.Engines.MLQuests.Gumps.QuestOfferGump));
+		//	//CloseGump( typeof( UnknownGump802 ) );
+		//	//CloseGump( typeof( UnknownGump804 ) );
 
-			BeginTarget(-1, false, TargetFlags.None, new TargetCallback(ToggleQuestItem_Callback));
-			SendLocalizedMessage(1072352); // Target the item you wish to toggle Quest Item status on <ESC> to cancel
-		}
+		//	BeginTarget(-1, false, TargetFlags.None, new TargetCallback(ToggleQuestItem_Callback));
+		//	SendLocalizedMessage(1072352); // Target the item you wish to toggle Quest Item status on <ESC> to cancel
+		//}
 
-		private void ToggleQuestItem_Callback(Mobile from, object obj)
-		{
-			if (!CheckAlive())
-				return;
+		//private void ToggleQuestItem_Callback(Mobile from, object obj)
+		//{
+		//	if (!CheckAlive())
+		//		return;
 
-			Item item = obj as Item;
+		//	Item item = obj as Item;
 
-			if (item == null)
-				return;
+		//	if (item == null)
+		//		return;
 
-			if (from.Backpack == null || item.Parent != from.Backpack)
-			{
-				SendLocalizedMessage(1074769); // An item must be in your backpack (and not in a container within) to be toggled as a quest item.
-			}
-			else if (item.QuestItem)
-			{
-				item.QuestItem = false;
-				SendLocalizedMessage(1072354); // You remove Quest Item status from the item
-			}
-			else if (MLQuestSystem.MarkQuestItem(this, item))
-			{
-				SendLocalizedMessage(1072353); // You set the item to Quest Item status
-			}
-			else
-			{
-				SendLocalizedMessage(1072355, "", 0x23); // That item does not match any of your quest criteria
-			}
+		//	if (from.Backpack == null || item.Parent != from.Backpack)
+		//	{
+		//		SendLocalizedMessage(1074769); // An item must be in your backpack (and not in a container within) to be toggled as a quest item.
+		//	}
+		//	else if (item.QuestItem)
+		//	{
+		//		item.QuestItem = false;
+		//		SendLocalizedMessage(1072354); // You remove Quest Item status from the item
+		//	}
+		//	else if (MLQuestSystem.MarkQuestItem(this, item))
+		//	{
+		//		SendLocalizedMessage(1072353); // You set the item to Quest Item status
+		//	}
+		//	else
+		//	{
+		//		SendLocalizedMessage(1072355, "", 0x23); // That item does not match any of your quest criteria
+		//	}
 
-			ToggleQuestItemTarget();
-		}
+		//	ToggleQuestItemTarget();
+		//}
 
-		#endregion
+		//#endregion
 
 		private void ToggleTrades()
 		{
@@ -2564,7 +2564,7 @@ namespace Server.Mobiles
 
 		public override bool CheckShove(Mobile shoved)
 		{
-			if (m_IgnoreMobiles || TransformationSpellHelper.UnderTransformation(shoved, typeof(WraithFormSpell)))
+			if (m_IgnoreMobiles) // || TransformationSpellHelper.UnderTransformation(shoved, typeof(WraithFormSpell)))
 				return true;
 			else
 				return base.CheckShove(shoved);
@@ -2622,8 +2622,8 @@ namespace Server.Mobiles
 					c.Slip();
 			}
 
-			if (Confidence.IsRegenerating(this))
-				Confidence.StopRegenerating(this);
+			//if (Confidence.IsRegenerating(this))
+			//	Confidence.StopRegenerating(this);
 
 			WeightOverloading.FatigueOnDamage(this, amount);
 
@@ -2936,7 +2936,7 @@ namespace Server.Mobiles
 
 			Server.Guilds.Guild.HandleDeath(this, killer);
 
-			MLQuestSystem.HandleDeath(this);
+			//MLQuestSystem.HandleDeath(this);
 
 			#region Dueling
 			if (m_DuelContext != null)
@@ -3203,46 +3203,46 @@ namespace Server.Mobiles
 
 		public override void Damage(int amount, Mobile from)
 		{
-			if (Spells.Necromancy.EvilOmenSpell.TryEndEffect(this))
-				amount = (int)(amount * 1.25);
+			//if (Spells.Necromancy.EvilOmenSpell.TryEndEffect(this))
+			//	amount = (int)(amount * 1.25);
 
-			Mobile oath = Spells.Necromancy.BloodOathSpell.GetBloodOath(from);
+			//Mobile oath = Spells.Necromancy.BloodOathSpell.GetBloodOath(from);
 
 			/* Per EA's UO Herald Pub48 (ML):
 			 * ((resist spellsx10)/20 + 10=percentage of damage resisted)
 			 */
 
-			if (oath == this)
-			{
-				amount = (int)(amount * 1.1);
+			//if (oath == this)
+			//{
+			//	amount = (int)(amount * 1.1);
 
-				if (amount > 35 && from is PlayerMobile)  /* capped @ 35, seems no expansion */
-				{
-					amount = 35;
-				}
+			//	if (amount > 35 && from is PlayerMobile)  /* capped @ 35, seems no expansion */
+			//	{
+			//		amount = 35;
+			//	}
 
-				if (Core.ML)
-				{
-					from.Damage((int)(amount * (1 - (((from.Skills.MagicResist.Value * .5) + 10) / 100))), this);
-				}
-				else
-				{
-					from.Damage(amount, this);
-				}
-			}
+			//	if (Core.ML)
+			//	{
+			//		from.Damage((int)(amount * (1 - (((from.Skills.MagicResist.Value * .5) + 10) / 100))), this);
+			//	}
+			//	else
+			//	{
+			//		from.Damage(amount, this);
+			//	}
+			//}
 
-			if (from != null && Talisman is BaseTalisman)
-			{
-				BaseTalisman talisman = (BaseTalisman)Talisman;
+			//if (from != null && Talisman is BaseTalisman)
+			//{
+			//	BaseTalisman talisman = (BaseTalisman)Talisman;
 
-				if (talisman.Protection != null && talisman.Protection.Type != null)
-				{
-					Type type = talisman.Protection.Type;
+			//	if (talisman.Protection != null && talisman.Protection.Type != null)
+			//	{
+			//		Type type = talisman.Protection.Type;
 
-					if (type.IsAssignableFrom(from.GetType()))
-						amount = (int)(amount * (1 - (double)talisman.Protection.Amount / 100));
-				}
-			}
+			//		if (type.IsAssignableFrom(from.GetType()))
+			//			amount = (int)(amount * (1 - (double)talisman.Protection.Amount / 100));
+			//	}
+			//}
 
 			base.Damage(amount, from);
 		}
@@ -3254,8 +3254,8 @@ namespace Server.Mobiles
 			if (!Alive)
 				return ApplyPoisonResult.Immune;
 
-			if (Spells.Necromancy.EvilOmenSpell.TryEndEffect(this))
-				poison = PoisonImpl.IncreaseLevel(poison);
+			//if (Spells.Necromancy.EvilOmenSpell.TryEndEffect(this))
+			//	poison = PoisonImpl.IncreaseLevel(poison);
 
 			ApplyPoisonResult result = base.ApplyPoison(from, poison);
 
@@ -3922,7 +3922,7 @@ namespace Server.Mobiles
 			if (faction != null)
 				faction.RemoveMember(this);
 
-			MLQuestSystem.HandleDeletion(this);
+			//MLQuestSystem.HandleDeletion(this);
 
 			BaseHouse.HandleDeletion(this);
 
@@ -4211,8 +4211,8 @@ namespace Server.Mobiles
 					acc.RemoveYoungStatus(1019036); // You have successfully obtained a respectable skill level, and have outgrown your status as a young player!
 			}
 
-			if (MLQuestSystem.Enabled)
-				MLQuestSystem.HandleSkillGain(this, skill);
+			//if (MLQuestSystem.Enabled)
+			//	MLQuestSystem.HandleSkillGain(this, skill);
 
 			InvalidateMyRunUO();
 		}
@@ -4258,18 +4258,18 @@ namespace Server.Mobiles
 			if (checkTurning && (dir & Direction.Mask) != (this.Direction & Direction.Mask))
 				return Mobile.RunMount; // We are NOT actually moving (just a direction change)
 
-			TransformContext context = TransformationSpellHelper.GetContext(this);
+			//TransformContext context = TransformationSpellHelper.GetContext(this);
 
-			if (context != null && context.Type == typeof(ReaperFormSpell))
-				return Mobile.WalkFoot;
+			//if (context != null && context.Type == typeof(ReaperFormSpell))
+			//	return Mobile.WalkFoot;
 
 			bool running = ((dir & Direction.Running) != 0);
 
 			bool onHorse = (this.Mount != null);
 
-			AnimalFormContext animalContext = AnimalForm.GetContext(this);
+			//AnimalFormContext animalContext = AnimalForm.GetContext(this);
 
-			if (onHorse || (animalContext != null && animalContext.SpeedBoost))
+			if (onHorse) // || (animalContext != null && animalContext.SpeedBoost))
 				return (running ? Mobile.RunMount : Mobile.WalkMount);
 
 			return (running ? Mobile.RunFoot : Mobile.WalkFoot);

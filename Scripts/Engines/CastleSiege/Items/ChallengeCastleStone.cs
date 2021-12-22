@@ -12,7 +12,7 @@ namespace Server.Engines.CastleSiege
 {
 	public class ChallengeCastleStone : Item
 	{
-		private Castle castle;
+		private TownCastle castle;
 
 		[Constructable]
 		public ChallengeCastleStone() : this(null)
@@ -20,13 +20,13 @@ namespace Server.Engines.CastleSiege
 		}
 
 		[Constructable]
-		public ChallengeCastleStone(Castle owningCastle) : base(0xEDC)
+		public ChallengeCastleStone(TownCastle owningCastle) : base(0xEDC)
 		{
 			Movable = false;
 			Castle = owningCastle;
 		}
 
-		public Castle Castle
+		public TownCastle Castle
 		{
 			get { return castle; }
 			set

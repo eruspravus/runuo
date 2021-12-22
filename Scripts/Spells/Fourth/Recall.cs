@@ -5,7 +5,7 @@ using Server.Mobiles;
 using Server.Network;
 using Server.Targeting;
 using Server.Regions;
-using Server.Spells.Necromancy;
+//using Server.Spells.Necromancy;
 
 namespace Server.Spells.Fourth
 {
@@ -37,9 +37,10 @@ namespace Server.Spells.Fourth
 
 		public override void GetCastSkills( out double min, out double max )
 		{
-			if ( TransformationSpellHelper.UnderTransformation( Caster, typeof( WraithFormSpell ) ) )
-				min = max = 0;
-			else if( Core.SE && m_Book != null )	//recall using Runebook charge
+			//if ( TransformationSpellHelper.UnderTransformation( Caster, typeof( WraithFormSpell ) ) )
+			//	min = max = 0;
+			//else
+			if( Core.SE && m_Book != null )	//recall using Runebook charge
 				min = max = 0;
 			else
 				base.GetCastSkills( out min, out max );
@@ -47,7 +48,7 @@ namespace Server.Spells.Fourth
 
 		public override TimeSpan GetCastDelay()
 		{
-			return base.GetCastDelay() + TimeSpan.FromSeconds(4);
+			return base.GetCastDelay() + TimeSpan.FromSeconds(6);
 		}
 
 		public override void OnCast()
@@ -65,16 +66,16 @@ namespace Server.Spells.Fourth
 				Caster.SendLocalizedMessage( 1061632 ); // You can't do that while carrying the sigil.
 				return false;
 			}
-			else if ( Caster.Criminal )
-			{
-				Caster.SendLocalizedMessage( 1005561, "", 0x22 ); // Thou'rt a criminal and cannot escape so easily.
-				return false;
-			}
-			else if ( SpellHelper.CheckCombat( Caster ) )
-			{
-				Caster.SendLocalizedMessage( 1005564, "", 0x22 ); // Wouldst thou flee during the heat of battle??
-				return false;
-			}
+			//else if ( Caster.Criminal )
+			//{
+			//	Caster.SendLocalizedMessage( 1005561, "", 0x22 ); // Thou'rt a criminal and cannot escape so easily.
+			//	return false;
+			//}
+			//else if ( SpellHelper.CheckCombat( Caster ) )
+			//{
+			//	Caster.SendLocalizedMessage( 1005564, "", 0x22 ); // Wouldst thou flee during the heat of battle??
+			//	return false;
+			//}
 			else if ( Server.Misc.WeightOverloading.IsOverloaded( Caster ) )
 			{
 				Caster.SendLocalizedMessage( 502359, "", 0x22 ); // Thou art too encumbered to move.
@@ -108,14 +109,14 @@ namespace Server.Spells.Fourth
 			{
 				Caster.SendLocalizedMessage( 1019004 ); // You are not allowed to travel there.
 			}
-			else if ( Caster.Criminal )
-			{
-				Caster.SendLocalizedMessage( 1005561, "", 0x22 ); // Thou'rt a criminal and cannot escape so easily.
-			}
-			else if ( SpellHelper.CheckCombat( Caster ) )
-			{
-				Caster.SendLocalizedMessage( 1005564, "", 0x22 ); // Wouldst thou flee during the heat of battle??
-			}
+			//else if ( Caster.Criminal )
+			//{
+			//	Caster.SendLocalizedMessage( 1005561, "", 0x22 ); // Thou'rt a criminal and cannot escape so easily.
+			//}
+			//else if ( SpellHelper.CheckCombat( Caster ) )
+			//{
+			//	Caster.SendLocalizedMessage( 1005564, "", 0x22 ); // Wouldst thou flee during the heat of battle??
+			//}
 			else if ( Server.Misc.WeightOverloading.IsOverloaded( Caster ) )
 			{
 				Caster.SendLocalizedMessage( 502359, "", 0x22 ); // Thou art too encumbered to move.
@@ -134,14 +135,24 @@ namespace Server.Spells.Fourth
 			}
 			else if ( CheckSequence() )
 			{
-				BaseCreature.TeleportPets( Caster, loc, map, true );
+				//BaseCreature.TeleportPets( Caster, loc, map, true );
 
 				if ( m_Book != null )
 					--m_Book.CurCharges;
 
+				Point3D previousLocation = Caster.Location;
+
 				Caster.PlaySound( 0x1FC );
 				Caster.MoveToWorld( loc, map );
 				Caster.PlaySound( 0x1FC );
+
+				RecallSpark spark = new RecallSpark();
+				spark.Target = loc;
+				spark.TargetMap = map;
+				//spark.Description = "a recall spark";
+				spark.MoveToWorld(previousLocation, map);
+				//Console.WriteLine(spark.Location.ToString() + ", " + spark.Target.ToString());
+				spark.InvalidateProperties();
 			}
 
 			FinishSequence();

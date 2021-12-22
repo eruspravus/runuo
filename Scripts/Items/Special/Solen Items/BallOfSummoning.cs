@@ -8,7 +8,7 @@ using Server.ContextMenus;
 using Server.Network;
 using Server.Regions;
 using Server.Spells;
-using Server.Spells.Ninjitsu;
+//using Server.Spells.Ninjitsu;
 
 namespace Server.Items
 {
@@ -152,9 +152,9 @@ namespace Server.Items
 				return;
 			}
 
-			AnimalFormContext animalContext = AnimalForm.GetContext( from );
+			//AnimalFormContext animalContext = AnimalForm.GetContext( from );
 
-			if( Core.ML && animalContext != null )
+			if( Core.ML ) // && animalContext != null )
 			{
 				from.LocalOverheadMessage( MessageType.Regular, 0x3B2, 1080073 ); // You cannot use a Crystal Ball of Pet Summoning while in animal form.
 				return;

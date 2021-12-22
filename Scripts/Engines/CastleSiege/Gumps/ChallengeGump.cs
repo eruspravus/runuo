@@ -9,10 +9,10 @@ namespace Server.Engines.CastleSiege
 	public class ChallengeCastleGump : Gump
 	{
 		private PlayerMobile m_From;
-		private Castle castle;
+		private TownCastle castle;
 		//private Faction m_Faction;
 
-		public ChallengeCastleGump( PlayerMobile from, Castle castleFromStone ) : base( 20, 30 )
+		public ChallengeCastleGump( PlayerMobile from, TownCastle castleFromStone ) : base( 20, 30 )
 		{
 			m_From = from;
 			castle = castleFromStone;

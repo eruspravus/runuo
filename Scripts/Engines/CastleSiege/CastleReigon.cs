@@ -11,12 +11,12 @@ namespace Server.Engines.CastleSiege
 {
 	public class CastleReigon : BaseRegion
 	{
-		private Castle castle;
+		private TownCastle castle;
 
 		public CastleReigon(XmlElement xml, Map map, Region parent) : base(xml, map, parent)
 		{
 		}
-		public Castle Castle
+		public TownCastle Castle
 		{
 			get { return castle; }
 			set

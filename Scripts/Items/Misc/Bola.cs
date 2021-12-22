@@ -44,10 +44,10 @@ namespace Server.Items
 			{
 				from.SendLocalizedMessage( 1040016 ); // You cannot use this while riding a mount
 			}
-			else if ( Server.Spells.Ninjitsu.AnimalForm.UnderTransformation( from ) )
-			{
-				from.SendLocalizedMessage( 1070902 ); // You can't use this while in an animal form!
-			}
+			//else if ( Server.Spells.Ninjitsu.AnimalForm.UnderTransformation( from ) )
+			//{
+			//	from.SendLocalizedMessage( 1070902 ); // You can't use this while in an animal form!
+			//}
 			else
 			{
 				EtherealMount.StopMounting( from );
@@ -177,10 +177,10 @@ namespace Server.Items
 					//{
 					//	from.SendLocalizedMessage( 1040016 ); // You cannot use this while riding a mount
 					//}
-					else if ( Server.Spells.Ninjitsu.AnimalForm.UnderTransformation( from ) )
-					{
-						from.SendLocalizedMessage( 1070902 ); // You can't use this while in an animal form!
-					}
+					//else if ( Server.Spells.Ninjitsu.AnimalForm.UnderTransformation( from ) )
+					//{
+					//	from.SendLocalizedMessage( 1070902 ); // You can't use this while in an animal form!
+					//}
 					//else if (!to.Mounted && !Server.Spells.Ninjitsu.AnimalForm.UnderTransformation(to))
 					//{
 					//	from.SendLocalizedMessage( 1049628 ); // You have no reason to throw a bola at that.

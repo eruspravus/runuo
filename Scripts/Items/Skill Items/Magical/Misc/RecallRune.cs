@@ -3,6 +3,7 @@ using Server.Network;
 using Server.Prompts;
 using Server.Multis;
 using Server.Regions;
+using Server.Misc;
 
 namespace Server.Items
 {
@@ -315,9 +316,89 @@ namespace Server.Items
 			Weight = 1.0;
 			CalculateHue();
 		}
+		public RecallRune(int test) : base(test)
+		{
+		}
 
 		public RecallRune( Serial serial ) : base( serial )
 		{
+		}
+	}
+
+	[DispellableField]
+	public class RecallSpark : RecallRune
+	{
+		private const string RuneFormat = "a recall spark for {0}";
+		private bool m_bDispellable;
+
+		[CommandProperty(AccessLevel.GameMaster)]
+		public bool Dispellable
+		{
+			get
+			{
+				return m_bDispellable;
+			}
+			set
+			{
+				m_bDispellable = value;
+			}
+		}
+
+		[Constructable]
+		public RecallSpark() : base(0x374A)
+		{
+			this.Hue = 1001;
+			this.Movable = false;
+			this.Marked = true;
+
+			Dispellable = true;
+
+			InternalTimer t = new InternalTimer(this);
+			t.Start();
+		}
+
+		public RecallSpark(Serial serial) : base(serial)
+		{
+		}
+
+		public override void GetProperties(ObjectPropertyList list)
+		{
+			//base.GetProperties(list);
+
+			string desc = "an unknown location";
+			if (!string.IsNullOrEmpty(this.Description))
+				desc = this.Description;
+
+			list.Add((House != null ? 1062452 : 1060805), RuneFormat, desc);
+		}
+
+		public override void OnSingleClick(Mobile from)
+		{
+			string desc = "an unknown location";
+			if (!string.IsNullOrEmpty(this.Description))
+				desc = this.Description;
+
+			LabelTo(from, (House != null ? 1062452 : 1060805), String.Format(RuneFormat, desc));
+		}
+
+		public override void OnDoubleClick(Mobile from)
+		{
+		}
+
+		private class InternalTimer : Timer
+		{
+			private Item m_Item;
+
+			public InternalTimer(Item item) : base(TimeSpan.FromSeconds(20.0))
+			{
+				Priority = TimerPriority.OneSecond;
+				m_Item = item;
+			}
+
+			protected override void OnTick()
+			{
+				m_Item.Delete();
+			}
 		}
 	}
 }

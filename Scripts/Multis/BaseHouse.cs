@@ -324,7 +324,7 @@ namespace Server.Multis
 
 		private static Dictionary<Mobile, List<BaseHouse>> m_Table = new Dictionary<Mobile, List<BaseHouse>>();
 
-		public virtual bool IsAosRules{ get{ return Core.AOS; } }
+		public virtual bool IsAosRules { get { return false; } } // Core.AOS; } }
 
 		public virtual bool IsActive{ get{ return true; } }
 
@@ -1154,6 +1154,9 @@ namespace Server.Multis
 			if ( Deleted )
 				return false;
 
+			if (this.Region is HouseRegion && this.Region.Contains(p))
+				return true;
+
 			MultiComponentList mcl = Components;
 
 			int x = p.X - (X + mcl.Min.X);
@@ -1689,7 +1692,7 @@ namespace Server.Multis
 				bool valid = m_House != null && Sextant.Format( m_House.Location, m_House.Map, ref xLong, ref yLat, ref xMins, ref yMins, ref xEast, ref ySouth );
 
 				if ( valid )
-					location = String.Format( "{0}° {1}'{2}, {3}° {4}'{5}", yLat, yMins, ySouth ? "S" : "N", xLong, xMins, xEast ? "E" : "W" );
+					location = String.Format( "{0}Â° {1}'{2}, {3}Â° {4}'{5}", yLat, yMins, ySouth ? "S" : "N", xLong, xMins, xEast ? "E" : "W" );
 				else
 					location = "unknown";
 

@@ -1,6 +1,6 @@
-﻿using System;
+using System;
 using Server.Mobiles;
-using Server.Spells.Ninjitsu;
+//using Server.Spells.Ninjitsu;
 
 namespace Server.Items
 {
@@ -50,12 +50,12 @@ namespace Server.Items
 		{
 			base.OnRemoved( parent );
 
-			if ( parent is Mobile )
-			{
-				Mobile m = (Mobile) parent;
+			//if ( parent is Mobile )
+			//{
+			//	Mobile m = (Mobile) parent;
 
-				AnimalForm.RemoveContext( m, true );
-			}
+			//	AnimalForm.RemoveContext( m, true );
+			//}
 		}
 
 		public static bool EntryEnabled( Mobile m, Type type )
