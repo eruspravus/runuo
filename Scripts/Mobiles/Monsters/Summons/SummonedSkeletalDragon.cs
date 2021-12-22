@@ -39,7 +39,7 @@ namespace Server.Mobiles
 			SetSkill( SkillName.Wrestling, risenCreature.Skills[SkillName.Wrestling].Value);
 			SetSkill( SkillName.Swords, risenCreature.Skills[SkillName.Swords].Value);
 			SetSkill( SkillName.Anatomy, risenCreature.Skills[SkillName.Anatomy].Value);
-			SetSkill( SkillName.Necromancy, risenCreature.Skills[SkillName.Necromancy].Value);
+			////SetSkill( SkillName.Necromancy, risenCreature.Skills[SkillName.Necromancy].Value);
 			SetSkill( SkillName.SpiritSpeak, risenCreature.Skills[SkillName.SpiritSpeak].Value);
 
 			Hits = HitsMax / 3;

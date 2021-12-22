@@ -33,7 +33,7 @@ namespace Server.Mobiles
 			SetResistance( ResistanceType.Energy, 40, 50 );
 
 
-			SetSkill( SkillName.Necromancy, 89, 99.1 );
+			//SetSkill( SkillName.Necromancy, 89, 99.1 );
 			SetSkill( SkillName.SpiritSpeak, 90.0, 99.0 );
 
 			SetSkill( SkillName.EvalInt, 100.0 );

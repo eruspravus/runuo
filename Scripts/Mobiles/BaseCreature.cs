@@ -3988,7 +3988,7 @@ namespace Server.Mobiles
 			if ( !Core.AOS || 0.05 <= Utility.RandomDouble() )
 				return;
 
-			PackItem( Loot.Construct( Loot.NecromancyScrollTypes, index ) );
+			//PackItem( Loot.Construct( Loot.NecromancyScrollTypes, index ) );
 		}
 
 		public void PackScroll( int minCircle, int maxCircle )
