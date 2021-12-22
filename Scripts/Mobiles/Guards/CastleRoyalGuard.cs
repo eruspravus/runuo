@@ -324,7 +324,7 @@ namespace Server.Mobiles
 					return;
 				}
 
-				foreach (var mobile in m_Owner.GetMobilesInRange(12))
+				foreach (var mobile in m_Owner.GetMobilesInRange(18))
 				{
 					if (IsGuardCandidate(mobile))
 					{
@@ -340,7 +340,7 @@ namespace Server.Mobiles
 				if (m is BaseGuard || !m.Alive || m.AccessLevel > AccessLevel.Player || m.Blessed || (m is BaseCreature && ((BaseCreature)m).IsInvulnerable))
 					return false;
 
-				return (m.Karma > Titles.RedKarma) || m.Criminal;
+				return (m.Karma <= Titles.RedKarma) || m.Criminal;
 			}
 		}
 	}
