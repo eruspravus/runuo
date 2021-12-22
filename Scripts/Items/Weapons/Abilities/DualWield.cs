@@ -21,7 +21,7 @@ namespace Server.Items
 
 		public override bool CheckSkills( Mobile from )
 		{
-			if( GetSkill( from, SkillName.Ninjitsu ) < 50.0 )
+			if( GetSkill( from, SkillName.Tactics ) < 50.0 )
 			{
 				from.SendLocalizedMessage( 1063352, "50" ); // You need ~1_SKILL_REQUIREMENT~ Ninjitsu skill to perform that attack!
 				return false;
@@ -48,7 +48,7 @@ namespace Server.Items
 
 			attacker.FixedParticles( 0x3779, 1, 15, 0x7F6, 0x3E8, 3, EffectLayer.LeftHand );
 
-			Timer t = new DualWieldTimer( attacker, (int)(20.0 + 3.0 * (attacker.Skills[SkillName.Ninjitsu].Value - 50.0) / 7.0) );	//20-50 % increase
+			Timer t = new DualWieldTimer( attacker, (int)(20.0 + 3.0 * (attacker.Skills[SkillName.Tactics].Value - 50.0) / 7.0) );	//20-50 % increase
 
 			t.Start();
 			Registry.Add( attacker, t );

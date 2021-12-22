@@ -24,7 +24,7 @@ namespace Server.Engines.Quests.Samurai
 			AddItem( new NinjaTabi() );
 			AddItem( new LeatherNinjaPants() );
 			AddItem( new LeatherNinjaJacket() );
-			AddItem( new LeatherNinjaBelt() );
+			//AddItem( new LeatherNinjaBelt() );
 
 			AddItem( new Bandana( Utility.RandomNondyedHue() ) );
 

@@ -21,7 +21,7 @@ namespace Server.Items
 
 		public override bool CheckSkills( Mobile from )
 		{
-			if( GetSkill( from, SkillName.Ninjitsu ) < 50.0  && GetSkill( from, SkillName.Bushido ) < 50.0 )
+			if( GetSkill( from, SkillName.Tactics ) < 50.0  && GetSkill( from, SkillName.Stealth ) < 50.0 )
 			{
 				from.SendLocalizedMessage( 1063347, "50" ); // You need ~1_SKILL_REQUIREMENT~ Bushido or Ninjitsu skill to perform that attack!
 				return false;
@@ -49,7 +49,7 @@ namespace Server.Items
 
 			attacker.FixedParticles( 0x3728, 1, 13, 0x7F3, 0x962, 0, EffectLayer.Waist );
 
-			Timer t = new FeintTimer( defender, (int)(20.0 + 3.0 * (Math.Max( attacker.Skills[SkillName.Ninjitsu].Value, attacker.Skills[SkillName.Bushido].Value ) - 50.0) / 7.0) );	//20-50 % decrease
+			Timer t = new FeintTimer( defender, (int)(20.0 + 3.0 * (Math.Max( attacker.Skills[SkillName.Tactics].Value, attacker.Skills[SkillName.Stealth].Value ) - 50.0) / 7.0) );	//20-50 % decrease
 
 			t.Start();
 			Registry.Add( defender, t );

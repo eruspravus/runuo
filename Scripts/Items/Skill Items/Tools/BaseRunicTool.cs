@@ -161,14 +161,10 @@ namespace Server.Items
 				SkillName.Provocation,
 				SkillName.Discordance,
 				SkillName.Peacemaking,
-				SkillName.Chivalry,
 				SkillName.Focus,
-				SkillName.Necromancy,
 				SkillName.Stealing,
 				SkillName.Stealth,
-				SkillName.SpiritSpeak,
-				SkillName.Bushido,
-				SkillName.Ninjitsu
+				SkillName.SpiritSpeak
 			};
 
 		private static SkillName[] m_PossibleSpellbookSkills = new SkillName[]

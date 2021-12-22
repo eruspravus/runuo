@@ -102,12 +102,12 @@ namespace Server.Engines.Craft
 			AddRes( index, typeof( Feather ), 1044562, 1, 1044563 );
 			SetUseAllRes( index, true );
 
-			if( Core.SE )
-			{
-				index = AddCraft( typeof( FukiyaDarts ), 1044565, 1030246, 50.0, 90.0, typeof( Log ), 1044041, 1, 1044351 );
-				SetUseAllRes( index, true );
-				SetNeededExpansion( index, Expansion.SE );
-			}
+			//if( Core.SE )
+			//{
+			//	index = AddCraft( typeof( FukiyaDarts ), 1044565, 1030246, 50.0, 90.0, typeof( Log ), 1044041, 1, 1044351 );
+			//	SetUseAllRes( index, true );
+			//	SetNeededExpansion( index, Expansion.SE );
+			//}
 
 			// Weapons
 			AddCraft( typeof( Bow ), 1044566, 1025042, 30.0, 70.0, typeof( Log ), 1044041, 7, 1044351 );

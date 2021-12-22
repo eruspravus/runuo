@@ -1101,8 +1101,8 @@ namespace Server.Items
 			BaseShield shield = defender.FindItemOnLayer( Layer.TwoHanded ) as BaseShield;
 
 			double parry = defender.Skills[SkillName.Parry].Value;
-			double bushidoNonRacial = defender.Skills[SkillName.Bushido].NonRacialValue;
-			double bushido = defender.Skills[SkillName.Bushido].Value;
+			double bushidoNonRacial = defender.Skills[SkillName.Tactics].NonRacialValue;
+			double bushido = defender.Skills[SkillName.Tactics].Value;
 
 			if ( shield != null )
 			{

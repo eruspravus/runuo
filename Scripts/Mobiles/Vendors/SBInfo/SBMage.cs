@@ -22,8 +22,8 @@ namespace Server.Mobiles
 			{
 				Add( new GenericBuyInfo( typeof( Spellbook ), 18, 10, 0xEFA, 0 ) );
 
-				if ( Core.AOS )
-					Add( new GenericBuyInfo( typeof( NecromancerSpellbook ), 115, 10, 0x2253, 0 ) );
+				//if ( Core.AOS )
+				//	Add( new GenericBuyInfo( typeof( NecromancerSpellbook ), 115, 10, 0x2253, 0 ) );
 				
 				Add( new GenericBuyInfo( typeof( ScribesPen ), 8, 10, 0xFBF, 0 ) );
 
@@ -109,26 +109,26 @@ namespace Server.Mobiles
 				for ( int i = 0; i < types.Length; ++i )
 					Add( types[i], ((i / 8) + 2) * 2 );
 
-				if ( Core.SE )
-				{
-					Add( typeof( ExorcismScroll ), 3 );
-					Add( typeof( AnimateDeadScroll ), 8 );
-					Add( typeof( BloodOathScroll ), 8 );
-					Add( typeof( CorpseSkinScroll ), 8 );
-					Add( typeof( CurseWeaponScroll ), 8 );
-					Add( typeof( EvilOmenScroll ), 8 );
-					Add( typeof( PainSpikeScroll ), 8 );
-					Add( typeof( SummonFamiliarScroll ), 8 );
-					Add( typeof( HorrificBeastScroll ), 8 );
-					Add( typeof( MindRotScroll ), 10 );
-					Add( typeof( PoisonStrikeScroll ), 10 );
-					Add( typeof( WraithFormScroll ), 15 );
-					Add( typeof( LichFormScroll ), 16 );
-					Add( typeof( StrangleScroll ), 16 );
-					Add( typeof( WitherScroll ), 16 );
-					Add( typeof( VampiricEmbraceScroll ), 20 );
-					Add( typeof( VengefulSpiritScroll ), 20 );
-				}
+				//if ( Core.SE )
+				//{
+				//	Add( typeof( ExorcismScroll ), 3 );
+				//	Add( typeof( AnimateDeadScroll ), 8 );
+				//	Add( typeof( BloodOathScroll ), 8 );
+				//	Add( typeof( CorpseSkinScroll ), 8 );
+				//	Add( typeof( CurseWeaponScroll ), 8 );
+				//	Add( typeof( EvilOmenScroll ), 8 );
+				//	Add( typeof( PainSpikeScroll ), 8 );
+				//	Add( typeof( SummonFamiliarScroll ), 8 );
+				//	Add( typeof( HorrificBeastScroll ), 8 );
+				//	Add( typeof( MindRotScroll ), 10 );
+				//	Add( typeof( PoisonStrikeScroll ), 10 );
+				//	Add( typeof( WraithFormScroll ), 15 );
+				//	Add( typeof( LichFormScroll ), 16 );
+				//	Add( typeof( StrangleScroll ), 16 );
+				//	Add( typeof( WitherScroll ), 16 );
+				//	Add( typeof( VampiricEmbraceScroll ), 20 );
+				//	Add( typeof( VengefulSpiritScroll ), 20 );
+				//}
 			}
 		}
 	}

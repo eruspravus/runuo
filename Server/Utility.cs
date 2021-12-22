@@ -1083,12 +1083,7 @@ namespace Server
 				SkillName.Meditation,
 				SkillName.Stealth,
 				SkillName.RemoveTrap,
-				SkillName.Necromancy,
-				SkillName.Focus,
-				SkillName.Chivalry,
-				SkillName.Bushido,
-				SkillName.Ninjitsu,
-				SkillName.Spellweaving
+				SkillName.Focus
 			};
 
 		private static SkillName[] m_CombatSkills = new SkillName[]

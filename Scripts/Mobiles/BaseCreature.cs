@@ -3116,7 +3116,7 @@ namespace Server.Mobiles
 			if ( skill == SkillName.RemoveTrap && (from.Skills[SkillName.Lockpicking].Base < 50.0 || from.Skills[SkillName.DetectHidden].Base < 50.0) )
 				return false;
 
-			if ( !Core.AOS && (skill == SkillName.Focus || skill == SkillName.Chivalry || skill == SkillName.Necromancy) )
+			if ( !Core.AOS && (skill == SkillName.Focus) ) // || skill == SkillName.Chivalry || skill == SkillName.Necromancy) )
 				return false;
 
 			return true;

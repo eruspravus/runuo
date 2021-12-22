@@ -89,7 +89,7 @@ namespace Server.Mobiles
 
 		public override bool OverrideBondingReqs()
 		{
-			if ( ControlMaster.Skills[SkillName.Bushido].Base >= 90.0 )
+			if ( ControlMaster.Skills[SkillName.AnimalTaming].Base >= 90.0 )
 				return true;
 			return false;
 		}
@@ -134,7 +134,7 @@ namespace Server.Mobiles
 				return tamingChance;
 			}
 
-			double skill = (useBaseSkill? m.Skills.Bushido.Base : m.Skills.Bushido.Value);
+			double skill = (useBaseSkill? m.Skills.AnimalTaming.Base : m.Skills.AnimalTaming.Value);
 
 			if( skill < 90.0 )
 			{
@@ -143,7 +143,7 @@ namespace Server.Mobiles
 
 			double bushidoChance = ( skill - 30.0 ) / 100;
 
-			if( m.Skills.Bushido.Base >= 120 )
+			if( m.Skills.AnimalTaming.Base >= 120 )
 				bushidoChance += 0.05;
 
 			return bushidoChance > tamingChance ? bushidoChance : tamingChance;

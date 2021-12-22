@@ -16,7 +16,7 @@ namespace Server.Items
 
 		public override bool CheckSkills( Mobile from )
 		{
-			if( GetSkill( from, SkillName.Bushido ) < 50.0 )
+			if( GetSkill( from, SkillName.Anatomy ) < 50.0 )
 			{
 				from.SendLocalizedMessage( 1070768, "50" ); // You need ~1_SKILL_REQUIREMENT~ Bushido skill to perform that attack!
 				return false;
@@ -62,9 +62,9 @@ namespace Server.Items
 
 			if ( Core.ML )
 			{
-				AOS.Damage( defender, attacker, (int)( 15.0 * ( attacker.Skills[SkillName.Bushido].Value - 50.0 ) / 70.0 + Utility.Random( 10 ) ), true, 100, 0, 0, 0, 0 );	//0-25
+				AOS.Damage( defender, attacker, (int)( 15.0 * ( attacker.Skills[SkillName.Anatomy].Value - 50.0 ) / 70.0 + Utility.Random( 10 ) ), true, 100, 0, 0, 0, 0 );	//0-25
 
-				if (!cantpara && ((150.0 / 7.0 + (4.0 * attacker.Skills[SkillName.Bushido].Value) / 7.0) / 100.0) > Utility.RandomDouble())
+				if (!cantpara && ((150.0 / 7.0 + (4.0 * attacker.Skills[SkillName.Anatomy].Value) / 7.0) / 100.0) > Utility.RandomDouble())
 				{
 					defender.Paralyze( TimeSpan.FromSeconds( 2.0 ) );
 					Server.Items.ParalyzingBlow.BeginImmunity( defender, Server.Items.ParalyzingBlow.FreezeDelayDuration );				
@@ -72,7 +72,7 @@ namespace Server.Items
 			}
 			else if( !cantpara )
 			{
-				AOS.Damage( defender, attacker, (int)(15.0 * (attacker.Skills[SkillName.Bushido].Value - 50.0) / 70.0 + 10), true, 100, 0, 0, 0, 0 ); //10-25
+				AOS.Damage( defender, attacker, (int)(15.0 * (attacker.Skills[SkillName.Anatomy].Value - 50.0) / 70.0 + 10), true, 100, 0, 0, 0, 0 ); //10-25
 				defender.Freeze(TimeSpan.FromSeconds(2.0));
 				Server.Items.ParalyzingBlow.BeginImmunity(defender, Server.Items.ParalyzingBlow.FreezeDelayDuration);
 			}

@@ -294,8 +294,8 @@ namespace Server
 			if ( from != m_Source || m_Perfection == 100 )
 				return;
 
-			int bushido = (int) from.Skills.Bushido.Value;
-			if ( bushido < 50 )
+			int bushido = (int)from.Skills.Tactics.Value;
+			if (bushido < 50)
 				return;
 
 			m_Perfection += bushido / 10;

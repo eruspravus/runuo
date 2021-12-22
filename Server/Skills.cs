@@ -88,7 +88,6 @@ namespace Server
 		Meditation = 46,
 		Stealth = 47,
 		RemoveTrap = 48,
-		Necromancy = 49,
 		Focus = 50,
 		//Chivalry = 51,
 		//Bushido = 52,

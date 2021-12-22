@@ -13,7 +13,7 @@ namespace Server.Spells
 	{
 		public virtual int BaseMana{ get{ return 0; } }
 
-		public virtual SkillName MoveSkill{ get{ return SkillName.Bushido; } }
+		public virtual SkillName MoveSkill{ get{ return SkillName.Tactics; } }
 		public virtual double RequiredSkill{ get{ return 0.0; } }
 
 		public virtual TextDefinition AbilityMessage{ get{ return 0; } }

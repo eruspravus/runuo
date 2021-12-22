@@ -242,22 +242,22 @@ namespace Server
 				typeof( SummonDaemonScroll ),	typeof( SummonEarthElementalScroll ),	typeof( SummonFireElementalScroll ),	typeof( SummonWaterElementalScroll )
 			};
 
-		private static Type[] m_NecromancyScrollTypes = new Type[]
-			{
-				typeof( AnimateDeadScroll ),		typeof( BloodOathScroll ),		typeof( CorpseSkinScroll ),	typeof( CurseWeaponScroll ),
-				typeof( EvilOmenScroll ),			typeof( HorrificBeastScroll ),	typeof( LichFormScroll ),	typeof( MindRotScroll ),
-				typeof( PainSpikeScroll ),			typeof( PoisonStrikeScroll ),	typeof( StrangleScroll ),	typeof( SummonFamiliarScroll ),
-				typeof( VampiricEmbraceScroll ),	typeof( VengefulSpiritScroll ),	typeof( WitherScroll ),		typeof( WraithFormScroll )
-			};
+		//private static Type[] m_NecromancyScrollTypes = new Type[]
+		//	{
+		//		typeof( AnimateDeadScroll ),		typeof( BloodOathScroll ),		typeof( CorpseSkinScroll ),	typeof( CurseWeaponScroll ),
+		//		typeof( EvilOmenScroll ),			typeof( HorrificBeastScroll ),	typeof( LichFormScroll ),	typeof( MindRotScroll ),
+		//		typeof( PainSpikeScroll ),			typeof( PoisonStrikeScroll ),	typeof( StrangleScroll ),	typeof( SummonFamiliarScroll ),
+		//		typeof( VampiricEmbraceScroll ),	typeof( VengefulSpiritScroll ),	typeof( WitherScroll ),		typeof( WraithFormScroll )
+		//	};
 			
-		private static Type[] m_SENecromancyScrollTypes = new Type[]
-		{
-			typeof( AnimateDeadScroll ),		typeof( BloodOathScroll ),		typeof( CorpseSkinScroll ),	typeof( CurseWeaponScroll ),
-			typeof( EvilOmenScroll ),			typeof( HorrificBeastScroll ),	typeof( LichFormScroll ),	typeof( MindRotScroll ),
-			typeof( PainSpikeScroll ),			typeof( PoisonStrikeScroll ),	typeof( StrangleScroll ),	typeof( SummonFamiliarScroll ),
-			typeof( VampiricEmbraceScroll ),	typeof( VengefulSpiritScroll ),	typeof( WitherScroll ),		typeof( WraithFormScroll ),
-			typeof( ExorcismScroll )
-		};
+		//private static Type[] m_SENecromancyScrollTypes = new Type[]
+		//{
+		//	typeof( AnimateDeadScroll ),		typeof( BloodOathScroll ),		typeof( CorpseSkinScroll ),	typeof( CurseWeaponScroll ),
+		//	typeof( EvilOmenScroll ),			typeof( HorrificBeastScroll ),	typeof( LichFormScroll ),	typeof( MindRotScroll ),
+		//	typeof( PainSpikeScroll ),			typeof( PoisonStrikeScroll ),	typeof( StrangleScroll ),	typeof( SummonFamiliarScroll ),
+		//	typeof( VampiricEmbraceScroll ),	typeof( VengefulSpiritScroll ),	typeof( WitherScroll ),		typeof( WraithFormScroll ),
+		//	typeof( ExorcismScroll )
+		//};
 
 		private static Type[] m_PaladinScrollTypes = new Type[0];
 
@@ -272,8 +272,8 @@ namespace Server
 		#endregion
 
 		public static Type[] RegularScrollTypes{ get{ return m_RegularScrollTypes; } }
-		public static Type[] NecromancyScrollTypes{ get{ return m_NecromancyScrollTypes; } }
-		public static Type[] SENecromancyScrollTypes{ get{ return m_SENecromancyScrollTypes; } }
+		//public static Type[] NecromancyScrollTypes{ get{ return m_NecromancyScrollTypes; } }
+		//public static Type[] SENecromancyScrollTypes{ get{ return m_SENecromancyScrollTypes; } }
 		public static Type[] PaladinScrollTypes{ get{ return m_PaladinScrollTypes; } }
 		#region Mondain's Legacy
 		public static Type[] ArcanistScrollTypes{ get{ return m_ArcanistScrollTypes; } }
@@ -709,7 +709,7 @@ namespace Server
 			{
 				default:
 				case SpellbookType.Regular: types = m_RegularScrollTypes; break;
-				case SpellbookType.Necromancer: types = (Core.SE ? m_SENecromancyScrollTypes : m_NecromancyScrollTypes ); break;
+				case SpellbookType.Necromancer: types = m_RegularScrollTypes; break;
 				case SpellbookType.Paladin: types = m_PaladinScrollTypes; break;
 				case SpellbookType.Arcanist: types = m_ArcanistScrollTypes; break;
 			}

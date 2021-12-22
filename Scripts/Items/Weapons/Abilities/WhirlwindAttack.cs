@@ -65,7 +65,7 @@ namespace Server.Items
 
 			if ( targets.Count > 0 )
 			{
-				double bushido = attacker.Skills.Bushido.Value;
+				double bushido = attacker.Skills.Tactics.Value;
 				double damageBonus = 1.0 + Math.Pow( (targets.Count * bushido) / 60, 2 ) / 100;
 
 				if ( damageBonus > 2.0 )

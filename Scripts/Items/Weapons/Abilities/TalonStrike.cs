@@ -22,7 +22,7 @@ namespace Server.Items
 
 		public override bool CheckSkills( Mobile from )
 		{
-			if( GetSkill( from, SkillName.Ninjitsu ) < 50.0 )
+			if( GetSkill( from, SkillName.Stealth ) < 50.0 )
 			{
 				from.SendLocalizedMessage( 1063352, "50" ); // You need ~1_SKILL_REQUIREMENT~ Ninjitsu skill to perform that attack!
 				return false;
@@ -43,7 +43,7 @@ namespace Server.Items
 
 			defender.FixedParticles( 0x373A, 1, 17, 0x26BC, 0x662, 0, EffectLayer.Waist );
 
-			Timer t = new InternalTimer( defender, (int)(10.0 * (attacker.Skills[SkillName.Ninjitsu].Value - 50.0) / 70.0 + 5), attacker );	//5 - 15 damage
+			Timer t = new InternalTimer( defender, (int)(10.0 * (attacker.Skills[SkillName.Stealth].Value - 50.0) / 70.0 + 5), attacker );	//5 - 15 damage
 
 			t.Start();
 

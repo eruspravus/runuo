@@ -1581,7 +1581,6 @@
     <Compile Include="Items\Special\8th Anniversary Items\Dawn%27s Music Box\DawnsMusicInfo.cs" />
     <Compile Include="Items\Special\8th Anniversary Items\DupresShield.cs" />
     <Compile Include="Items\Special\8th Anniversary Items\FountainOfLife.cs" />
-    <Compile Include="Items\Special\8th Anniversary Items\OssianGrimoire.cs" />
     <Compile Include="Items\Special\8th Anniversary Items\QuiverOfInfinity.cs" />
     <Compile Include="Items\Special\8th Anniversary Items\Talismans.cs" />
     <Compile Include="Items\Special\AoS Promotional\HoodedShroudOfShadows.cs" />

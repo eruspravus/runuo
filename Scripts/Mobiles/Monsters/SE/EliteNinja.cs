@@ -46,7 +46,8 @@ namespace Server.Mobiles
 			SetSkill( SkillName.Fencing, 95.0, 120.0 );
 			SetSkill( SkillName.Macing, 95.0, 120.0 );
 			SetSkill( SkillName.Swords, 95.0, 120.0 );
-			SetSkill( SkillName.Ninjitsu, 95.0, 120.0 );
+			SetSkill( SkillName.Stealth, 95.0, 120.0 );
+			SetSkill(SkillName.Hiding, 95.0, 120.0);
 
 
 			Fame = 8500;
@@ -89,7 +90,7 @@ namespace Server.Mobiles
 		public override void OnDeath( Container c )
 		{
 			base.OnDeath( c );
-			c.DropItem( new BookOfNinjitsu() );
+			//c.DropItem( new BookOfNinjitsu() );
 		}
 
 		public override bool BardImmune{ get{ return true; } }

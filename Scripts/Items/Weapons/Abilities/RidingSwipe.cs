@@ -22,7 +22,7 @@ namespace Server.Items
 
 		public override bool CheckSkills( Mobile from )
 		{
-			if( GetSkill( from, SkillName.Bushido ) < 50.0 )
+			if( GetSkill( from, SkillName.Tactics ) < 50.0 )
 			{
 				from.SendLocalizedMessage( 1070768, "50" ); // You need ~1_SKILL_REQUIREMENT~ Bushido skill to perform that attack!
 				return false;
@@ -52,7 +52,7 @@ namespace Server.Items
 
 				if( mount != null )	//Ethy mounts don't take damage
 				{
-					int amount = 10 + (int)(10.0 * (attacker.Skills[SkillName.Bushido].Value - 50.0) / 70.0 + 5);
+					int amount = 10 + (int)(10.0 * (attacker.Skills[SkillName.Tactics].Value - 50.0) / 70.0 + 5);
 										
 					AOS.Damage( mount, null, amount, 100, 0, 0, 0, 0 );	//The mount just takes damage, there's no flagging as if it was attacking the mount directly
 					
@@ -61,7 +61,7 @@ namespace Server.Items
 			}
 			else
 			{
-				int amount = 10 + (int)(10.0 * (attacker.Skills[SkillName.Bushido].Value - 50.0) / 70.0 + 5);
+				int amount = 10 + (int)(10.0 * (attacker.Skills[SkillName.Tactics].Value - 50.0) / 70.0 + 5);
 				
 				AOS.Damage( defender, attacker, amount, 100, 0, 0, 0, 0 );
 
