@@ -179,6 +179,9 @@ namespace Server.Engines.Craft
 			AddCraft( typeof( Froe ), 1044046, 1024325, 30.0, 80.0, typeof( IronIngot ), 1044036, 2, 1044037 );
 			AddCraft( typeof( Shovel ), 1044046, 1023898, 40.0, 90.0, typeof( IronIngot ), 1044036, 4, 1044037 );
 			AddCraft( typeof( Hammer ), 1044046, 1024138, 30.0, 80.0, typeof( IronIngot ), 1044036, 1, 1044037 );
+			index = AddCraft(typeof( RunicHammer ), 1044046, 1024138, 100.0, 150.0, typeof(IronIngot), 1044036, 1, 1044037);
+			AddRes(index, typeof(DragonsBlood), 1044231, 1 * this.CraftSubRes.NameNumber, 1044253);
+			AddRes(index, typeof(Ruby), 1044234, 1, 1044253);
 			AddCraft( typeof( Tongs ), 1044046, 1024028, 35.0, 85.0, typeof( IronIngot ), 1044036, 1, 1044037 );
 			AddCraft( typeof( SmithHammer ), 1044046, 1025091, 40.0, 90.0, typeof( IronIngot ), 1044036, 4, 1044037 );
 			AddCraft( typeof( SledgeHammer ), 1044046, 1024021, 40.0, 90.0, typeof( IronIngot ), 1044036, 4, 1044037 );
