@@ -2822,7 +2822,6 @@
     <Folder Include="Items\Champion Artifacts\Shared\" />
     <Folder Include="Items\Champion Artifacts\Unique\" />
     <Folder Include="Items\Clothing\Artifacts\" />
-    <Folder Include="Items\Minor Artifacts\ML\" />
     <Folder Include="Items\Shields\Artifacts\" />
     <Folder Include="Items\Weapons\Artifacts\" />
     <Folder Include="Items\Weapons\Wooden\" />

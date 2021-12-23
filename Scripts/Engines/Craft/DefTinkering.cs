@@ -184,9 +184,8 @@ namespace Server.Engines.Craft
 			AddCraft( typeof( Hammer ), 1044046, 1024138, 30.0, 80.0, typeof( IronIngot ), 1044036, 1, 1044037 );
 			AddCraft( typeof( Tongs ), 1044046, 1024028, 35.0, 85.0, typeof( IronIngot ), 1044036, 1, 1044037 );
 			AddCraft( typeof( SmithHammer ), 1044046, 1025091, 40.0, 90.0, typeof( IronIngot ), 1044036, 4, 1044037 );
-			index = AddCraft(typeof(RunicHammer), 1044046, 1045128, 95.0, 103.0, typeof(IronIngot), 1044036, 1, 1044037);
-			AddRes(index, typeof(DragonsBlood), 1095375, 1, 1044253);
-			AddRes(index, typeof(Ruby), 1023859, 1, 1044253);
+			index = AddCraft(typeof(RunicHammer), 1044046, 1045128, 95.0, 103.0, typeof(RunicIngot), 1061261, 2, 1044037);
+			AddRes(index, typeof(GraveDust), 1023983, 1, 1044253);
 			AddCraft( typeof( SledgeHammer ), 1044046, 1024021, 40.0, 90.0, typeof( IronIngot ), 1044036, 4, 1044037 );
 			AddCraft( typeof( Inshave ), 1044046, 1024326, 30.0, 80.0, typeof( IronIngot ), 1044036, 2, 1044037 );
 			AddCraft( typeof( Pickaxe ), 1044046, 1023718, 40.0, 90.0, typeof( IronIngot ), 1044036, 4, 1044037 );

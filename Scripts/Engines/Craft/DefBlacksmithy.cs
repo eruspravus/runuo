@@ -677,23 +677,28 @@ namespace Server.Engines.Craft
 			//}
 			#endregion
 
-			#region Dragon Scale Armor
-			index = AddCraft( typeof( DragonGloves ), 1053114, 1029795, 68.9, 118.9, typeof( RedScales ), 1060883, 16, 1060884 );
-			SetUseSubRes2( index, true );
-
-			index = AddCraft( typeof( DragonHelm ), 1053114, 1029797, 72.6, 122.6, typeof( RedScales ), 1060883, 20, 1060884 );
-			SetUseSubRes2( index, true );
-
-			index = AddCraft( typeof( DragonLegs ), 1053114, 1029799, 78.8, 128.8, typeof( RedScales ), 1060883, 28, 1060884 );
-			SetUseSubRes2( index, true );
-
-			index = AddCraft( typeof( DragonArms ), 1053114, 1029815, 76.3, 126.3, typeof( RedScales ), 1060883, 24, 1060884 );
-			SetUseSubRes2( index, true );
-
-			index = AddCraft( typeof( DragonChest ), 1053114, 1029793, 85.0, 135.0, typeof( RedScales ), 1060883, 36, 1060884 );
-			SetUseSubRes2( index, true );
-			#endregion
+			index = AddCraft(typeof(RunicIngot), 1061260, 1061261, 90, 105, typeof(IronIngot), 1060883, 32, 1044037);
+			AddRes(index, typeof(DeadWood), 1023984, 10, 1044253);
+			AddRes(index, typeof(NoxCrystal), 1061262, 1, 1044253);
 			
+
+			//#region Dragon Scale Armor
+			//index = AddCraft( typeof( DragonGloves ), 1053114, 1029795, 68.9, 118.9, typeof( RedScales ), 1060883, 16, 1060884 );
+			//SetUseSubRes2( index, true );
+
+			//index = AddCraft( typeof( DragonHelm ), 1053114, 1029797, 72.6, 122.6, typeof( RedScales ), 1060883, 20, 1060884 );
+			//SetUseSubRes2( index, true );
+
+			//index = AddCraft( typeof( DragonLegs ), 1053114, 1029799, 78.8, 128.8, typeof( RedScales ), 1060883, 28, 1060884 );
+			//SetUseSubRes2( index, true );
+
+			//index = AddCraft( typeof( DragonArms ), 1053114, 1029815, 76.3, 126.3, typeof( RedScales ), 1060883, 24, 1060884 );
+			//SetUseSubRes2( index, true );
+
+			//index = AddCraft( typeof( DragonChest ), 1053114, 1029793, 85.0, 135.0, typeof( RedScales ), 1060883, 36, 1060884 );
+			//SetUseSubRes2( index, true );
+			//#endregion
+
 			// Set the overridable material
 			SetSubRes( typeof( IronIngot ), 1044022 );
 
@@ -709,14 +714,14 @@ namespace Server.Engines.Craft
 			AddSubRes( typeof( VeriteIngot ),		1044029, 95.0, 1044036, 1044268 );
 			AddSubRes( typeof( ValoriteIngot ),		1044030, 99.0, 1044036, 1044268 );
 
-			SetSubRes2( typeof( RedScales ), 1060875 );
+			//SetSubRes2( typeof( RedScales ), 1060875 );
 
-			AddSubRes2( typeof( RedScales ),		1060875, 0.0, 1053137, 1044268 );
-			AddSubRes2( typeof( YellowScales ),		1060876, 0.0, 1053137, 1044268 );
-			AddSubRes2( typeof( BlackScales ),		1060877, 0.0, 1053137, 1044268 );
-			AddSubRes2( typeof( GreenScales ),		1060878, 0.0, 1053137, 1044268 );
-			AddSubRes2( typeof( WhiteScales ),		1060879, 0.0, 1053137, 1044268 );
-			AddSubRes2( typeof( BlueScales ),		1060880, 0.0, 1053137, 1044268 );
+			//AddSubRes2( typeof( RedScales ),		1060875, 0.0, 1053137, 1044268 );
+			//AddSubRes2( typeof( YellowScales ),		1060876, 0.0, 1053137, 1044268 );
+			//AddSubRes2( typeof( BlackScales ),		1060877, 0.0, 1053137, 1044268 );
+			//AddSubRes2( typeof( GreenScales ),		1060878, 0.0, 1053137, 1044268 );
+			//AddSubRes2( typeof( WhiteScales ),		1060879, 0.0, 1053137, 1044268 );
+			//AddSubRes2( typeof( BlueScales ),		1060880, 0.0, 1053137, 1044268 );
 
 			Resmelt = true;
 			Repair = true;

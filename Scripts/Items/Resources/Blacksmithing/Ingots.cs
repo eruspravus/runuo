@@ -1,4 +1,5 @@
 using System;
+using Server.Engines.Craft;
 using Server.Items;
 using Server.Network;
 
@@ -8,104 +9,110 @@ namespace Server.Items
 	{
 		private CraftResource m_Resource;
 
-		[CommandProperty( AccessLevel.GameMaster )]
+		[CommandProperty(AccessLevel.GameMaster)]
 		public CraftResource Resource
 		{
-			get{ return m_Resource; }
-			set{ m_Resource = value; InvalidateProperties(); }
+			get { return m_Resource; }
+			set { m_Resource = value; InvalidateProperties(); }
 		}
 
 		public override double DefaultWeight
 		{
 			get { return 0.1; }
 		}
-		
+
 		int ICommodity.DescriptionNumber { get { return LabelNumber; } }
 		bool ICommodity.IsDeedable { get { return true; } }
 
-		public override void Serialize( GenericWriter writer )
+		public override void Serialize(GenericWriter writer)
 		{
-			base.Serialize( writer );
+			base.Serialize(writer);
 
-			writer.Write( (int) 1 ); // version
+			writer.Write((int)1); // version
 
-			writer.Write( (int) m_Resource );
+			writer.Write((int)m_Resource);
 		}
 
-		public override void Deserialize( GenericReader reader )
+		public override void Deserialize(GenericReader reader)
 		{
-			base.Deserialize( reader );
+			base.Deserialize(reader);
 
 			int version = reader.ReadInt();
 
-			switch ( version )
+			switch (version)
 			{
 				case 1:
-				{
-					m_Resource = (CraftResource)reader.ReadInt();
-					break;
-				}
-				case 0:
-				{
-					OreInfo info;
-
-					switch ( reader.ReadInt() )
 					{
-						case 0: info = OreInfo.Iron; break;
-						case 1: info = OreInfo.DullCopper; break;
-						case 2: info = OreInfo.ShadowIron; break;
-						case 3: info = OreInfo.Copper; break;
-						case 4: info = OreInfo.Bronze; break;
-						case 5: info = OreInfo.Gold; break;
-						case 6: info = OreInfo.Agapite; break;
-						case 7: info = OreInfo.Verite; break;
-						case 8: info = OreInfo.Valorite; break;
-						default: info = null; break;
+						m_Resource = (CraftResource)reader.ReadInt();
+						break;
 					}
+				case 0:
+					{
+						OreInfo info;
 
-					m_Resource = CraftResources.GetFromOreInfo( info );
-					break;
-				}
+						switch (reader.ReadInt())
+						{
+							case 0: info = OreInfo.Iron; break;
+							case 1: info = OreInfo.DullCopper; break;
+							case 2: info = OreInfo.ShadowIron; break;
+							case 3: info = OreInfo.Copper; break;
+							case 4: info = OreInfo.Bronze; break;
+							case 5: info = OreInfo.Gold; break;
+							case 6: info = OreInfo.Agapite; break;
+							case 7: info = OreInfo.Verite; break;
+							case 8: info = OreInfo.Valorite; break;
+							default: info = null; break;
+						}
+
+						m_Resource = CraftResources.GetFromOreInfo(info);
+						break;
+					}
 			}
 		}
 
-		public BaseIngot( CraftResource resource ) : this( resource, 1 )
+		public BaseIngot(CraftResource resource) : this(resource, 1)
 		{
 		}
 
-		public BaseIngot( CraftResource resource, int amount ) : base( 0x1BF2 )
+		public BaseIngot(CraftResource resource, int amount) : base(0x1BF2)
 		{
 			Stackable = true;
 			Amount = amount;
-			Hue = CraftResources.GetHue( resource );
+			Hue = CraftResources.GetHue(resource);
 
 			m_Resource = resource;
 		}
 
-		public BaseIngot( Serial serial ) : base( serial )
+		public BaseIngot(Serial serial) : base(serial)
 		{
 		}
 
-		public override void AddNameProperty( ObjectPropertyList list )
+		public BaseIngot() : base(0x1BF2)
 		{
-			if ( Amount > 1 )
-				list.Add( 1050039, "{0}\t#{1}", Amount, 1027154 ); // ~1_NUMBER~ ~2_ITEMNAME~
+			Stackable = true;
+			Amount = 1;
+		}
+
+		public override void AddNameProperty(ObjectPropertyList list)
+		{
+			if (Amount > 1)
+				list.Add(1050039, "{0}\t#{1}", Amount, 1027154); // ~1_NUMBER~ ~2_ITEMNAME~
 			else
-				list.Add( 1027154 ); // ingots
+				list.Add(1027154); // ingots
 		}
 
-		public override void GetProperties( ObjectPropertyList list )
+		public override void GetProperties(ObjectPropertyList list)
 		{
-			base.GetProperties( list );
+			base.GetProperties(list);
 
-			if ( !CraftResources.IsStandard( m_Resource ) )
+			if (!CraftResources.IsStandard(m_Resource))
 			{
-				int num = CraftResources.GetLocalizationNumber( m_Resource );
+				int num = CraftResources.GetLocalizationNumber(m_Resource);
 
-				if ( num > 0 )
-					list.Add( num );
+				if (num > 0)
+					list.Add(num);
 				else
-					list.Add( CraftResources.GetName( m_Resource ) );
+					list.Add(CraftResources.GetName(m_Resource));
 			}
 		}
 
@@ -113,7 +120,7 @@ namespace Server.Items
 		{
 			get
 			{
-				if ( m_Resource >= CraftResource.DullCopper && m_Resource <= CraftResource.Valorite )
+				if (m_Resource >= CraftResource.DullCopper && m_Resource <= CraftResource.Valorite)
 					return 1042684 + (int)(m_Resource - CraftResource.DullCopper);
 
 				return 1042692;
@@ -121,309 +128,365 @@ namespace Server.Items
 		}
 	}
 
-	[FlipableAttribute( 0x1BF2, 0x1BEF )]
+	[FlipableAttribute(0x1BF2, 0x1BEF)]
 	public class IronIngot : BaseIngot
 	{
 		[Constructable]
-		public IronIngot() : this( 1 )
+		public IronIngot() : this(1)
 		{
 		}
 
 		[Constructable]
-		public IronIngot( int amount ) : base( CraftResource.Iron, amount )
+		public IronIngot(int amount) : base(CraftResource.Iron, amount)
 		{
 		}
 
-		public IronIngot( Serial serial ) : base( serial )
+		public IronIngot(Serial serial) : base(serial)
 		{
 		}
 
-		public override void Serialize( GenericWriter writer )
+		public override void Serialize(GenericWriter writer)
 		{
-			base.Serialize( writer );
+			base.Serialize(writer);
 
-			writer.Write( (int) 0 ); // version
+			writer.Write((int)0); // version
 		}
 
-		public override void Deserialize( GenericReader reader )
+		public override void Deserialize(GenericReader reader)
 		{
-			base.Deserialize( reader );
+			base.Deserialize(reader);
 
 			int version = reader.ReadInt();
 		}
 
-		
+
 	}
 
-	[FlipableAttribute( 0x1BF2, 0x1BEF )]
+	[FlipableAttribute(0x1BF2, 0x1BEF)]
 	public class DullCopperIngot : BaseIngot
 	{
 		[Constructable]
-		public DullCopperIngot() : this( 1 )
+		public DullCopperIngot() : this(1)
 		{
 		}
 
 		[Constructable]
-		public DullCopperIngot( int amount ) : base( CraftResource.DullCopper, amount )
+		public DullCopperIngot(int amount) : base(CraftResource.DullCopper, amount)
 		{
 		}
 
-		public DullCopperIngot( Serial serial ) : base( serial )
+		public DullCopperIngot(Serial serial) : base(serial)
 		{
 		}
 
-		public override void Serialize( GenericWriter writer )
+		public override void Serialize(GenericWriter writer)
 		{
-			base.Serialize( writer );
+			base.Serialize(writer);
 
-			writer.Write( (int) 0 ); // version
+			writer.Write((int)0); // version
 		}
 
-		public override void Deserialize( GenericReader reader )
+		public override void Deserialize(GenericReader reader)
 		{
-			base.Deserialize( reader );
+			base.Deserialize(reader);
 
 			int version = reader.ReadInt();
 		}
 
-		
+
 	}
 
-	[FlipableAttribute( 0x1BF2, 0x1BEF )]
+	[FlipableAttribute(0x1BF2, 0x1BEF)]
 	public class ShadowIronIngot : BaseIngot
 	{
 		[Constructable]
-		public ShadowIronIngot() : this( 1 )
+		public ShadowIronIngot() : this(1)
 		{
 		}
 
 		[Constructable]
-		public ShadowIronIngot( int amount ) : base( CraftResource.ShadowIron, amount )
+		public ShadowIronIngot(int amount) : base(CraftResource.ShadowIron, amount)
 		{
 		}
 
-		public ShadowIronIngot( Serial serial ) : base( serial )
+		public ShadowIronIngot(Serial serial) : base(serial)
 		{
 		}
 
-		public override void Serialize( GenericWriter writer )
+		public override void Serialize(GenericWriter writer)
 		{
-			base.Serialize( writer );
+			base.Serialize(writer);
 
-			writer.Write( (int) 0 ); // version
+			writer.Write((int)0); // version
 		}
 
-		public override void Deserialize( GenericReader reader )
+		public override void Deserialize(GenericReader reader)
 		{
-			base.Deserialize( reader );
+			base.Deserialize(reader);
 
 			int version = reader.ReadInt();
 		}
 
-		
+
 	}
 
-	[FlipableAttribute( 0x1BF2, 0x1BEF )]
+	[FlipableAttribute(0x1BF2, 0x1BEF)]
 	public class CopperIngot : BaseIngot
 	{
 		[Constructable]
-		public CopperIngot() : this( 1 )
+		public CopperIngot() : this(1)
 		{
 		}
 
 		[Constructable]
-		public CopperIngot( int amount ) : base( CraftResource.Copper, amount )
+		public CopperIngot(int amount) : base(CraftResource.Copper, amount)
 		{
 		}
 
-		public CopperIngot( Serial serial ) : base( serial )
+		public CopperIngot(Serial serial) : base(serial)
 		{
 		}
 
-		public override void Serialize( GenericWriter writer )
+		public override void Serialize(GenericWriter writer)
 		{
-			base.Serialize( writer );
+			base.Serialize(writer);
 
-			writer.Write( (int) 0 ); // version
+			writer.Write((int)0); // version
 		}
 
-		public override void Deserialize( GenericReader reader )
+		public override void Deserialize(GenericReader reader)
 		{
-			base.Deserialize( reader );
+			base.Deserialize(reader);
 
 			int version = reader.ReadInt();
 		}
 
-		
+
 	}
 
-	[FlipableAttribute( 0x1BF2, 0x1BEF )]
+	[FlipableAttribute(0x1BF2, 0x1BEF)]
 	public class BronzeIngot : BaseIngot
 	{
 		[Constructable]
-		public BronzeIngot() : this( 1 )
+		public BronzeIngot() : this(1)
 		{
 		}
 
 		[Constructable]
-		public BronzeIngot( int amount ) : base( CraftResource.Bronze, amount )
+		public BronzeIngot(int amount) : base(CraftResource.Bronze, amount)
 		{
 		}
 
-		public BronzeIngot( Serial serial ) : base( serial )
+		public BronzeIngot(Serial serial) : base(serial)
 		{
 		}
 
-		public override void Serialize( GenericWriter writer )
+		public override void Serialize(GenericWriter writer)
 		{
-			base.Serialize( writer );
+			base.Serialize(writer);
 
-			writer.Write( (int) 0 ); // version
+			writer.Write((int)0); // version
 		}
 
-		public override void Deserialize( GenericReader reader )
+		public override void Deserialize(GenericReader reader)
 		{
-			base.Deserialize( reader );
+			base.Deserialize(reader);
 
 			int version = reader.ReadInt();
 		}
 
-		
+
 	}
 
-	[FlipableAttribute( 0x1BF2, 0x1BEF )]
+	[FlipableAttribute(0x1BF2, 0x1BEF)]
 	public class GoldIngot : BaseIngot
 	{
 		[Constructable]
-		public GoldIngot() : this( 1 )
+		public GoldIngot() : this(1)
 		{
 		}
 
 		[Constructable]
-		public GoldIngot( int amount ) : base( CraftResource.Gold, amount )
+		public GoldIngot(int amount) : base(CraftResource.Gold, amount)
 		{
 		}
 
-		public GoldIngot( Serial serial ) : base( serial )
+		public GoldIngot(Serial serial) : base(serial)
 		{
 		}
 
-		public override void Serialize( GenericWriter writer )
+		public override void Serialize(GenericWriter writer)
 		{
-			base.Serialize( writer );
+			base.Serialize(writer);
 
-			writer.Write( (int) 0 ); // version
+			writer.Write((int)0); // version
 		}
 
-		public override void Deserialize( GenericReader reader )
+		public override void Deserialize(GenericReader reader)
 		{
-			base.Deserialize( reader );
+			base.Deserialize(reader);
 
 			int version = reader.ReadInt();
 		}
 
-		
+
 	}
 
-	[FlipableAttribute( 0x1BF2, 0x1BEF )]
+	[FlipableAttribute(0x1BF2, 0x1BEF)]
 	public class AgapiteIngot : BaseIngot
 	{
 		[Constructable]
-		public AgapiteIngot() : this( 1 )
+		public AgapiteIngot() : this(1)
 		{
 		}
 
 		[Constructable]
-		public AgapiteIngot( int amount ) : base( CraftResource.Agapite, amount )
+		public AgapiteIngot(int amount) : base(CraftResource.Agapite, amount)
 		{
 		}
 
-		public AgapiteIngot( Serial serial ) : base( serial )
+		public AgapiteIngot(Serial serial) : base(serial)
 		{
 		}
 
-		public override void Serialize( GenericWriter writer )
+		public override void Serialize(GenericWriter writer)
 		{
-			base.Serialize( writer );
+			base.Serialize(writer);
 
-			writer.Write( (int) 0 ); // version
+			writer.Write((int)0); // version
 		}
 
-		public override void Deserialize( GenericReader reader )
+		public override void Deserialize(GenericReader reader)
 		{
-			base.Deserialize( reader );
+			base.Deserialize(reader);
 
 			int version = reader.ReadInt();
 		}
 
-		
+
 	}
 
-	[FlipableAttribute( 0x1BF2, 0x1BEF )]
+	[FlipableAttribute(0x1BF2, 0x1BEF)]
 	public class VeriteIngot : BaseIngot
 	{
 		[Constructable]
-		public VeriteIngot() : this( 1 )
+		public VeriteIngot() : this(1)
 		{
 		}
 
 		[Constructable]
-		public VeriteIngot( int amount ) : base( CraftResource.Verite, amount )
+		public VeriteIngot(int amount) : base(CraftResource.Verite, amount)
 		{
 		}
 
-		public VeriteIngot( Serial serial ) : base( serial )
+		public VeriteIngot(Serial serial) : base(serial)
 		{
 		}
 
-		public override void Serialize( GenericWriter writer )
+		public override void Serialize(GenericWriter writer)
 		{
-			base.Serialize( writer );
+			base.Serialize(writer);
 
-			writer.Write( (int) 0 ); // version
+			writer.Write((int)0); // version
 		}
 
-		public override void Deserialize( GenericReader reader )
+		public override void Deserialize(GenericReader reader)
 		{
-			base.Deserialize( reader );
+			base.Deserialize(reader);
 
 			int version = reader.ReadInt();
 		}
 
-		
+
 	}
 
-	[FlipableAttribute( 0x1BF2, 0x1BEF )]
+	[FlipableAttribute(0x1BF2, 0x1BEF)]
 	public class ValoriteIngot : BaseIngot
 	{
 		[Constructable]
-		public ValoriteIngot() : this( 1 )
+		public ValoriteIngot() : this(1)
 		{
 		}
 
 		[Constructable]
-		public ValoriteIngot( int amount ) : base( CraftResource.Valorite, amount )
+		public ValoriteIngot(int amount) : base(CraftResource.Valorite, amount)
 		{
 		}
 
-		public ValoriteIngot( Serial serial ) : base( serial )
+		public ValoriteIngot(Serial serial) : base(serial)
 		{
 		}
 
-		public override void Serialize( GenericWriter writer )
+		public override void Serialize(GenericWriter writer)
 		{
-			base.Serialize( writer );
+			base.Serialize(writer);
 
-			writer.Write( (int) 0 ); // version
+			writer.Write((int)0); // version
 		}
 
-		public override void Deserialize( GenericReader reader )
+		public override void Deserialize(GenericReader reader)
 		{
-			base.Deserialize( reader );
+			base.Deserialize(reader);
 
 			int version = reader.ReadInt();
 		}
+	}
+	[FlipableAttribute(0x1BF2, 0x1BEF)]
+	public class RunicIngot : BaseIngot, ICraftable
+	{
+		[Constructable]
+		public RunicIngot() : base()
+		{
+		}
 
-		
+		[Constructable]
+		public RunicIngot(CraftResource resource, int amount) : base(resource, amount)
+		{
+		}
+
+		public RunicIngot(Serial serial) : base(serial)
+		{
+		}
+
+		public override void Serialize(GenericWriter writer)
+		{
+			base.Serialize(writer);
+
+			writer.Write((int)0); // version
+		}
+
+		public override void Deserialize(GenericReader reader)
+		{
+			base.Deserialize(reader);
+
+			int version = reader.ReadInt();
+		}
+		public override void AddNameProperty(ObjectPropertyList list)
+		{
+			if (Amount > 1)
+				list.Add(1050039, "{0}\t#{1}", Amount, 1061261); // ~1_NUMBER~ ~2_ITEMNAME~
+			else
+				list.Add(1061261); // runic ingots
+		}
+
+		public int OnCraft(int quality, bool makersMark, Mobile from, CraftSystem craftSystem, Type typeRes, BaseTool tool, CraftItem craftItem, int resHue)
+		{
+			Type resourceType = typeRes;
+			if (resourceType == null)
+				resourceType = craftItem.Resources.GetAt(1).ItemType;
+
+			CraftResource resource = CraftResources.GetFromType(resourceType);
+			int index = CraftResources.GetIndex(resource);
+			Console.WriteLine("Index: " + index);
+			if (index >= 2 && index <= 8)
+				this.Resource = resource;
+			else
+				this.Resource = CraftResource.DullCopper;
+
+
+			this.Hue = CraftResources.GetHue(this.Resource);
+
+			return quality;
+		}
 	}
 }
