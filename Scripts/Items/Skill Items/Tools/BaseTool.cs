@@ -191,6 +191,22 @@ namespace Server.Items
 			if ( makersMark )
 				Crafter = from;
 
+			BaseRunicTool runicTool = this as BaseRunicTool;
+			if (runicTool != null)
+			{
+				Type resourceType = typeRes;
+
+				if (resourceType == null)
+					resourceType = craftItem.Resources.GetAt(1).ItemType;
+
+				CraftResource resource = CraftResources.GetFromType(resourceType);
+				int index = CraftResources.GetIndex(resource);
+				if (index >= 2 && index <= 8)
+					runicTool.Resource = resource;
+				else
+					runicTool.Resource = CraftResource.DullCopper;
+			}
+
 			return quality;
 		}
 

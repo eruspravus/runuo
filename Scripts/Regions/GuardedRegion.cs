@@ -346,7 +346,7 @@ namespace Server.Regions
 
 			foreach ( Mobile m in eable )
 			{
-				if ( IsGuardCandidate( m ) && ( ( !AllowReds && m.Karma > Titles.RedKarma && m.Region.IsPartOf( this ) ) || m_GuardCandidates.ContainsKey( m ) ) )
+				if ( IsGuardCandidate( m ) && ( ( !AllowReds && m.Karma <= Titles.RedKarma && m.Region.IsPartOf( this ) ) || m_GuardCandidates.ContainsKey( m ) ) )
 				{
 					GuardTimer timer = null;
 					m_GuardCandidates.TryGetValue( m, out timer );

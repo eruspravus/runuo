@@ -15,14 +15,21 @@ namespace Server.Items
 			set{ m_Resource = value; Hue = CraftResources.GetHue( m_Resource ); InvalidateProperties(); }
 		}
 
-		public BaseRunicTool( CraftResource resource, int itemID ) : base( itemID )
+		public BaseRunicTool( CraftResource resource, int itemID ) : this(resource, Utility.RandomMinMax(5, 8), itemID )
 		{
-			m_Resource = resource;
 		}
 
 		public BaseRunicTool( CraftResource resource, int uses, int itemID ) : base( uses, itemID )
 		{
-			m_Resource = resource;
+			int index = CraftResources.GetIndex(Resource);
+
+			if (index >= 2 && index <= 8)
+				m_Resource = resource;
+			else
+				m_Resource = CraftResource.DullCopper;
+		}
+		public BaseRunicTool(int uses, int itemID) : base(uses, itemID)
+		{
 		}
 
 		public BaseRunicTool( Serial serial ) : base( serial )

@@ -258,16 +258,16 @@ namespace Server.Mobiles
 				else
 				{// <instakill>
 					//TeleportTo(target);
-					target.BoltEffect(0);
+					//target.BoltEffect(0);
 
 					if (target is BaseCreature)
 						((BaseCreature)target).NoKillAwards = true;
 
 					target.Damage(target.HitsMax, m_Owner);
-					target.Kill(); // just in case, maybe Damage is overriden on some shard
+					//target.Kill(); // just in case, maybe Damage is overriden on some shard
 
-					if (target.Corpse != null && !target.Player)
-						target.Corpse.Delete();
+					//if (target.Corpse != null && !target.Player)
+					//	target.Corpse.Delete();
 
 					m_Owner.Focus = null;
 					Stop();
@@ -293,16 +293,23 @@ namespace Server.Mobiles
 					return;
 				}
 
-				if ( (m_Stage++ % 4) == 0 || !m_Owner.Move( m_Owner.Direction ) )
-					m_Owner.Direction = (Direction)Utility.Random( 8 );
-
-				if ( m_Stage > 16 )
+				foreach (var mobile in m_Owner.GetMobilesInRange(18))
 				{
-					Effects.SendLocationParticles( EffectItem.Create( m_Owner.Location, m_Owner.Map, EffectItem.DefaultDuration ), 0x3728, 10, 10, 2023 );
-					m_Owner.PlaySound( 0x1FE );
-
-					m_Owner.Delete();
+					if (IsGuardCandidate(mobile))
+					{
+						m_Owner.Focus = mobile;
+						Stop();
+						return;
+					}
 				}
+			}
+
+			public bool IsGuardCandidate(Mobile m)
+			{
+				if (m is BaseGuard || !m.Alive || m.AccessLevel > AccessLevel.Player || m.Blessed || (m is BaseCreature && ((BaseCreature)m).IsInvulnerable))
+					return false;
+
+				return (m.Karma <= Titles.RedKarma) || m.Criminal;
 			}
 		}
 	}

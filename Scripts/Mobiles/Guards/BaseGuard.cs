@@ -6,18 +6,18 @@ using Server.Mobiles;
 
 namespace Server.Mobiles
 {
-	public abstract class BaseGuard : Mobile
+	public abstract class BaseGuard : BaseCreature
 	{
 		public override bool CheckPoisonImmunity(Mobile from, Poison poison)
 		{
 			return true;
 		}
 
-		public override int PhysicalResistance { get { return 200; } }
-		public override int PoisonResistance { get { return 200; } }
-		public override int EnergyResistance { get { return 200; } }
-		public override int FireResistance { get { return 200; } }
-		public override int ColdResistance { get { return 200; } }
+		public override int PhysicalResistance { get { return 100; } }
+		public override int PoisonResistance { get { return 100; } }
+		public override int EnergyResistance { get { return 100; } }
+		public override int FireResistance { get { return 100; } }
+		public override int ColdResistance { get { return 100; } }
 
 		public static void Spawn( Mobile caller, Mobile target )
 		{
@@ -55,7 +55,7 @@ namespace Server.Mobiles
 			}
 		}
 
-		public BaseGuard( Mobile target )
+		public BaseGuard( Mobile target ) : base(AIType.AI_Melee, FightMode.Evil, 16, 1, 1, 0.2 )
 		{
 			if ( target != null )
 			{

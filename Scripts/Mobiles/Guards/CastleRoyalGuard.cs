@@ -276,17 +276,22 @@ namespace Server.Mobiles
 				}
 				else
 				{// <instakill>
-					TeleportTo(target);
-					target.BoltEffect(0);
+					if (!m_Owner.InRange(target, 1))
+					{
+						TeleportTo(target);
+						target.BoltEffect(0);
+					}
 
 					if (target is BaseCreature)
 						((BaseCreature)target).NoKillAwards = true;
 
-					target.Damage(target.HitsMax, m_Owner);
-					target.Kill(); // just in case, maybe Damage is overriden on some shard
+					if (target != null && m_Owner.Combatant != target)
+						m_Owner.Combatant = target;
+					//target.Damage(target.HitsMax, m_Owner);
+					//target.Kill(); // just in case, maybe Damage is overriden on some shard
 
-					if (target.Corpse != null && !target.Player)
-						target.Corpse.Delete();
+					//if (target.Corpse != null && !target.Player)
+					//	target.Corpse.Delete();
 
 					m_Owner.Focus = null;
 					Stop();

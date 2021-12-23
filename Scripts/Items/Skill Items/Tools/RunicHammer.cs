@@ -58,6 +58,20 @@ namespace Server.Items
 			Hue = CraftResources.GetHue( resource );
 		}
 
+		[Constructable]
+		public RunicHammer(int uses) : this(CraftResource.DullCopper, uses)
+		{
+			Weight = 8.0;
+			Layer = Layer.OneHanded;
+		}
+
+		[Constructable]
+		public RunicHammer() : this(CraftResource.DullCopper)
+		{
+			Weight = 8.0;
+			Layer = Layer.OneHanded;
+		}
+
 		public RunicHammer( Serial serial ) : base( serial )
 		{
 		}

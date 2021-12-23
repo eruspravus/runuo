@@ -971,8 +971,8 @@ namespace Server.Mobiles
 			if ( g != null && g.IsEnemy( this, m ) )
 				return true;
 
-			if ( m is BaseGuard )
-				return false;
+			//if ( m is BaseGuard )
+			//	return false;
 
 			if ( GetFactionAllegiance( m ) == Allegiance.Ally )
 				return false;
@@ -986,6 +986,8 @@ namespace Server.Mobiles
 			if (!(m is BaseCreature)) // || m is Server.Engines.Quests.Haven.MilitiaFighter )
 				return true;
 
+			if ((this.Karma > 0 && m.Karma <= Titles.RedKarma) || (this.Karma <= Titles.RedKarma && m.Karma > 0))
+				return true;
 			//if ( TransformationSpellHelper.UnderTransformation( m, typeof( EtherealVoyageSpell ) ) )
 			//	return false;
 

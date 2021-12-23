@@ -66,7 +66,8 @@ namespace Server.Engines.Craft
 				typeof( Candelabra ), typeof( Scales ),
 				typeof( Key ), typeof( Globe ),
 				typeof( Spyglass ), typeof( Lantern ),
-				typeof( HeatingStand )
+				typeof( HeatingStand ),
+				typeof( SmithHammer )
 			};
 
 		public override bool RetainsColorFrom( CraftItem item, Type type )
@@ -167,6 +168,8 @@ namespace Server.Engines.Craft
 			#endregion
 
 			#region Tools
+			Console.WriteLine("CraftSubRes.NameNumber: " + this.CraftSubRes.NameNumber);
+			Console.WriteLine("CraftSubRes2.NameNumber: " + this.CraftSubRes2.NameNumber);
 			AddCraft( typeof( Scissors ), 1044046, 1023998, 5.0, 55.0, typeof( IronIngot ), 1044036, 2, 1044037 );
 			AddCraft( typeof( MortarPestle ), 1044046, 1023739, 20.0, 70.0, typeof( IronIngot ), 1044036, 3, 1044037 );
 			AddCraft( typeof( Scorp ), 1044046, 1024327, 30.0, 80.0, typeof( IronIngot ), 1044036, 2, 1044037 );
@@ -179,11 +182,11 @@ namespace Server.Engines.Craft
 			AddCraft( typeof( Froe ), 1044046, 1024325, 30.0, 80.0, typeof( IronIngot ), 1044036, 2, 1044037 );
 			AddCraft( typeof( Shovel ), 1044046, 1023898, 40.0, 90.0, typeof( IronIngot ), 1044036, 4, 1044037 );
 			AddCraft( typeof( Hammer ), 1044046, 1024138, 30.0, 80.0, typeof( IronIngot ), 1044036, 1, 1044037 );
-			index = AddCraft(typeof( RunicHammer ), 1044046, 1024138, 100.0, 150.0, typeof(IronIngot), 1044036, 1, 1044037);
-			AddRes(index, typeof(DragonsBlood), 1044231, 1 * this.CraftSubRes.NameNumber, 1044253);
-			AddRes(index, typeof(Ruby), 1044234, 1, 1044253);
 			AddCraft( typeof( Tongs ), 1044046, 1024028, 35.0, 85.0, typeof( IronIngot ), 1044036, 1, 1044037 );
 			AddCraft( typeof( SmithHammer ), 1044046, 1025091, 40.0, 90.0, typeof( IronIngot ), 1044036, 4, 1044037 );
+			index = AddCraft(typeof(RunicHammer), 1044046, 1045128, 95.0, 103.0, typeof(IronIngot), 1044036, 1, 1044037);
+			AddRes(index, typeof(DragonsBlood), 1095375, 1, 1044253);
+			AddRes(index, typeof(Ruby), 1023859, 1, 1044253);
 			AddCraft( typeof( SledgeHammer ), 1044046, 1024021, 40.0, 90.0, typeof( IronIngot ), 1044036, 4, 1044037 );
 			AddCraft( typeof( Inshave ), 1044046, 1024326, 30.0, 80.0, typeof( IronIngot ), 1044036, 2, 1044037 );
 			AddCraft( typeof( Pickaxe ), 1044046, 1023718, 40.0, 90.0, typeof( IronIngot ), 1044036, 4, 1044037 );

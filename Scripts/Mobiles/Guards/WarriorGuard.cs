@@ -259,11 +259,11 @@ namespace Server.Mobiles
 					return;
 				}
 
-				if (m_Owner.Hits < 200)
+				if (m_Owner.Hits < 400)
 				{
 					if (!helpRequested)
 					{
-						m_Owner.Say("Send Help!");
+						m_Owner.Say("Send reinforcements!");
 						helpRequested = true;
 						
 						Activator.CreateInstance(typeof(WarriorGuard), new object[1] { target });
@@ -290,12 +290,12 @@ namespace Server.Mobiles
 					Stop();
 					return;
 				}
-				else if ( m_Owner.Weapon is Fists )
-				{
-					m_Owner.Kill();
-					Stop();
-					return;
-				}
+				//else if ( m_Owner.Weapon is Fists )
+				//{
+				//	m_Owner.Kill();
+				//	Stop();
+				//	return;
+				//}
 
 				if ( target != null && m_Owner.Combatant != target )
 					m_Owner.Combatant = target;
@@ -337,7 +337,7 @@ namespace Server.Mobiles
 				else if ( !m_Owner.CanSee( target ) )
 				{
 					if ( !m_Owner.UseSkill( SkillName.DetectHidden ) && Utility.Random( 50 ) == 0 )
-						m_Owner.Say( "Reveal!" );
+						m_Owner.Say( "They hid somewhere here!" );
 				}
 			}
 
@@ -383,6 +383,24 @@ namespace Server.Mobiles
 
 					m_Owner.Delete();
 				}
+
+				foreach (var mobile in m_Owner.GetMobilesInRange(18))
+				{
+					if (IsGuardCandidate(mobile))
+					{
+						m_Owner.Focus = mobile;
+						Stop();
+						return;
+					}
+				}
+			}
+
+			public bool IsGuardCandidate(Mobile m)
+			{
+				if (m is BaseGuard || !m.Alive || m.AccessLevel > AccessLevel.Player || m.Blessed || (m is BaseCreature && ((BaseCreature)m).IsInvulnerable))
+					return false;
+
+				return (m.Karma <= Titles.RedKarma) || m.Criminal;
 			}
 		}
 	}
