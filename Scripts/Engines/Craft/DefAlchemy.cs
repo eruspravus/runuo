@@ -113,10 +113,10 @@ namespace Server.Engines.Craft
 			// Misc
 			index = AddCraft( typeof( NightSightPotion ), 1044294, 1044542, -25.0, 25.0, typeof( SpidersSilk ), 1044360, 1, 1044368 );
 			AddRes( index, typeof ( Bottle ), 1044529, 1, 500315 );
-			index = AddCraft(typeof(MagicalEssencePotion), 1044294, 1061263, 90.0, 105.0, typeof(DaemonBlood), 1023965, 50, 1044253);
+			index = AddCraft(typeof(MagicalEssence), 1044294, 1061263, 90.0, 105.0, typeof(DaemonBlood), 1023965, 50, 1044253);
 			AddRes(index, typeof(DragonsBlood), 1023970, 50, 1044253);
 			AddRes(index, typeof(Bottle), 1044529, 1, 500315);
-			index = AddCraft(typeof(RottenVarnishPotion), 1044294, 1061266, 90.0, 105.0, typeof(GraveDust), 1023983, 30, 1044253);
+			index = AddCraft(typeof(RottenVarnish), 1044294, 1061266, 90.0, 105.0, typeof(GraveDust), 1023983, 30, 1044253);
 			AddRes(index, typeof(Bottle), 1044529, 1, 1044253);
 			index = AddCraft(typeof(GemDust), 1044294, 1061267, 90.0, 105.0, typeof(Turquoise), 1032691, 10, 1044253);
 			AddRes(index, typeof(BlueDiamond), 1032696, 10, 1044253);

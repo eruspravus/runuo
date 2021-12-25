@@ -357,7 +357,7 @@ namespace Server.Engines.Craft
 			AddRes( index, typeof( GateTravelScroll ), 1044446, 1, 1044253 );
 
 
-			index = AddCraft(typeof(NoxCrystal), 1044294, 1061262, 90, 105, typeof(MagicalEssencePotion), 1061263, 10, 1044253);
+			index = AddCraft(typeof(NoxCrystal), 1044294, 1061262, 90, 105, typeof(MagicalEssence), 1061263, 10, 1044253);
 			AddRes(index, typeof(GemDust), 1061267, 10, 1044253);
 
 			if ( Core.AOS )

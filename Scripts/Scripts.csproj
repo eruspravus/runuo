@@ -1319,6 +1319,7 @@
     <Compile Include="Items\Resources\Fishing\BigFish.cs" />
     <Compile Include="Items\Resources\Fishing\Fish.cs" />
     <Compile Include="Items\Resources\Fishing\MagicFish.cs" />
+    <Compile Include="Items\Resources\GemDust.cs" />
     <Compile Include="Items\Resources\Masonry\Granite.cs" />
     <Compile Include="Items\Resources\MiscMLResources.cs" />
     <Compile Include="Items\Resources\Reagents\BagOfAllReagents.cs" />
@@ -1335,11 +1336,12 @@
     <Compile Include="Items\Resources\Reagents\Garlic.cs" />
     <Compile Include="Items\Resources\Reagents\Ginseng.cs" />
     <Compile Include="Items\Resources\Reagents\GraveDust.cs" />
-    <Compile Include="Items\Resources\Reagents\MagicalEssencePotion.cs" />
+    <Compile Include="Items\Resources\Reagents\MagicalEssence.cs" />
     <Compile Include="Items\Resources\Reagents\MandrakeRoot.cs" />
     <Compile Include="Items\Resources\Reagents\Nightshade.cs" />
     <Compile Include="Items\Resources\Reagents\NoxCrystal.cs" />
     <Compile Include="Items\Resources\Reagents\PigIron.cs" />
+    <Compile Include="Items\Resources\Reagents\RottenVarnish.cs" />
     <Compile Include="Items\Resources\Reagents\SpidersSilk.cs" />
     <Compile Include="Items\Resources\Reagents\SulfurousAsh.cs" />
     <Compile Include="Items\Resources\Tailor\BoltOfCloth.cs" />
