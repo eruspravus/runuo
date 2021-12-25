@@ -33,46 +33,52 @@ namespace Server.Engines.Craft
 			from.CloseGump( typeof( CraftGump ) );
 			from.CloseGump( typeof( CraftGumpItem ) );
 
+			int extraSize = 0;
+			if (m_CraftItem.Resources.Count > 4)
+			{
+				extraSize = (m_CraftItem.Resources.Count - 4) * 22;
+			}
+
 			AddPage( 0 );
-			AddBackground( 0, 0, 530, 417, 5054 );
+			AddBackground( 0, 0, 530, 417 + extraSize, 5054 );
 			AddImageTiled( 10, 10, 510, 22, 2624 );
 			AddImageTiled( 10, 37, 150, 148, 2624 );
 			AddImageTiled( 165, 37, 355, 90, 2624 );
 			AddImageTiled( 10, 190, 155, 22, 2624 );
-			AddImageTiled( 10, 217, 150, 53, 2624 );
+			AddImageTiled( 10, 217, 150, 53 + extraSize, 2624 );
 			AddImageTiled( 165, 132, 355, 80, 2624 );
-			AddImageTiled( 10, 275, 155, 22, 2624 );
-			AddImageTiled( 10, 302, 150, 53, 2624 );
-			AddImageTiled( 165, 217, 355, 80, 2624 );
-			AddImageTiled( 10, 360, 155, 22, 2624 );
-			AddImageTiled( 165, 302, 355, 80, 2624 );
-			AddImageTiled( 10, 387, 510, 22, 2624 );
-			AddAlphaRegion( 10, 10, 510, 399 );
+			AddImageTiled( 10, 275 + extraSize, 155, 22, 2624 );
+			AddImageTiled( 10, 302 + extraSize, 150, 53, 2624 );
+			AddImageTiled( 165, 217, 355, 80 + extraSize, 2624 );
+			AddImageTiled( 10, 360 + extraSize, 155, 22, 2624 );
+			AddImageTiled( 165, 302 + extraSize, 355, 80, 2624 );
+			AddImageTiled( 10, 387 + extraSize, 510, 22, 2624 );
+			AddAlphaRegion( 10, 10, 510, 399 + extraSize);
 
 			AddHtmlLocalized( 170, 40, 150, 20, 1044053, LabelColor, false, false ); // ITEM
 			AddHtmlLocalized( 10, 192, 150, 22, 1044054, LabelColor, false, false ); // <CENTER>SKILLS</CENTER>
-			AddHtmlLocalized( 10, 277, 150, 22, 1044055, LabelColor, false, false ); // <CENTER>MATERIALS</CENTER>
-			AddHtmlLocalized( 10, 362, 150, 22, 1044056, LabelColor, false, false ); // <CENTER>OTHER</CENTER>
+			AddHtmlLocalized( 10, 277 + extraSize, 150, 22, 1044055, LabelColor, false, false ); // <CENTER>MATERIALS</CENTER>
+			AddHtmlLocalized( 10, 362 + extraSize, 150, 22, 1044056, LabelColor, false, false ); // <CENTER>OTHER</CENTER>
 
 			if ( craftSystem.GumpTitleNumber > 0 )
 				AddHtmlLocalized( 10, 12, 510, 20, craftSystem.GumpTitleNumber, LabelColor, false, false );
 			else
 				AddHtml( 10, 12, 510, 20, craftSystem.GumpTitleString, false, false );
 
-			AddButton( 15, 387, 4014, 4016, 0, GumpButtonType.Reply, 0 );
-			AddHtmlLocalized( 50, 390, 150, 18, 1044150, LabelColor, false, false ); // BACK
+			AddButton( 15, 387 + extraSize, 4014, 4016, 0, GumpButtonType.Reply, 0 );
+			AddHtmlLocalized( 50, 390 + extraSize, 150, 18, 1044150, LabelColor, false, false ); // BACK
 
 			bool needsRecipe = ( craftItem.Recipe != null && from is PlayerMobile && !((PlayerMobile)from).HasRecipe( craftItem.Recipe ) );
 
 			if( needsRecipe )
 			{
-				AddButton( 270, 387, 4005, 4007, 0, GumpButtonType.Page, 0 );
-				AddHtmlLocalized( 305, 390, 150, 18, 1044151, GreyLabelColor, false, false ); // MAKE NOW
+				AddButton( 270, 387 + extraSize, 4005, 4007, 0, GumpButtonType.Page, 0 );
+				AddHtmlLocalized( 305, 390 + extraSize, 150, 18, 1044151, GreyLabelColor, false, false ); // MAKE NOW
 			}
 			else
 			{
-				AddButton( 270, 387, 4005, 4007, 1, GumpButtonType.Reply, 0 );
-				AddHtmlLocalized( 305, 390, 150, 18, 1044151, LabelColor, false, false ); // MAKE NOW
+				AddButton( 270, 387 + extraSize, 4005, 4007, 1, GumpButtonType.Reply, 0 );
+				AddHtmlLocalized( 305, 390 + extraSize, 150, 18, 1044151, LabelColor, false, false ); // MAKE NOW
 			}
 
 			if ( craftItem.NameNumber > 0 )
@@ -81,9 +87,9 @@ namespace Server.Engines.Craft
 				AddLabel( 330, 40, LabelHue, craftItem.NameString );
 
 			if ( craftItem.UseAllRes )
-				AddHtmlLocalized( 170, 302 + (m_OtherCount++ * 20), 310, 18, 1048176, LabelColor, false, false ); // Makes as many as possible at once
+				AddHtmlLocalized( 170, 302 + extraSize + (m_OtherCount++ * 20), 310, 18, 1048176, LabelColor, false, false ); // Makes as many as possible at once
 
-			DrawItem();
+			DrawItem(extraSize);
 			DrawSkill();
 			DrawResource();
 
@@ -95,11 +101,11 @@ namespace Server.Engines.Craft
 			if( craftItem.RequiredExpansion != Expansion.None )
 			{
 				bool supportsEx = (from.NetState != null && from.NetState.SupportsExpansion( craftItem.RequiredExpansion ));
-				TextDefinition.AddHtmlText( this, 170, 302 + (m_OtherCount++ * 20), 310, 18, RequiredExpansionMessage( craftItem.RequiredExpansion ), false, false, supportsEx ? LabelColor : RedLabelColor, supportsEx ? LabelHue : RedLabelHue );
+				TextDefinition.AddHtmlText( this, 170, 302 + extraSize + (m_OtherCount++ * 20), 310, 18, RequiredExpansionMessage( craftItem.RequiredExpansion ), false, false, supportsEx ? LabelColor : RedLabelColor, supportsEx ? LabelHue : RedLabelHue );
 			}
 
 			if( needsRecipe )
-				AddHtmlLocalized( 170, 302 + (m_OtherCount++ * 20), 310, 18, 1073620, RedLabelColor, false, false ); // You have not learned this recipe.
+				AddHtmlLocalized( 170, 302 + extraSize + (m_OtherCount++ * 20), 310, 18, 1073620, RedLabelColor, false, false ); // You have not learned this recipe.
 
 		}
 
@@ -118,7 +124,7 @@ namespace Server.Engines.Craft
 
 		private bool m_ShowExceptionalChance;
 
-		public void DrawItem()
+		public void DrawItem(int extraSize)
 		{
 			Type type = m_CraftItem.ItemType;
 
@@ -126,7 +132,7 @@ namespace Server.Engines.Craft
 
 			if ( m_CraftItem.IsMarkable( type ) )
 			{
-				AddHtmlLocalized( 170, 302 + (m_OtherCount++ * 20), 310, 18, 1044059, LabelColor, false, false ); // This item may hold its maker's mark
+				AddHtmlLocalized( 170, 302 + extraSize + (m_OtherCount++ * 20), 310, 18, 1044059, LabelColor, false, false ); // This item may hold its maker's mark
 				m_ShowExceptionalChance = true;
 			}
 		}
@@ -196,7 +202,7 @@ namespace Server.Engines.Craft
 				&& m_CraftItem.Resources.GetAt( m_CraftItem.Resources.Count - 1 ).ItemType == typeofBlankScroll
 				&& typeofSpellScroll.IsAssignableFrom( m_CraftItem.ItemType );
 
-			for ( int i = 0; i < m_CraftItem.Resources.Count - (cropScroll ? 1 : 0) && i < 4; i++ )
+			for ( int i = 0; i < m_CraftItem.Resources.Count - (cropScroll ? 1 : 0); i++) // && i < 4
 			{
 				Type type;
 				string nameString;

@@ -432,6 +432,9 @@ namespace Server.Engines.Craft
 			index = AddCraft( typeof( AbbatoirDeed ), 1044290, 1044329, 100.0, 125.0, typeof( Log ), 1044041, 100, 1044351 );
 			AddSkill( index, SkillName.Magery, 50.0, 55.0 );
 			AddRes( index, typeof( IronIngot ), 1044036, 40, 1044037 );
+			index = AddCraft(typeof(DeadWood), 1044036, 1151377, 100.0, 125.0, typeof(BloodwoodLog), 1061265, 10, 1044351);
+			AddSkill(index, SkillName.Magery, 85.0, 90.0);
+			AddRes(index, typeof(GraveDust), 1044036, 40, 1044037);
 
 			if ( Core.AOS )
 			{

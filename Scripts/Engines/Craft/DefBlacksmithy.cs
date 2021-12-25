@@ -677,6 +677,15 @@ namespace Server.Engines.Craft
 			//}
 			#endregion
 
+			if (this.CraftSubRes != null)
+			{
+				if (!string.IsNullOrEmpty(this.CraftSubRes.NameString))
+					Console.WriteLine(this.CraftSubRes.NameString);
+				if (this.CraftSubRes.ResType != null)
+					Console.WriteLine(this.CraftSubRes.ResType.ToString());
+				Console.WriteLine(this.CraftSubRes.NameNumber);
+			}
+
 			index = AddCraft(typeof(RunicIngot), 1061260, 1061261, 90, 105, typeof(IronIngot), 1044036, 32, 1044037);
 			AddRes(index, typeof(DeadWood), 1023984, 10, 1044253);
 			AddRes(index, typeof(NoxCrystal), 1061262, 1, 1044253);
@@ -722,6 +731,15 @@ namespace Server.Engines.Craft
 			//AddSubRes2( typeof( GreenScales ),		1060878, 0.0, 1053137, 1044268 );
 			//AddSubRes2( typeof( WhiteScales ),		1060879, 0.0, 1053137, 1044268 );
 			//AddSubRes2( typeof( BlueScales ),		1060880, 0.0, 1053137, 1044268 );
+
+			if (this.CraftSubRes != null)
+			{
+				if (!string.IsNullOrEmpty(this.CraftSubRes.NameString))
+					Console.WriteLine(this.CraftSubRes.NameString);
+				if (this.CraftSubRes.ResType != null)
+					Console.WriteLine(this.CraftSubRes.ResType.ToString());
+				Console.WriteLine(this.CraftSubRes.NameNumber);
+			}
 
 			Resmelt = true;
 			Repair = true;
