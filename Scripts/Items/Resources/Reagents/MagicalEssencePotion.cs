@@ -8,17 +8,58 @@ namespace Server.Items
 {
 	public class MagicalEssencePotion : Item
 	{
-		public MagicalEssencePotion() : base(0xF06)
+		public override int LabelNumber
+		{
+			get { return 1061263; }
+		}
+
+		public MagicalEssencePotion() : base(0x0F01)
 		{
 			Stackable = true;
 			Amount = 1;
 		}
-		public MagicalEssencePotion(int amount) : base(0xF06)
+		public MagicalEssencePotion(int amount) : base(0x0F01)
 		{
 			Stackable = true;
 			Amount = amount;
 		}
 		public MagicalEssencePotion(Serial serial) : base(serial)
+		{
+
+		}
+
+		public override void Serialize(GenericWriter writer)
+		{
+			base.Serialize(writer);
+
+			writer.Write((int)0); // version
+		}
+
+		public override void Deserialize(GenericReader reader)
+		{
+			base.Deserialize(reader);
+
+			int version = reader.ReadInt();
+		}
+	}
+	public class RottenVarnishPotion : Item
+	{
+		public override int LabelNumber
+		{
+			get { return 1061266; }
+		}
+
+		public RottenVarnishPotion() : base(0x0F04)
+		{
+			Stackable = true;
+			Amount = 1;
+		}
+		public RottenVarnishPotion(int amount) : base(0x0F04)
+		{
+			Stackable = true;
+			Amount = amount;
+		}
+		public RottenVarnishPotion(Serial serial) : base(serial)
 		{
 
 		}
