@@ -191,27 +191,27 @@ namespace Server.Engines.Craft
 			SetManaReq( index, m_Mana );
 		}
 
-		private void AddNecroSpell( int spell, int mana, double minSkill, Type type, params Type[] regs )
-		{
-			int index = AddCraft( type, 1061677, 1060509 + spell, minSkill, minSkill + 1.0, regs[0], CraftItem.LabelNumber( regs[0] ), 1, 501627 ); //Yes, on OSI it's only 1.0 skill diff'.  Don't blame me, blame OSI.
+		//private void AddNecroSpell( int spell, int mana, double minSkill, Type type, params Type[] regs )
+		//{
+		//	int index = AddCraft( type, 1061677, 1060509 + spell, minSkill, minSkill + 1.0, regs[0], CraftItem.LabelNumber( regs[0] ), 1, 501627 ); //Yes, on OSI it's only 1.0 skill diff'.  Don't blame me, blame OSI.
 
-			for ( int i = 1; i < regs.Length; ++i )
-				AddRes( index, regs[i], CraftItem.LabelNumber( regs[0] ), 1, 501627 );
+		//	for ( int i = 1; i < regs.Length; ++i )
+		//		AddRes( index, regs[i], CraftItem.LabelNumber( regs[0] ), 1, 501627 );
 
-			AddRes( index, typeof( BlankScroll ), 1044377, 1, 1044378 );
-			SetManaReq( index, mana );
-		}
+		//	AddRes( index, typeof( BlankScroll ), 1044377, 1, 1044378 );
+		//	SetManaReq( index, mana );
+		//}
 
-		private void AddMysticismSpell( int spell, int mana, double minSkill, double maxSkill, Type type, params Type[] regs )
-		{
-			int index = AddCraft( type, 1111671, 1031678 + spell, minSkill, maxSkill, regs[0], CraftItem.LabelNumber( regs[0] ), 1, 501627 );
+		//private void AddMysticismSpell( int spell, int mana, double minSkill, double maxSkill, Type type, params Type[] regs )
+		//{
+		//	int index = AddCraft( type, 1111671, 1031678 + spell, minSkill, maxSkill, regs[0], CraftItem.LabelNumber( regs[0] ), 1, 501627 );
 
-			for ( int i = 1; i < regs.Length; ++i )
-				AddRes( index, regs[i], CraftItem.LabelNumber( regs[i] ), 1, 501627 );
+		//	for ( int i = 1; i < regs.Length; ++i )
+		//		AddRes( index, regs[i], CraftItem.LabelNumber( regs[i] ), 1, 501627 );
 
-			AddRes( index, typeof( BlankScroll ), 1044377, 1, 1044378 );
-			SetManaReq( index, mana) ;
-		}
+		//	AddRes( index, typeof( BlankScroll ), 1044377, 1, 1044378 );
+		//	SetManaReq( index, mana) ;
+		//}
 
 		public override void InitCraftList()
 		{
@@ -356,15 +356,34 @@ namespace Server.Engines.Craft
 			AddRes( index, typeof( RecallScroll ), 1044445, 1, 1044253 );
 			AddRes( index, typeof( GateTravelScroll ), 1044446, 1, 1044253 );
 
+
+			index = AddCraft(typeof(NoxCrystal), 1044294, 1061262, 90, 105, typeof(MagicalEssencePotion), 1061263, 10, 1044253);
+			AddRes(index, typeof(BlueDiamond), 1032696, 10, 1044253);
+			AddRes(index, typeof(Diamond), 1062608, 10, 1044253);
+			AddRes(index, typeof(FireRuby), 1032695, 10, 1044253);
+			AddRes(index, typeof(Ruby), 1062603, 10, 1044253);
+			AddRes(index, typeof(WhitePearl), 1032694, 10, 1044253);
+			AddRes(index, typeof(StarSapphire), 1062600, 10, 1044253);
+			AddRes(index, typeof(PerfectEmerald), 1032692, 10, 1044253);
+
 			if ( Core.AOS )
 			{
 				AddCraft( typeof( BulkOrders.BulkOrderBook ), 1044294, 1028793, 65.0, 115.0, typeof( BlankScroll ), 1044377, 10, 1044378 );
 			}
 
-			if ( Core.SE )
-			{
+			//if ( Core.SE )
+			//{
 				AddCraft( typeof( Spellbook ), 1044294, 1023834, 50.0, 126, typeof( BlankScroll ), 1044377, 10, 1044378 );
-			}
+				index = AddCraft(typeof(FullSpellbook), 1044294, 1061264, 85, 126, typeof(BlankScroll), 1044377, 74, 1044378);
+				AddRes(index, typeof(SpidersSilk), 1044360, 24, 1044253);
+				AddRes(index, typeof(BlackPearl), 1044353, 17, 1044253);
+				AddRes(index, typeof(Ginseng), 1044356, 12, 1044364);
+				AddRes(index, typeof(Bloodmoss), 1044354, 26, 1044364);
+				AddRes(index, typeof(MandrakeRoot), 1044357, 36, 1044364);
+				AddRes(index, typeof(Nightshade), 1044358, 17, 1044364);
+				AddRes(index, typeof(Garlic), 1044355, 20, 1044364);
+				AddRes(index, typeof(SulfurousAsh), 1044359, 24, 1044364);
+			//}
 
 			/* TODO
 			if ( Core.ML )

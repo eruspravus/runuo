@@ -3483,37 +3483,38 @@ namespace Server.Items
 			if ( resourceType == null )
 				resourceType = craftItem.Resources.GetAt( 0 ).ItemType;
 
-			if (false)//( Core.AOS )
-			{
-				Resource = CraftResources.GetFromType( resourceType );
+			//if (false)//( Core.AOS )
+			//{
+			//	Resource = CraftResources.GetFromType( resourceType );
 
-				CraftContext context = craftSystem.GetContext( from );
+			//	CraftContext context = craftSystem.GetContext( from );
 
-				if ( context != null && context.DoNotColor )
-					Hue = 0;
+			//	if ( context != null && context.DoNotColor )
+			//		Hue = 0;
 
-				if ( tool is BaseRunicTool )
-					((BaseRunicTool)tool).ApplyAttributesTo( this );
+			//	//if ( tool is BaseRunicTool )
+			//	//	((BaseRunicTool)tool).ApplyAttributesTo( this );
 
-				//if ( Quality == WeaponQuality.Exceptional )
-				//{
-				//	if ( Attributes.WeaponDamage > 35 )
-				//		Attributes.WeaponDamage -= 20;
-				//	else
-				//		Attributes.WeaponDamage = 15;
+			//	//if ( Quality == WeaponQuality.Exceptional )
+			//	//{
+			//	//	if ( Attributes.WeaponDamage > 35 )
+			//	//		Attributes.WeaponDamage -= 20;
+			//	//	else
+			//	//		Attributes.WeaponDamage = 15;
 
-				//	if( Core.ML )
-				//	{
-				//		Attributes.WeaponDamage += (int)(from.Skills.ArmsLore.Value / 20);
+			//	//	if( Core.ML )
+			//	//	{
+			//	//		Attributes.WeaponDamage += (int)(from.Skills.ArmsLore.Value / 20);
 
-				//		if ( Attributes.WeaponDamage > 50 )
-				//			Attributes.WeaponDamage = 50;
+			//	//		if ( Attributes.WeaponDamage > 50 )
+			//	//			Attributes.WeaponDamage = 50;
 
-				//		from.CheckSkill( SkillName.ArmsLore, 0, 100 );
-				//	}
-				//}
-			}
-			else if ( tool is BaseRunicTool )
+			//	//		from.CheckSkill( SkillName.ArmsLore, 0, 100 );
+			//	//	}
+			//	//}
+			//}
+			//else
+			if ( tool is BaseRunicTool )
 			{
 				CraftResource thisResource = CraftResources.GetFromType( resourceType );
 

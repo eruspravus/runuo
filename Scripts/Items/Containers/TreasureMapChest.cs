@@ -209,7 +209,7 @@ namespace Server.Items
 
 							GetRandomAOSStats( out attributeCount, out min, out max );
 
-							BaseRunicTool.ApplyAttributesTo( weapon, attributeCount, min, max );
+							//BaseRunicTool.ApplyAttributesTo( weapon, attributeCount, min, max );
 						}
 						else
 						{
@@ -231,7 +231,7 @@ namespace Server.Items
 
 							GetRandomAOSStats( out attributeCount, out min, out max );
 
-							BaseRunicTool.ApplyAttributesTo( armor, attributeCount, min, max );
+							//BaseRunicTool.ApplyAttributesTo( armor, attributeCount, min, max );
 						}
 						else
 						{
@@ -252,7 +252,7 @@ namespace Server.Items
 
 							GetRandomAOSStats( out attributeCount, out min, out  max );
 
-							BaseRunicTool.ApplyAttributesTo( hat, attributeCount, min, max );
+							//BaseRunicTool.ApplyAttributesTo( hat, attributeCount, min, max );
 						}
 
 						cont.DropItem( item );
@@ -264,7 +264,7 @@ namespace Server.Items
 
 						GetRandomAOSStats( out attributeCount, out min, out max );
 
-						BaseRunicTool.ApplyAttributesTo( (BaseJewel)item, attributeCount, min, max );
+						//BaseRunicTool.ApplyAttributesTo( (BaseJewel)item, attributeCount, min, max );
 
 						cont.DropItem( item );
 					}

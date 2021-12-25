@@ -113,6 +113,9 @@ namespace Server.Engines.Craft
 			// Nightsight Potion
 			index = AddCraft( typeof( NightSightPotion ), 1044532, 1044542, -25.0, 25.0, typeof( SpidersSilk ), 1044360, 1, 1044368 );
 			AddRes( index, typeof ( Bottle ), 1044529, 1, 500315 );
+			index = AddCraft(typeof(MagicalEssencePotion), 1044532, 1061263, 90.0, 105.0, typeof(DaemonBlood), 1023965, 50, 1044253);
+			AddRes(index, typeof(DragonsBlood), 1023970, 50, 1044253);
+			AddRes(index, typeof(Bottle), 1044529, 1, 500315);
 
 			// Heal Potion
 			index = AddCraft( typeof( LesserHealPotion ), 1044533, 1044543, -25.0, 25.0, typeof( Ginseng ), 1044356, 1, 1044364 );

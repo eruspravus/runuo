@@ -677,7 +677,7 @@ namespace Server.Engines.Craft
 			//}
 			#endregion
 
-			index = AddCraft(typeof(RunicIngot), 1061260, 1061261, 90, 105, typeof(IronIngot), 1060883, 32, 1044037);
+			index = AddCraft(typeof(RunicIngot), 1061260, 1061261, 90, 105, typeof(IronIngot), 1044036, 32, 1044037);
 			AddRes(index, typeof(DeadWood), 1023984, 10, 1044253);
 			AddRes(index, typeof(NoxCrystal), 1061262, 1, 1044253);
 			

@@ -119,7 +119,7 @@ namespace Server.Engines.Quests.Hag
 
 									if ( Core.AOS )
 									{
-										BaseRunicTool.ApplyAttributesTo( weapon, 2, 20, 30 );
+										//BaseRunicTool.ApplyAttributesTo( weapon, 2, 20, 30 );
 									}
 									else
 									{
@@ -138,10 +138,10 @@ namespace Server.Engines.Quests.Hag
 									{
 										item = Loot.RandomArmorOrShieldOrJewelry();
 
-										if ( item is BaseArmor )
-											BaseRunicTool.ApplyAttributesTo( (BaseArmor)item, 2, 20, 30 );
-										else if ( item is BaseJewel )
-											BaseRunicTool.ApplyAttributesTo( (BaseJewel)item, 2, 20, 30 );
+										//if ( item is BaseArmor )
+											//BaseRunicTool.ApplyAttributesTo( (BaseArmor)item, 2, 20, 30 );
+										//else if ( item is BaseJewel )
+											//BaseRunicTool.ApplyAttributesTo( (BaseJewel)item, 2, 20, 30 );
 									}
 									else
 									{

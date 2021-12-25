@@ -644,14 +644,14 @@ namespace Server
 						if (props > m_MaxProps)
 							props = m_MaxProps;
 
-						if (item is BaseWeapon)
-							BaseRunicTool.ApplyAttributesTo((BaseWeapon)item, false, luckChance, props, m_MinIntensity, m_MaxIntensity);
-						else if (item is BaseArmor)
-							BaseRunicTool.ApplyAttributesTo((BaseArmor)item, false, luckChance, props, m_MinIntensity, m_MaxIntensity);
-						else if (item is BaseJewel)
-							BaseRunicTool.ApplyAttributesTo((BaseJewel)item, false, luckChance, props, m_MinIntensity, m_MaxIntensity);
-						else if (item is BaseHat)
-							BaseRunicTool.ApplyAttributesTo((BaseHat)item, false, luckChance, props, m_MinIntensity, m_MaxIntensity);
+						//if (item is BaseWeapon)
+						//	BaseRunicTool.ApplyAttributesTo((BaseWeapon)item, false, luckChance, props, m_MinIntensity, m_MaxIntensity);
+						//else if (item is BaseArmor)
+						//	BaseRunicTool.ApplyAttributesTo((BaseArmor)item, false, luckChance, props, m_MinIntensity, m_MaxIntensity);
+						//else if (item is BaseJewel)
+						//	BaseRunicTool.ApplyAttributesTo((BaseJewel)item, false, luckChance, props, m_MinIntensity, m_MaxIntensity);
+						//else if (item is BaseHat)
+						//	BaseRunicTool.ApplyAttributesTo((BaseHat)item, false, luckChance, props, m_MinIntensity, m_MaxIntensity);
 					}
 					else // not aos
 					{

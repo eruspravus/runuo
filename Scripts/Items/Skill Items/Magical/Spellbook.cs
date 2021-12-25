@@ -908,7 +908,7 @@ namespace Server.Items
 
 				int propertyCount = propertyCounts[Utility.Random( propertyCounts.Length )];
 
-				BaseRunicTool.ApplyAttributesTo( this, true, 0, propertyCount, minIntensity, maxIntensity );
+				//BaseRunicTool.ApplyAttributesTo( this, true, 0, propertyCount, minIntensity, maxIntensity );
 			}
 
 			if ( makersMark )
@@ -917,6 +917,28 @@ namespace Server.Items
 			m_Quality = (BookQuality) ( quality - 1 );
 
 			return quality;
+		}
+	}
+	public class FullSpellbook : Spellbook
+	{
+		[Constructable]
+		public FullSpellbook() : base(ulong.MaxValue)
+		{
+			//BookCount = 64;
+			Content = ulong.MaxValue;
+		}
+		public FullSpellbook(Serial serial) : base(serial)
+		{
+		}
+
+		public override void Serialize(GenericWriter writer)
+		{
+			base.Serialize(writer);
+		}
+
+		public override void Deserialize(GenericReader reader)
+		{
+			base.Deserialize(reader);
 		}
 	}
 }

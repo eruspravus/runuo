@@ -1335,6 +1335,7 @@
     <Compile Include="Items\Resources\Reagents\Garlic.cs" />
     <Compile Include="Items\Resources\Reagents\Ginseng.cs" />
     <Compile Include="Items\Resources\Reagents\GraveDust.cs" />
+    <Compile Include="Items\Resources\Reagents\MagicalEssencePotion.cs" />
     <Compile Include="Items\Resources\Reagents\MandrakeRoot.cs" />
     <Compile Include="Items\Resources\Reagents\Nightshade.cs" />
     <Compile Include="Items\Resources\Reagents\NoxCrystal.cs" />
