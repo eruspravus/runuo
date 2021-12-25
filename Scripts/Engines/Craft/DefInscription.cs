@@ -358,13 +358,7 @@ namespace Server.Engines.Craft
 
 
 			index = AddCraft(typeof(NoxCrystal), 1044294, 1061262, 90, 105, typeof(MagicalEssencePotion), 1061263, 10, 1044253);
-			AddRes(index, typeof(BlueDiamond), 1032696, 10, 1044253);
-			AddRes(index, typeof(Diamond), 1062608, 10, 1044253);
-			AddRes(index, typeof(FireRuby), 1032695, 10, 1044253);
-			AddRes(index, typeof(Ruby), 1062603, 10, 1044253);
-			AddRes(index, typeof(WhitePearl), 1032694, 10, 1044253);
-			AddRes(index, typeof(StarSapphire), 1062600, 10, 1044253);
-			AddRes(index, typeof(PerfectEmerald), 1032692, 10, 1044253);
+			AddRes(index, typeof(GemDust), 1061267, 10, 1044253);
 
 			if ( Core.AOS )
 			{
