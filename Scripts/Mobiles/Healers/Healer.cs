@@ -36,7 +36,7 @@ namespace Server.Mobiles
 
 		public override void InitSBInfo()
 		{
-			SBInfos.Add( new SBHealer() );
+			//SBInfos.Add( new SBHealer() );
 		}
 
 		public override bool CheckResurrect( Mobile m )

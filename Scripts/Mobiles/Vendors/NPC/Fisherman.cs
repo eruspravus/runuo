@@ -19,7 +19,7 @@ namespace Server.Mobiles
 
 		public override void InitSBInfo()
 		{
-			m_SBInfos.Add( new SBFisherman() );
+			//m_SBInfos.Add( new SBFisherman() );
 		}
 
 		public override void InitOutfit()

@@ -15,8 +15,8 @@ namespace Server.Mobiles
 		} 
 
 		public override void InitSBInfo() 
-		{ 
-			m_SBInfos.Add( new SBTavernKeeper() ); 
+		{
+			m_SBInfos.Add(new SBTavernKeeper());
 		}
 
 		public override void InitOutfit()

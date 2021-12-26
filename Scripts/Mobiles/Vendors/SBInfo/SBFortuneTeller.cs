@@ -20,7 +20,7 @@ namespace Server.Mobiles
 		{
 			public InternalBuyInfo()
 			{
-				Add( new GenericBuyInfo( typeof( Bandage ), 5, 20, 0xE21, 0 ) );
+				Add(new GenericBuyInfo(typeof(Bandage), 5, 20, 0xE21, 0));
 			}
 		}
 

@@ -19,7 +19,7 @@ namespace Server.Engines.Quests.Doom
 
 		public override void InitSBInfo()
 		{
-			m_SBInfos.Add( new SBMage() );
+			//m_SBInfos.Add( new SBMage() );
 		}
 
 		[Constructable]

@@ -163,7 +163,7 @@ namespace Server.Mobiles
 
 		public override void InitSBInfo()
 		{
-			m_SBInfos.Add( new SBRealEstateBroker() );
+			//m_SBInfos.Add( new SBRealEstateBroker() );
 		}
 
 		public RealEstateBroker( Serial serial ) : base( serial )

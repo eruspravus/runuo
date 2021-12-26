@@ -18,7 +18,7 @@ namespace Server.Mobiles
 
 		public override void InitSBInfo() 
 		{ 
-			m_SBInfos.Add( new SBShipwright() ); 
+			//m_SBInfos.Add( new SBShipwright() ); 
 		}
 
 		public override void InitOutfit()

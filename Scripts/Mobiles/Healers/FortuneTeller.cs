@@ -36,8 +36,8 @@ namespace Server.Mobiles
 
 		public override void InitSBInfo()
 		{
-			SBInfos.Add( new SBMage() );
-			SBInfos.Add( new SBFortuneTeller() );
+			//SBInfos.Add( new SBMage() );
+			//SBInfos.Add( new SBFortuneTeller() );
 		}
 
 		public override int GetRobeColor()
