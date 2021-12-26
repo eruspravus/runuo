@@ -19,7 +19,7 @@ namespace Server.Mobiles
 
 		public override void InitSBInfo()
 		{
-			m_SBInfos.Add( new SBFarmer() );
+			//m_SBInfos.Add( new SBFarmer() );
 		}
 
 		public override VendorShoeType ShoeType

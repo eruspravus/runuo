@@ -17,7 +17,7 @@ namespace Server.Mobiles
 
 		public override void InitSBInfo()
 		{
-			m_SBInfos.Add( new SBMapmaker() );
+			//m_SBInfos.Add(new SBMapmaker());
 		}
 
 		public Mapmaker( Serial serial ) : base( serial )

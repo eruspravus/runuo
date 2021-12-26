@@ -21,8 +21,8 @@ namespace Server.Mobiles
 
 		public override void InitSBInfo()
 		{
-			m_SBInfos.Add( new SBGlassblower() );
-			m_SBInfos.Add( new SBAlchemist() );
+			//m_SBInfos.Add( new SBGlassblower() );
+			//m_SBInfos.Add( new SBAlchemist() );
 		}
 
 		public Glassblower( Serial serial ) : base( serial )

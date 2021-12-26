@@ -26,7 +26,7 @@ namespace Server.Mobiles
 
 		public override void InitSBInfo()
 		{
-			m_SBInfos.Add( new SBProvisioner() );
+			//m_SBInfos.Add( new SBProvisioner() );
 		}
 
 		public override void InitOutfit()

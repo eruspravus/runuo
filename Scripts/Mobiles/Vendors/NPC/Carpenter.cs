@@ -20,12 +20,12 @@ namespace Server.Mobiles
 
 		public override void InitSBInfo()
 		{
-			m_SBInfos.Add( new SBStavesWeapon() );
-			m_SBInfos.Add( new SBCarpenter() );
-			m_SBInfos.Add( new SBWoodenShields() );
+			//m_SBInfos.Add( new SBStavesWeapon() );
+			//m_SBInfos.Add( new SBCarpenter() );
+			//m_SBInfos.Add( new SBWoodenShields() );
 			
-			if ( IsTokunoVendor )
-				m_SBInfos.Add( new SBSECarpenter() );
+			//if ( IsTokunoVendor )
+			//	m_SBInfos.Add( new SBSECarpenter() );
 		}
 
 		public override void InitOutfit()

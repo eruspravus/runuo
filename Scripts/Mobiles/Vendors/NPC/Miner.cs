@@ -17,7 +17,7 @@ namespace Server.Mobiles
 
 		public override void InitSBInfo()
 		{
-			m_SBInfos.Add( new SBMiner() );
+			//m_SBInfos.Add( new SBMiner() );
 		}
 
 		public override void InitOutfit()

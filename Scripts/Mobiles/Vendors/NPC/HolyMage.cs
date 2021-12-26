@@ -23,7 +23,7 @@ namespace Server.Mobiles
 
 		public override void InitSBInfo()
 		{
-			m_SBInfos.Add( new SBHolyMage() );
+			//m_SBInfos.Add( new SBHolyMage() );
 		}
 
 		public Item ApplyHue( Item item, int hue )

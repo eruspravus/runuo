@@ -21,7 +21,7 @@ namespace Server.Mobiles
 
 		public override void InitSBInfo()
 		{
-			m_SBInfos.Add( new SBFurtrader() );
+			//m_SBInfos.Add( new SBFurtrader() );
 		}
 
 		public Furtrader( Serial serial ) : base( serial )

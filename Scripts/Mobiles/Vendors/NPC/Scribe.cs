@@ -23,7 +23,7 @@ namespace Server.Mobiles
 
 		public override void InitSBInfo()
 		{
-			m_SBInfos.Add( new SBScribe() );
+			//m_SBInfos.Add( new SBScribe() );
 		}
 
 		public override VendorShoeType ShoeType

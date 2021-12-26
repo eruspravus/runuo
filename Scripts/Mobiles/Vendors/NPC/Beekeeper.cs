@@ -16,7 +16,7 @@ namespace Server.Mobiles
 
 		public override void InitSBInfo() 
 		{ 
-			m_SBInfos.Add( new SBBeekeeper() ); 
+			//m_SBInfos.Add( new SBBeekeeper() ); 
 		}
 
 		public override VendorShoeType ShoeType{ get{ return VendorShoeType.Boots; } }

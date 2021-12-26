@@ -195,6 +195,9 @@ namespace Server.Engines.Craft
 			AddCraft( typeof( FletcherTools ), 1044046, 1044166, 35.0, 85.0, typeof( IronIngot ), 1044036, 3, 1044037 );
 			AddCraft( typeof( MapmakersPen ), 1044046, 1044167, 25.0, 75.0, typeof( IronIngot ), 1044036, 1, 1044037 );
 			AddCraft( typeof( ScribesPen ), 1044046, 1044168, 25.0, 75.0, typeof( IronIngot ), 1044036, 1, 1044037 );
+			AddCraft(typeof(InteriorDecorator), 1044046, 1041280, 75.0, 100.0, typeof(IronIngot), 1044036, 1, 1044037);
+			AddCraft(typeof(HousePlacementTool), 1044046, 1060651, 75.0, 100.0, typeof(IronIngot), 1044036, 1, 1044037);
+
 			#endregion
 
 			#region Parts

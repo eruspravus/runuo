@@ -18,48 +18,48 @@ namespace Server.Mobiles
 
 		public override void InitSBInfo()
 		{
-			switch ( Utility.Random( 4 ))
-			{
-				case 0:
-				{
-					m_SBInfos.Add( new SBLeatherArmor() );
-					m_SBInfos.Add( new SBStuddedArmor() );
-					m_SBInfos.Add( new SBMetalShields() );
-					m_SBInfos.Add( new SBPlateArmor() );
-					m_SBInfos.Add( new SBHelmetArmor() );
-					m_SBInfos.Add( new SBChainmailArmor() );
-					m_SBInfos.Add( new SBRingmailArmor() );
-					break;
-				}
-				case 1:
-				{
-					m_SBInfos.Add( new SBStuddedArmor() );
-					m_SBInfos.Add( new SBLeatherArmor() );
-					m_SBInfos.Add( new SBMetalShields() );
-					m_SBInfos.Add( new SBHelmetArmor() );
-					break;
-				}
-				case 2:
-				{
-					m_SBInfos.Add( new SBMetalShields() );
-					m_SBInfos.Add( new SBPlateArmor() );
-					m_SBInfos.Add( new SBHelmetArmor() );
-					m_SBInfos.Add( new SBChainmailArmor() );
-					m_SBInfos.Add( new SBRingmailArmor() );
-					break;
-				}
-				case 3:
-				{
-					m_SBInfos.Add( new SBMetalShields() );
-					m_SBInfos.Add( new SBHelmetArmor() );
-					break;
-				}
-			}
-			if ( IsTokunoVendor )
-			{
-				m_SBInfos.Add( new SBSELeatherArmor() );	
-				m_SBInfos.Add( new SBSEArmor() );
-			}
+			//switch ( Utility.Random( 4 ))
+			//{
+			//	case 0:
+			//	{
+			//		m_SBInfos.Add( new SBLeatherArmor() );
+			//		m_SBInfos.Add( new SBStuddedArmor() );
+			//		m_SBInfos.Add( new SBMetalShields() );
+			//		m_SBInfos.Add( new SBPlateArmor() );
+			//		m_SBInfos.Add( new SBHelmetArmor() );
+			//		m_SBInfos.Add( new SBChainmailArmor() );
+			//		m_SBInfos.Add( new SBRingmailArmor() );
+			//		break;
+			//	}
+			//	case 1:
+			//	{
+			//		m_SBInfos.Add( new SBStuddedArmor() );
+			//		m_SBInfos.Add( new SBLeatherArmor() );
+			//		m_SBInfos.Add( new SBMetalShields() );
+			//		m_SBInfos.Add( new SBHelmetArmor() );
+			//		break;
+			//	}
+			//	case 2:
+			//	{
+			//		m_SBInfos.Add( new SBMetalShields() );
+			//		m_SBInfos.Add( new SBPlateArmor() );
+			//		m_SBInfos.Add( new SBHelmetArmor() );
+			//		m_SBInfos.Add( new SBChainmailArmor() );
+			//		m_SBInfos.Add( new SBRingmailArmor() );
+			//		break;
+			//	}
+			//	case 3:
+			//	{
+			//		m_SBInfos.Add( new SBMetalShields() );
+			//		m_SBInfos.Add( new SBHelmetArmor() );
+			//		break;
+			//	}
+			//}
+			//if ( IsTokunoVendor )
+			//{
+			//	m_SBInfos.Add( new SBSELeatherArmor() );	
+			//	m_SBInfos.Add( new SBSEArmor() );
+			//}
 		}
 
 		public override VendorShoeType ShoeType

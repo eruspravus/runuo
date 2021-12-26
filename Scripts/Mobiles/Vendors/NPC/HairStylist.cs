@@ -19,7 +19,7 @@ namespace Server.Mobiles
 
 		public override void InitSBInfo() 
 		{ 
-			m_SBInfos.Add( new SBHairStylist() ); 
+			//m_SBInfos.Add( new SBHairStylist() ); 
 		} 
 
 		public HairStylist( Serial serial ) : base( serial ) 

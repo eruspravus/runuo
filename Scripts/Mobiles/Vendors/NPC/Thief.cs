@@ -22,7 +22,7 @@ namespace Server.Mobiles
 
 		public override void InitSBInfo()
 		{
-			m_SBInfos.Add( new SBThief() );
+			//m_SBInfos.Add( new SBThief() );
 		}
 
 		public override void InitOutfit()

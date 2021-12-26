@@ -17,7 +17,7 @@ namespace Server.Mobiles
 
 		public override void InitSBInfo()
 		{
-			m_SBInfos.Add( new SBWaiter() );
+			//m_SBInfos.Add( new SBWaiter() );
 		}
 
 		public override void InitOutfit()

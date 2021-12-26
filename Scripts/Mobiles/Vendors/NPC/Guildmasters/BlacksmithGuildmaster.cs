@@ -22,7 +22,7 @@ namespace Server.Mobiles
 		}
 		public override void InitSBInfo()
 		{
-			SBInfos.Add( new SBBlacksmith() );
+			//SBInfos.Add( new SBBlacksmith() );
 		}
 
 		public override VendorShoeType ShoeType

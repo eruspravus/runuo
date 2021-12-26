@@ -232,6 +232,15 @@ namespace Server.Engines.Craft
 			AddRes(index, typeof(MagicalEssence), 1061263, 10, 1044253);
 			AddRes(index, typeof(LightYarn), 1023862, 10, 1044253); //ToDo: Some wierd farmable yarn.
 
+
+			index = AddCraft(typeof(Backpack), 1015283, 3002139, 66.3, 91.3, typeof(Leather), 1044462, 8, 1044463);
+			index = AddCraft(typeof(Pouch), 1015283, 1061269, 53.9, 78.9, typeof(Leather), 1044462, 4, 1044463);
+			index = AddCraft(typeof(Bag), 1015283, 1061268, 6.2, 31.2, typeof(Leather), 1044462, 2, 1044463);
+
+
+			//Add(new GenericBuyInfo("1041072", typeof(MagicWizardsHat), 11, 10, 0x1718, Utility.RandomDyedHue()));
+
+
 			if ( Core.SE )
 			{
 				index = AddCraft( typeof( GozaMatEastDeed ), 1015283, 1030404, 55.0, 80.0, typeof( Cloth ), 1044286, 25, 1044287 );

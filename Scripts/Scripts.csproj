@@ -2528,7 +2528,6 @@
     <Compile Include="Mobiles\Vendors\NPC\InnKeeper.cs" />
     <Compile Include="Mobiles\Vendors\NPC\IronWorker.cs" />
     <Compile Include="Mobiles\Vendors\NPC\Jeweler.cs" />
-    <Compile Include="Mobiles\Vendors\NPC\KeeperOfChivalry.cs" />
     <Compile Include="Mobiles\Vendors\NPC\LeatherWorker.cs" />
     <Compile Include="Mobiles\Vendors\NPC\Mage.cs" />
     <Compile Include="Mobiles\Vendors\NPC\Mapmaker.cs" />

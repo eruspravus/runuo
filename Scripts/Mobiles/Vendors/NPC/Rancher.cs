@@ -25,7 +25,7 @@ namespace Server.Mobiles
 
 		public override void InitSBInfo()
 		{
-			m_SBInfos.Add( new SBRancher() );
+			//m_SBInfos.Add( new SBRancher() );
 		}
 
 		public Rancher( Serial serial ) : base( serial )

@@ -23,7 +23,7 @@ namespace Server.Mobiles
 
 		public override void InitSBInfo()
 		{
-			m_SBInfos.Add( new SBVeterinarian() );
+			//m_SBInfos.Add(new SBVeterinarian());
 		}
 
 		public Veterinarian( Serial serial ) : base( serial )

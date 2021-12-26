@@ -24,7 +24,7 @@ namespace Server.Mobiles
 
 		public override void InitSBInfo()
 		{
-			m_SBInfos.Add( new SBBard() );
+			//m_SBInfos.Add( new SBBard() );
 		}
 
 		public Bard( Serial serial ) : base( serial )

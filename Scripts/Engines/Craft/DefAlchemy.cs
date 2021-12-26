@@ -110,26 +110,6 @@ namespace Server.Engines.Craft
 			index = AddCraft( typeof( GreaterAgilityPotion ), 1044531, 1044541, 35.0, 85.0, typeof( Bloodmoss ), 1044354, 3, 1044362 );
 			AddRes( index, typeof ( Bottle ), 1044529, 1, 500315 );
 
-			// Misc
-			index = AddCraft( typeof( NightSightPotion ), 1044294, 1044542, -25.0, 25.0, typeof( SpidersSilk ), 1044360, 1, 1044368 );
-			AddRes( index, typeof ( Bottle ), 1044529, 1, 500315 );
-			index = AddCraft(typeof(MagicalEssence), 1044294, 1061263, 90.0, 105.0, typeof(DaemonBlood), 1023965, 50, 1044253);
-			AddRes(index, typeof(DragonsBlood), 1023970, 50, 1044253);
-			AddRes(index, typeof(Bottle), 1044529, 1, 500315);
-			index = AddCraft(typeof(RottenVarnish), 1044294, 1061266, 90.0, 105.0, typeof(GraveDust), 1023983, 30, 1044253);
-			AddRes(index, typeof(Bottle), 1044529, 1, 1044253);
-			index = AddCraft(typeof(GemDust), 1044294, 1061267, 90.0, 105.0, typeof(Amber), 1023877, 10, 1044253);
-			AddRes(index, typeof(Amethyst), 1023862, 10, 1044253);
-			AddRes(index, typeof(Citrine), 1023861, 10, 1044253);
-			AddRes(index, typeof(Diamond), 1023878, 10, 1044253);
-			AddRes(index, typeof(Emerald), 1023856, 10, 1044253);
-			AddRes(index, typeof(Ruby), 1023859, 10, 1044253);
-			AddRes(index, typeof(Sapphire), 1023857, 10, 1044253);
-			AddRes(index, typeof(StarSapphire), 1023855, 10, 1044253);
-			AddRes(index, typeof(Tourmaline), 1023864, 10, 1044253);
-			index = AddCraft(typeof(HairDye), 1044294, 1041060, 35.0, 60.0, typeof(Dyes), 1024009, 5, 1044253);
-			AddRes(index, typeof(Bottle), 1044529, 1, 500315);
-
 			// Heal Potion
 			index = AddCraft( typeof( LesserHealPotion ), 1044533, 1044543, -25.0, 25.0, typeof( Ginseng ), 1044356, 1, 1044364 );
 			AddRes( index, typeof ( Bottle ), 1044529, 1, 500315 );
@@ -170,27 +150,55 @@ namespace Server.Engines.Craft
 			index = AddCraft( typeof( GreaterExplosionPotion ), 1044537, 1044557, 65.0, 115.0, typeof( SulfurousAsh ), 1044359, 10, 1044367 );
 			AddRes( index, typeof ( Bottle ), 1044529, 1, 500315 );
 
-			if( Core.SE )
-			{
+			//if( Core.SE )
+			//{
 				index = AddCraft( typeof( SmokeBomb ), 1044537, 1030248, 90.0, 120.0, typeof( Eggs ), 1044477, 1, 1044253 );
 				AddRes( index, typeof ( Ginseng ), 1044356, 3, 1044364 );
 				SetNeededExpansion( index, Expansion.SE );
 
-				// Conflagration Potions
-				index = AddCraft( typeof(ConflagrationPotion), 1044109, 1072096, 55.0, 105.0, typeof(GraveDust), 1023983, 5, 1044253 );
-				AddRes( index, typeof(Bottle), 1044529, 1, 500315 );
-				SetNeededExpansion(index, Expansion.SE);
-				index = AddCraft( typeof(GreaterConflagrationPotion), 1044109, 1072099, 65.0, 115.0, typeof(GraveDust), 1023983, 10, 1044253 );
-				AddRes( index, typeof(Bottle), 1044529, 1, 500315 );
-				SetNeededExpansion(index, Expansion.SE);
-				// Confusion Blast Potions
-				index = AddCraft( typeof(ConfusionBlastPotion), 1044109, 1072106, 55.0, 105.0, typeof(PigIron), 1023978, 5, 1044253 );
-				AddRes( index, typeof(Bottle), 1044529, 1, 500315 );
-				SetNeededExpansion(index, Expansion.SE);
-				index = AddCraft( typeof(GreaterConfusionBlastPotion), 1044109, 1072109, 65.0, 115.0, typeof(PigIron), 1023978, 10, 1044253 );
-				AddRes( index, typeof(Bottle), 1044529, 1, 500315 );
-				SetNeededExpansion(index, Expansion.SE);
-			}
+			//	// Conflagration Potions
+			//	index = AddCraft( typeof(ConflagrationPotion), 1044109, 1072096, 55.0, 105.0, typeof(GraveDust), 1023983, 5, 1044253 );
+			//	AddRes( index, typeof(Bottle), 1044529, 1, 500315 );
+			//	SetNeededExpansion(index, Expansion.SE);
+			//	index = AddCraft( typeof(GreaterConflagrationPotion), 1044109, 1072099, 65.0, 115.0, typeof(GraveDust), 1023983, 10, 1044253 );
+			//	AddRes( index, typeof(Bottle), 1044529, 1, 500315 );
+			//	SetNeededExpansion(index, Expansion.SE);
+			//	// Confusion Blast Potions
+			//	index = AddCraft( typeof(ConfusionBlastPotion), 1044109, 1072106, 55.0, 105.0, typeof(PigIron), 1023978, 5, 1044253 );
+			//	AddRes( index, typeof(Bottle), 1044529, 1, 500315 );
+			//	SetNeededExpansion(index, Expansion.SE);
+			//	index = AddCraft( typeof(GreaterConfusionBlastPotion), 1044109, 1072109, 65.0, 115.0, typeof(PigIron), 1023978, 10, 1044253 );
+			//	AddRes( index, typeof(Bottle), 1044529, 1, 500315 );
+			//	SetNeededExpansion(index, Expansion.SE);
+			//}
+
+			// Misc
+			index = AddCraft(typeof(NightSightPotion), 1044294, 1044542, -25.0, 25.0, typeof(SpidersSilk), 1044360, 1, 1044368);
+			AddRes(index, typeof(Bottle), 1044529, 1, 500315);
+			index = AddCraft(typeof(MagicalEssence), 1044294, 1061263, 90.0, 105.0, typeof(DaemonBlood), 1023965, 50, 1044253);
+			AddRes(index, typeof(DragonsBlood), 1023970, 50, 1044253);
+			AddRes(index, typeof(Bottle), 1044529, 1, 500315);
+			index = AddCraft(typeof(RottenVarnish), 1044294, 1061266, 90.0, 105.0, typeof(GraveDust), 1023983, 30, 1044253);
+			AddRes(index, typeof(Bottle), 1044529, 1, 1044253);
+			index = AddCraft(typeof(GemDust), 1044294, 1061267, 90.0, 105.0, typeof(Amber), 1023877, 10, 1044253);
+			AddRes(index, typeof(Amethyst), 1023862, 10, 1044253);
+			AddRes(index, typeof(Citrine), 1023861, 10, 1044253);
+			AddRes(index, typeof(Diamond), 1023878, 10, 1044253);
+			AddRes(index, typeof(Emerald), 1023856, 10, 1044253);
+			AddRes(index, typeof(Ruby), 1023859, 10, 1044253);
+			AddRes(index, typeof(Sapphire), 1023857, 10, 1044253);
+			AddRes(index, typeof(StarSapphire), 1023855, 10, 1044253);
+			AddRes(index, typeof(Tourmaline), 1023864, 10, 1044253);
+			index = AddCraft(typeof(HairDye), 1044294, 1041060, 35.0, 60.0, typeof(Dyes), 1024009, 5, 1044253);
+			AddRes(index, typeof(Bottle), 1044529, 1, 500315);
+			index = AddCraft(typeof(Dyes), 1044294, 1041060, 10.0, 35.0, typeof(Bloodmoss), 1044354, 5, 1044362);
+			AddRes(index, typeof(SulfurousAsh), 1044359, 5, 1044367);
+			AddRes(index, typeof(Nightshade), 1044358, 5, 1044366);
+
+
+			//Add(new GenericBuyInfo("special beard dye", typeof(SpecialBeardDye), 500000, 20, 0xE26, 0));
+			//Add(new GenericBuyInfo("special hair dye", typeof(SpecialHairDye), 500000, 20, 0xE26, 0));
+			//Add(new GenericBuyInfo("1041060", typeof(HairDye), 60, 20, 0xEFF, 0));
 		}
 	}
 }

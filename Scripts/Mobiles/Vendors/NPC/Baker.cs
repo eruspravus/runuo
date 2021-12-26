@@ -18,7 +18,7 @@ namespace Server.Mobiles
 
 		public override void InitSBInfo()
 		{
-			m_SBInfos.Add( new SBBaker() );
+			//m_SBInfos.Add( new SBBaker() );
 		}
 
 		public Baker( Serial serial ) : base( serial )

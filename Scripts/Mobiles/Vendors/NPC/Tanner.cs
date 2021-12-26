@@ -17,7 +17,7 @@ namespace Server.Mobiles
 
 		public override void InitSBInfo()
 		{
-			m_SBInfos.Add( new SBTanner() );
+			//m_SBInfos.Add( new SBTanner() );
 		}
 
 		public Tanner( Serial serial ) : base( serial )

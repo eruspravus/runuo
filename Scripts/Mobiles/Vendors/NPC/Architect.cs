@@ -18,10 +18,10 @@ namespace Server.Mobiles
 
 		public override void InitSBInfo()
 		{
-			if ( !Core.AOS )
-				m_SBInfos.Add( new SBHouseDeed() );
+			//if ( !Core.AOS )
+			//	m_SBInfos.Add( new SBHouseDeed() );
 
-			m_SBInfos.Add( new SBArchitect() );
+			//m_SBInfos.Add(new SBArchitect());
 		}
 
 		public Architect( Serial serial ) : base( serial )

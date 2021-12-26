@@ -37,11 +37,11 @@ namespace Server.Mobiles
 
 		public override void InitSBInfo()
 		{
-			m_SBInfos.Add( new SBBowyer() );
-			m_SBInfos.Add( new SBRangedWeapon() );
+			//m_SBInfos.Add( new SBBowyer() );
+			//m_SBInfos.Add( new SBRangedWeapon() );
 			
-			if ( IsTokunoVendor )
-				m_SBInfos.Add( new SBSEBowyer() );	
+			//if ( IsTokunoVendor )
+			//	m_SBInfos.Add( new SBSEBowyer() );	
 		}
 
 		public Bowyer( Serial serial ) : base( serial )

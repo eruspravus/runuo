@@ -17,7 +17,7 @@ namespace Server.Mobiles
 
 		public override void InitSBInfo()
 		{
-			m_SBInfos.Add( new SBJewel() );
+			//m_SBInfos.Add( new SBJewel() );
 		}
 
 		public Jeweler( Serial serial ) : base( serial )
