@@ -162,6 +162,18 @@ namespace Server.Engines.Craft
 				SetNeededExpansion( index, Expansion.ML );
 			}
 
+			index = AddCraft(typeof(DeadWood), 1044294, 1151377, 100.0, 125.0, typeof(BloodwoodLog), 1061265, 10, 1044351);
+			AddSkill(index, SkillName.Magery, 85.0, 90.0);
+			AddRes(index, typeof(RottenVarnish), 1061266, 5, 1044037);
+
+			index = AddCraft(typeof(BlankScroll), 1044294, 1044377, 50.0, 65.0, typeof(Log), 1044041, 1, 1044351);
+			AddSkill(index, SkillName.Alchemy, 50.0, 65.0);
+			AddRes(index, typeof(BaseBeverage), 1046458, 1, 1044253);
+
+			index = AddCraft(typeof(DyeTub), 1044294, 1044377, 50.0, 65.0, typeof(Log), 1044041, 3, 1044351);
+			AddSkill(index, SkillName.Alchemy, 35.0, 50.0);
+			AddRes(index, typeof(IronIngot), 1044036, 1, 1044037);
+
 			// Furniture
 			AddCraft( typeof( FootStool ),					1044291, 1022910,	11.0,  36.0,	typeof( Log ), 1044041,  9, 1044351 );
 			AddCraft( typeof( Stool ),						1044291, 1022602,	11.0,  36.0,	typeof( Log ), 1044041,  9, 1044351 );
@@ -432,9 +444,6 @@ namespace Server.Engines.Craft
 			index = AddCraft( typeof( AbbatoirDeed ), 1044290, 1044329, 100.0, 125.0, typeof( Log ), 1044041, 100, 1044351 );
 			AddSkill( index, SkillName.Magery, 50.0, 55.0 );
 			AddRes( index, typeof( IronIngot ), 1044036, 40, 1044037 );
-			index = AddCraft(typeof(DeadWood), 1044036, 1151377, 100.0, 125.0, typeof(BloodwoodLog), 1061265, 10, 1044351);
-			AddSkill(index, SkillName.Magery, 85.0, 90.0);
-			AddRes(index, typeof(RottenVarnish), 1061266, 5, 1044037);
 
 			if ( Core.AOS )
 			{

@@ -118,14 +118,17 @@ namespace Server.Engines.Craft
 			AddRes(index, typeof(Bottle), 1044529, 1, 500315);
 			index = AddCraft(typeof(RottenVarnish), 1044294, 1061266, 90.0, 105.0, typeof(GraveDust), 1023983, 30, 1044253);
 			AddRes(index, typeof(Bottle), 1044529, 1, 1044253);
-			index = AddCraft(typeof(GemDust), 1044294, 1061267, 90.0, 105.0, typeof(Turquoise), 1032691, 10, 1044253);
-			AddRes(index, typeof(BlueDiamond), 1032696, 10, 1044253);
-			AddRes(index, typeof(Diamond), 1062608, 10, 1044253);
-			AddRes(index, typeof(FireRuby), 1032695, 10, 1044253);
-			AddRes(index, typeof(Ruby), 1062603, 10, 1044253);
-			AddRes(index, typeof(WhitePearl), 1032694, 10, 1044253);
-			AddRes(index, typeof(StarSapphire), 1062600, 10, 1044253);
-			AddRes(index, typeof(PerfectEmerald), 1032692, 10, 1044253);
+			index = AddCraft(typeof(GemDust), 1044294, 1061267, 90.0, 105.0, typeof(Amber), 1023877, 10, 1044253);
+			AddRes(index, typeof(Amethyst), 1023862, 10, 1044253);
+			AddRes(index, typeof(Citrine), 1023861, 10, 1044253);
+			AddRes(index, typeof(Diamond), 1023878, 10, 1044253);
+			AddRes(index, typeof(Emerald), 1023856, 10, 1044253);
+			AddRes(index, typeof(Ruby), 1023859, 10, 1044253);
+			AddRes(index, typeof(Sapphire), 1023857, 10, 1044253);
+			AddRes(index, typeof(StarSapphire), 1023855, 10, 1044253);
+			AddRes(index, typeof(Tourmaline), 1023864, 10, 1044253);
+			index = AddCraft(typeof(HairDye), 1044294, 1041060, 35.0, 60.0, typeof(Dyes), 1024009, 5, 1044253);
+			AddRes(index, typeof(Bottle), 1044529, 1, 500315);
 
 			// Heal Potion
 			index = AddCraft( typeof( LesserHealPotion ), 1044533, 1044543, -25.0, 25.0, typeof( Ginseng ), 1044356, 1, 1044364 );

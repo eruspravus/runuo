@@ -228,8 +228,11 @@ namespace Server.Engines.Craft
 			}
 
 			AddCraft( typeof( OilCloth ), 1015283, 1041498, 74.6, 99.6, typeof( Cloth ), 1044286, 1, 1044287 );
+			AddCraft( typeof( EnchantedCloth ), 1015283, 1061268, 90, 105, typeof( Cloth ), 1044286, 1, 1044287 );
+			AddRes(index, typeof(MagicalEssence), 1061263, 10, 1044253);
+			AddRes(index, typeof(LightYarn), 1023862, 10, 1044253); //ToDo: Some wierd farmable yarn.
 
-			if( Core.SE )
+			if ( Core.SE )
 			{
 				index = AddCraft( typeof( GozaMatEastDeed ), 1015283, 1030404, 55.0, 80.0, typeof( Cloth ), 1044286, 25, 1044287 );
 				SetNeededExpansion( index, Expansion.SE );
