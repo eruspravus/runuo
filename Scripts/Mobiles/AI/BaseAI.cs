@@ -12,7 +12,7 @@ using Server.Network;
 using Server.Regions;
 using Server.ContextMenus;
 using Server.Engines.Quests;
-using Server.Engines.Quests.Necro;
+//using Server.Engines.Quests.Necro;
 using MoveImpl = Server.Movement.MovementImpl;
 using Server.Spells;
 //using Server.Spells.Spellweaving;
@@ -263,22 +263,22 @@ namespace Server.Mobiles
 					return;
 				}
 
-				if ((SolenHelper.CheckRedFriendship(from) &&
-							(target is RedSolenInfiltratorQueen
-							|| target is RedSolenInfiltratorWarrior
-							|| target is RedSolenQueen
-							|| target is RedSolenWarrior
-							|| target is RedSolenWorker))
-					|| (SolenHelper.CheckBlackFriendship(from) &&
-							(target is BlackSolenInfiltratorQueen
-							|| target is BlackSolenInfiltratorWarrior
-							|| target is BlackSolenQueen
-							|| target is BlackSolenWarrior
-							|| target is BlackSolenWorker)))
-				{
-					from.SendAsciiMessage("You can not force your pet to attack a creature you are protected from.");
-					return;
-				}
+				//if ((SolenHelper.CheckRedFriendship(from) &&
+				//			(target is RedSolenInfiltratorQueen
+				//			|| target is RedSolenInfiltratorWarrior
+				//			|| target is RedSolenQueen
+				//			|| target is RedSolenWarrior
+				//			|| target is RedSolenWorker))
+				//	|| (SolenHelper.CheckBlackFriendship(from) &&
+				//			(target is BlackSolenInfiltratorQueen
+				//			|| target is BlackSolenInfiltratorWarrior
+				//			|| target is BlackSolenQueen
+				//			|| target is BlackSolenWarrior
+				//			|| target is BlackSolenWorker)))
+				//{
+				//	from.SendAsciiMessage("You can not force your pet to attack a creature you are protected from.");
+				//	return;
+				//}
 
 				if (target is Factions.BaseFactionGuard)
 				{
@@ -1632,7 +1632,7 @@ namespace Server.Mobiles
 				{
 					Name = creature.Name;
 				}
-				else if (this.ItemID == ShrinkTable.DefaultItemID || creature.GetType().IsDefined(typeof(FriendlyNameAttribute), false) || creature is Reptalon)
+				else if (this.ItemID == ShrinkTable.DefaultItemID || creature.GetType().IsDefined(typeof(FriendlyNameAttribute), false)) // || creature is Reptalon)
 					Name = FriendlyNameAttribute.GetFriendlyNameFor(creature.GetType()).ToString();
 
 				//(As Per OSI)No name.  Normally, set by the ItemID of the Shrink Item unless we either explicitly set it with an Attribute, or, no lookup found

@@ -869,16 +869,16 @@ namespace Server.Engines.Craft
 
 			double bonus = 0.0;
 
-			if ( from.Talisman is BaseTalisman )
-			{
-				BaseTalisman talisman = (BaseTalisman) from.Talisman;
+			//if ( from.Talisman is BaseTalisman )
+			//{
+			//	BaseTalisman talisman = (BaseTalisman) from.Talisman;
 				
-				if ( talisman.Skill == system.MainSkill )
-				{
-					chance -= talisman.SuccessBonus / 100.0;
-					bonus = talisman.ExceptionalBonus / 100.0;
-				}
-			}
+			//	if ( talisman.Skill == system.MainSkill )
+			//	{
+			//		chance -= talisman.SuccessBonus / 100.0;
+			//		bonus = talisman.ExceptionalBonus / 100.0;
+			//	}
+			//}
 
 			switch ( system.ECA )
 			{
@@ -957,13 +957,13 @@ namespace Server.Engines.Craft
 			else
 				chance = 0.0;
 
-			if ( allRequiredSkills && from.Talisman is BaseTalisman )
-			{
-				BaseTalisman talisman = (BaseTalisman) from.Talisman;
+			//if ( allRequiredSkills && from.Talisman is BaseTalisman )
+			//{
+			//	BaseTalisman talisman = (BaseTalisman) from.Talisman;
 				
-				if ( talisman.Skill == craftSystem.MainSkill )
-					chance += talisman.SuccessBonus / 100.0;
-			}
+			//	if ( talisman.Skill == craftSystem.MainSkill )
+			//		chance += talisman.SuccessBonus / 100.0;
+			//}
 
 			if ( allRequiredSkills && valMainSkill == maxMainSkill )
 				chance = 1.0;

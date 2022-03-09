@@ -50,7 +50,7 @@ namespace Server.Items
 				#endregion
 
 				#region Reptilian
-				typeof( Dragon ), 			typeof( Drake ), 				typeof( Snake ),				typeof( GreaterDragon ),
+				typeof( Dragon ), 			typeof( Drake ), 				typeof( Snake ),
 				typeof( IceSerpent ), 		typeof( GiantSerpent ), 		typeof( IceSnake ), 			typeof( LavaSerpent ),
 				typeof( Lizardman ), 		typeof( Wyvern ),				typeof( WhiteWyrm ),
 				typeof( ShadowWyrm ), 		typeof( SilverSerpent ), 		typeof( LavaSnake ),

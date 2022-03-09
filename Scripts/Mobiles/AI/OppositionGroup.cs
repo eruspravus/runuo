@@ -105,10 +105,7 @@ namespace Server
 					typeof( Pixie ),
 					typeof( Silvani ),
 					typeof( Unicorn ),
-					typeof( Wisp ),
-					typeof( Treefellow ),
-					typeof( MLDryad ),
-					typeof( Satyr )
+					typeof( Wisp )
 				},
 				new Type[]
 				{
@@ -124,10 +121,6 @@ namespace Server
 					typeof( SkeletalKnight ),
 					typeof( Skeleton ),
 					typeof( Zombie ),
-					typeof( ShadowKnight ),
-					typeof( DarknightCreeper ),
-					typeof( RevenantLion ),
-					typeof( LadyOfTheSnow ),
 					typeof( RottingCorpse ),
 					typeof( SkeletalDragon ),
 					typeof( Lich )

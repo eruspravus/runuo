@@ -1101,11 +1101,11 @@ namespace Server.Mobiles
 
 		private static Type[] m_AnimateDeadTypes = new Type[]
 			{
-				typeof( MoundOfMaggots ), typeof( HellSteed ), typeof( SkeletalMount ),
-				typeof( WailingBanshee ), typeof( Wraith ), typeof( SkeletalDragon ),
-				typeof( LichLord ), typeof( FleshGolem ), typeof( Lich ),
+				 typeof( HellSteed ), typeof( SkeletalMount ),
+				 typeof( Wraith ), typeof( SkeletalDragon ),
+				typeof( LichLord ),  typeof( Lich ),
 				typeof( SkeletalKnight ), typeof( BoneKnight ), typeof( Mummy ),
-				typeof( SkeletalMage ), typeof( BoneMagi ), typeof( PatchworkSkeleton )
+				typeof( SkeletalMage ), typeof( BoneMagi )
 			};
 
 		public virtual bool IsAnimatedDead
@@ -4572,13 +4572,13 @@ namespace Server.Mobiles
 				GenerateLoot( false );
 			}
 
-			if ( !NoKillAwards && Region.IsPartOf( "Doom" ) )
-			{
-				int bones = Engines.Quests.Doom.TheSummoningQuest.GetDaemonBonesFor( this );
+			//if ( !NoKillAwards && Region.IsPartOf( "Doom" ) )
+			//{
+			//	int bones = Engines.Quests.Doom.TheSummoningQuest.GetDaemonBonesFor( this );
 
-				if ( bones > 0 )
-					PackItem( new DaemonBone( bones ) );
-			}
+			//	if ( bones > 0 )
+			//		PackItem( new DaemonBone( bones ) );
+			//}
 
 			if ( IsAnimatedDead )
 				Effects.SendLocationEffect( Location, Map, 0x3728, 13, 1, 0x461, 4 );
@@ -4775,7 +4775,7 @@ namespace Server.Mobiles
 
 		public override void OnDeath( Container c )
 		{
-			MeerMage.StopEffect( this, false );
+			//MeerMage.StopEffect( this, false );
 
 			if ( IsBonded )
 			{

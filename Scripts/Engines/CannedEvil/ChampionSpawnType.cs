@@ -85,28 +85,28 @@ namespace Server.Engines.CannedEvil
 					new Type[]{ typeof( BoneMagi ), typeof( Mummy ), typeof( SkeletalMage ) },								// Level 2
 					new Type[]{ typeof( BoneKnight ), typeof( Lich ), typeof( SkeletalKnight ) },							// Level 3
 					new Type[]{ typeof( LichLord ), typeof( RottingCorpse ) }												// Level 4
-				} ),
-				new ChampionSpawnInfo( "Sleeping Dragon", typeof( Serado ), new string[]{ "Rival", "Challenger", "Antagonist" } , new Type[][]
-				{																											// Unholy Terror
-					new Type[]{ typeof( DeathwatchBeetleHatchling ), typeof( Lizardman ) },
-					new Type[]{ typeof( DeathwatchBeetle ), typeof( Kappa ) },
-					new Type[]{ typeof( LesserHiryu ), typeof( RevenantLion ) },
-					new Type[]{ typeof( Hiryu ), typeof( Oni ) }
-				} ),
-				new ChampionSpawnInfo( "Glade", typeof( Twaulo ), new string[]{ "Banisher", "Enforcer", "Eradicator" } , new Type[][]
-				{																											// Glade
-					new Type[]{ typeof( Pixie ), typeof( ShadowWisp ) },
-					new Type[]{ typeof( Centaur ), typeof( MLDryad ) },
-					new Type[]{ typeof( Satyr ), typeof( CuSidhe ) },
-					new Type[]{ typeof( FerelTreefellow ), typeof( RagingGrizzlyBear ) }
-				} ),
-				new ChampionSpawnInfo( "The Corrupt", typeof( Ilhenir ), new string[]{ "Cleanser", "Expunger", "Depurator" } , new Type[][]
-				{																											// Unholy Terror
-					new Type[]{ typeof( PlagueSpawn ), typeof( Bogling ) },
-					new Type[]{ typeof( PlagueBeast ), typeof( BogThing ) },
-					new Type[]{ typeof( PlagueBeastLord ), typeof( InterredGrizzle ) },
-					new Type[]{ typeof( FetidEssence ), typeof( PestilentBandage ) }
 				} )
+				//new ChampionSpawnInfo( "Sleeping Dragon", typeof( Serado ), new string[]{ "Rival", "Challenger", "Antagonist" } , new Type[][]
+				//{																											// Unholy Terror
+				//	//new Type[]{ typeof( DeathwatchBeetleHatchling ), typeof( Lizardman ) },
+				//	//new Type[]{ typeof( DeathwatchBeetle ), typeof( Kappa ) },
+				//	//new Type[]{ typeof( LesserHiryu ), typeof( RevenantLion ) },
+				//	//new Type[]{ typeof( Hiryu ), typeof( Oni ) }
+				//} ),
+				//new ChampionSpawnInfo( "Glade", typeof( Twaulo ), new string[]{ "Banisher", "Enforcer", "Eradicator" } , new Type[][]
+				//{																											// Glade
+				//	//new Type[]{ typeof( Pixie ), typeof( ShadowWisp ) },
+				//	//new Type[]{ typeof( Centaur ), typeof( MLDryad ) },
+				//	//new Type[]{ typeof( Satyr ), typeof( CuSidhe ) },
+				//	//new Type[]{ typeof( FerelTreefellow ), typeof( RagingGrizzlyBear ) }
+				//} ),
+				//new ChampionSpawnInfo( "The Corrupt", typeof( Ilhenir ), new string[]{ "Cleanser", "Expunger", "Depurator" } , new Type[][]
+				//{																											// Unholy Terror
+				//	//new Type[]{ typeof( PlagueSpawn ), typeof( Bogling ) },
+				//	//new Type[]{ typeof( PlagueBeast ), typeof( BogThing ) },
+				//	//new Type[]{ typeof( PlagueBeastLord ), typeof( InterredGrizzle ) },
+				//	//new Type[]{ typeof( FetidEssence ), typeof( PestilentBandage ) }
+				//} )
 			};
 
 		public static ChampionSpawnInfo GetInfo( ChampionSpawnType type )

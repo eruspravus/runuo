@@ -111,10 +111,10 @@ namespace Server.Items
 			//}
 			//else if ( map == Map.Felucca )
 			//{
-				if ( random < 2 )
-					SpawnAnt( new BlackSolenWorker() );
-				else
-					SpawnAnt( new BlackSolenWarrior() );
+				//if ( random < 2 )
+				//	SpawnAnt( new BlackSolenWorker() );
+				//else
+				//	SpawnAnt( new BlackSolenWarrior() );
 			//}
 		}
 

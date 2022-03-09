@@ -5,7 +5,7 @@ using Server;
 using Server.ContextMenus;
 using Server.Engines.PartySystem;
 using Server.Engines.Quests;
-using Server.Engines.Quests.Doom;
+//using Server.Engines.Quests.Doom;
 using Server.Engines.Quests.Haven;
 using Server.Guilds;
 using Server.Misc;
@@ -1166,27 +1166,27 @@ namespace Server.Items
 					//	}
 					//}
 					//else
-					if ( qs is TheSummoningQuest )
-					{
-						VanquishDaemonObjective obj = qs.FindObjective( typeof( VanquishDaemonObjective ) ) as VanquishDaemonObjective;
+					//if ( qs is TheSummoningQuest )
+					//{
+					//	VanquishDaemonObjective obj = qs.FindObjective( typeof( VanquishDaemonObjective ) ) as VanquishDaemonObjective;
 
-						if ( obj != null && obj.Completed && obj.CorpseWithSkull == this )
-						{
-							GoldenSkull sk = new GoldenSkull();
+					//	if ( obj != null && obj.Completed && obj.CorpseWithSkull == this )
+					//	{
+					//		GoldenSkull sk = new GoldenSkull();
 
-							if ( player.PlaceInBackpack( sk ) )
-							{
-								obj.CorpseWithSkull = null;
-								player.SendLocalizedMessage( 1050022 ); // For your valor in combating the devourer, you have been awarded a golden skull.
-								qs.Complete();
-							}
-							else
-							{
-								sk.Delete();
-								player.SendLocalizedMessage( 1050023 ); // You find a golden skull, but your backpack is too full to carry it.
-							}
-						}
-					}
+					//		if ( player.PlaceInBackpack( sk ) )
+					//		{
+					//			obj.CorpseWithSkull = null;
+					//			player.SendLocalizedMessage( 1050022 ); // For your valor in combating the devourer, you have been awarded a golden skull.
+					//			qs.Complete();
+					//		}
+					//		else
+					//		{
+					//			sk.Delete();
+					//			player.SendLocalizedMessage( 1050023 ); // You find a golden skull, but your backpack is too full to carry it.
+					//		}
+					//	}
+					//}
 				}
 
 				#endregion

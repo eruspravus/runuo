@@ -97,7 +97,7 @@ namespace Server
 				/* Slow */
 				new SpeedInfo( 0.3, 0.6, new Type[]
 				{
-					typeof( AntLion ),			typeof( ArcticOgreLord ),	typeof( BogThing ),
+					typeof( ArcticOgreLord ),	typeof( BogThing ),
 					typeof( Bogle ),			typeof( BoneKnight ),		typeof( EarthElemental ),
 					typeof( Ettin ),			typeof( FrostOoze ),		typeof( FrostTroll ),
 					typeof( GazerLarva ),		typeof( Ghoul ),			typeof( Golem ),
@@ -106,8 +106,7 @@ namespace Server
 					typeof( Quagmire ),			typeof( Rat ),				typeof( RottingCorpse ),
 					typeof( Sewerrat ),			typeof( Skeleton ),			typeof( Slime ),
 					typeof( Zombie ),			typeof( Walrus ),			typeof( RestlessSoul ),
-					typeof( CrystalElemental ),	typeof( DarknightCreeper ),	typeof( MoundOfMaggots ),
-					typeof( Juggernaut ),		typeof( Yamandon ),			typeof( Serado )
+					typeof( Juggernaut ),		typeof( Serado )
 				} ),
 				/* Fast */
 				new SpeedInfo( 0.2, 0.4, new Type[]
@@ -117,44 +116,31 @@ namespace Server
 					typeof( DreadSpider ),		typeof( Efreet ),			typeof( EtherealWarrior ),
 					typeof( Lich ),				typeof( Nightmare ),		typeof( OphidianArchmage ),
 					typeof( OphidianMage ),		typeof( OphidianWarrior ),	typeof( OphidianMatriarch ),
-					typeof( OphidianKnight ),	typeof( PoisonElemental ),	typeof( Revenant ),
+					typeof( OphidianKnight ),	typeof( PoisonElemental ),
 					typeof( SandVortex ),		typeof( SavageRider ),		typeof( SavageShaman ),
 					typeof( SnowElemental ),	typeof( WhiteWyrm ),		typeof( Wisp ),
-					typeof( DemonKnight ),		typeof( GiantBlackWidow ),	typeof( SummonedAirElemental ),
-					typeof( LesserHiryu ),		typeof( Hiryu ),			typeof( LadyOfTheSnow ),
-					typeof( RaiJu ),			typeof( Ronin ),			typeof( RuneBeetle ),
-					typeof( Changeling ),
-					#region ML named mobs - before Paragon speedboost
-					typeof( LadyJennifyr ),		typeof( LadyMarai ),		typeof( MasterJonath ),
-					typeof( MasterMikael ),		typeof( MasterTheophilus ),	typeof( RedDeath ),
-					typeof( SirPatrick ),		typeof( Miasma ),			typeof( Rend ),
-					typeof( Grobu ),			typeof( Gnaw ),				typeof( Guile ),
-					typeof( Irk ),				typeof( Spite ),			typeof( LadyLissith ),
-					typeof( LadySabrix ),		typeof( Malefic ),			typeof( Silk ),
-					typeof( Virulent )
-					// TODO: Where to put Lurg, Putrefier, Swoop and Pyre? They seem slower.
-					#endregion
+					typeof( GiantBlackWidow ),	typeof( SummonedAirElemental ),
+					typeof( LesserHiryu ),		typeof( Hiryu )
 				} ),
 				/* Very Fast */
 				new SpeedInfo( 0.175, 0.350, new Type[]
 				{
 					typeof( Barracoon ),		typeof( Mephitis ),			typeof( Neira ),
 					typeof( Rikktor ),			typeof( Semidar ),			typeof( EnergyVortex ),
-					typeof( EliteNinja ),			typeof( Pixie ),			typeof( SilverSerpent ),
-					typeof( VorpalBunny ),		typeof( FleshRenderer ),	typeof( KhaldunRevenant ),
+					typeof( Pixie ),			typeof( SilverSerpent ),
+					typeof( VorpalBunny ),		typeof( KhaldunRevenant ),
 					typeof( FactionDragoon ),	typeof( FactionKnight ),	typeof( FactionPaladin ),
 					typeof( FactionHenchman ),	typeof( FactionMercenary ),	typeof( FactionNecromancer ),
 					typeof( FactionSorceress ),	typeof( FactionWizard ),	typeof( FactionBerserker ),
-					typeof( FactionPaladin ),	typeof( Leviathan ),		typeof( FireBeetle ),
-					typeof( FanDancer ),		typeof( FactionDeathKnight )
+					typeof( FactionPaladin ),	typeof( Leviathan ),
+					typeof( FactionDeathKnight )
 				} ),
 				/* Medium */
 				new SpeedInfo( 0.25, 0.5, new Type[]
 				{
 					typeof( AcidElemental ),	typeof( AgapiteElemental ),	typeof( Alligator ),
 					typeof( AncientLich ),		typeof( Betrayer ),			typeof( Bird ),
-					typeof( BlackBear ),		typeof( BlackSolenInfiltratorQueen ), typeof( BlackSolenInfiltratorWarrior ),
-					typeof( BlackSolenQueen ),	typeof( BlackSolenWarrior ), typeof( BlackSolenWorker ),
+					typeof( BlackBear ),
 					typeof( BloodElemental ),	typeof( Boar ),				typeof( Bogling ),
 					typeof( BoneMagi ),			typeof( Brigand ),			typeof( BronzeElemental ),
 					typeof( BrownBear ),		typeof( Bull ),				typeof( BullFrog ),
@@ -186,8 +172,7 @@ namespace Server
 					typeof( PackLlama ),		typeof( Panther ),			typeof( Pig ),
 					typeof( PlagueSpawn ),		typeof( PolarBear ),		typeof( Rabbit ),
 					typeof( Ratman ),			typeof( RatmanArcher ),		typeof( RatmanMage ),
-					typeof( RedSolenInfiltratorQueen ), typeof( RedSolenInfiltratorWarrior ), typeof( RedSolenQueen ),
-					typeof( RedSolenWarrior ),	typeof( RedSolenWorker ),	typeof( RidableLlama ),
+					typeof( RidableLlama ),
 					typeof( Ridgeback ),		typeof( Scorpion ),			typeof( SeaSerpent ),
 					typeof( SerpentineDragon ),	typeof( Shade ),			typeof( ShadowIronElemental ),
 					typeof( ShadowWisp ),		typeof( ShadowWyrm ),		typeof( Sheep ),
@@ -205,22 +190,12 @@ namespace Server
 					typeof( KhaldunZealot ),	typeof( KhaldunSummoner ),	typeof( SavageRidgeback ),
 					typeof( LichLord ),			typeof( SkeletalKnight ),	typeof( SummonedDaemon ),
 					typeof( SummonedEarthElemental ),	typeof( SummonedWaterElemental ), typeof( SummonedFireElemental ),
-					typeof( MeerWarrior ),		typeof( MeerEternal ),		typeof( MeerMage ),
-					typeof( MeerCaptain ),		typeof( JukaLord ),			typeof( JukaMage ),
-					typeof( JukaWarrior ),		typeof( AbysmalHorror ),	typeof( BoneDemon ),
-					typeof( Devourer ),			typeof( FleshGolem ),		typeof( Gibberling ),
-					typeof( GoreFiend ),		typeof( Impaler ),			typeof( PatchworkSkeleton ),
-					typeof( Ravager ),			typeof( ShadowKnight ),		typeof( SkitteringHopper ),
-					typeof( Treefellow ),		typeof( VampireBat ),		typeof( WailingBanshee ),
-					typeof( WandererOfTheVoid ),	typeof( Cursed ),			typeof( GrimmochDrummel ),
+					typeof( Cursed ),			typeof( GrimmochDrummel ),
 					typeof( LysanderGathenwale ),	typeof( MorgBergen ),	typeof( ShadowFiend ),
 					typeof( SpectralArmour ),	typeof( TavaraSewel ),		typeof( ArcaneDaemon ),
-					typeof( Doppleganger ),		typeof( EnslavedGargoyle ), typeof( ExodusMinion ),
-					typeof( ExodusOverseer ),	typeof( GargoyleDestroyer ),	typeof( GargoyleEnforcer ),
-					typeof( Moloch ),			typeof( BakeKitsune ),		typeof( DeathwatchBeetleHatchling ),
-					typeof( Kappa ),			typeof( KazeKemono ),		typeof( DeathwatchBeetle ),
-					typeof( TsukiWolf ),		typeof( YomotsuElder ),		typeof( YomotsuPriest ),
-					typeof( YomotsuWarrior ),	typeof( RevenantLion ),		typeof( Oni ),
+					typeof( Doppleganger ),		typeof( EnslavedGargoyle ),
+					typeof( GargoyleDestroyer ),	typeof( GargoyleEnforcer ),
+					typeof( Moloch ),
 					typeof( Gaman ),			typeof( Crane ),			typeof( Beetle )
 				} )
 			};

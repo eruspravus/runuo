@@ -1499,10 +1499,10 @@ namespace Server.Items
 				}
 			}
 
-			BaseTalisman talisman = attacker.Talisman as BaseTalisman;
+			//BaseTalisman talisman = attacker.Talisman as BaseTalisman;
 
-			if ( talisman != null && talisman.Killer != null )
-				percentageBonus += talisman.Killer.DamageBonus( defender );
+			//if ( talisman != null && talisman.Killer != null )
+			//	percentageBonus += talisman.Killer.DamageBonus( defender );
 
 			percentageBonus = Math.Min( percentageBonus, 300 );
 
@@ -1965,10 +1965,10 @@ namespace Server.Items
 			if ( atkSlayer != null && atkSlayer.Slays( defender )  || atkSlayer2 != null && atkSlayer2.Slays( defender ) )
 				return CheckSlayerResult.Slayer;
 
-			BaseTalisman talisman = attacker.Talisman as BaseTalisman;
+			//BaseTalisman talisman = attacker.Talisman as BaseTalisman;
 
-			if ( talisman != null && TalismanSlayer.Slays( talisman.Slayer, defender ) )
-				return CheckSlayerResult.Slayer;
+			//if ( talisman != null && TalismanSlayer.Slays( talisman.Slayer, defender ) )
+			//	return CheckSlayerResult.Slayer;
 
 			if ( !Core.SE )
 			{

@@ -128,11 +128,11 @@ namespace Server.Engines.Craft
 
 			if ( Core.ML )
 			{
-				index = AddCraft( typeof( RunedSwitch ), 1044294, 1072896, 70.0, 120.0, typeof( Log ), 1044041, 2, 1044351 );
-				AddRes( index, typeof( EnchantedSwitch ), 1072893, 1, 1053098 );
-				AddRes( index, typeof( RunedPrism ), 1073465, 1, 1053098 );
-				AddRes( index, typeof( JeweledFiligree ), 1072894, 1, 1053098 );
-				SetNeededExpansion( index, Expansion.ML );
+				//index = AddCraft( typeof( RunedSwitch ), 1044294, 1072896, 70.0, 120.0, typeof( Log ), 1044041, 2, 1044351 );
+				//AddRes( index, typeof( EnchantedSwitch ), 1072893, 1, 1053098 );
+				//AddRes( index, typeof( RunedPrism ), 1073465, 1, 1053098 );
+				//AddRes( index, typeof( JeweledFiligree ), 1072894, 1, 1053098 );
+				//SetNeededExpansion( index, Expansion.ML );
 
 				index = AddCraft( typeof( WarriorStatueSouthDeed ), 1044294, 1072887, 0.0, 35.0, typeof( Log ), 1044041, 250, 1044351 );
 				AddRecipe( index, 300 );

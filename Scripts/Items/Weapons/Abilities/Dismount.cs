@@ -38,8 +38,8 @@ namespace Server.Items
 			if ( !Validate( attacker ) )
 				return;
 
-			if ( defender is ChaosDragoon || defender is ChaosDragoonElite )
-				return;
+			//if ( defender is ChaosDragoon || defender is ChaosDragoonElite )
+			//	return;
 
 			//if ( attacker.Mounted && ( !(attacker.Weapon is Lance) || !(defender.Weapon is Lance) ) ) // TODO: Should there be a message here?
 			//	return;

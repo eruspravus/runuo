@@ -137,21 +137,21 @@ namespace Server.Mobiles
 			}
 			else
 			{
-				if (!Flying)
-				{
-					// No message?
-					if (Spell is FlySpell)
-					{
-						FlySpell spell = (FlySpell)Spell;
-						spell.Stop();
-					}
-					new FlySpell(this).Cast();
-				}
-				else
-				{
+				//if (!Flying)
+				//{
+				//	// No message?
+				//	if (Spell is FlySpell)
+				//	{
+				//		FlySpell spell = (FlySpell)Spell;
+				//		spell.Stop();
+				//	}
+				//	new FlySpell(this).Cast();
+				//}
+				//else
+				//{
 					Flying = false;
 					BuffInfo.RemoveBuff(this, BuffIcon.Fly);
-				}
+				//}
 			}
 		}
 		#endregion
@@ -2851,7 +2851,7 @@ namespace Server.Mobiles
 			EndAction(typeof(PolymorphSpell));
 			EndAction(typeof(IncognitoSpell));
 
-			MeerMage.StopEffect(this, false);
+			//MeerMage.StopEffect(this, false);
 
 			#region Stygian Abyss
 			if (Flying)

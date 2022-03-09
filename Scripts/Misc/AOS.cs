@@ -63,8 +63,8 @@ namespace Server
 			if( m == null || m.Deleted || !m.Alive || damage <= 0 )
 				return 0;
 
-			if( phys == 0 && fire == 100 && cold == 0 && pois == 0 && nrgy == 0 )
-				Mobiles.MeerMage.StopEffect( m, true );
+			//if( phys == 0 && fire == 100 && cold == 0 && pois == 0 && nrgy == 0 )
+			//	Mobiles.MeerMage.StopEffect( m, true );
 
 			if( !Core.AOS )
 			{
@@ -340,13 +340,13 @@ namespace Server
 					if( attrs != null )
 						value += attrs[attribute];
 				}
-				else if ( obj is BaseTalisman )
-				{
-					AosAttributes attrs = ((BaseTalisman)obj).Attributes;
+				//else if ( obj is BaseTalisman )
+				//{
+				//	AosAttributes attrs = ((BaseTalisman)obj).Attributes;
 
-					if (attrs != null)
-						value += attrs[attribute];
-				}
+				//	if (attrs != null)
+				//		value += attrs[attribute];
+				//}
 			}
 
 			return value;

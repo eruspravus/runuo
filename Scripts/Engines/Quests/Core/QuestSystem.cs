@@ -16,17 +16,17 @@ namespace Server.Engines.Quests
 	{
 		public static readonly Type[] QuestTypes = new Type[]
 			{
-				typeof( Doom.TheSummoningQuest ),
+				//typeof( Doom.TheSummoningQuest ),
 				//typeof( Necro.DarkTidesQuest ),
 				//typeof( Haven.UzeraanTurmoilQuest ),
-				typeof( Collector.CollectorQuest ),
-				typeof( Hag.WitchApprenticeQuest ),
-				typeof( Naturalist.StudyOfSolenQuest ),
-				typeof( Matriarch.SolenMatriarchQuest ),
-				typeof( Ambitious.AmbitiousQueenQuest ),
+				//typeof( Collector.CollectorQuest ),
+				//typeof( Hag.WitchApprenticeQuest ),
+				//typeof( Naturalist.StudyOfSolenQuest ),
+				//typeof( Matriarch.SolenMatriarchQuest ),
+				//typeof( Ambitious.AmbitiousQueenQuest ),
 				//typeof( Ninja.EminosUndertakingQuest ),
 				//typeof( Samurai.HaochisTrialsQuest ),
-				typeof( Zento.TerribleHatchlingsQuest )
+				//typeof( Zento.TerribleHatchlingsQuest )
 			};
 
 		public abstract object Name{ get; }
