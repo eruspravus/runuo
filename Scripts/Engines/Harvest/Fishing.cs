@@ -81,25 +81,26 @@ namespace Server.Engines.Harvest
 
 			res = new HarvestResource[]
 				{
-					new HarvestResource( 00.0, 00.0, 100.0, 1043297, typeof( Fish ) )
+					new HarvestResource( 00.0, 00.0, 100.0, 1043297, typeof( Fish ) ),
+					new HarvestResource( 80.0, 80.0, 100.0, 1043297, typeof( BlackpearlLobster ) )
 				};
 
 			veins = new HarvestVein[]
 				{
-					new HarvestVein( 100.0, 0.0, res[0], null )
+					new HarvestVein( 90.0, 50.0, res[0], res[1] )
 				};
 
 			fish.Resources = res;
 			fish.Veins = veins;
 
-			if ( Core.ML )
-			{
-				fish.BonusResources = new BonusHarvestResource[]
-				{
-					new BonusHarvestResource( 0, 99.4, null, null ), //set to same chance as mining ml gems
-					new BonusHarvestResource( 80.0, .6, 1072597, typeof( WhitePearl ) )
-				};
-			}
+			//if ( Core.ML )
+			//{
+			//	fish.BonusResources = new BonusHarvestResource[]
+			//	{
+			//		new BonusHarvestResource( 0, 99.4, null, null ), //set to same chance as mining ml gems
+			//		new BonusHarvestResource( 80.0, .6, 1072597, typeof( WhitePearl ) )
+			//	};
+			//}
 
 			m_Definition = fish;
 			Definitions.Add( fish );
@@ -133,7 +134,7 @@ namespace Server.Engines.Harvest
 				new MutateEntry(  80.0,  80.0,  4080.0,  true, typeof( BigFish ) ),
 				new MutateEntry(  90.0,  80.0,  4080.0,  true, typeof( TreasureMap ) ),
 				new MutateEntry( 100.0,  80.0,  4080.0,  true, typeof( MessageInABottle ) ),
-				new MutateEntry(   0.0, 125.0, -2375.0, false, typeof( PrizedFish ), typeof( WondrousFish ), typeof( TrulyRareFish ), typeof( PeculiarFish ) ),
+				//new MutateEntry(   0.0, 125.0, -2375.0, false, typeof( PrizedFish ), typeof( WondrousFish ), typeof( TrulyRareFish ), typeof( PeculiarFish ) ),
 				new MutateEntry(   0.0, 105.0,  -420.0, false, typeof( Boots ), typeof( Shoes ), typeof( Sandals ), typeof( ThighBoots ) ),
 				new MutateEntry(   0.0, 200.0,  -200.0, false, new Type[1]{ null } )
 			};

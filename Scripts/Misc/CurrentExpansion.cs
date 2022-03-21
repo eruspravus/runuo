@@ -7,28 +7,28 @@ namespace Server
 {
 	public class CurrentExpansion
 	{
-		private static readonly Expansion Expansion = Expansion.AOS;
+		private static readonly Expansion Expansion = Expansion.T2A;
 
 		public static void Configure()
 		{
 			Core.Expansion = Expansion;
 
-			AccountGold.Enabled = Core.TOL;
+			AccountGold.Enabled = false;// Core.TOL;
 			AccountGold.ConvertOnBank = true;
 			AccountGold.ConvertOnTrade = false;
 			VirtualCheck.UseEditGump = true;
 
 			bool Enabled = Core.AOS;
 
-			Mobile.InsuranceEnabled = Enabled;
-			ObjectPropertyList.Enabled = Enabled;
-			Mobile.VisibleDamageType = Enabled ? VisibleDamageType.Related : VisibleDamageType.None;
+			Mobile.InsuranceEnabled = false;
+			ObjectPropertyList.Enabled = false;
+			Mobile.VisibleDamageType = VisibleDamageType.Related; //Enabled ? VisibleDamageType.Related : VisibleDamageType.None;
 			Mobile.GuildClickMessage = !Enabled;
 			Mobile.AsciiClickMessage = !Enabled;
 
 			if ( Enabled )
 			{
-				AOS.DisableStatInfluences();
+				//AOS.DisableStatInfluences();
 
 				if ( ObjectPropertyList.Enabled )
 					PacketHandlers.SingleClickProps = true; // single click for everything is overriden to check object property list

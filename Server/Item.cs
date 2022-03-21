@@ -717,6 +717,11 @@ namespace Server
 
 		private CompactInfo m_CompactInfo;
 
+		protected int GetForencicsCount(double skillValue, int min, int max)
+		{
+			return min + (int)((max - min) * (skillValue * .01));
+		}
+
 		public ExpandFlag GetExpandFlags()
 		{
 			CompactInfo info = LookupCompactInfo();

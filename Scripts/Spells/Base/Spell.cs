@@ -139,12 +139,12 @@ namespace Server.Spells
 			int intBonus = Caster.Int / 10;
 			damageBonus += intBonus;
 
-			int sdiBonus = 0; // AosAttributes.GetValue( m_Caster, AosAttribute.SpellDamage );
-			// PvP spell damage increase cap of 15% from an item’s magic property
-			if ( playerVsPlayer && sdiBonus > 15 )
-				sdiBonus = 15;
+			//int sdiBonus = 0; // AosAttributes.GetValue( m_Caster, AosAttribute.SpellDamage );
+			//// PvP spell damage increase cap of 15% from an item’s magic property
+			//if ( playerVsPlayer && sdiBonus > 15 )
+			//	sdiBonus = 15;
 
-			damageBonus += sdiBonus;
+			//damageBonus += sdiBonus;
 
 			TransformContext context = TransformationSpellHelper.GetContext( Caster );
 

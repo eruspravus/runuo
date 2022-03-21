@@ -242,25 +242,25 @@ namespace Server.Mobiles
 
 		public override void OnDeath( Container c )
 		{
-			if ( Map == Map.Felucca )
-			{
-				//TODO: Confirm SE change or AoS one too?
-				List<DamageStore> rights = BaseCreature.GetLootingRights( this.DamageEntries, this.HitsMax );
-				List<Mobile> toGive = new List<Mobile>();
+			//if ( Map == Map.Felucca )
+			//{
+			//	//TODO: Confirm SE change or AoS one too?
+			//	List<DamageStore> rights = BaseCreature.GetLootingRights( this.DamageEntries, this.HitsMax );
+			//	List<Mobile> toGive = new List<Mobile>();
 
-				for ( int i = rights.Count - 1; i >= 0; --i )
-				{
-					DamageStore ds = rights[i];
+			//	for ( int i = rights.Count - 1; i >= 0; --i )
+			//	{
+			//		DamageStore ds = rights[i];
 
-					if ( ds.m_HasRight )
-						toGive.Add( ds.m_Mobile );
-				}
+			//		if ( ds.m_HasRight )
+			//			toGive.Add( ds.m_Mobile );
+			//	}
 
-				if ( toGive.Count > 0 )
-					toGive[Utility.Random( toGive.Count )].AddToBackpack( new ChampionSkull( SkullType ) );
-				else
+				//if ( toGive.Count > 0 )
+				//	toGive[Utility.Random( toGive.Count )].AddToBackpack( new ChampionSkull( SkullType ) );
+				//else
 					c.DropItem( new ChampionSkull( SkullType ) );
-			}
+			//}
 
 			base.OnDeath( c );
 		}

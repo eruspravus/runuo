@@ -214,7 +214,7 @@ namespace Server.Engines.Craft
 			//}
 
 			MarkOption = true;
-			Repair = Core.AOS;
+			Repair = true; // Core.AOS;
 		}
 	}
 }

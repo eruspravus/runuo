@@ -16,7 +16,7 @@ namespace Server.Engines.PartySystem
 		private List<Mobile> m_Candidates;
         private List<Mobile> m_Listeners; // staff listening
 
-		public const int Capacity = 10;
+		public const int Capacity = 50;
 
 		public static void Initialize()
 		{

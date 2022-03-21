@@ -200,42 +200,42 @@ namespace Server
 
 		public static bool UOTD
 		{
-			get { return m_Expansion >= Expansion.UOTD; }
+			get { return false; } //m_Expansion >= Expansion.UOTD; }
 		}
 
 		public static bool LBR
 		{
-			get { return m_Expansion >= Expansion.LBR; }
+			get { return false; } //m_Expansion >= Expansion.LBR; }
 		}
 
 		public static bool AOS
 		{
-			get { return m_Expansion >= Expansion.AOS; }
+			get { return false; } // m_Expansion >= Expansion.AOS; }
 		}
 
 		public static bool SE
 		{
-			get { return m_Expansion >= Expansion.SE; }
+			get { return false; } //m_Expansion >= Expansion.SE; }
 		}
 
 		public static bool ML
 		{
-			get { return m_Expansion >= Expansion.ML; }
+			get { return false; } //m_Expansion >= Expansion.ML; }
 		}
 
 		public static bool SA
 		{
-			get { return m_Expansion >= Expansion.SA; }
+			get { return false; } //m_Expansion >= Expansion.SA; }
 		}
 
 		public static bool HS
 		{
-			get { return m_Expansion >= Expansion.HS; }
+			get { return false; } //m_Expansion >= Expansion.HS; }
 		}
 
 		public static bool TOL
 		{
-			get { return m_Expansion >= Expansion.TOL; }
+			get { return false; } //m_Expansion >= Expansion.TOL; }
 		}
 
 		#endregion
