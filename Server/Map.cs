@@ -136,23 +136,26 @@ namespace Server
 	[Flags]
 	public enum MapRules
 	{
-		None					= 0x0000,
-		Internal				= 0x0001, // Internal map (used for dragging, commodity deeds, etc)
-		FreeMovement			= 0x0002, // Anyone can move over anyone else without taking stamina loss
-		BeneficialRestrictions	= 0x0004, // Disallow performing beneficial actions on criminals/murderers
-		HarmfulRestrictions		= 0x0008, // Disallow performing harmful actions on innocents
-		TrammelRules			= FreeMovement | BeneficialRestrictions | HarmfulRestrictions,
-		FeluccaRules			= None
+		None = 0x0000,
+		Internal = 0x0001, // Internal map (used for dragging, commodity deeds, etc)
+		FreeMovement = 0x0002, // Anyone can move over anyone else without taking stamina loss
+		BeneficialRestrictions = 0x0004, // Disallow performing beneficial actions on criminals/murderers
+		HarmfulRestrictions = 0x0008, // Disallow performing harmful actions on innocents
+		TrammelRules = FreeMovement | BeneficialRestrictions | HarmfulRestrictions,
+		FeluccaRules = None
 	}
 
-	public interface IPooledEnumerable : IEnumerable {
+	public interface IPooledEnumerable : IEnumerable
+	{
 		void Free();
 	}
 
-	public interface IPooledEnumerable<T> : IPooledEnumerable, IEnumerable<T> {
+	public interface IPooledEnumerable<T> : IPooledEnumerable, IEnumerable<T>
+	{
 	}
 
-	public interface IPooledEnumerator<T> : IEnumerator<T> {
+	public interface IPooledEnumerator<T> : IEnumerator<T>
+	{
 		void Free();
 	}
 
@@ -424,15 +427,16 @@ namespace Server
 		public static Map[] Maps { get { return m_Maps; } }
 
 		public static Map Felucca { get { return m_Maps[0]; } }
-        //public static Map Trammel { get { return null; } }// m_Maps[1]; } }
-        //public static Map Ilshenar { get { return m_Maps[2]; } }
-        //public static Map Malas { get { return m_Maps[3]; } }
-        //public static Map Tokuno { get { return m_Maps[4]; } }
-        //public static Map TerMur { get { return m_Maps[5]; } }
-        public static Map Internal { get { return m_Maps[0x7F]; } }
+		public static Map Arena { get { return m_Maps[1]; } }
+		//public static Map Trammel { get { return null; } }// m_Maps[1]; } }
+		//public static Map Ilshenar { get { return m_Maps[2]; } }
+		//public static Map Malas { get { return m_Maps[3]; } }
+		//public static Map Tokuno { get { return m_Maps[4]; } }
+		//public static Map TerMur { get { return m_Maps[5]; } }
+		public static Map Internal { get { return m_Maps[0x7F]; } }
 
-        private static List<Map> m_AllMaps = new List<Map>();
-        private static List<Map> instanceMaps = new List<Map>();
+		private static List<Map> m_AllMaps = new List<Map>();
+		private static List<Map> instanceMaps = new List<Map>();
 
 		public static List<Map> AllMaps { get { return m_AllMaps; } }
 		public static List<Map> InstanceMaps { get { return instanceMaps; } }
@@ -556,52 +560,52 @@ namespace Server
 		}
 #endif
 
-		public int GetAverageZ( int x, int y )
+		public int GetAverageZ(int x, int y)
 		{
 			int z = 0, avg = 0, top = 0;
 
-			GetAverageZ( x, y, ref z, ref avg, ref top );
+			GetAverageZ(x, y, ref z, ref avg, ref top);
 
 			return avg;
 		}
 
-		public void GetAverageZ( int x, int y, ref int z, ref int avg, ref int top )
+		public void GetAverageZ(int x, int y, ref int z, ref int avg, ref int top)
 		{
-			int zTop = Tiles.GetLandTile( x, y ).Z;
-			int zLeft = Tiles.GetLandTile( x, y + 1 ).Z;
-			int zRight = Tiles.GetLandTile( x + 1, y ).Z;
-			int zBottom = Tiles.GetLandTile( x + 1, y + 1 ).Z;
+			int zTop = Tiles.GetLandTile(x, y).Z;
+			int zLeft = Tiles.GetLandTile(x, y + 1).Z;
+			int zRight = Tiles.GetLandTile(x + 1, y).Z;
+			int zBottom = Tiles.GetLandTile(x + 1, y + 1).Z;
 
 			z = zTop;
-			if ( zLeft < z )
+			if (zLeft < z)
 				z = zLeft;
-			if ( zRight < z )
+			if (zRight < z)
 				z = zRight;
-			if ( zBottom < z )
+			if (zBottom < z)
 				z = zBottom;
 
 			top = zTop;
-			if ( zLeft > top )
+			if (zLeft > top)
 				top = zLeft;
-			if ( zRight > top )
+			if (zRight > top)
 				top = zRight;
-			if ( zBottom > top )
+			if (zBottom > top)
 				top = zBottom;
 
-			if ( Math.Abs( zTop - zBottom ) > Math.Abs( zLeft - zRight ) )
-				avg = FloorAverage( zLeft, zRight );
+			if (Math.Abs(zTop - zBottom) > Math.Abs(zLeft - zRight))
+				avg = FloorAverage(zLeft, zRight);
 			else
-				avg = FloorAverage( zTop, zBottom );
+				avg = FloorAverage(zTop, zBottom);
 		}
 
-		private static int FloorAverage( int a, int b )
+		private static int FloorAverage(int a, int b)
 		{
 			int v = a + b;
 
-			if ( v < 0 )
+			if (v < 0)
 				--v;
 
-			return ( v / 2 );
+			return (v / 2);
 		}
 
 #if Map_NewEnumerables || Map_AllUpdates
@@ -805,112 +809,112 @@ namespace Server
 #endif
 
 		#region CanFit
-		public bool CanFit( Point3D p, int height, bool checkBlocksFit )
+		public bool CanFit(Point3D p, int height, bool checkBlocksFit)
 		{
-			return CanFit( p.m_X, p.m_Y, p.m_Z, height, checkBlocksFit, true, true );
+			return CanFit(p.m_X, p.m_Y, p.m_Z, height, checkBlocksFit, true, true);
 		}
 
-		public bool CanFit( Point3D p, int height, bool checkBlocksFit, bool checkMobiles )
+		public bool CanFit(Point3D p, int height, bool checkBlocksFit, bool checkMobiles)
 		{
-			return CanFit( p.m_X, p.m_Y, p.m_Z, height, checkBlocksFit, checkMobiles, true );
+			return CanFit(p.m_X, p.m_Y, p.m_Z, height, checkBlocksFit, checkMobiles, true);
 		}
 
-		public bool CanFit( Point2D p, int z, int height, bool checkBlocksFit )
+		public bool CanFit(Point2D p, int z, int height, bool checkBlocksFit)
 		{
-			return CanFit( p.m_X, p.m_Y, z, height, checkBlocksFit, true, true );
+			return CanFit(p.m_X, p.m_Y, z, height, checkBlocksFit, true, true);
 		}
 
-		public bool CanFit( Point3D p, int height )
+		public bool CanFit(Point3D p, int height)
 		{
-			return CanFit( p.m_X, p.m_Y, p.m_Z, height, false, true, true );
+			return CanFit(p.m_X, p.m_Y, p.m_Z, height, false, true, true);
 		}
 
-		public bool CanFit( Point2D p, int z, int height )
+		public bool CanFit(Point2D p, int z, int height)
 		{
-			return CanFit( p.m_X, p.m_Y, z, height, false, true, true );
+			return CanFit(p.m_X, p.m_Y, z, height, false, true, true);
 		}
 
-		public bool CanFit( int x, int y, int z, int height )
+		public bool CanFit(int x, int y, int z, int height)
 		{
-			return CanFit( x, y, z, height, false, true, true );
+			return CanFit(x, y, z, height, false, true, true);
 		}
 
-		public bool CanFit( int x, int y, int z, int height, bool checksBlocksFit )
+		public bool CanFit(int x, int y, int z, int height, bool checksBlocksFit)
 		{
-			return CanFit( x, y, z, height, checksBlocksFit, true, true );
+			return CanFit(x, y, z, height, checksBlocksFit, true, true);
 		}
 
-		public bool CanFit( int x, int y, int z, int height, bool checkBlocksFit, bool checkMobiles )
+		public bool CanFit(int x, int y, int z, int height, bool checkBlocksFit, bool checkMobiles)
 		{
-			return CanFit( x, y, z, height, checkBlocksFit, checkMobiles, true );
+			return CanFit(x, y, z, height, checkBlocksFit, checkMobiles, true);
 		}
 
-		public bool CanFit( int x, int y, int z, int height, bool checkBlocksFit, bool checkMobiles, bool requireSurface )
+		public bool CanFit(int x, int y, int z, int height, bool checkBlocksFit, bool checkMobiles, bool requireSurface)
 		{
-			if ( this == Map.Internal )
+			if (this == Map.Internal)
 				return false;
 
-			if ( x < 0 || y < 0 || x >= m_Width || y >= m_Height )
+			if (x < 0 || y < 0 || x >= m_Width || y >= m_Height)
 				return false;
 
 			bool hasSurface = false;
 
-			LandTile lt = Tiles.GetLandTile( x, y );
+			LandTile lt = Tiles.GetLandTile(x, y);
 			int lowZ = 0, avgZ = 0, topZ = 0;
 
-			GetAverageZ( x, y, ref lowZ, ref avgZ, ref topZ );
+			GetAverageZ(x, y, ref lowZ, ref avgZ, ref topZ);
 			TileFlag landFlags = TileData.LandTable[lt.ID & TileData.MaxLandValue].Flags;
 
-			if ( ( landFlags & TileFlag.Impassable ) != 0 && avgZ > z && ( z + height ) > lowZ )
+			if ((landFlags & TileFlag.Impassable) != 0 && avgZ > z && (z + height) > lowZ)
 				return false;
-			else if ( ( landFlags & TileFlag.Impassable ) == 0 && z == avgZ && !lt.Ignored )
+			else if ((landFlags & TileFlag.Impassable) == 0 && z == avgZ && !lt.Ignored)
 				hasSurface = true;
 
-			StaticTile[] staticTiles = Tiles.GetStaticTiles( x, y, true );
+			StaticTile[] staticTiles = Tiles.GetStaticTiles(x, y, true);
 
 			bool surface, impassable;
 
-			for ( int i = 0; i < staticTiles.Length; ++i )
+			for (int i = 0; i < staticTiles.Length; ++i)
 			{
 				ItemData id = TileData.ItemTable[staticTiles[i].ID & TileData.MaxItemValue];
 				surface = id.Surface;
 				impassable = id.Impassable;
 
-				if ( ( surface || impassable ) && ( staticTiles[i].Z + id.CalcHeight ) > z && ( z + height ) > staticTiles[i].Z )
+				if ((surface || impassable) && (staticTiles[i].Z + id.CalcHeight) > z && (z + height) > staticTiles[i].Z)
 					return false;
-				else if ( surface && !impassable && z == ( staticTiles[i].Z + id.CalcHeight ) )
+				else if (surface && !impassable && z == (staticTiles[i].Z + id.CalcHeight))
 					hasSurface = true;
 			}
 
-			Sector sector = GetSector( x, y );
-			List<Item> items  = sector.Items;
+			Sector sector = GetSector(x, y);
+			List<Item> items = sector.Items;
 			List<Mobile> mobs = sector.Mobiles;
 
-			for ( int i = 0; i < items.Count; ++i )
+			for (int i = 0; i < items.Count; ++i)
 			{
 				Item item = items[i];
 
-				if ( !(item is BaseMulti) && item.ItemID <= TileData.MaxItemValue && item.AtWorldPoint( x, y ) )
+				if (!(item is BaseMulti) && item.ItemID <= TileData.MaxItemValue && item.AtWorldPoint(x, y))
 				{
 					ItemData id = item.ItemData;
 					surface = id.Surface;
 					impassable = id.Impassable;
 
-					if ( ( surface || impassable || ( checkBlocksFit && item.BlocksFit ) ) && ( item.Z + id.CalcHeight ) > z && ( z + height ) > item.Z )
+					if ((surface || impassable || (checkBlocksFit && item.BlocksFit)) && (item.Z + id.CalcHeight) > z && (z + height) > item.Z)
 						return false;
-					else if ( surface && !impassable && !item.Movable && z == ( item.Z + id.CalcHeight ) )
+					else if (surface && !impassable && !item.Movable && z == (item.Z + id.CalcHeight))
 						hasSurface = true;
 				}
 			}
 
-			if ( checkMobiles )
+			if (checkMobiles)
 			{
-				for ( int i = 0; i < mobs.Count; ++i )
+				for (int i = 0; i < mobs.Count; ++i)
 				{
 					Mobile m = mobs[i];
 
-					if ( m.Location.m_X == x && m.Location.m_Y == y && ( m.AccessLevel == AccessLevel.Player || !m.Hidden ) )
-						if ( ( m.Z + 16 ) > z && ( z + height ) > m.Z )
+					if (m.Location.m_X == x && m.Location.m_Y == y && (m.AccessLevel == AccessLevel.Player || !m.Hidden))
+						if ((m.Z + 16) > z && (z + height) > m.Z)
 							return false;
 				}
 			}
@@ -921,22 +925,22 @@ namespace Server
 		#endregion
 
 		#region CanSpawnMobile
-		public bool CanSpawnMobile( Point3D p )
+		public bool CanSpawnMobile(Point3D p)
 		{
-			return CanSpawnMobile( p.m_X, p.m_Y, p.m_Z );
+			return CanSpawnMobile(p.m_X, p.m_Y, p.m_Z);
 		}
 
-		public bool CanSpawnMobile( Point2D p, int z )
+		public bool CanSpawnMobile(Point2D p, int z)
 		{
-			return CanSpawnMobile( p.m_X, p.m_Y, z );
+			return CanSpawnMobile(p.m_X, p.m_Y, z);
 		}
 
-		public bool CanSpawnMobile( int x, int y, int z )
+		public bool CanSpawnMobile(int x, int y, int z)
 		{
-			if ( !Region.Find( new Point3D( x, y, z ), this ).AllowSpawn() )
+			if (!Region.Find(new Point3D(x, y, z), this).AllowSpawn())
 				return false;
 
-			return CanFit( x, y, z, 16 );
+			return CanFit(x, y, z, 16);
 		}
 		#endregion
 
@@ -944,9 +948,9 @@ namespace Server
 		{
 			public static readonly ZComparer Default = new ZComparer();
 
-			public int Compare( Item x, Item y )
+			public int Compare(Item x, Item y)
 			{
-				return x.Z.CompareTo( y.Z );
+				return x.Z.CompareTo(y.Z);
 			}
 		}
 
@@ -1085,51 +1089,51 @@ namespace Server
 			FreeFixItems(items);
 		}
 #else
-		public void FixColumn( int x, int y )
+		public void FixColumn(int x, int y)
 		{
-			LandTile landTile = Tiles.GetLandTile( x, y );
+			LandTile landTile = Tiles.GetLandTile(x, y);
 
 			int landZ = 0, landAvg = 0, landTop = 0;
-			GetAverageZ( x, y, ref landZ, ref landAvg, ref landTop );
+			GetAverageZ(x, y, ref landZ, ref landAvg, ref landTop);
 
-			StaticTile[] tiles = Tiles.GetStaticTiles( x, y, true );
+			StaticTile[] tiles = Tiles.GetStaticTiles(x, y, true);
 
 			List<Item> items = new List<Item>();
 
-			IPooledEnumerable<Item> eable = GetItemsInRange( new Point3D( x, y, 0 ), 0 );
+			IPooledEnumerable<Item> eable = GetItemsInRange(new Point3D(x, y, 0), 0);
 
-			foreach ( Item item in eable )
+			foreach (Item item in eable)
 			{
-				if ( !(item is BaseMulti) && item.ItemID <= TileData.MaxItemValue )
+				if (!(item is BaseMulti) && item.ItemID <= TileData.MaxItemValue)
 				{
-					items.Add( item );
+					items.Add(item);
 
-					if ( items.Count > 100 )
+					if (items.Count > 100)
 						break;
 				}
 			}
 
 			eable.Free();
 
-			if ( items.Count > 100 )
+			if (items.Count > 100)
 				return;
 
-			items.Sort( ZComparer.Default );
+			items.Sort(ZComparer.Default);
 
-			for ( int i = 0; i < items.Count; ++i )
+			for (int i = 0; i < items.Count; ++i)
 			{
 				Item toFix = items[i];
 
-				if ( !toFix.Movable )
+				if (!toFix.Movable)
 					continue;
 
 				int z = int.MinValue;
 				int currentZ = toFix.Z;
 
-				if ( !landTile.Ignored && landAvg <= currentZ )
+				if (!landTile.Ignored && landAvg <= currentZ)
 					z = landAvg;
 
-				for ( int j = 0; j < tiles.Length; ++j )
+				for (int j = 0; j < tiles.Length; ++j)
 				{
 					StaticTile tile = tiles[j];
 					ItemData id = TileData.ItemTable[tile.ID & TileData.MaxItemValue];
@@ -1137,16 +1141,16 @@ namespace Server
 					int checkZ = tile.Z;
 					int checkTop = checkZ + id.CalcHeight;
 
-					if ( checkTop == checkZ && !id.Surface )
+					if (checkTop == checkZ && !id.Surface)
 						++checkTop;
 
-					if ( checkTop > z && checkTop <= currentZ )
+					if (checkTop > z && checkTop <= currentZ)
 						z = checkTop;
 				}
 
-				for ( int j = 0; j < items.Count; ++j )
+				for (int j = 0; j < items.Count; ++j)
 				{
-					if ( j == i )
+					if (j == i)
 						continue;
 
 					Item item = items[j];
@@ -1155,15 +1159,15 @@ namespace Server
 					int checkZ = item.Z;
 					int checkTop = checkZ + id.CalcHeight;
 
-					if ( checkTop == checkZ && !id.Surface )
+					if (checkTop == checkZ && !id.Surface)
 						++checkTop;
 
-					if ( checkTop > z && checkTop <= currentZ )
+					if (checkTop > z && checkTop <= currentZ)
 						z = checkTop;
 				}
 
-				if ( z != int.MinValue )
-					toFix.Location = new Point3D( toFix.X, toFix.Y, z );
+				if (z != int.MinValue)
+					toFix.Location = new Point3D(toFix.X, toFix.Y, z);
 			}
 		}
 #endif
@@ -1200,73 +1204,73 @@ namespace Server
 		/// </summary>
 		/// <param name="p">The reference point.</param>
 		/// <returns>A surface <typeparamref name="Tile"/> or <typeparamref name="Item"/>.</returns>
-		public object GetTopSurface( Point3D p )
+		public object GetTopSurface(Point3D p)
 		{
-			if ( this == Map.Internal )
+			if (this == Map.Internal)
 				return null;
 
 			object surface = null;
 			int surfaceZ = int.MinValue;
 
 
-			LandTile lt = Tiles.GetLandTile( p.X, p.Y );
+			LandTile lt = Tiles.GetLandTile(p.X, p.Y);
 
-			if ( !lt.Ignored )
+			if (!lt.Ignored)
 			{
-				int avgZ = GetAverageZ( p.X, p.Y );
+				int avgZ = GetAverageZ(p.X, p.Y);
 
-				if ( avgZ <= p.Z )
+				if (avgZ <= p.Z)
 				{
 					surface = lt;
 					surfaceZ = avgZ;
 
-					if ( surfaceZ == p.Z )
+					if (surfaceZ == p.Z)
 						return surface;
 				}
 			}
 
-			StaticTile[] staticTiles = Tiles.GetStaticTiles( p.X, p.Y, true );
+			StaticTile[] staticTiles = Tiles.GetStaticTiles(p.X, p.Y, true);
 
-			for ( int i = 0; i < staticTiles.Length; i++ )
+			for (int i = 0; i < staticTiles.Length; i++)
 			{
 				StaticTile tile = staticTiles[i];
 				ItemData id = TileData.ItemTable[tile.ID & TileData.MaxItemValue];
 
-				if ( id.Surface || ( id.Flags & TileFlag.Wet ) != 0 )
+				if (id.Surface || (id.Flags & TileFlag.Wet) != 0)
 				{
 					int tileZ = tile.Z + id.CalcHeight;
 
-					if ( tileZ > surfaceZ && tileZ <= p.Z )
+					if (tileZ > surfaceZ && tileZ <= p.Z)
 					{
 						surface = tile;
 						surfaceZ = tileZ;
 
-						if ( surfaceZ == p.Z )
+						if (surfaceZ == p.Z)
 							return surface;
 					}
 				}
 			}
-			
-			Sector sector = GetSector( p.X, p.Y );
 
-			for ( int i = 0; i < sector.Items.Count; i++ )
+			Sector sector = GetSector(p.X, p.Y);
+
+			for (int i = 0; i < sector.Items.Count; i++)
 			{
 				Item item = sector.Items[i];
 
-				if ( !(item is BaseMulti) && item.ItemID <= TileData.MaxItemValue && item.AtWorldPoint( p.X, p.Y ) && !item.Movable )
+				if (!(item is BaseMulti) && item.ItemID <= TileData.MaxItemValue && item.AtWorldPoint(p.X, p.Y) && !item.Movable)
 				{
 					ItemData id = item.ItemData;
 
-					if ( id.Surface || ( id.Flags & TileFlag.Wet ) != 0 )
+					if (id.Surface || (id.Flags & TileFlag.Wet) != 0)
 					{
 						int itemZ = item.Z + id.CalcHeight;
 
-						if ( itemZ > surfaceZ && itemZ <= p.Z )
+						if (itemZ > surfaceZ && itemZ <= p.Z)
 						{
 							surface = item;
 							surfaceZ = itemZ;
 
-							if ( surfaceZ == p.Z )
+							if (surfaceZ == p.Z)
 								return surface;
 						}
 					}
@@ -1276,41 +1280,41 @@ namespace Server
 			return surface;
 		}
 
-		public void Bound( int x, int y, out int newX, out int newY )
+		public void Bound(int x, int y, out int newX, out int newY)
 		{
-			if ( x < 0 )
+			if (x < 0)
 				newX = 0;
-			else if ( x >= m_Width )
+			else if (x >= m_Width)
 				newX = m_Width - 1;
 			else
 				newX = x;
 
-			if ( y < 0 )
+			if (y < 0)
 				newY = 0;
-			else if ( y >= m_Height )
+			else if (y >= m_Height)
 				newY = m_Height - 1;
 			else
 				newY = y;
 		}
 
-		public Point2D Bound( Point2D p )
+		public Point2D Bound(Point2D p)
 		{
 			int x = p.m_X, y = p.m_Y;
 
-			if ( x < 0 )
+			if (x < 0)
 				x = 0;
-			else if ( x >= m_Width )
+			else if (x >= m_Width)
 				x = m_Width - 1;
 
-			if ( y < 0 )
+			if (y < 0)
 				y = 0;
-			else if ( y >= m_Height )
+			else if (y >= m_Height)
 				y = m_Height - 1;
 
-			return new Point2D( x, y );
+			return new Point2D(x, y);
 		}
 
-		public Map( int mapID, int mapIndex, int fileIndex, int width, int height, int season, string name, MapRules rules )
+		public Map(int mapID, int mapIndex, int fileIndex, int width, int height, int season, string name, MapRules rules)
 		{
 			m_MapID = mapID;
 			m_MapIndex = mapIndex;
@@ -1320,52 +1324,52 @@ namespace Server
 			m_Season = season;
 			m_Name = name;
 			m_Rules = rules;
-			m_Regions = new Dictionary<string, Region>( StringComparer.OrdinalIgnoreCase );
-			m_InvalidSector = new Sector( 0, 0, this );
+			m_Regions = new Dictionary<string, Region>(StringComparer.OrdinalIgnoreCase);
+			m_InvalidSector = new Sector(0, 0, this);
 			m_SectorsWidth = width >> SectorShift;
 			m_SectorsHeight = height >> SectorShift;
 			m_Sectors = new Sector[m_SectorsWidth][];
 		}
 
 		#region GetSector
-		public Sector GetSector( Point3D p )
+		public Sector GetSector(Point3D p)
 		{
-			return InternalGetSector( p.m_X >> SectorShift, p.m_Y >> SectorShift );
+			return InternalGetSector(p.m_X >> SectorShift, p.m_Y >> SectorShift);
 		}
 
-		public Sector GetSector( Point2D p )
+		public Sector GetSector(Point2D p)
 		{
-			return InternalGetSector( p.m_X >> SectorShift, p.m_Y >> SectorShift );
+			return InternalGetSector(p.m_X >> SectorShift, p.m_Y >> SectorShift);
 		}
 
-		public Sector GetSector( IPoint2D p )
+		public Sector GetSector(IPoint2D p)
 		{
-			return InternalGetSector( p.X >> SectorShift, p.Y >> SectorShift );
+			return InternalGetSector(p.X >> SectorShift, p.Y >> SectorShift);
 		}
 
-		public Sector GetSector( int x, int y )
+		public Sector GetSector(int x, int y)
 		{
-			return InternalGetSector( x >> SectorShift, y >> SectorShift );
+			return InternalGetSector(x >> SectorShift, y >> SectorShift);
 		}
 
-		public Sector GetRealSector( int x, int y )
+		public Sector GetRealSector(int x, int y)
 		{
-			return InternalGetSector( x, y );
+			return InternalGetSector(x, y);
 		}
 
-		private Sector InternalGetSector( int x, int y )
+		private Sector InternalGetSector(int x, int y)
 		{
-			if ( x >= 0 && x < m_SectorsWidth && y >= 0 && y < m_SectorsHeight )
+			if (x >= 0 && x < m_SectorsWidth && y >= 0 && y < m_SectorsHeight)
 			{
 				Sector[] xSectors = m_Sectors[x];
 
-				if ( xSectors == null )
+				if (xSectors == null)
 					m_Sectors[x] = xSectors = new Sector[m_SectorsHeight];
 
 				Sector sec = xSectors[y];
 
-				if ( sec == null )
-					xSectors[y] = sec = new Sector( x, y, this );
+				if (sec == null)
+					xSectors[y] = sec = new Sector(x, y, this);
 
 				return sec;
 			}
@@ -1376,40 +1380,40 @@ namespace Server
 		}
 		#endregion
 
-		public void ActivateSectors( int cx, int cy )
+		public void ActivateSectors(int cx, int cy)
 		{
-			for ( int x = cx - SectorActiveRange; x <= cx + SectorActiveRange; ++x )
+			for (int x = cx - SectorActiveRange; x <= cx + SectorActiveRange; ++x)
 			{
-				for ( int y = cy - SectorActiveRange; y <= cy + SectorActiveRange; ++y )
+				for (int y = cy - SectorActiveRange; y <= cy + SectorActiveRange; ++y)
 				{
-					Sector sect = GetRealSector( x, y );
-					if ( sect != m_InvalidSector )
+					Sector sect = GetRealSector(x, y);
+					if (sect != m_InvalidSector)
 						sect.Activate();
 				}
 			}
 		}
 
-		public void DeactivateSectors( int cx, int cy )
+		public void DeactivateSectors(int cx, int cy)
 		{
-			for ( int x = cx - SectorActiveRange; x <= cx + SectorActiveRange; ++x )
+			for (int x = cx - SectorActiveRange; x <= cx + SectorActiveRange; ++x)
 			{
-				for ( int y = cy - SectorActiveRange; y <= cy + SectorActiveRange; ++y )
+				for (int y = cy - SectorActiveRange; y <= cy + SectorActiveRange; ++y)
 				{
-					Sector sect = GetRealSector( x, y );
-					if ( sect != m_InvalidSector && !PlayersInRange( sect, SectorActiveRange ) )
+					Sector sect = GetRealSector(x, y);
+					if (sect != m_InvalidSector && !PlayersInRange(sect, SectorActiveRange))
 						sect.Deactivate();
 				}
 			}
 		}
 
-		private bool PlayersInRange( Sector sect, int range )
+		private bool PlayersInRange(Sector sect, int range)
 		{
-			for ( int x = sect.X - range; x <= sect.X + range; ++x )
+			for (int x = sect.X - range; x <= sect.X + range; ++x)
 			{
-				for ( int y = sect.Y - range; y <= sect.Y + range; ++y )
+				for (int y = sect.Y - range; y <= sect.Y + range; ++y)
 				{
-					Sector check = GetRealSector( x, y );
-					if ( check != m_InvalidSector && check.Players.Count > 0 )
+					Sector check = GetRealSector(x, y);
+					if (check != m_InvalidSector && check.Players.Count > 0)
 						return true;
 				}
 			}
@@ -1417,146 +1421,146 @@ namespace Server
 			return false;
 		}
 
-		public void OnClientChange( NetState oldState, NetState newState, Mobile m )
+		public void OnClientChange(NetState oldState, NetState newState, Mobile m)
 		{
-			if ( this == Map.Internal )
+			if (this == Map.Internal)
 				return;
 
-			GetSector( m ).OnClientChange( oldState, newState );
+			GetSector(m).OnClientChange(oldState, newState);
 		}
 
-		public void OnEnter( Mobile m )
+		public void OnEnter(Mobile m)
 		{
-			if ( this == Map.Internal )
+			if (this == Map.Internal)
 				return;
 
-			Sector sector = GetSector( m );
+			Sector sector = GetSector(m);
 
-			sector.OnEnter( m );
+			sector.OnEnter(m);
 		}
 
-		public void OnEnter( Item item )
+		public void OnEnter(Item item)
 		{
-			if ( this == Map.Internal )
+			if (this == Map.Internal)
 				return;
 
-			GetSector( item ).OnEnter( item );
+			GetSector(item).OnEnter(item);
 
-			if ( item is BaseMulti )
+			if (item is BaseMulti)
 			{
 				BaseMulti m = (BaseMulti)item;
 				MultiComponentList mcl = m.Components;
 
-				Sector start = GetMultiMinSector( item.Location, mcl );
-				Sector end = GetMultiMaxSector( item.Location, mcl );
+				Sector start = GetMultiMinSector(item.Location, mcl);
+				Sector end = GetMultiMaxSector(item.Location, mcl);
 
-				AddMulti( m, start, end );
+				AddMulti(m, start, end);
 			}
 		}
 
-		public void OnLeave( Mobile m )
+		public void OnLeave(Mobile m)
 		{
-			if ( this == Map.Internal )
+			if (this == Map.Internal)
 				return;
 
-			Sector sector = GetSector( m );
+			Sector sector = GetSector(m);
 
-			sector.OnLeave( m );
+			sector.OnLeave(m);
 		}
 
-		public void OnLeave( Item item )
+		public void OnLeave(Item item)
 		{
-			if ( this == Map.Internal )
+			if (this == Map.Internal)
 				return;
 
-			GetSector( item ).OnLeave( item );
+			GetSector(item).OnLeave(item);
 
-			if ( item is BaseMulti )
+			if (item is BaseMulti)
 			{
 				BaseMulti m = (BaseMulti)item;
 				MultiComponentList mcl = m.Components;
 
-				Sector start = GetMultiMinSector( item.Location, mcl );
-				Sector end = GetMultiMaxSector( item.Location, mcl );
+				Sector start = GetMultiMinSector(item.Location, mcl);
+				Sector end = GetMultiMaxSector(item.Location, mcl);
 
-				RemoveMulti( m, start, end );
+				RemoveMulti(m, start, end);
 			}
 		}
 
-		public void RemoveMulti( BaseMulti m, Sector start, Sector end )
+		public void RemoveMulti(BaseMulti m, Sector start, Sector end)
 		{
-			if ( this == Map.Internal )
+			if (this == Map.Internal)
 				return;
 
-			for ( int x = start.X; x <= end.X; ++x )
-				for ( int y = start.Y; y <= end.Y; ++y )
-					InternalGetSector( x, y ).OnMultiLeave( m );
+			for (int x = start.X; x <= end.X; ++x)
+				for (int y = start.Y; y <= end.Y; ++y)
+					InternalGetSector(x, y).OnMultiLeave(m);
 		}
 
-		public void AddMulti( BaseMulti m, Sector start, Sector end )
+		public void AddMulti(BaseMulti m, Sector start, Sector end)
 		{
-			if ( this == Map.Internal )
+			if (this == Map.Internal)
 				return;
 
-			for ( int x = start.X; x <= end.X; ++x )
-				for ( int y = start.Y; y <= end.Y; ++y )
-					InternalGetSector( x, y ).OnMultiEnter( m );
+			for (int x = start.X; x <= end.X; ++x)
+				for (int y = start.Y; y <= end.Y; ++y)
+					InternalGetSector(x, y).OnMultiEnter(m);
 		}
 
-		public Sector GetMultiMinSector( Point3D loc, MultiComponentList mcl )
+		public Sector GetMultiMinSector(Point3D loc, MultiComponentList mcl)
 		{
-			return GetSector( Bound( new Point2D( loc.m_X + mcl.Min.m_X, loc.m_Y + mcl.Min.m_Y ) ) );
+			return GetSector(Bound(new Point2D(loc.m_X + mcl.Min.m_X, loc.m_Y + mcl.Min.m_Y)));
 		}
 
-		public Sector GetMultiMaxSector( Point3D loc, MultiComponentList mcl )
+		public Sector GetMultiMaxSector(Point3D loc, MultiComponentList mcl)
 		{
-			return GetSector( Bound( new Point2D( loc.m_X + mcl.Max.m_X, loc.m_Y + mcl.Max.m_Y ) ) );
+			return GetSector(Bound(new Point2D(loc.m_X + mcl.Max.m_X, loc.m_Y + mcl.Max.m_Y)));
 		}
 
-		public void OnMove( Point3D oldLocation, Mobile m )
+		public void OnMove(Point3D oldLocation, Mobile m)
 		{
-			if ( this == Map.Internal )
+			if (this == Map.Internal)
 				return;
 
-			Sector oldSector = GetSector( oldLocation );
-			Sector newSector = GetSector( m.Location );
+			Sector oldSector = GetSector(oldLocation);
+			Sector newSector = GetSector(m.Location);
 
-			if ( oldSector != newSector )
+			if (oldSector != newSector)
 			{
-				oldSector.OnLeave( m );
-				newSector.OnEnter( m );
+				oldSector.OnLeave(m);
+				newSector.OnEnter(m);
 			}
 		}
 
-		public void OnMove( Point3D oldLocation, Item item )
+		public void OnMove(Point3D oldLocation, Item item)
 		{
-			if ( this == Map.Internal )
+			if (this == Map.Internal)
 				return;
 
-			Sector oldSector = GetSector( oldLocation );
-			Sector newSector = GetSector( item.Location );
+			Sector oldSector = GetSector(oldLocation);
+			Sector newSector = GetSector(item.Location);
 
-			if ( oldSector != newSector )
+			if (oldSector != newSector)
 			{
-				oldSector.OnLeave( item );
-				newSector.OnEnter( item );
+				oldSector.OnLeave(item);
+				newSector.OnEnter(item);
 			}
 
-			if ( item is BaseMulti )
+			if (item is BaseMulti)
 			{
 				BaseMulti m = (BaseMulti)item;
 				MultiComponentList mcl = m.Components;
 
-				Sector start = GetMultiMinSector( item.Location, mcl );
-				Sector end = GetMultiMaxSector( item.Location, mcl );
+				Sector start = GetMultiMinSector(item.Location, mcl);
+				Sector end = GetMultiMaxSector(item.Location, mcl);
 
-				Sector oldStart = GetMultiMinSector( oldLocation, mcl );
-				Sector oldEnd = GetMultiMaxSector( oldLocation, mcl );
+				Sector oldStart = GetMultiMinSector(oldLocation, mcl);
+				Sector oldEnd = GetMultiMaxSector(oldLocation, mcl);
 
-				if ( oldStart != start || oldEnd != end )
+				if (oldStart != start || oldEnd != end)
 				{
-					RemoveMulti( m, oldStart, oldEnd );
-					AddMulti( m, start, end );
+					RemoveMulti(m, oldStart, oldEnd);
+					AddMulti(m, start, end);
 				}
 			}
 		}
@@ -1615,33 +1619,33 @@ namespace Server
 			}
 		}
 
-		public void RegisterRegion( Region reg )
+		public void RegisterRegion(Region reg)
 		{
 			string regName = reg.Name;
 
-			if ( regName != null )
+			if (regName != null)
 			{
-				if ( m_Regions.ContainsKey( regName ) )
-					Console.WriteLine( "Warning: Duplicate region name '{0}' for map '{1}'", regName, this.Name );
+				if (m_Regions.ContainsKey(regName))
+					Console.WriteLine("Warning: Duplicate region name '{0}' for map '{1}'", regName, this.Name);
 				else
 					m_Regions[regName] = reg;
 			}
 		}
 
-		public void UnregisterRegion( Region reg )
+		public void UnregisterRegion(Region reg)
 		{
 			string regName = reg.Name;
 
-			if ( regName != null )
-				m_Regions.Remove( regName );
+			if (regName != null)
+				m_Regions.Remove(regName);
 		}
 
 		public Region DefaultRegion
 		{
 			get
 			{
-				if ( m_DefaultRegion == null )
-					m_DefaultRegion = new Region( null, this, 0, new Rectangle3D[0] );
+				if (m_DefaultRegion == null)
+					m_DefaultRegion = new Region(null, this, 0, new Rectangle3D[0]);
 
 				return m_DefaultRegion;
 			}
@@ -2518,47 +2522,47 @@ namespace Server
 		#endregion
 #endif
 
-		public Point3D GetPoint( object o, bool eye )
+		public Point3D GetPoint(object o, bool eye)
 		{
 			Point3D p;
 
-			if( o is Mobile )
+			if (o is Mobile)
 			{
 				p = ((Mobile)o).Location;
 				p.Z += 14;//eye ? 15 : 10;
 			}
-			else if( o is Item )
+			else if (o is Item)
 			{
 				p = ((Item)o).GetWorldLocation();
 				p.Z += (((Item)o).ItemData.Height / 2) + 1;
 			}
-			else if( o is Point3D )
+			else if (o is Point3D)
 			{
 				p = (Point3D)o;
 			}
-			else if( o is LandTarget )
+			else if (o is LandTarget)
 			{
 				p = ((LandTarget)o).Location;
 
 				int low = 0, avg = 0, top = 0;
-				GetAverageZ( p.X, p.Y, ref low, ref avg, ref top );
+				GetAverageZ(p.X, p.Y, ref low, ref avg, ref top);
 
 				p.Z = top + 1;
 			}
-			else if( o is StaticTarget )
+			else if (o is StaticTarget)
 			{
 				StaticTarget st = (StaticTarget)o;
 				ItemData id = TileData.ItemTable[st.ItemID & TileData.MaxItemValue];
 
-				p = new Point3D( st.X, st.Y, st.Z - id.CalcHeight + (id.Height / 2) + 1 );
+				p = new Point3D(st.X, st.Y, st.Z - id.CalcHeight + (id.Height / 2) + 1);
 			}
-			else if( o is IPoint3D )
+			else if (o is IPoint3D)
 			{
-				p = new Point3D( (IPoint3D)o );
+				p = new Point3D((IPoint3D)o);
 			}
 			else
 			{
-				Console.WriteLine( "Warning: Invalid object ({0}) in line of sight", o );
+				Console.WriteLine("Warning: Invalid object ({0}) in line of sight", o);
 				p = Point3D.Zero;
 			}
 
@@ -2574,18 +2578,18 @@ namespace Server
 			set { m_MaxLOSDistance = value; }
 		}
 
-		public bool LineOfSight( Point3D org, Point3D dest )
+		public bool LineOfSight(Point3D org, Point3D dest)
 		{
-			if( this == Map.Internal )
+			if (this == Map.Internal)
 				return false;
 
-			if( !Utility.InRange( org, dest, m_MaxLOSDistance ) )
+			if (!Utility.InRange(org, dest, m_MaxLOSDistance))
 				return false;
 
 			Point3D start = org;
 			Point3D end = dest;
 
-			if( org.X > dest.X || (org.X == dest.X && org.Y > dest.Y) || (org.X == dest.X && org.Y == dest.Y && org.Z > dest.Z) )
+			if (org.X > dest.X || (org.X == dest.X && org.Y > dest.Y) || (org.X == dest.X && org.Y == dest.Y && org.Z > dest.Z))
 			{
 				Point3D swap = org;
 				org = dest;
@@ -2603,18 +2607,18 @@ namespace Server
 			Point3DList path = new Point3DList();
 			TileFlag flags;
 
-			if( org == dest )
+			if (org == dest)
 				return true;
 
-			if( path.Count > 0 )
+			if (path.Count > 0)
 				path.Clear();
 
 			xd = dest.m_X - org.m_X;
 			yd = dest.m_Y - org.m_Y;
 			zd = dest.m_Z - org.m_Z;
-			zslp = Math.Sqrt( xd * xd + yd * yd );
-			if( zd != 0 )
-				sq3d = Math.Sqrt( zslp * zslp + zd * zd );
+			zslp = Math.Sqrt(xd * xd + yd * yd);
+			if (zd != 0)
+				sq3d = Math.Sqrt(zslp * zslp + zd * zd);
 			else
 				sq3d = zslp;
 
@@ -2625,51 +2629,51 @@ namespace Server
 			y = org.m_Y;
 			z = org.m_Z;
 			x = org.m_X;
-			while( Utility.NumberBetween( x, dest.m_X, org.m_X, 0.5 ) && Utility.NumberBetween( y, dest.m_Y, org.m_Y, 0.5 ) && Utility.NumberBetween( z, dest.m_Z, org.m_Z, 0.5 ) )
+			while (Utility.NumberBetween(x, dest.m_X, org.m_X, 0.5) && Utility.NumberBetween(y, dest.m_Y, org.m_Y, 0.5) && Utility.NumberBetween(z, dest.m_Z, org.m_Z, 0.5))
 			{
-				ix = (int)Math.Round( x );
-				iy = (int)Math.Round( y );
-				iz = (int)Math.Round( z );
-				if( path.Count > 0 )
+				ix = (int)Math.Round(x);
+				iy = (int)Math.Round(y);
+				iz = (int)Math.Round(z);
+				if (path.Count > 0)
 				{
 					p = path.Last;
 
-					if( p.m_X != ix || p.m_Y != iy || p.m_Z != iz )
-						path.Add( ix, iy, iz );
+					if (p.m_X != ix || p.m_Y != iy || p.m_Z != iz)
+						path.Add(ix, iy, iz);
 				}
 				else
 				{
-					path.Add( ix, iy, iz );
+					path.Add(ix, iy, iz);
 				}
 				x += run;
 				y += rise;
 				z += zslp;
 			}
 
-			if( path.Count == 0 )
+			if (path.Count == 0)
 				return true;//<--should never happen, but to be safe.
 
 			p = path.Last;
 
-			if( p != dest )
-				path.Add( dest );
+			if (p != dest)
+				path.Add(dest);
 
 			Point3D pTop = org, pBottom = dest;
-			Utility.FixPoints( ref pTop, ref pBottom );
+			Utility.FixPoints(ref pTop, ref pBottom);
 
 			int pathCount = path.Count;
 			int endTop = end.m_Z + 1;
 
-			for( int i = 0; i < pathCount; ++i )
+			for (int i = 0; i < pathCount; ++i)
 			{
 				Point3D point = path[i];
 				int pointTop = point.m_Z + 1;
 
-				LandTile landTile = Tiles.GetLandTile( point.X, point.Y );
+				LandTile landTile = Tiles.GetLandTile(point.X, point.Y);
 				int landZ = 0, landAvg = 0, landTop = 0;
-				GetAverageZ( point.m_X, point.m_Y, ref landZ, ref landAvg, ref landTop );
+				GetAverageZ(point.m_X, point.m_Y, ref landZ, ref landAvg, ref landTop);
 
-				if( landZ <= pointTop && landTop >= point.m_Z && (point.m_X != end.m_X || point.m_Y != end.m_Y || landZ > endTop || landTop < end.m_Z) && !landTile.Ignored )
+				if (landZ <= pointTop && landTop >= point.m_Z && (point.m_X != end.m_X || point.m_Y != end.m_Y || landZ > endTop || landTop < end.m_Z) && !landTile.Ignored)
 					return false;
 
 				/* --Do land tiles need to be checked?  There is never land between two people, always statics.--
@@ -2678,34 +2682,34 @@ namespace Server
 					return false;
 				*/
 
-				StaticTile[] statics = Tiles.GetStaticTiles( point.m_X, point.m_Y, true );
+				StaticTile[] statics = Tiles.GetStaticTiles(point.m_X, point.m_Y, true);
 
 				bool contains = false;
 				int ltID = landTile.ID;
 
-				for( int j = 0; !contains && j < m_InvalidLandTiles.Length; ++j )
+				for (int j = 0; !contains && j < m_InvalidLandTiles.Length; ++j)
 					contains = (ltID == m_InvalidLandTiles[j]);
 
-				if( contains && statics.Length == 0 )
+				if (contains && statics.Length == 0)
 				{
-					IPooledEnumerable<Item> eable = GetItemsInRange( point, 0 );
+					IPooledEnumerable<Item> eable = GetItemsInRange(point, 0);
 
-					foreach( Item item in eable )
+					foreach (Item item in eable)
 					{
-						if( item.Visible )
+						if (item.Visible)
 							contains = false;
 
-						if( !contains )
+						if (!contains)
 							break;
 					}
 
 					eable.Free();
 
-					if( contains )
+					if (contains)
 						return false;
 				}
 
-				for( int j = 0; j < statics.Length; ++j )
+				for (int j = 0; j < statics.Length; ++j)
 				{
 					StaticTile t = statics[j];
 
@@ -2714,9 +2718,9 @@ namespace Server
 					flags = id.Flags;
 					height = id.CalcHeight;
 
-					if( t.Z <= pointTop && t.Z + height >= point.Z && (flags & (TileFlag.Window | TileFlag.NoShoot)) != 0 )
+					if (t.Z <= pointTop && t.Z + height >= point.Z && (flags & (TileFlag.Window | TileFlag.NoShoot)) != 0)
 					{
-						if( point.m_X == end.m_X && point.m_Y == end.m_Y && t.Z <= endTop && t.Z + height >= end.m_Z )
+						if (point.m_X == end.m_X && point.m_Y == end.m_Y && t.Z <= endTop && t.Z + height >= end.m_Z)
 							continue;
 
 						return false;
@@ -2732,22 +2736,22 @@ namespace Server
 				}
 			}
 
-			Rectangle2D rect = new Rectangle2D( pTop.m_X, pTop.m_Y, (pBottom.m_X - pTop.m_X) + 1, (pBottom.m_Y - pTop.m_Y) + 1 );
+			Rectangle2D rect = new Rectangle2D(pTop.m_X, pTop.m_Y, (pBottom.m_X - pTop.m_X) + 1, (pBottom.m_Y - pTop.m_Y) + 1);
 
-			IPooledEnumerable<Item> area = GetItemsInBounds( rect );
+			IPooledEnumerable<Item> area = GetItemsInBounds(rect);
 
-			foreach( Item i in area )
+			foreach (Item i in area)
 			{
-				if( !i.Visible )
+				if (!i.Visible)
 					continue;
 
-				if( i is BaseMulti || i.ItemID > TileData.MaxItemValue )
+				if (i is BaseMulti || i.ItemID > TileData.MaxItemValue)
 					continue;
 
 				ItemData id = i.ItemData;
 				flags = id.Flags;
 
-				if( (flags & (TileFlag.Window | TileFlag.NoShoot)) == 0 )
+				if ((flags & (TileFlag.Window | TileFlag.NoShoot)) == 0)
 					continue;
 
 				height = id.CalcHeight;
@@ -2756,17 +2760,17 @@ namespace Server
 
 				int count = path.Count;
 
-				for( int j = 0; j < count; ++j )
+				for (int j = 0; j < count; ++j)
 				{
 					Point3D point = path[j];
 					int pointTop = point.m_Z + 1;
 					Point3D loc = i.Location;
 
 					//if ( t.Z <= point.Z && t.Z+height >= point.Z && ( height != 0 || ( t.Z == dest.Z && zd != 0 ) ) )
-					if( loc.m_X == point.m_X && loc.m_Y == point.m_Y &&
-						loc.m_Z <= pointTop && loc.m_Z + height >= point.m_Z )
+					if (loc.m_X == point.m_X && loc.m_Y == point.m_Y &&
+						loc.m_Z <= pointTop && loc.m_Z + height >= point.m_Z)
 					{
-						if( loc.m_X == end.m_X && loc.m_Y == end.m_Y && loc.m_Z <= endTop && loc.m_Z + height >= end.m_Z )
+						if (loc.m_X == end.m_X && loc.m_Y == end.m_Y && loc.m_Z <= endTop && loc.m_Z + height >= end.m_Z)
 							continue;
 
 						found = true;
@@ -2774,7 +2778,7 @@ namespace Server
 					}
 				}
 
-				if( !found )
+				if (!found)
 					continue;
 
 				area.Free();
@@ -2797,31 +2801,31 @@ namespace Server
 			return true;
 		}
 
-		public bool LineOfSight( object from, object dest )
+		public bool LineOfSight(object from, object dest)
 		{
-			if ( from == dest || ( from is Mobile && ( (Mobile) from ).AccessLevel > AccessLevel.Player ) )
+			if (from == dest || (from is Mobile && ((Mobile)from).AccessLevel > AccessLevel.Player))
 				return true;
-			else if ( dest is Item && from is Mobile && ( (Item) dest ).RootParent == from )
+			else if (dest is Item && from is Mobile && ((Item)dest).RootParent == from)
 				return true;
 
-			return LineOfSight( GetPoint( from, true ), GetPoint( dest, false ) );
+			return LineOfSight(GetPoint(from, true), GetPoint(dest, false));
 		}
 
-		public bool LineOfSight( Mobile from, Point3D target )
+		public bool LineOfSight(Mobile from, Point3D target)
 		{
-			if ( from.AccessLevel > AccessLevel.Player )
+			if (from.AccessLevel > AccessLevel.Player)
 				return true;
 
 			Point3D eye = from.Location;
 
 			eye.Z += 14;
 
-			return LineOfSight( eye, target );
+			return LineOfSight(eye, target);
 		}
 
-		public bool LineOfSight( Mobile from, Mobile to )
+		public bool LineOfSight(Mobile from, Mobile to)
 		{
-			if ( from == to || from.AccessLevel > AccessLevel.Player )
+			if (from == to || from.AccessLevel > AccessLevel.Player)
 				return true;
 
 			Point3D eye = from.Location;
@@ -2830,7 +2834,7 @@ namespace Server
 			eye.Z += 14;
 			target.Z += 14;//10;
 
-			return LineOfSight( eye, target );
+			return LineOfSight(eye, target);
 		}
 		#endregion
 
@@ -2842,18 +2846,18 @@ namespace Server
 			set { m_InvalidLandTiles = value; }
 		}
 
-		public int CompareTo( Map other )
+		public int CompareTo(Map other)
 		{
-			if ( other == null )
+			if (other == null)
 				return -1;
 
-			return m_MapID.CompareTo( other.m_MapID );
+			return m_MapID.CompareTo(other.m_MapID);
 		}
 
-		public int CompareTo( object other )
+		public int CompareTo(object other)
 		{
-			if ( other == null || other is Map )
-				return this.CompareTo( other );
+			if (other == null || other is Map)
+				return this.CompareTo(other);
 
 			throw new ArgumentException();
 		}
