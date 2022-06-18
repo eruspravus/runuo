@@ -14,9 +14,9 @@ namespace Server.Engines.ConPVP
 		private Mobile m_Challenger, m_Challenged;
 		private DuelContext m_Context;
 		private Participant m_Participant;
-		private int m_Slot;
+        private int m_Slot;
 
-		public string Center( string text )
+        public string Center( string text )
 		{
 			return String.Format( "<CENTER>{0}</CENTER>", text );
 		}
@@ -31,15 +31,15 @@ namespace Server.Engines.ConPVP
 
 		private bool m_Active = true;
 
-		public AcceptDuelGump( Mobile challenger, Mobile challenged, DuelContext context, Participant p, int slot ) : base( 50, 50 )
+		public AcceptDuelGump( Mobile challenger, Mobile challenged, DuelContext context, Participant p, int slot = -1 ) : base( 50, 50 )
 		{
 			m_Challenger = challenger;
 			m_Challenged = challenged;
 			m_Context = context;
 			m_Participant = p;
-			m_Slot = slot;
+            m_Slot = slot;
 
-			challenged.CloseGump( typeof( AcceptDuelGump ) );
+            challenged.CloseGump( typeof( AcceptDuelGump ) );
 
 			Closable = false;
 
@@ -198,7 +198,6 @@ namespace Server.Engines.ConPVP
 			if ( info.IsSwitched( 1 ) )
 			{
 				PlayerMobile pm = m_Challenged as PlayerMobile;
-
 				if ( pm == null )
 					return;
 
@@ -242,51 +241,58 @@ namespace Server.Engines.ConPVP
 							}
 						}
 					}
+					if ( !added && m_Participant.Players.Length < m_Context.DuelSettings.Size.Index+1)
+                    {
+						m_Participant.Add(m_Challenged);
+						added = true;
+
+					}
 
 					if ( added )
 					{
 						m_Challenger.SendMessage( "{0} has accepted the request.", m_Challenged.Name );
 						m_Challenged.SendMessage( "You have accepted the request from {0}.", m_Challenger.Name );
+						m_Context.RefreshGumps();
 
-						NetState ns = m_Challenger.NetState;
+						//NetState ns = m_Challenger.NetState;
 
-						if ( ns != null )
-						{
-							foreach ( Gump g in ns.Gumps )
-							{
-								if ( g is ParticipantGump )
-								{
-									ParticipantGump pg = (ParticipantGump)g;
+						//if ( ns != null )
+						//{
+						//	foreach ( Gump g in ns.Gumps )
+						//	{
+						//		if ( g is ParticipantGump )
+						//		{
+						//			ParticipantGump pg = (ParticipantGump)g;
 
-									if ( pg.Participant == m_Participant )
-									{
-										m_Challenger.SendGump( new ParticipantGump( m_Challenger, m_Context, m_Participant ) );
-										break;
-									}
-								}
-								else if ( g is DuelContextGump )
-								{
-									DuelContextGump dcg = (DuelContextGump)g;
+						//			if ( pg.Participant == m_Participant )
+						//			{
+						//				m_Challenger.SendGump( new ParticipantGump( m_Challenger, m_Context, m_Participant ) );
+						//				break;
+						//			}
+						//		}
+						//		else if ( g is DuelContextGump )
+						//		{
+						//			DuelContextGump dcg = (DuelContextGump)g;
 
-									if ( dcg.Context == m_Context )
-									{
-										m_Challenger.SendGump( new DuelContextGump( m_Challenger, m_Context ) );
-										break;
-									}
-								}
-								else if (g is DuelGump)
-								{
-									DuelGump dcg = (DuelGump)g;
+						//			if ( dcg.Context == m_Context )
+						//			{
+						//				m_Challenger.SendGump( new DuelContextGump( m_Challenger, m_Context ) );
+						//				break;
+						//			}
+						//		}
+						//		else if (g is DuelGump)
+						//		{
+						//			DuelGump dcg = (DuelGump)g;
 
-									if (dcg.Context == m_Context)
-									{
-										m_Challenger.SendGump(new DuelGump(m_Challenger, m_Context));
-										m_Challenged.SendGump(new DuelGump(m_Challenged, m_Context));
-										break;
-									}
-								}
-							}
-						}
+						//			if (dcg.Context == m_Context)
+						//			{
+						//				//m_Challenger.SendGump(new DuelGump(m_Challenger, m_Context));
+						//				//m_Challenged.SendGump(new DuelGump(m_Challenged, m_Context));
+						//                                  break;
+						//			}
+						//		}
+						//	}
+						//}
 					}
 					else
 					{

@@ -12,11 +12,11 @@ namespace Server.Engines.ConPVP
 		{
 			get
 			{
-				if ( m_Root == null )
+				if (m_Root == null)
 				{
 					ArrayList entries = new ArrayList();
 
-					entries.Add( new RulesetLayout( "Spells", new RulesetLayout[]
+					entries.Add(new RulesetLayout("Spells", new RulesetLayout[]
 						{
 							new RulesetLayout( "1st Circle", "Spells", new string[]
 							{
@@ -74,9 +74,9 @@ namespace Server.Engines.ConPVP
 								"Summon Daemon", "Earth Elemental",
 								"Fire Elemental", "Water Elemental"
 							} )
-						} ) );
+						}));
 
-					if ( Core.AOS )
+					if (Core.AOS)
 					{
 						//entries.Add( new RulesetLayout( "Chivalry", new string[]
 						//	{
@@ -112,7 +112,7 @@ namespace Server.Engines.ConPVP
 						//		"Wraith Form"
 						//	} ) );
 
-						if ( Core.SE )
+						if (Core.SE)
 						{
 							//entries.Add( new RulesetLayout( "Bushido", new string[]
 							//{
@@ -161,11 +161,11 @@ namespace Server.Engines.ConPVP
 						}
 					}
 
-					if ( Core.AOS )
+					if (Core.AOS)
 					{
-						if ( Core.SE )
+						if (Core.SE)
 						{
-							entries.Add( new RulesetLayout( "Combat Abilities", new string[]
+							entries.Add(new RulesetLayout("Combat Abilities", new string[]
 							{
 								"Stun",
 								"Disarm",
@@ -192,13 +192,13 @@ namespace Server.Engines.ConPVP
 								"Dual Wield",
 								"Double Shot",
 								"Armor Pierce"
-							} ) );
+							}));
 
 							//TODO: ADD ML ABILITIES
 						}
 						else
 						{
-							entries.Add( new RulesetLayout( "Combat Abilities", new string[]
+							entries.Add(new RulesetLayout("Combat Abilities", new string[]
 							{
 								"Stun",
 								"Disarm",
@@ -215,22 +215,22 @@ namespace Server.Engines.ConPVP
 								"Paralyzing Blow",
 								"Shadow Strike",
 								"Whirlwind Attack"
-							} ) );
+							}));
 						}
 					}
 					else
 					{
-						entries.Add( new RulesetLayout( "Combat Abilities", new string[]
+						entries.Add(new RulesetLayout("Combat Abilities", new string[]
 							{
 								"Stun",
 								"Disarm",
 								"Concussion Blow",
 								"Crushing Blow",
 								"Paralyzing Blow"
-							} ) );
+							}));
 					}
 
-					entries.Add( new RulesetLayout( "Skills", new string[]
+					entries.Add(new RulesetLayout("Skills", new string[]
 						{
 							"Anatomy",
 							"Detect Hidden",
@@ -241,28 +241,28 @@ namespace Server.Engines.ConPVP
 							"Stealing",
 							"Spirit Speak",
 							"Stealth"
-						} ) );
+						}));
 
-					if ( Core.AOS )
+					if (Core.AOS)
 					{
-						entries.Add( new RulesetLayout( "Weapons", new string[]
+						entries.Add(new RulesetLayout("Weapons", new string[]
 						{
 							"Magical",
 							"Melee",
 							"Ranged",
 							"Poisoned",
 							"Wrestling"
-						} ) );
+						}));
 
-						entries.Add( new RulesetLayout( "Armor", new string[]
+						entries.Add(new RulesetLayout("Armor", new string[]
 							{
 								"Magical",
 								"Shields"
-							} ) );
+							}));
 					}
 					else
 					{
-						entries.Add( new RulesetLayout( "Weapons", new string[]
+						entries.Add(new RulesetLayout("Weapons", new string[]
 						{
 							"Magical",
 							"Melee",
@@ -270,19 +270,19 @@ namespace Server.Engines.ConPVP
 							"Poisoned",
 							"Wrestling",
 							"Runics"
-						} ) );
+						}));
 
-						entries.Add( new RulesetLayout( "Armor", new string[]
+						entries.Add(new RulesetLayout("Armor", new string[]
 							{
 								"Magical",
 								"Shields",
 								"Colored"
-							} ) );
+							}));
 					}
 
-					if( Core.SE )
+					if (Core.SE)
 					{
-						entries.Add( new RulesetLayout( "Items", new RulesetLayout[]
+						entries.Add(new RulesetLayout("Items", new RulesetLayout[]
 						{
 							new RulesetLayout( "Potions", new string[]
 							{
@@ -307,11 +307,11 @@ namespace Server.Engines.ConPVP
 							"Shurikens",
 							"Fukiya Darts",
 							"Fire Horns"
-						} ) );
+						}));
 					}
 					else
 					{
-						entries.Add( new RulesetLayout( "Items", new RulesetLayout[]
+						entries.Add(new RulesetLayout("Items", new RulesetLayout[]
 						{
 							new RulesetLayout( "Potions", new string[]
 							{
@@ -334,10 +334,10 @@ namespace Server.Engines.ConPVP
 							"Mounts",
 							"Orange Petals",
 							"Fire Horns"
-						} ) );
+						}));
 					}
 
-					m_Root = new RulesetLayout( "Rules", (RulesetLayout[])entries.ToArray( typeof( RulesetLayout ) ) );
+					m_Root = new RulesetLayout("Rules", (RulesetLayout[])entries.ToArray(typeof(RulesetLayout)));
 					m_Root.ComputeOffsets();
 
 					// Set up default rulesets
@@ -502,147 +502,153 @@ namespace Server.Engines.ConPVP
 					//}
 					//else
 					//{
-						#region Standard All Skills
+					#region Standard All Skills
 
-						Ruleset all = new Ruleset( m_Root );
+					Ruleset all = new Ruleset(m_Root);
 
-						all.Title = "Standard All Skills";
+					all.CountHealPots = 20;
+					all.CountCurePots = 20;
+					all.CountExplotionPots = 50;
+					all.CountRefreshPots = 20;
+					all.CountStregthPots = 20;
+					all.CountAgilityPots = 20;
+					all.Title = "Standard All Skills";
 
 
-						all.SetOptionRange( "Spells", true );
+					all.SetOptionRange("Spells", true);
 
-						//all.SetOption( "Spells", "Wall of Stone", false );
-						//all.SetOption( "Spells", "Fire Field", false );
-						//all.SetOption( "Spells", "Poison Field", false );
-						//all.SetOption( "Spells", "Energy Field", false );
-						//all.SetOption( "Spells", "Teleport", false );
-						//all.SetOption( "Spells", "Wall of Stone", false );
-						//all.SetOption( "Spells", "Arch Protection", false );
-						all.SetOption( "Spells", "Recall", false );
-						//all.SetOption( "Spells", "Blade Spirits", false );
-						//all.SetOption( "Spells", "Incognito", false );
-						all.SetOption( "Spells", "Magic Reflection", false );
-						all.SetOption( "Spells", "Paralyze", false );
-						//all.SetOption( "Spells", "Summon Creature", false );
-						all.SetOption( "Spells", "Invisibility", false );
-						all.SetOption( "Spells", "Mark", false );
-						//all.SetOption( "Spells", "Paralyze Field", false );
-						//all.SetOption( "Spells", "Energy Field", false );
-						all.SetOption( "Spells", "Gate Travel", false );
-						//all.SetOption( "Spells", "Polymorph", false );
-						//all.SetOption( "Spells", "Energy Vortex", false );
-						//all.SetOption( "Spells", "Air Elemental", false );
-						//all.SetOption( "Spells", "Summon Daemon", false );
-						//all.SetOption( "Spells", "Earth Elemental", false );
-						//all.SetOption( "Spells", "Fire Elemental", false );
-						//all.SetOption( "Spells", "Water Elemental", false );
-						//all.SetOption( "Spells", "Earthquake", false );
-						//all.SetOption( "Spells", "Meteor Swarm", false );
-						//all.SetOption( "Spells", "Chain Lightning", false );
-						//all.SetOption( "Spells", "Resurrection", false );
+					//all.SetOption( "Spells", "Wall of Stone", false );
+					//all.SetOption( "Spells", "Fire Field", false );
+					//all.SetOption( "Spells", "Poison Field", false );
+					//all.SetOption( "Spells", "Energy Field", false );
+					//all.SetOption( "Spells", "Teleport", false );
+					//all.SetOption( "Spells", "Wall of Stone", false );
+					//all.SetOption( "Spells", "Arch Protection", false );
+					all.SetOption("Spells", "Recall", false);
+					//all.SetOption( "Spells", "Blade Spirits", false );
+					//all.SetOption( "Spells", "Incognito", false );
+					all.SetOption("Spells", "Magic Reflection", false);
+					all.SetOption("Spells", "Paralyze", false);
+					//all.SetOption( "Spells", "Summon Creature", false );
+					all.SetOption("Spells", "Invisibility", false);
+					all.SetOption("Spells", "Mark", false);
+					//all.SetOption( "Spells", "Paralyze Field", false );
+					//all.SetOption( "Spells", "Energy Field", false );
+					all.SetOption("Spells", "Gate Travel", false);
+					//all.SetOption( "Spells", "Polymorph", false );
+					//all.SetOption( "Spells", "Energy Vortex", false );
+					//all.SetOption( "Spells", "Air Elemental", false );
+					//all.SetOption( "Spells", "Summon Daemon", false );
+					//all.SetOption( "Spells", "Earth Elemental", false );
+					//all.SetOption( "Spells", "Fire Elemental", false );
+					//all.SetOption( "Spells", "Water Elemental", false );
+					//all.SetOption( "Spells", "Earthquake", false );
+					//all.SetOption( "Spells", "Meteor Swarm", false );
+					//all.SetOption( "Spells", "Chain Lightning", false );
+					//all.SetOption( "Spells", "Resurrection", false );
 
-						//all.SetOptionRange( "Necromancy", true );
-						//all.SetOption( "Necromancy", "Summon Familiar", false );
-						//all.SetOption( "Necromancy", "Vengeful Spirit", false );
-						//all.SetOption( "Necromancy", "Animate Dead", false );
-						//all.SetOption( "Necromancy", "Wither", false );
-						//all.SetOption( "Necromancy", "Poison Strike", false );
+					//all.SetOptionRange( "Necromancy", true );
+					//all.SetOption( "Necromancy", "Summon Familiar", false );
+					//all.SetOption( "Necromancy", "Vengeful Spirit", false );
+					//all.SetOption( "Necromancy", "Animate Dead", false );
+					//all.SetOption( "Necromancy", "Wither", false );
+					//all.SetOption( "Necromancy", "Poison Strike", false );
 
-						//all.SetOptionRange( "Chivalry", true );
-						//all.SetOption( "Chivalry", "Sacred Journey", false );
-						//all.SetOption( "Chivalry", "Enemy of One", false );
-						//all.SetOption( "Chivalry", "Noble Sacrifice", false );
+					//all.SetOptionRange( "Chivalry", true );
+					//all.SetOption( "Chivalry", "Sacred Journey", false );
+					//all.SetOption( "Chivalry", "Enemy of One", false );
+					//all.SetOption( "Chivalry", "Noble Sacrifice", false );
 
-						all.SetOptionRange( "Combat Abilities", true );
-						//all.SetOption( "Combat Abilities", "Paralyzing Blow", false );
-						//all.SetOption( "Combat Abilities", "Shadow Strike", false );
+					all.SetOptionRange("Combat Abilities", true);
+					//all.SetOption( "Combat Abilities", "Paralyzing Blow", false );
+					//all.SetOption( "Combat Abilities", "Shadow Strike", false );
 
-						all.SetOption( "Skills", "Anatomy", true );
-						all.SetOption( "Skills", "Detect Hidden", true );
-						all.SetOption( "Skills", "Poisoning", true );
-						all.SetOption( "Skills", "Spirit Speak", true );
-						all.SetOption( "Skills", "Evaluating Intelligence", true );
+					all.SetOption("Skills", "Anatomy", true);
+					all.SetOption("Skills", "Detect Hidden", true);
+					all.SetOption("Skills", "Poisoning", true);
+					all.SetOption("Skills", "Spirit Speak", true);
+					all.SetOption("Skills", "Evaluating Intelligence", true);
 
-						all.SetOptionRange( "Weapons", true );
-						//all.SetOption( "Weapons", "Poisoned", false );
+					all.SetOptionRange("Weapons", true);
+					//all.SetOption( "Weapons", "Poisoned", false );
 
-						all.SetOptionRange( "Armor", true );
+					all.SetOptionRange("Armor", true);
 
-						//all.SetOptionRange( "Ninjitsu", true );
-						//all.SetOption( "Ninjitsu", "Animal Form", false );
-						//all.SetOption( "Ninjitsu", "Mirror Image", false );
-						//all.SetOption( "Ninjitsu", "Backstab", false );
-						//all.SetOption( "Ninjitsu", "Suprise Attack", false );
-						//all.SetOption( "Ninjitsu", "Shadow Jump", false );
+					//all.SetOptionRange( "Ninjitsu", true );
+					//all.SetOption( "Ninjitsu", "Animal Form", false );
+					//all.SetOption( "Ninjitsu", "Mirror Image", false );
+					//all.SetOption( "Ninjitsu", "Backstab", false );
+					//all.SetOption( "Ninjitsu", "Suprise Attack", false );
+					//all.SetOption( "Ninjitsu", "Shadow Jump", false );
 
-						//all.SetOptionRange( "Bushido", true );
+					//all.SetOptionRange( "Bushido", true );
 
-						//all.SetOptionRange( "Spellweaving", true );
-						//all.SetOption( "Spellweaving", "Gift of Life", false );
-						//all.SetOption( "Spellweaving", "Summon Fey", false );
-						//all.SetOption( "Spellweaving", "Summon Fiend", false );
-						//all.SetOption( "Spellweaving", "Nature's Fury", false );
+					//all.SetOptionRange( "Spellweaving", true );
+					//all.SetOption( "Spellweaving", "Gift of Life", false );
+					//all.SetOption( "Spellweaving", "Summon Fey", false );
+					//all.SetOption( "Spellweaving", "Summon Fiend", false );
+					//all.SetOption( "Spellweaving", "Nature's Fury", false );
 
-						all.SetOptionRange( "Potions", true );
-						all.SetOption( "Items", "Bandages", true );
-						all.SetOption( "Items", "Trapped Containers", true );
+					all.SetOptionRange("Potions", true);
+					all.SetOption("Items", "Bandages", true);
+					all.SetOption("Items", "Trapped Containers", true);
 
-						m_Root.Defaults = new Ruleset[] { all };
-						#endregion
+					m_Root.Defaults = new Ruleset[] { all };
+					#endregion
 					//}
 
 					// Set up flavors
 
-					Ruleset pots = new Ruleset( m_Root );
+					Ruleset pots = new Ruleset(m_Root);
 
 					pots.Title = "Ban Potions";
 
-					pots.SetOptionRange( "Potions", false);
+					pots.SetOptionRange("Potions", false);
 
-					Ruleset para = new Ruleset( m_Root );
+					Ruleset para = new Ruleset(m_Root);
 
 					para.Title = "Ban Paralyze";
-					para.SetOption( "Spells", "Paralyze", false);
-					para.SetOption( "Spells", "Paralyze Field", false);
-					para.SetOption( "Combat Abilities", "Paralyzing Blow", false);
+					para.SetOption("Spells", "Paralyze", false);
+					para.SetOption("Spells", "Paralyze Field", false);
+					para.SetOption("Combat Abilities", "Paralyzing Blow", false);
 
-					Ruleset fields = new Ruleset( m_Root );
+					Ruleset fields = new Ruleset(m_Root);
 
 					fields.Title = "Ban Fields";
-					fields.SetOption( "Spells", "Wall of Stone", false);
-					fields.SetOption( "Spells", "Fire Field", false);
-					fields.SetOption( "Spells", "Poison Field", false);
-					fields.SetOption( "Spells", "Energy Field", false);
-					fields.SetOption( "Spells", "Wildfire", false);
+					fields.SetOption("Spells", "Wall of Stone", false);
+					fields.SetOption("Spells", "Fire Field", false);
+					fields.SetOption("Spells", "Poison Field", false);
+					fields.SetOption("Spells", "Energy Field", false);
+					fields.SetOption("Spells", "Wildfire", false);
 
-					Ruleset area = new Ruleset( m_Root );
+					Ruleset area = new Ruleset(m_Root);
 
 					area.Title = "Ban Area Effect";
-					area.SetOption( "Spells", "Earthquake", false);
-					area.SetOption( "Spells", "Meteor Swarm", false);
-					area.SetOption( "Spells", "Chain Lightning", false);
-					area.SetOption( "Necromancy", "Wither", false);
-					area.SetOption( "Necromancy", "Poison Strike", false);
+					area.SetOption("Spells", "Earthquake", false);
+					area.SetOption("Spells", "Meteor Swarm", false);
+					area.SetOption("Spells", "Chain Lightning", false);
+					area.SetOption("Necromancy", "Wither", false);
+					area.SetOption("Necromancy", "Poison Strike", false);
 
-					Ruleset summons = new Ruleset( m_Root );
+					Ruleset summons = new Ruleset(m_Root);
 
 					summons.Title = "Ban Summons";
-					summons.SetOption( "Spells", "Blade Spirits", false );
-					summons.SetOption( "Spells", "Energy Vortex", false);
-					summons.SetOption( "Spells", "Air Elemental", false);
-					summons.SetOption( "Spells", "Summon Daemon", false);
-					summons.SetOption( "Spells", "Earth Elemental", false);
-					summons.SetOption( "Spells", "Fire Elemental", false);
-					summons.SetOption( "Spells", "Water Elemental", false);
-					summons.SetOption( "Necromancy", "Summon Familiar", false);
-					summons.SetOption( "Necromancy", "Vengeful Spirit", false);
-					summons.SetOption( "Necromancy", "Animate Dead", false);
-					summons.SetOption( "Ninjitsu", "Mirror Image", false);
-					summons.SetOption( "Spellweaving", "Summon Fey", false);
-					summons.SetOption( "Spellweaving", "Summon Fiend", false);
-					summons.SetOption( "Spellweaving", "Nature's Fury", false);
+					summons.SetOption("Spells", "Blade Spirits", false);
+					summons.SetOption("Spells", "Energy Vortex", false);
+					summons.SetOption("Spells", "Air Elemental", false);
+					summons.SetOption("Spells", "Summon Daemon", false);
+					summons.SetOption("Spells", "Earth Elemental", false);
+					summons.SetOption("Spells", "Fire Elemental", false);
+					summons.SetOption("Spells", "Water Elemental", false);
+					summons.SetOption("Necromancy", "Summon Familiar", false);
+					summons.SetOption("Necromancy", "Vengeful Spirit", false);
+					summons.SetOption("Necromancy", "Animate Dead", false);
+					summons.SetOption("Ninjitsu", "Mirror Image", false);
+					summons.SetOption("Spellweaving", "Summon Fey", false);
+					summons.SetOption("Spellweaving", "Summon Fiend", false);
+					summons.SetOption("Spellweaving", "Nature's Fury", false);
 
-					m_Root.Flavors = new Ruleset[]{ pots, fields, area, summons };
+					m_Root.Flavors = new Ruleset[] { pots, fields, area, summons };
 				}
 
 				return m_Root;
@@ -660,127 +666,127 @@ namespace Server.Engines.ConPVP
 		private RulesetLayout m_Parent;
 		private RulesetLayout[] m_Children;
 
-		public string Title{ get{ return m_Title; } }
-		public string Description{ get{ return m_Description; } }
-		public string[] Options{ get{ return m_Options; } }
+		public string Title { get { return m_Title; } }
+		public string Description { get { return m_Description; } }
+		public string[] Options { get { return m_Options; } }
 
-		public int Offset{ get{ return m_Offset; } }
-		public int TotalLength{ get{ return m_TotalLength; } }
+		public int Offset { get { return m_Offset; } }
+		public int TotalLength { get { return m_TotalLength; } }
 
-		public RulesetLayout Parent{ get{ return m_Parent; } }
-		public RulesetLayout[] Children{ get{ return m_Children; } }
+		public RulesetLayout Parent { get { return m_Parent; } }
+		public RulesetLayout[] Children { get { return m_Children; } }
 
-		public Ruleset[] Defaults{ get{ return m_Defaults; } set{ m_Defaults = value; } }
-		public Ruleset[] Flavors{ get{ return m_Flavors; } set{ m_Flavors = value; } }
+		public Ruleset[] Defaults { get { return m_Defaults; } set { m_Defaults = value; } }
+		public Ruleset[] Flavors { get { return m_Flavors; } set { m_Flavors = value; } }
 
-		public RulesetLayout FindByTitle( string title )
+		public RulesetLayout FindByTitle(string title)
 		{
-			if ( m_Title == title )
+			if (m_Title == title)
 				return this;
 
-			for ( int i = 0; i < m_Children.Length; ++i )
+			for (int i = 0; i < m_Children.Length; ++i)
 			{
-				RulesetLayout layout = m_Children[i].FindByTitle( title );
+				RulesetLayout layout = m_Children[i].FindByTitle(title);
 
-				if ( layout != null )
+				if (layout != null)
 					return layout;
 			}
 
 			return null;
 		}
 
-		public string FindByIndex( int index )
+		public string FindByIndex(int index)
 		{
-			if ( index >= m_Offset && index < (m_Offset + m_Options.Length) )
+			if (index >= m_Offset && index < (m_Offset + m_Options.Length))
 				return m_Description + ": " + m_Options[index - m_Offset];
 
-			for ( int i = 0; i < m_Children.Length; ++i )
+			for (int i = 0; i < m_Children.Length; ++i)
 			{
-				string opt = m_Children[i].FindByIndex( index );
+				string opt = m_Children[i].FindByIndex(index);
 
-				if ( opt != null )
+				if (opt != null)
 					return opt;
 			}
 
 			return null;
 		}
 
-		public RulesetLayout FindByOption( string title, string option, ref int index )
+		public RulesetLayout FindByOption(string title, string option, ref int index)
 		{
-			if ( title == null || m_Title == title )
+			if (title == null || m_Title == title)
 			{
-				index = GetOptionIndex( option );
+				index = GetOptionIndex(option);
 
-				if ( index >= 0 )
+				if (index >= 0)
 					return this;
 
 				title = null;
 			}
 
-			for ( int i = 0; i < m_Children.Length; ++i )
+			for (int i = 0; i < m_Children.Length; ++i)
 			{
-				RulesetLayout layout = m_Children[i].FindByOption( title, option, ref index );
+				RulesetLayout layout = m_Children[i].FindByOption(title, option, ref index);
 
-				if ( layout != null )
+				if (layout != null)
 					return layout;
 			}
 
 			return null;
 		}
 
-		public int GetOptionIndex( string option )
+		public int GetOptionIndex(string option)
 		{
-			return Array.IndexOf( m_Options, option );
+			return Array.IndexOf(m_Options, option);
 		}
 
 		public void ComputeOffsets()
 		{
 			int offset = 0;
 
-			RecurseComputeOffsets( ref offset );
+			RecurseComputeOffsets(ref offset);
 		}
 
-		private int RecurseComputeOffsets( ref int offset )
+		private int RecurseComputeOffsets(ref int offset)
 		{
 			m_Offset = offset;
 
 			offset += m_Options.Length;
 			m_TotalLength += m_Options.Length;
 
-			for ( int i = 0; i < m_Children.Length; ++i )
-				m_TotalLength += m_Children[i].RecurseComputeOffsets( ref offset );
+			for (int i = 0; i < m_Children.Length; ++i)
+				m_TotalLength += m_Children[i].RecurseComputeOffsets(ref offset);
 
 			return m_TotalLength;
 		}
 
-		public RulesetLayout( string title, string[] options ) : this( title, title, new RulesetLayout[0], options )
+		public RulesetLayout(string title, string[] options) : this(title, title, new RulesetLayout[0], options)
 		{
 		}
 
-		public RulesetLayout( string title, string description, string[] options ) : this( title, description, new RulesetLayout[0], options )
+		public RulesetLayout(string title, string description, string[] options) : this(title, description, new RulesetLayout[0], options)
 		{
 		}
 
-		public RulesetLayout( string title, RulesetLayout[] children ) : this( title, title, children, new string[0] )
+		public RulesetLayout(string title, RulesetLayout[] children) : this(title, title, children, new string[0])
 		{
 		}
 
-		public RulesetLayout( string title, string description, RulesetLayout[] children ) : this( title, description, children, new string[0] )
+		public RulesetLayout(string title, string description, RulesetLayout[] children) : this(title, description, children, new string[0])
 		{
 		}
 
-		public RulesetLayout( string title, RulesetLayout[] children, string[] options ) : this( title, title, children, options )
+		public RulesetLayout(string title, RulesetLayout[] children, string[] options) : this(title, title, children, options)
 		{
 		}
 
-		public RulesetLayout( string title, string description, RulesetLayout[] children, string[] options )
+		public RulesetLayout(string title, string description, RulesetLayout[] children, string[] options)
 		{
 			m_Title = title;
 			m_Description = description;
 			m_Children = children;
 			m_Options = options;
 
-			for ( int i = 0; i < children.Length; ++i )
+			for (int i = 0; i < children.Length; ++i)
 				children[i].m_Parent = this;
 		}
 	}

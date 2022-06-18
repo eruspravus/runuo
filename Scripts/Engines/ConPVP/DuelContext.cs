@@ -52,6 +52,8 @@ namespace Server.Engines.ConPVP
 		public Ruleset Ruleset { get { return m_Ruleset; } }
 		public Arena Arena { get { return m_Arena; } }
 
+		public DuelSettings DuelSettings { get { return duelSettings; } }
+
 		private bool CantDoAnything(Mobile mob)
 		{
 			if (m_EventGame != null)
@@ -64,10 +66,13 @@ namespace Server.Engines.ConPVP
 		{
 			PlayerMobile pm = mob as PlayerMobile;
 
-			if (pm == null || pm.DuelContext == null || pm.DuelContext.m_EventGame == null)
+			if (pm == null || pm.DuelContext == null) 
 				return false;
 
-			return pm.DuelContext.m_EventGame.FreeConsume;
+			if (pm.DuelContext.m_EventGame != null)
+				return pm.DuelContext.m_EventGame.FreeConsume || pm.DuelContext.DuelSettings.ItemConsumtion.Index == 0;
+			else
+				return pm.DuelContext.DuelSettings.ItemConsumtion.Index == 0;
 		}
 
 		public void DelayBounce(TimeSpan ts, Mobile mob, Container corpse)
@@ -436,7 +441,27 @@ namespace Server.Engines.ConPVP
 			mob.Frozen = false;
 		}
 
-		public void OnMapChanged(Mobile mob)
+        internal void RefreshGumps()
+		{
+			foreach (Participant p in this.Participants)
+			{
+				if (p == null)
+					continue;
+
+				foreach (DuelPlayer dp in p.Players)
+				{
+					if (dp == null)
+						continue;
+					if (dp.Mobile == null)
+						continue;
+
+					dp.Mobile.CloseGump(typeof(DuelGump));
+					dp.Mobile.SendGump(new DuelGump(dp.Mobile, this));
+				}
+			}
+		}
+
+        public void OnMapChanged(Mobile mob)
 		{
 			OnLocationChanged(mob);
 		}
@@ -771,7 +796,7 @@ namespace Server.Engines.ConPVP
 
 			StopSDTimers();
 
-			Type[] types = new Type[] { typeof(DuelGump) }; // { typeof(BeginGump), typeof(DuelContextGump), typeof(ParticipantGump), typeof(PickRulesetGump), typeof(ReadyGump), typeof(ReadyUpGump), typeof(RulesetGump) };
+			Type[] types = new Type[] { typeof(DuelGump), typeof(DuelTemplateGump) }; // { typeof(BeginGump), typeof(DuelContextGump), typeof(ParticipantGump), typeof(PickRulesetGump), typeof(ReadyGump), typeof(ReadyUpGump), typeof(RulesetGump) };
 
 			for (int i = 0; i < m_Participants.Count; ++i)
 			{
@@ -2564,8 +2589,9 @@ namespace Server.Engines.ConPVP
 		public Tournament m_Tournament;
 		public TournyMatch m_Match;
 		public EventGame m_EventGame;
+        private DuelSettings duelSettings = new DuelSettings();
 
-		public Tournament Tournament { get { return m_Tournament; } }
+        public Tournament Tournament { get { return m_Tournament; } }
 
 		private void CheckAndStart(Action<int> callbackAction)
 		{
@@ -2797,8 +2823,8 @@ namespace Server.Engines.ConPVP
 					Mobile mob = pl.Mobile;
 
 					if (m_Tournament == null)
-
 						CloseAndSendGump(mob, new DuelGump(mob, this, count), types);
+
 					if (!pl.Ready)
 					{
 						isAllReady = false;

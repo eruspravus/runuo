@@ -1,376 +1,656 @@
 using System;
+using Server;
 using Server.Gumps;
-using Server.Mobiles;
 using Server.Network;
+using Server.Commands;
+using Server.Engines.ConPVP;
+using Server.Mobiles;
 using Server.Targeting;
 
-namespace Server.Engines.ConPVP
+namespace Server.Gumps
 {
 	public class DuelGump : Gump
 	{
-		private Mobile from;
+		private Mobile caller;
 		private DuelContext context;
 
-		private const int LabelColor32 = 0x000000;
-		private const int ReadyColor = 0x00FF00;
-		private const int NotReadyColor = 0xFF0000;
-
-
-		private string[] pages = new string[] { "Rules", "Template", "Other" };
-		private int count = -1;
-
-		public Mobile From { get { return from; } }
+		public Mobile From { get { return caller; } }
 		public DuelContext Context { get { return context; } }
 
-		public DuelGump(Mobile fromMobile, DuelContext duelContext) : this(fromMobile, duelContext, -1)
-		{
-		}
+		//public static void Initialize()
+		//      {
+		//          CommandSystem.Register("DuelGump", AccessLevel.Administrator, new CommandEventHandler(DuelGump_OnCommand));
+		//      }
 
-		public DuelGump(Mobile fromMobile, DuelContext duelContext, int count) : base(50, 50)
+		//      [Usage("DuelGump")]
+		//      [Description("Makes a call to your custom gump.")]
+		//      public static void DuelGump_OnCommand(CommandEventArgs e)
+		//      {
+		//          var caller = e.Mobile;
+
+		//          if (caller.HasGump(typeof(DuelGump)))
+		//              caller.CloseGump(typeof(DuelGump));
+		//          caller.SendGump(new DuelGump(caller));
+		//      }
+
+		public DuelGump(Mobile from, DuelContext duelContext, int old = -1) : this()
 		{
-			from = fromMobile;
+			caller = from;
 			context = duelContext;
-			this.count = count;
 
-			if (count != -1)
+			PlayerMobile fromPlayer = caller as PlayerMobile;
+			bool isInitiator = fromPlayer == context.Initiator;
+			int readyHue = 33;
+			int readyIcon = 2474;
+			string readyLabel = "Not Ready";
+			if (fromPlayer.DuelPlayer.Ready)
 			{
-				Closable = false;
-				Dragable = false;
+				readyHue = 67;
+				readyLabel = "Ready";
+				readyIcon = 2154;
 			}
 
-			from.CloseGump(typeof(DuelGump));
-			from.CloseGump(typeof(RulesetGump));
-			from.CloseGump(typeof(DuelContextGump));
-			from.CloseGump(typeof(ParticipantGump));
+			AddPage(0);
 
-			DrawCurrentPage(0);
-		}
+			//Shell
+			AddBackground(60, 10, 688, 470, 5054);
+			AddImage(10, 9, 10400);
+			AddImage(10, 400, 10402);
+			AddLabel(114, 20, 0, @"Duel Setup");
+			AddImageTiled(220, 15, 479, 31, 10460);
+			AddButton(600, 400, readyIcon, readyIcon, BitConverter.ToInt32(new byte[] { 1, 0, fromPlayer.DuelPlayer.Ready ? (byte)1 : (byte)0, 0 }, 0), GumpButtonType.Reply, 0); //Ready
+			AddLabel(647, 404, readyHue, readyLabel);
+			AddImageTiled(170, 438, 568, 31, 10460);
+			AddButton(710, 19, 1150, 5201, 0, GumpButtonType.Reply, 0); //Skills
+			AddButton(96, 444, 2017, 2016, BitConverter.ToInt32(new byte[] { 1, 1, 0, 0 }, 0), GumpButtonType.Reply, 0); //Close
 
-		public void DrawCurrentPage(int currentPage)
-		{
-			int xOffset = 30;
-			AddBackground(1, 1, 800, 600, 9380);
-			AddHtml(xOffset, 5, 800 - 30, 50, Center(Color("Duel", LabelColor32, 7)), false, false);
-			//DrawPageMenu(50, 1, 800 - 80, 50, currentPage);
-			PlayerMobile fromPlayer = from as PlayerMobile;
-
-			DrawParticipant(xOffset, 40, fromPlayer);
-
-			DrawReadyButton(xOffset, 530, fromPlayer);
-		}
-
-		public void DrawReadyButton(int x, int y, PlayerMobile fromPlayer)
-		{
-			int size = 7;
-			int textOffset = 40;
-			int rdyTextColor = fromPlayer.DuelPlayer.Ready ? ReadyColor : NotReadyColor;
-			if (count == -1)
-			{
-				AddButton(x, y, fromPlayer.DuelPlayer.Ready ? 9730 : 9727, fromPlayer.DuelPlayer.Ready ? 9727 : 9730, GetButtonID(0, 0), GumpButtonType.Reply, 0);
-				//AddHtml(x + textOffset - 1, y, 250, 20, Color("Ready", BlackColor32, size), false, false);
-				//AddHtml(x + textOffset + 1, y, 250, 20, Color("Ready", BlackColor32, size), false, false);
-				//AddHtml(x + textOffset, y - 1, 250, 20, Color("Ready.", BlackColor32, size), false, false);
-				//AddHtml(x + textOffset, y + 1, 250, 20, Color("Ready", BlackColor32, size), false, false);
-				AddHtml(x + textOffset, y, 250, 20, Color("Ready", rdyTextColor, size), false, false);
-			}
-			else
-			{
-				AddHtml(x + textOffset, y, 250, 20, Color("Match Starting: " + count.ToString(), NotReadyColor, 22), false, false);
-			}
-		}
-		public void DrawParticipant(int x, int y, PlayerMobile fromPlayer)
-		{
-			int xColumnSize = 200;
-			int yRowSize = 22;
-			int xOffset = 15;
-			int yOffset = 15;
+			//Particiants
+			int teamLocY = 50;
+			int teamHeight = 100;
+			int teamSpacer = 5;
 
 			for (int participantsIndex = 0; participantsIndex < context.Participants.Count; ++participantsIndex)
 			{
-				Participant p = (Participant)context.Participants[participantsIndex];
-				int hight = yOffset + (yRowSize * (p.Count + 1));
+				Participant participant = (Participant)context.Participants[participantsIndex];
+				if (participant == null)
+					continue;
+				bool myTeam = fromPlayer.DuelPlayer.Participant == participant;
 
-				int xDrawColumn = x + ((xColumnSize + xOffset) * participantsIndex);
-				AddBackground(xDrawColumn, y + yOffset, xColumnSize, hight, 9300);
-				AddHtml(xDrawColumn + 5, y + 15, 180, 20, Color(string.Format("Team {0} ({1}/{2})", 1 + participantsIndex, p.FilledSlots, p.Count), LabelColor32), false, false);
-				if (fromPlayer == context.Initiator)
+				int fillCount = 0;
+				int highestFilledSlotIndex = 0;
+				for (int playerIndex = 0; playerIndex < participant.Players.Length; ++playerIndex)
 				{
-					AddButton(xDrawColumn + (xColumnSize - 30), y + yOffset, 55, 55, GetButtonID(1, GetPartID(participantsIndex, p.Players.Length + 1)), GumpButtonType.Reply, 0);
-					AddButton(xDrawColumn + (xColumnSize - 15), y + yOffset, 56, 56, GetButtonID(1, GetPartID(participantsIndex, p.Players.Length + 2)), GumpButtonType.Reply, 0);
-				}
-				for (int playerIndex = 0; playerIndex < p.Players.Length; ++playerIndex)
-				{
-					DuelPlayer pl = p.Players[playerIndex];
-
-					int drawColor = LabelColor32;
-					int drawY = y + yOffset + (yRowSize * (playerIndex + 1));
-					string drawText = Color("[Empty]", drawColor);
-					int normalID = 4029, pressedID = 4030;
-					if (pl != null)
+					if (participant.Players[playerIndex] != null)
 					{
-						drawColor = pl.Ready ? ReadyColor : LabelColor32;
-						drawText = Color(pl.Mobile.Name, drawColor);
-						normalID = 4002;
-						pressedID = 4003;
-					}
-					AddHtml(xDrawColumn + 5, drawY, 150, 20, (playerIndex + 1).ToString() + ": " + drawText, false, false);
-					if (fromPlayer == context.Initiator)
-					{
-						AddButton(xDrawColumn + (xColumnSize - 35), drawY, normalID, pressedID, GetButtonID(1, GetPartID(participantsIndex, playerIndex)), GumpButtonType.Reply, 0);
+						highestFilledSlotIndex = playerIndex;
+						fillCount++;
 					}
 				}
+
+				AddBackground(90, teamLocY, 400, 100, 9350);
+				AddLabel(100, teamLocY + 1, (myTeam ? 67 : 42), @"Team " + (1 + participantsIndex).ToString());
+				AddItem(90, teamLocY + 20, (participantsIndex % 2 == 0 ? 15751 : 15785));
+				AddLabel(180, teamLocY + 1, 1900, @"Players");
+				AddLabel(380, teamLocY + 1, 1900, @"Bet");
+				if (isInitiator && fillCount < context.DuelSettings.Size.Index + 1)
+				{
+					AddButton(435, teamLocY, 2460, 2461, BitConverter.ToInt32(new byte[] { 3, (byte)participantsIndex, 0, 0 }, 0), GumpButtonType.Reply, 0);
+				}
+
+				int playerLocY = teamLocY + 30;
+				int playerHeight = 15;
+				int playerSpacer = 5;
+				int indexToDisplay = context.DuelSettings.Size.Index;
+				if (highestFilledSlotIndex > indexToDisplay)
+					indexToDisplay = highestFilledSlotIndex;
+
+				for (int playerIndex = 0; playerIndex <= indexToDisplay; ++playerIndex)
+				{
+					if (playerIndex >= participant.Players.Length)
+					{
+						AddImage(165, playerLocY, 2362);
+						AddLabel(180, playerLocY - 5, 0, "-");
+						AddLabel(380, playerLocY - 5, 0, "-");
+					}
+					else
+					{
+						DuelPlayer duelPlayer = participant.Players[playerIndex];
+						if (duelPlayer == null)
+						{
+							AddImage(165, playerLocY, 2362);
+							AddLabel(180, playerLocY - 5, 0, "-");
+							AddLabel(380, playerLocY - 5, 0, "-");
+						}
+						else
+						{
+							if (isInitiator && duelPlayer.Mobile != context.Initiator)
+							{
+								AddButton(145, playerLocY - 2, 3, 4, BitConverter.ToInt32(new byte[] { 2, (byte)participantsIndex, (byte)playerIndex, 0 }, 0), GumpButtonType.Reply, 0);
+							}
+							AddImage(165, playerLocY, duelPlayer.Ready ? 2361 : 2360);
+							AddLabel(180, playerLocY - 5, 0, duelPlayer.Mobile.Name);
+							AddLabel(380, playerLocY - 5, 0, duelPlayer.Bet.ToString());
+						}
+					}
+
+					playerLocY += playerHeight + playerSpacer;
+				}
+
+				teamLocY += teamHeight + teamSpacer;
 			}
 
-			AddHtml(x, y, 230, 20, Color("Participants", LabelColor32, 6), false, false);
-		}
+			////Pots Settings
+			//byte potionID = 4;
+			//AddBackground(90, 260, 184, 175, 9350);
+			//AddLabel(96, 262, 1900, @"Potion Settings");
 
-		private void DrawPageMenu(int x, int y, int width, int height, int currentPage)
-		{
-			int xColumnSize = 120;
-			int xOffset = 10;
-			int yOffset = 20;
+			//AddLabel(123, 280, 0, @"Heal");
+			//AddLabel(218, 280, context.Ruleset.PotionCount[0] > 0 ? 1900: 37, context.Ruleset.PotionCount[0].ToString());
+			//if (isInitiator)
+			//{
+			//	AddButton(195, 280, 9706, 9707, BitConverter.ToInt32(new byte[] { potionID, 0, 0, 0 }, 0), GumpButtonType.Reply, 0);
+			//	AddButton(245, 280, 9702, 9703, BitConverter.ToInt32(new byte[] { potionID, 0, 1, 0 }, 0), GumpButtonType.Reply, 0);
+			//}
 
-			//AddBackground(x, y, width, height, 9270);
-			AddHtml(x + xOffset, y, 200, 20, Color("Duel Menu", LabelColor32), false, false);
-			for (int i = 0; i < pages.Length; i++)
+			//AddLabel(123, 300, 0, @"Cure");
+			//AddLabel(218, 300, context.Ruleset.PotionCount[1] > 0 ? 1900 : 37, context.Ruleset.PotionCount[1].ToString());
+			//if (isInitiator)
+			//{
+			//	AddButton(195, 300, 9706, 9707, BitConverter.ToInt32(new byte[] { potionID, 1, 0, 0 }, 0), GumpButtonType.Reply, 0);
+			//	AddButton(245, 300, 9702, 9703, BitConverter.ToInt32(new byte[] { potionID, 1, 1, 0 }, 0), GumpButtonType.Reply, 0);
+			//}
+
+			//AddLabel(123, 320, 0, @"Refresh");
+			//AddLabel(218, 320, context.Ruleset.PotionCount[2] > 0 ? 1900 : 37, context.Ruleset.PotionCount[2].ToString());
+			//if (isInitiator)
+			//{
+			//	AddButton(195, 320, 9706, 9707, BitConverter.ToInt32(new byte[] { potionID, 2, 0, 0 }, 0), GumpButtonType.Reply, 0);
+			//	AddButton(245, 320, 9702, 9703, BitConverter.ToInt32(new byte[] { potionID, 2, 1, 0 }, 0), GumpButtonType.Reply, 0);
+			//}
+
+			//AddLabel(123, 340, 0, @"Explotion");
+			//AddLabel(218, 340, context.Ruleset.PotionCount[3] > 0 ? 1900 : 37, context.Ruleset.PotionCount[3].ToString());
+			//if (isInitiator)
+			//{
+			//	AddButton(195, 340, 9706, 9707, BitConverter.ToInt32(new byte[] { potionID, 3, 0, 0 }, 0), GumpButtonType.Reply, 0);
+			//	AddButton(245, 340, 9702, 9703, BitConverter.ToInt32(new byte[] { potionID, 3, 1, 0 }, 0), GumpButtonType.Reply, 0);
+			//}
+
+			//AddLabel(123, 360, 0, @"Strength");
+			//AddLabel(218, 360, context.Ruleset.PotionCount[4] > 0 ? 1900 : 37, context.Ruleset.PotionCount[4].ToString());
+			//if (isInitiator)
+			//{
+			//	AddButton(195, 360, 9706, 9707, BitConverter.ToInt32(new byte[] { potionID, 4, 0, 0 }, 0), GumpButtonType.Reply, 0);
+			//	AddButton(245, 360, 9702, 9703, BitConverter.ToInt32(new byte[] { potionID, 4, 1, 0 }, 0), GumpButtonType.Reply, 0);
+			//}
+
+			//AddLabel(123, 380, 0, @"Agility");
+			//AddLabel(218, 380, context.Ruleset.PotionCount[5] > 0 ? 1900 : 37, context.Ruleset.PotionCount[5].ToString());
+			//if (isInitiator)
+			//{
+			//	AddButton(195, 380, 9706, 9707, BitConverter.ToInt32(new byte[] { potionID, 5, 0, 0 }, 0), GumpButtonType.Reply, 0);
+			//	AddButton(244, 380, 9702, 9703, BitConverter.ToInt32(new byte[] { potionID, 5, 1, 0 }, 0), GumpButtonType.Reply, 0);
+			//}
+
+			//AddLabel(123, 400, 0, @"Poison");
+			//AddLabel(218, 400, context.Ruleset.PotionCount[6] > 0 ? 1900 : 37, context.Ruleset.PotionCount[6].ToString());
+			//if (isInitiator)
+			//{
+			//	AddButton(195, 400, 9706, 9707, BitConverter.ToInt32(new byte[] { potionID, 6, 0, 0 }, 0), GumpButtonType.Reply, 0);
+			//	AddButton(245, 400, 9702, 9703, BitConverter.ToInt32(new byte[] { potionID, 6, 1, 0 }, 0), GumpButtonType.Reply, 0);
+			//}
+
+			//AddItem(90, 300, 3847);
+			//AddItem(100, 384, 3848);
+			//AddItem(100, 365, 3849);
+			//AddItem(80, 400, 3850);
+			//AddItem(85, 316, 3851);
+			//AddItem(80, 276, 3852);
+			//AddItem(100, 340, 3853);
+
+			//Duel Settings
+			byte duelSetID = 5;
+			AddBackground(495, 49, 236, 141, 9350);
+			AddLabel(501, 51, 1900, @"Duel Settings");
+			AddLabel(507, 72, 0, @"Size");
+			AddLabel(640, 72, 1900, context.DuelSettings.Size.Text);
+			if (isInitiator)
 			{
-				AddGoldenButtonLabeled(x + xOffset + xOffset + (xColumnSize * i), y + yOffset, i + 1, pages[i]);
+				AddButton(606, 74, 9706, 9707, GetButtonID(duelSetID, 0, 0), GumpButtonType.Reply, 0);
+				AddButton(688, 74, 9702, 9703, GetButtonID(duelSetID, 0, 1), GumpButtonType.Reply, 0);
 			}
+			AddLabel(507, 93, 0, @"Best Of");
+			AddLabel(634, 93, 1900, context.DuelSettings.Wins.Text);
+			if (isInitiator)
+			{
+				AddButton(606, 95, 9706, 9707, GetButtonID(duelSetID, 1, 0), GumpButtonType.Reply, 0);
+				AddButton(688, 95, 9702, 9703, GetButtonID(duelSetID, 1, 1), GumpButtonType.Reply, 0);
+			}
+			AddLabel(507, 115, 0, @"Skill Set");
+			AddLabel(628, 115, 1900, context.DuelSettings.SkillSet.Text);
+			if (isInitiator)
+			{
+				AddButton(606, 117, 9706, 9707, GetButtonID(duelSetID, 2, 0), GumpButtonType.Reply, 0);
+				AddButton(689, 117, 9702, 9703, GetButtonID(duelSetID, 2, 1), GumpButtonType.Reply, 0);
+			}
+			AddLabel(507, 135, 0, @"End Death");
+			AddLabel(639, 135, 1900, context.DuelSettings.EndOn.Text);
+			if (isInitiator)
+			{
+				AddButton(606, 137, 9706, 9707, GetButtonID(duelSetID, 3, 0), GumpButtonType.Reply, 0);
+				AddButton(689, 137, 9702, 9703, GetButtonID(duelSetID, 3, 1), GumpButtonType.Reply, 0);
+			}
+
+			//AddButton(502, 162, 2008, 2007, GetButtonID(duelSetID, 9), GumpButtonType.Reply, 0);
+
+			//Item Settings
+			byte itemSettingID = 6;
+			AddBackground(93, 260, 370, 128, 9350);
+			AddLabel(97, 261, 1900, @"Item Settings");
+			AddLabel(137, 284, 0, @"Item Consumtion");
+			AddLabel(325, 284, 67, context.DuelSettings.ItemConsumtion.Text);
+			AddButton(259, 286, 9706, 9707, GetButtonID(itemSettingID, 0, 0), GumpButtonType.Reply, 0);
+			AddButton(423, 286, 9702, 9703, GetButtonID(itemSettingID, 0, 1), GumpButtonType.Reply, 0);
+
+			AddLabel(137, 309, 0, @"Equipment Quality");
+			AddLabel(317, 309, 0, context.DuelSettings.EquipmentQuality.Text);
+			AddButton(259, 310, 9706, 9707, GetButtonID(itemSettingID, 1, 0), GumpButtonType.Reply, 0);
+			AddButton(423, 310, 9702, 9703, GetButtonID(itemSettingID, 1, 1), GumpButtonType.Reply, 0);
+
+			//AddLabel(137, 335, 0, @"Something");
+			//AddLabel(325, 334, 37, @"Disabled");
+			//AddButton(259, 336, 9706, 9707, 0, GumpButtonType.Reply, 0);
+			//AddButton(423, 336, 9702, 9703, 0, GumpButtonType.Reply, 0);
+	
+			AddItem(91, 306, 5115);
+			AddItem(103, 306, 5118);
+			AddItem(86, 285, 3847);
+			AddItem(107, 277, 3848);
+			AddItem(92, 278, 3849);
+			AddItem(102, 285, 3850);
+			AddItem(97, 286, 3851);
+			AddItem(91, 285, 3852);
+			AddItem(102, 287, 3853);
+
+			//Cost
+			int backpackFunds = from.Backpack.TotalGold;
+			int bankFunds = Banker.GetBalance(from);
+			int totalFunds = backpackFunds + bankFunds;
+			int cost = 500;
+
+			AddBackground(583, 263, 149, 126, 9350);
+			AddLabel(589, 264, 1900, @"Cost");
+			AddLabel(591, 287, totalFunds >= cost ? 67 : 37, cost + " gold");
+			AddLabel(589, 321, 1900, @"Funds Available");
+			AddLabel(591, 350, 0, totalFunds.ToString());
+			AddItem(684, 269, 3823);
+			AddItem(688, 318, 3084);
 		}
 
-		public void AddGoldenButton(int x, int y, int bid)
+		public DuelGump() : base(0, 0)
 		{
-			AddButton(x, y, 0xD2, 0xD2, bid, GumpButtonType.Reply, 0);
-			AddButton(x + 3, y + 3, 0xD8, 0xD8, bid, GumpButtonType.Reply, 0);
+			this.Closable = true;
+			this.Disposable = true;
+			this.Dragable = true;
+			this.Resizable = false;
 		}
 
-		public void AddGoldenButtonLabeled(int x, int y, int bid, string text)
+		private int GetButtonID(int first, int secound = 0, int third = 0, int fourth = 0)
 		{
-			AddGoldenButton(x, y, bid);
-			AddHtml(x + 25, y, 200, 20, Color(text, LabelColor32), false, false);
+			return this.GetButtonID(new byte[] { (byte)first, (byte)secound, (byte)third, (byte)fourth });
 		}
-
-		public string Center(string text)
+		private int GetButtonID(byte[] bytes)
 		{
-			return String.Format("<CENTER>{0}</CENTER>", text);
-		}
-
-		public string Color(string text, int color)
-		{
-			return String.Format("<BASEFONT COLOR=#{0:X6}>{1}</BASEFONT>", color, text);
-		}
-		public string Color(string text, int color, int size)
-		{
-			return String.Format("<BASEFONT COLOR=#{0:X6} SIZE={2}>{1}</BASEFONT>", color, text, size);
-		}
-		public int GetButtonID(int type, int index)
-		{
-			return 1 + (index * 11) + type;
-		}
-		public int GetPartID(int part, int player)
-		{
-			return 1 + (player * 8) + part;
+			return BitConverter.ToInt32(bytes, 0);
 		}
 
 		public override void OnResponse(NetState sender, RelayInfo info)
 		{
+			if (Context == null)
+				return;
 			if (!Context.Registered)
 				return;
 
-			switch (info.ButtonID)
+			Mobile from = sender.Mobile;
+			PlayerMobile pm = from as PlayerMobile;
+			if (info.ButtonID == 0) // CloseGump
 			{
-				case -1: // CloseGump
+				if (!context.StartedReadyCountdown && !context.Started && !context.StartedBeginCountdown && from == context.Initiator)
+				{
+					context.Unregister();
+				}
+				else
+				{
+					if (pm != null)
 					{
-						break;
-					}
-				case 0: // closed
-					{
-						if (!context.StartedReadyCountdown && !context.Started && !context.StartedBeginCountdown && from == context.Initiator)
-							context.Unregister();
-						else
-						{
-							PlayerMobile pm = from as PlayerMobile;
-							if (pm != null)
-							{
-								Participant participant = pm.DuelPlayer.Participant;
-								DuelPlayer duelPlayer = pm.DuelPlayer;
+						Participant participant = pm.DuelPlayer.Participant;
+						DuelPlayer duelPlayer = pm.DuelPlayer;
 
+						for (int i = 0; i < participant.Players.Length; i++)
+						{
+							if (participant.Players[i] == duelPlayer)
+							{
+								participant.Players[i] = null;
 								pm.DuelPlayer = null;
-								for (int i = 0; i < participant.Players.Length; i++)
-								{
-									if (participant.Players[i] == duelPlayer)
-									{
-										participant.Players[i] = null;
-									}
-									else
-									{
-										if (participant.Players[i] != null)
-											participant.Players[i].Mobile.SendMessage(from.Name + " left the duel.");
-									}
-								}
-								context.AllReadyDuelGumpCountdown(-1);
+
+								from.CloseGump(typeof(DuelTemplateGump));
+								break;
 							}
 						}
-						break;
-					}
-				default:
-					{
-						int val = info.ButtonID - 1;
-						int type = val % 11;
-						int index = val / 11;
-						//from.SendMessage(type + " " + index);
 
-						switch (type)
+						foreach (Participant p in context.Participants)
 						{
-							case 0: // Ready
+							if (p == null)
+								continue;
+
+							foreach (DuelPlayer dp in p.Players)
+							{
+								if (dp == null)
+									continue;
+								if (dp.Mobile == null)
+									continue;
+
+								dp.Mobile.SendMessage(from.Name + " left the duel.");
+								dp.Mobile.CloseGump(typeof(DuelGump));
+								dp.Mobile.SendGump(new DuelGump(dp.Mobile, context));
+							}
+						}
+					}
+				}
+				return;
+			}
+
+			byte[] buttonBytes = BitConverter.GetBytes(info.ButtonID);
+			//from.SendMessage(buttonBytes[0] + ";" + buttonBytes[1] + ";" + buttonBytes[2] + ";" + buttonBytes[3]);
+
+			switch (buttonBytes[0])
+			{
+				case 1: //Main Functions
+					{
+						switch (buttonBytes[1]) //Ready
+						{
+							case 0:
 								{
-									switch (index)
+									bool ready = !pm.DuelPlayer.Ready; //buttonBytes[2] == 0;
+									if (pm != null)
 									{
-										case 0:
+										pm.DuelPlayer.Ready = ready;
+
+										foreach (Participant p in context.Participants)
+										{
+											if (p == null)
+												continue;
+
+											foreach (DuelPlayer dp in p.Players)
 											{
-												PlayerMobile pm = from as PlayerMobile;
+												if (dp == null)
+													continue;
+												if (dp.Mobile == null)
+													continue;
 
-												if (pm == null)
-													break;
-
-												pm.DuelPlayer.Ready = !pm.DuelPlayer.Ready;
-												context.AllReadyDuelGumpCountdown(-1);
-												
-												break;
+												dp.Mobile.SendMessage(pm.Name + " is ready.");
+												dp.Mobile.CloseGump(typeof(DuelGump));
+												dp.Mobile.SendGump(new DuelGump(dp.Mobile, context));
 											}
+										}
+
+										context.AllReadyDuelGumpCountdown(-1);
 									}
 									break;
 								}
 							case 1:
 								{
-									var val2 = index - 1;
-									int part = val2 % 8;
-									int bid = val2 / 8;
-
-#if DEBUG
-									from.SendMessage(part + " " + bid);
-#endif
-
-									Participant participant = context.Participants[part] as Participant;
-
-									if (bid >= 0 && bid < participant.Players.Length)
-									{
-										if (participant.Players[bid] == null)
-										{
-											from.Target = new ParticipantTarget(context, participant, bid);
-											from.SendMessage("Target a player.");
-										}
-										else
-										{
-											Mobile mob = participant.Players[bid].Mobile;
-											mob.SendMessage("You have been removed from the duel.");
-
-											if (participant.Players[bid].Mobile is PlayerMobile)
-												((PlayerMobile)(participant.Players[bid].Mobile)).DuelPlayer = null;
-
-											participant.Players[bid] = null;
-											from.SendMessage("They have been removed from the duel.");
-											//from.SendGump(new DuelGump(from, context));
-											context.AllReadyDuelGumpCountdown(-1);
-											mob.CloseGump(typeof(DuelGump));
-										}
-									}
-									else if (bid == participant.Players.Length + 1)
-									{
-										if (participant.Count < 8)
-											participant.Resize(participant.Count + 1);
-										else
-											from.SendMessage("You may not raise the team size any further.");
-
-										//from.SendGump(new DuelGump(from, context));
-										context.AllReadyDuelGumpCountdown(-1);
-									}
-									else if (bid == participant.Players.Length + 2)
-									{
-										if (participant.Count > 1 && participant.Count > participant.FilledSlots)
-											participant.Resize(participant.Count - 1);
-										else
-											from.SendMessage("You may not lower the team size any further.");
-
-										//from.SendGump(new DuelGump(from, context));
-										context.AllReadyDuelGumpCountdown(-1);
-									}
+									from.SendGump(new DuelGump(from, context));
+									from.SendGump(new DuelTemplateGump(from, context));
 									break;
 								}
 						}
 						break;
 					}
+				case 2: //Kick Player
+					{
+						int participantIndex = buttonBytes[1];
+						Participant participant = (Participant)context.Participants[participantIndex];
+						if (participant == null)
+						{
+							from.SendMessage("participant failed " + participantIndex);
+							return;
+						}
+
+						int playerIndex = buttonBytes[2];
+						DuelPlayer duelPalyer = participant.Players[playerIndex];
+						if (duelPalyer == null)
+						{
+							from.SendMessage("duelPalyer failed " + playerIndex);
+							return;
+						}
+
+						Mobile mobile = duelPalyer.Mobile;
+						if (mobile == null)
+						{
+							from.SendMessage("mobile failed ");
+							return;
+						}
+
+						PlayerMobile playerMobile = (PlayerMobile)mobile;
+						if (playerMobile == null)
+						{
+							from.SendMessage("playerMobile failed ");
+							return;
+						}
+
+						participant.Players[playerIndex] = null;
+						playerMobile.DuelPlayer = null;
+
+						mobile.SendMessage("You have been removed from the duel.");
+						mobile.CloseGump(typeof(DuelGump));
+
+						foreach (Participant p in context.Participants)
+						{
+							if (p == null)
+								continue;
+
+							foreach (DuelPlayer dp in p.Players)
+							{
+								if (dp == null)
+									continue;
+								if (dp.Mobile == null)
+									continue;
+
+								dp.Mobile.SendMessage(mobile.Name + " have been removed from the duel.");
+								dp.Mobile.CloseGump(typeof(DuelGump));
+								dp.Mobile.SendGump(new DuelGump(dp.Mobile, context));
+							}
+						}
+
+						break;
+					}
+				case 3: //Add Player
+					{
+						int participantIndex = buttonBytes[1];
+						Participant participant = (Participant)context.Participants[participantIndex];
+						if (participant == null)
+						{
+							from.SendMessage("participant failed " + participantIndex);
+							return;
+						}
+
+						from.Target = new ParticipantTarget(context, participant);
+						from.SendMessage("Target a player.");
+
+						break;
+					}
+				case 4: //Potions
+					{
+						int potionType = buttonBytes[1];
+						if (potionType < 0 || potionType > 6)
+							return;
+
+						int potionAction = buttonBytes[2];
+						switch (potionAction)
+						{
+							case 0: //Remove
+								{
+									context.Ruleset.PotionCount[potionType] -= 5;
+									if (context.Ruleset.PotionCount[potionType] < 0)
+										context.Ruleset.PotionCount[potionType] = 0;
+									break;
+								}
+							case 1: //Add
+								{
+									context.Ruleset.PotionCount[potionType] += 5;
+									if (context.Ruleset.PotionCount[potionType] > 99)
+										context.Ruleset.PotionCount[potionType] = 99;
+									break;
+								}
+
+							default:
+								break;
+						}
+
+						foreach (Participant p in context.Participants)
+						{
+							if (p == null)
+								continue;
+
+							foreach (DuelPlayer dp in p.Players)
+							{
+								if (dp == null)
+									continue;
+								if (dp.Mobile == null)
+									continue;
+
+								dp.Mobile.CloseGump(typeof(DuelGump));
+								dp.Mobile.SendGump(new DuelGump(dp.Mobile, context));
+							}
+						}
+
+						break;
+					}
+				case 5: //Duel Settings
+					{
+						int settingIndex = buttonBytes[1];
+						bool isNext = buttonBytes[2] == 1;
+						switch (settingIndex)
+						{
+							case 0:
+								{
+									if (isNext) { context.DuelSettings.Size.Next(); } else { context.DuelSettings.Size.Prev(); }
+									break;
+								}
+							case 1:
+								{
+									if (isNext) { context.DuelSettings.Wins.Next(); } else { context.DuelSettings.Wins.Prev(); }
+									break;
+								}
+							case 2:
+								{
+									if (isNext) { context.DuelSettings.SkillSet.Next(); } else { context.DuelSettings.SkillSet.Prev(); }
+									break;
+								}
+							case 3:
+								{
+									if (isNext) { context.DuelSettings.EndOn.Next(); } else { context.DuelSettings.EndOn.Prev(); }
+									break;
+								}
+
+							default:
+								break;
+						}
+						context.RefreshGumps();
+						break;
+					}
+				case 6: //Item Settings
+					{
+						int settingIndex = buttonBytes[1];
+						bool isNext = buttonBytes[2] == 1;
+						switch (settingIndex)
+						{
+							case 0:
+								{
+									if (isNext) { context.DuelSettings.ItemConsumtion.Next(); } else { context.DuelSettings.ItemConsumtion.Prev(); }
+									break;
+								}
+							case 1:
+								{
+									if (isNext) { context.DuelSettings.EquipmentQuality.Next(); } else { context.DuelSettings.EquipmentQuality.Prev(); }
+									break;
+								}
+
+							default:
+								break;
+						}
+						context.RefreshGumps();
+						break;
+					}
+				default:
+					{
+						from.SendGump(new DuelGump(from, context));
+						break;
+					}
+			}
+		}
+	}
+
+	internal class ParticipantTarget : Target
+	{
+		private DuelContext m_Context;
+		private Participant m_Participant;
+		private bool isFirstInvite = false;
+
+		public ParticipantTarget(DuelContext context, Participant p, bool firstInvite = false) : base(12, false, TargetFlags.None)
+		{
+			m_Context = context;
+			m_Participant = p;
+			isFirstInvite = firstInvite;
+		}
+
+		protected override void OnTarget(Mobile from, object targeted)
+		{
+			if (!m_Context.Registered)
+				return;
+
+			Mobile mob = targeted as Mobile;
+
+			if (mob == null)
+			{
+				from.SendMessage("That is not a player.");
+			}
+			else if (!mob.Player)
+			{
+				if (mob.Body.IsHuman)
+					mob.SayTo(from, 1005443); // Nay, I would rather stay here and watch a nail rust.
+				else
+					mob.SayTo(from, 1005444); // The creature ignores your offer.
+			}
+			else if (AcceptDuelGump.IsIgnored(mob, from) || mob.Blessed)
+			{
+				from.SendMessage("They ignore your offer.");
+			}
+			else
+			{
+				PlayerMobile pm = mob as PlayerMobile;
+
+				if (pm == null)
+					return;
+
+				if (pm.DuelContext != null)
+					from.SendMessage("{0} cannot fight because they are already assigned to another duel.", pm.Name);
+				else if (DuelContext.CheckCombat(pm))
+					from.SendMessage("{0} cannot fight because they have recently been in combat with another player.", pm.Name);
+				else if (mob.HasGump(typeof(DuelGump)))
+					from.SendMessage("{0} has already been offered a duel.");
+				else
+				{
+					from.SendMessage("You send {0} to {1}.", m_Participant.Find(from) == null ? "a challenge" : "an invitation", mob.Name);
+					mob.SendGump(new AcceptDuelGump(from, mob, m_Context, m_Participant));
+				}
 			}
 		}
 
-
-		internal class ParticipantTarget : Target
+		protected override void OnTargetFinish(Mobile from)
 		{
-			private DuelContext m_Context;
-			private Participant m_Participant;
-			private int m_Index;
-			private bool isFirstInvite = false;
-
-			public ParticipantTarget(DuelContext context, Participant p, int index, bool firstInvite = false) : base(12, false, TargetFlags.None)
-			{
-				m_Context = context;
-				m_Participant = p;
-				m_Index = index;
-				isFirstInvite = firstInvite;
-			}
-
-			protected override void OnTarget(Mobile from, object targeted)
-			{
-				if (!m_Context.Registered)
-					return;
-
-				int index = m_Index;
-
-				if (index < 0 || index >= m_Participant.Players.Length)
-					return;
-
-				Mobile mob = targeted as Mobile;
-
-				if (mob == null)
-				{
-					from.SendMessage("That is not a player.");
-				}
-				else if (!mob.Player)
-				{
-					if (mob.Body.IsHuman)
-						mob.SayTo(from, 1005443); // Nay, I would rather stay here and watch a nail rust.
-					else
-						mob.SayTo(from, 1005444); // The creature ignores your offer.
-				}
-				else if (AcceptDuelGump.IsIgnored(mob, from) || mob.Blessed)
-				{
-					from.SendMessage("They ignore your offer.");
-				}
-				else
-				{
-					PlayerMobile pm = mob as PlayerMobile;
-
-					if (pm == null)
-						return;
-
-					if (pm.DuelContext != null)
-						from.SendMessage("{0} cannot fight because they are already assigned to another duel.", pm.Name);
-					else if (DuelContext.CheckCombat(pm))
-						from.SendMessage("{0} cannot fight because they have recently been in combat with another player.", pm.Name);
-					else if (mob.HasGump(typeof(DuelGump)))
-						from.SendMessage("{0} has already been offered a duel.");
-					else
-					{
-						from.SendMessage("You send {0} to {1}.", m_Participant.Find(from) == null ? "a challenge" : "an invitation", mob.Name);
-						mob.SendGump(new AcceptDuelGump(from, mob, m_Context, m_Participant, m_Index));
-					}
-				}
-			}
-
-			protected override void OnTargetFinish(Mobile from)
-			{
-				from.SendGump(new DuelGump(from, m_Context));
-			}
+			from.SendGump(new DuelGump(from, m_Context));
 		}
 	}
 }

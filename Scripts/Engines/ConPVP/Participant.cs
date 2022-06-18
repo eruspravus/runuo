@@ -218,11 +218,13 @@ namespace Server.Engines.ConPVP
 		private bool m_Eliminated;
 		private bool m_Ready;
 		private Participant m_Participant;
+		private int bet;
 
 		public Mobile Mobile{ get{ return m_Mobile; } }
 		public bool Ready{ get{ return m_Ready; } set{ m_Ready = value; } }
 		public bool Eliminated{ get{ return m_Eliminated; } set{ m_Eliminated = value; if ( m_Participant.Context.m_Tournament != null && m_Eliminated ){ m_Participant.Context.m_Tournament.OnEliminated( this ); m_Mobile.SendEverything(); } } }
 		public Participant Participant{ get{ return m_Participant; } set{ m_Participant = value; } }
+		public int Bet { get { return bet; } set { bet = value; } }
 
 		public DuelPlayer( Mobile mob, Participant p )
 		{
