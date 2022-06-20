@@ -1920,6 +1920,7 @@
     <Compile Include="Mobiles\AI\ArcherAI.cs" />
     <Compile Include="Mobiles\AI\BaseAI.cs" />
     <Compile Include="Mobiles\AI\BerserkAI.cs" />
+    <Compile Include="Mobiles\AI\DuelistAI.cs" />
     <Compile Include="Mobiles\AI\HealerAI.cs" />
     <Compile Include="Mobiles\AI\MageAI.cs" />
     <Compile Include="Mobiles\AI\MeleeAI.cs" />
