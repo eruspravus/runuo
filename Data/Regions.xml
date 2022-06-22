@@ -23,7 +23,7 @@
       <go x="2275" y="1210" z="0" />
       <music name="Cove" />
     </region>
-    <region type="TownRegion" priority="50" name="Britain">
+    <region type="TownRegion" priority="52" name="Britain">
       <rect x="1416" y="1498" width="324" height="279" zmin="-10" />
       <rect x="1500" y="1408" width="46" height="90" />
       <rect x="1385" y="1538" width="31" height="239" zmin="-10" />

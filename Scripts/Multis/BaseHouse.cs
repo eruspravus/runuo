@@ -1307,7 +1307,12 @@ namespace Server.Multis
 
 			if ( this.Map != null )
 			{
-				m_Region = new HouseRegion( this );
+				Region region = Region.Find(this.Location, this.Map);
+				if (region == this.Map.DefaultRegion)
+					m_Region = new HouseRegion( this );
+				else
+					m_Region = new HouseRegion(this, region);
+
 				m_Region.Register();
 			}
 			else

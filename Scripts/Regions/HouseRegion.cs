@@ -37,6 +37,14 @@ namespace Server.Regions
 
 			this.GoLocation = new Point3D( house.X + ban.X, house.Y + ban.Y, house.Z + ban.Z );
 		}
+		public HouseRegion(BaseHouse house, Region parent) : base(null, house.Map, parent, GetArea(house))
+		{
+			m_House = house;
+
+			Point3D ban = house.RelativeBanLocation;
+
+			this.GoLocation = new Point3D(house.X + ban.X, house.Y + ban.Y, house.Z + ban.Z);
+		}
 
 		public override bool AllowHousing( Mobile from, Point3D p )
 		{
