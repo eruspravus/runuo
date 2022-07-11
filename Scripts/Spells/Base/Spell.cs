@@ -14,6 +14,8 @@ namespace Server.Spells
 {
 	public abstract class Spell : ISpell
 	{
+		public static int DefaultRange {  get { return 10; } }
+
 		private Mobile m_Caster;
 		private Item m_Scroll;
 		private SpellInfo m_Info;
@@ -290,8 +292,8 @@ namespace Server.Spells
 		{
 			double scalar = 1.0;
 
-			if( !Core.AOS )	//EvalInt stuff for AoS is handled elsewhere
-			{
+			//if( !Core.AOS )	//EvalInt stuff for AoS is handled elsewhere
+			//{
 				double casterEI = m_Caster.Skills[DamageSkill].Value;
 				double targetRS = target.Skills[SkillName.MagicResist].Value;
 
@@ -312,7 +314,7 @@ namespace Server.Spells
 
 				if( !target.Player && !target.Body.IsHuman /*&& !Core.AOS*/ )
 					scalar *= 2.0; // Double magery damage to monsters/animals if not AOS
-			}
+			//}
 
 			if ( target is BaseCreature )
 				((BaseCreature)target).AlterDamageScalarFrom( m_Caster, ref scalar );
@@ -320,8 +322,8 @@ namespace Server.Spells
 			if ( m_Caster is BaseCreature )
 				((BaseCreature)m_Caster).AlterDamageScalarTo( target, ref scalar );
 
-			if( Core.SE )
-				scalar *= GetSlayerDamageScalar( target );
+			//if( Core.SE )
+			//	scalar *= GetSlayerDamageScalar( target );
 
 			target.Region.SpellDamageScalar( m_Caster, target, ref scalar );
 
