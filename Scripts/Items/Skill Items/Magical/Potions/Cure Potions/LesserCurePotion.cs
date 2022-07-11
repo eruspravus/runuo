@@ -5,21 +5,15 @@ namespace Server.Items
 {
 	public class LesserCurePotion : BaseCurePotion
 	{
-		private static CureLevelInfo[] m_OldLevelInfo = new CureLevelInfo[]
+		private static CureLevelInfo[] m_LevelInfo = new CureLevelInfo[]
 			{
-				new CureLevelInfo( Poison.Lesser,  0.75 ), // 75% chance to cure lesser poison
-				new CureLevelInfo( Poison.Regular, 0.50 ), // 50% chance to cure regular poison
-				new CureLevelInfo( Poison.Greater, 0.15 )  // 15% chance to cure greater poison
+				new CureLevelInfo( Poison.Lesser,  0.100 ), // 75% chance to cure lesser poison
+				new CureLevelInfo( Poison.Regular, 0.75 ), // 50% chance to cure regular poison
+				new CureLevelInfo( Poison.Greater, 0.25 )  // 15% chance to cure greater poison
 			};
 
-		private static CureLevelInfo[] m_AosLevelInfo = new CureLevelInfo[]
-			{
-				new CureLevelInfo( Poison.Lesser,  0.75 ),
-				new CureLevelInfo( Poison.Regular, 0.50 ),
-				new CureLevelInfo( Poison.Greater, 0.25 )
-			};
-
-		public override CureLevelInfo[] LevelInfo{ get{ return Core.AOS ? m_AosLevelInfo : m_OldLevelInfo; } }
+		public override CureLevelInfo[] LevelInfo{ get{ return m_LevelInfo; } }
+		public override double Delay { get { return 1; } }
 
 		[Constructable]
 		public LesserCurePotion() : base( PotionEffect.CureLesser )
