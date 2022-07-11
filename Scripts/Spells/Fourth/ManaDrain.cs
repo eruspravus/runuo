@@ -114,7 +114,7 @@ namespace Server.Spells.Fourth
 		{
 			private ManaDrainSpell m_Owner;
 
-			public InternalTarget( ManaDrainSpell owner ) : base( Core.ML ? 10 : 12, false, TargetFlags.Harmful )
+			public InternalTarget( ManaDrainSpell owner ) : base(Spell.DefaultRange,  false, TargetFlags.Harmful )
 			{
 				m_Owner = owner;
 			}

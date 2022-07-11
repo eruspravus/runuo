@@ -62,7 +62,7 @@ namespace Server.Spells.Fifth
 		{
 			private DispelFieldSpell m_Owner;
 
-			public InternalTarget( DispelFieldSpell owner ) : base( Core.ML ? 10 : 12, false, TargetFlags.None )
+			public InternalTarget( DispelFieldSpell owner ) : base(Spell.DefaultRange,  false, TargetFlags.None )
 			{
 				m_Owner = owner;
 			}
