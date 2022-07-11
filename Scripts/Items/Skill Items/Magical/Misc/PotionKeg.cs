@@ -222,68 +222,94 @@ namespace Server.Items
 				BasePotion pot = (BasePotion)item;
                 int toHold = Math.Min( 100 - m_Held, pot.Amount );
 
-				if ( toHold <= 0 )
+				if (toHold <= 0)
 				{
-					from.SendLocalizedMessage( 502233 ); // The keg will not hold any more!
+					from.SendLocalizedMessage(502233); // The keg will not hold any more!
 					return false;
 				}
-				else if ( m_Held == 0 )
+				else if (m_Held == 0)
 				{
 					#region Mondain's Legacy
-					if ( (int) pot.PotionEffect >= (int) PotionEffect.Invisibility )
+					if ((int)pot.PotionEffect >= (int)PotionEffect.Invisibility)
 					{
-						from.SendLocalizedMessage( 502232 ); // The keg is not designed to hold that type of object.
+						from.SendLocalizedMessage(502232); // The keg is not designed to hold that type of object.
 						return false;
 					}
 					#endregion
 
-					if ( GiveBottle( from, toHold ) )
+					if (pot.PotionEffect == PotionEffect.Explosion)
+					{
+						BaseExplosionPotion exploPot = pot as BaseExplosionPotion;
+						if (exploPot != null)
+						{
+							if (exploPot.IsCooking)
+							{
+								from.SendLocalizedMessage(502232); // The keg is not designed to hold that type of object.
+								return false;
+							}
+						}
+					}
+
+					if (GiveBottle(from, toHold))
 					{
 						m_Type = pot.PotionEffect;
 						Held = toHold;
 
-						from.PlaySound( 0x240 );
+						from.PlaySound(0x240);
 
-						from.SendLocalizedMessage( 502237 ); // You place the empty bottle in your backpack.
+						from.SendLocalizedMessage(502237); // You place the empty bottle in your backpack.
 
-                        item.Consume( toHold );
+						item.Consume(toHold);
 
-						if( !item.Deleted )
-							item.Bounce( from );
+						if (!item.Deleted)
+							item.Bounce(from);
 
 						return true;
 					}
 					else
 					{
-						from.SendLocalizedMessage( 502238 ); // You don't have room for the empty bottle in your backpack.
+						from.SendLocalizedMessage(502238); // You don't have room for the empty bottle in your backpack.
 						return false;
 					}
 				}
-				else if ( pot.PotionEffect != m_Type )
+				else if (pot.PotionEffect != m_Type)
 				{
-					from.SendLocalizedMessage( 502236 ); // You decide that it would be a bad idea to mix different types of potions.
+					from.SendLocalizedMessage(502236); // You decide that it would be a bad idea to mix different types of potions.
 					return false;
 				}
 				else
 				{
-					if ( GiveBottle( from, toHold ) )
+					if (pot.PotionEffect == PotionEffect.Explosion)
+					{
+						BaseExplosionPotion exploPot = pot as BaseExplosionPotion;
+						if (exploPot != null)
+						{
+							if (exploPot.IsCooking)
+							{
+								from.SendLocalizedMessage(502232); // The keg is not designed to hold that type of object.
+								return false;
+							}
+						}
+					}
+
+					if (GiveBottle(from, toHold))
 					{
 						Held += toHold;
 
-						from.PlaySound( 0x240 );
+						from.PlaySound(0x240);
 
-						from.SendLocalizedMessage( 502237 ); // You place the empty bottle in your backpack.
+						from.SendLocalizedMessage(502237); // You place the empty bottle in your backpack.
 
-						item.Consume( toHold );
+						item.Consume(toHold);
 
-						if( !item.Deleted )
-							item.Bounce( from );
+						if (!item.Deleted)
+							item.Bounce(from);
 
 						return true;
 					}
 					else
 					{
-						from.SendLocalizedMessage( 502238 ); // You don't have room for the empty bottle in your backpack.
+						from.SendLocalizedMessage(502238); // You don't have room for the empty bottle in your backpack.
 						return false;
 					}
 				}
@@ -343,11 +369,11 @@ namespace Server.Items
 				case PotionEffect.Explosion:			return new ExplosionPotion();
 				case PotionEffect.ExplosionGreater:		return new GreaterExplosionPotion();
 				
-				case PotionEffect.Conflagration:		return new ConflagrationPotion();
-				case PotionEffect.ConflagrationGreater:		return new GreaterConflagrationPotion();
+				//case PotionEffect.Conflagration:		return new ConflagrationPotion();
+				//case PotionEffect.ConflagrationGreater:		return new GreaterConflagrationPotion();
 
-				case PotionEffect.ConfusionBlast:		return new ConfusionBlastPotion();
-				case PotionEffect.ConfusionBlastGreater:	return new GreaterConfusionBlastPotion();
+				//case PotionEffect.ConfusionBlast:		return new ConfusionBlastPotion();
+				//case PotionEffect.ConfusionBlastGreater:	return new GreaterConfusionBlastPotion();
 			}
 		}
 

@@ -20,6 +20,8 @@ namespace Server.Items
 		private static bool RelativeLocation = true; // Is the explosion target location relative for mobiles?
 		private const int ExplosionRange = 2; // How long is the blast radius?
 
+		public bool IsCooking { get { return m_Timer != null; } }
+
 		public BaseExplosionPotion( PotionEffect effect ) : base( 0xF0D, effect )
 		{
 		}
