@@ -272,8 +272,8 @@ namespace Server.Items
 
 			eable.Free();
 
-			int min = Scale( from, MinDamage );
-			int max = Scale( from, MaxDamage );
+			int min = MinDamage; //Scale( from, MinDamage );
+			int max = MaxDamage; //Scale( from, MaxDamage );
 
 			for ( int i = 0; i < toExplode.Count; ++i )
 			{

@@ -1279,12 +1279,6 @@
     <Compile Include="Items\Skill Items\Magical\Potions\Agility Potions\BaseAgilityPotion.cs" />
     <Compile Include="Items\Skill Items\Magical\Potions\Agility Potions\GreaterAgilityPotion.cs" />
     <Compile Include="Items\Skill Items\Magical\Potions\BasePotion.cs" />
-    <Compile Include="Items\Skill Items\Magical\Potions\Conflagration Potions\BaseConflagrationPotion.cs" />
-    <Compile Include="Items\Skill Items\Magical\Potions\Conflagration Potions\ConflagrationPotion.cs" />
-    <Compile Include="Items\Skill Items\Magical\Potions\Conflagration Potions\GreaterConflagrationPotion.cs" />
-    <Compile Include="Items\Skill Items\Magical\Potions\Confusion Blast Potions\BaseConfusionBlastPotion.cs" />
-    <Compile Include="Items\Skill Items\Magical\Potions\Confusion Blast Potions\ConfusionBlastPotion.cs" />
-    <Compile Include="Items\Skill Items\Magical\Potions\Confusion Blast Potions\GreaterConfusionBlastPotion.cs" />
     <Compile Include="Items\Skill Items\Magical\Potions\Cure Potions\BaseCurePotion.cs" />
     <Compile Include="Items\Skill Items\Magical\Potions\Cure Potions\CurePotion.cs" />
     <Compile Include="Items\Skill Items\Magical\Potions\Cure Potions\GreaterCurePotion.cs" />
