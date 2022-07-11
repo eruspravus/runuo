@@ -44,11 +44,6 @@ namespace Server.Mobiles.Duels
 			int version = reader.ReadInt();
 		}
 
-		public override bool IsEnemy(Mobile m)
-		{
-			return true;
-			//return base.IsEnemy(m);
-		}
 		protected override bool OnMove(Direction d)
 		{
 			return false;
