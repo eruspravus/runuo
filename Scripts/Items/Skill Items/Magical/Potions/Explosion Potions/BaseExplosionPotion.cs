@@ -17,7 +17,7 @@ namespace Server.Items
 
 		private static bool LeveledExplosion = false; // Should explosion potions explode other nearby potions?
 		private static bool InstantExplosion = false; // Should explosion potions explode on impact?
-		private static bool RelativeLocation = true; // Is the explosion target location relative for mobiles?
+		private static bool RelativeLocation = false; // Is the explosion target location relative for mobiles?
 		private const int ExplosionRange = 2; // How long is the blast radius?
 
 		public bool IsCooking { get { return m_Timer != null; } }
@@ -70,11 +70,11 @@ namespace Server.Items
 
 		public override void Drink( Mobile from )
 		{
-			if ( Core.AOS && (from.Paralyzed || from.Frozen || (from.Spell != null && from.Spell.IsCasting)) )
-			{
-				from.SendLocalizedMessage( 1062725 ); // You can not use a purple potion while paralyzed.
-				return;
-			}
+			//if ( Core.AOS && (from.Paralyzed || from.Frozen || (from.Spell != null && from.Spell.IsCasting)) )
+			//{
+			//	from.SendLocalizedMessage( 1062725 ); // You can not use a purple potion while paralyzed.
+			//	return;
+			//}
 
 			ThrowTarget targ = from.Target as ThrowTarget;
 			this.Stackable = false; // Scavenged explosion potions won't stack with those ones in backpack, and still will explode.
@@ -97,7 +97,7 @@ namespace Server.Items
 				from.SendLocalizedMessage( 500236 ); // You should throw it now!
 
 				//if( Core.ML )
-				//	m_Timer = Timer.DelayCall( TimeSpan.FromSeconds( 1.0 ), TimeSpan.FromSeconds( 1.25 ), 5, new TimerStateCallback( Detonate_OnTick ), new object[]{ from, 3 } ); // 3.6 seconds explosion delay
+					//m_Timer = Timer.DelayCall( TimeSpan.FromSeconds( 1.0 ), TimeSpan.FromSeconds( 1.25 ), 5, new TimerStateCallback( Detonate_OnTick ), new object[]{ from, 3 } ); // 3.6 seconds explosion delay
 				//else
 					m_Timer = Timer.DelayCall( TimeSpan.FromSeconds( 0.75 ), TimeSpan.FromSeconds( 1.0 ), 4, new TimerStateCallback( Detonate_OnTick ), new object[]{ from, 3 } ); // 2.6 seconds explosion delay
 			}
@@ -223,7 +223,7 @@ namespace Server.Items
 				}
 
 				m_Potion.Internalize();
-				Timer.DelayCall( TimeSpan.FromSeconds( 1.0 ), new TimerStateCallback( m_Potion.Reposition_OnTick ), new object[]{ from, p, map } );
+				Timer.DelayCall( TimeSpan.FromMilliseconds( 100 ), new TimerStateCallback( m_Potion.Reposition_OnTick ), new object[]{ from, p, map } );
 			}
 		}
 
@@ -249,10 +249,10 @@ namespace Server.Items
 			Effects.PlaySound(loc, map, 0x307);
 
 			Effects.SendLocationEffect(loc, map, 0x36B0, 9, 10, 0, 0);
-			int alchemyBonus = 0;
+			//int alchemyBonus = 0;
 
-			if ( direct )
-				alchemyBonus = (int)(from.Skills.Alchemy.Value / (Core.AOS ? 5 : 10));
+			//if ( direct )
+			//	alchemyBonus = (int)(from.Skills.Alchemy.Value / (Core.AOS ? 5 : 10));
 
 			IPooledEnumerable eable = LeveledExplosion ? (IPooledEnumerable)map.GetObjectsInRange( loc, ExplosionRange ) : (IPooledEnumerable)map.GetMobilesInRange( loc, ExplosionRange );
 			ArrayList toExplode = new ArrayList();
@@ -290,21 +290,16 @@ namespace Server.Items
 
 					int damage = Utility.RandomMinMax( min, max );
 					
-					damage += alchemyBonus;
-
-					if ( !Core.AOS && damage > 40 )
-						damage = 40;
-					else if ( Core.AOS && toDamage > 2 )
-						damage /= toDamage - 1;
+					//damage += alchemyBonus;
 
 					AOS.Damage( m, from, damage, 0, 100, 0, 0, 0 );
 				}
-				else if ( o is BaseExplosionPotion )
-				{
-					BaseExplosionPotion pot = (BaseExplosionPotion)o;
+				//else if ( o is BaseExplosionPotion )
+				//{
+				//	BaseExplosionPotion pot = (BaseExplosionPotion)o;
 
-					pot.Explode( from, false, pot.GetWorldLocation(), pot.Map );
-				}
+				//	pot.Explode( from, false, pot.GetWorldLocation(), pot.Map );
+				//}
 			}
 		}
 	}

@@ -1,3 +1,4 @@
+using Server.Items;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -8,6 +9,8 @@ namespace Server.Mobiles.Duels
 {
 	public class CombatDummy : BaseCreature
 	{
+		public Timer m_BandageTimer;
+
 		[Constructable]
 		public CombatDummy() : base(AIType.AI_Melee, FightMode.None, 0, 0, 0D, 0D)
 		{
@@ -20,11 +23,14 @@ namespace Server.Mobiles.Duels
 			this.Int = 100;
 			this.Hits = 100;
 
-			Utility.AssignRandomHair(this);
+			Utility.AssignRandomHair(this);			
 
-			this.Skills[SkillName.MagicResist].Base = 100;
+			this.Skills[SkillName.MagicResist].Base = 100.0D;
+			this.Skills[SkillName.Healing].Base = 100.0D;
+			this.Skills[SkillName.Anatomy].Base = 100.0D;
 
-			
+			//m_BandageTimer = new BandageTimer(this);
+			//m_BandageTimer.Start();
 		}
 		public CombatDummy(Serial serial) : base(serial)
 		{
@@ -56,6 +62,24 @@ namespace Server.Mobiles.Duels
 			return false;
 
 			//return base.OnBeforeDeath();
+		}
+		private class BandageTimer : Timer
+		{
+			private CombatDummy m_Owner;
+
+			public BandageTimer(CombatDummy owner) : base(TimeSpan.FromSeconds(14.0))
+			{
+				m_Owner = owner;
+				Priority = TimerPriority.OneSecond;
+			}
+
+			protected override void OnTick()
+			{
+				//m_Own
+				//m_Owner.Use(new Bandage());
+				//m_Owner.Target = new InternalTarget()
+				//Stop();
+			}
 		}
 	}
 }
