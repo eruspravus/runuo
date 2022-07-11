@@ -40,7 +40,7 @@ namespace Server.Spells.Fourth
 			//if ( TransformationSpellHelper.UnderTransformation( Caster, typeof( WraithFormSpell ) ) )
 			//	min = max = 0;
 			//else
-			if( Core.SE && m_Book != null )	//recall using Runebook charge
+			if(m_Book != null )	//recall using Runebook charge
 				min = max = 0;
 			else
 				base.GetCastSkills( out min, out max );
@@ -48,7 +48,7 @@ namespace Server.Spells.Fourth
 
 		public override TimeSpan GetCastDelay()
 		{
-			return base.GetCastDelay() + TimeSpan.FromSeconds(6);
+			return base.GetCastDelay() + TimeSpan.FromSeconds(2);
 		}
 
 		public override void OnCast()
@@ -149,6 +149,7 @@ namespace Server.Spells.Fourth
 				RecallSpark spark = new RecallSpark();
 				spark.Target = loc;
 				spark.TargetMap = map;
+				spark.Name = "a recall spark";
 				//spark.Description = "a recall spark";
 				spark.MoveToWorld(previousLocation, map);
 				//Console.WriteLine(spark.Location.ToString() + ", " + spark.Target.ToString());

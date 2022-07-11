@@ -44,12 +44,6 @@ namespace Server.Spells.First
 
 				double damage;
 				
-				if ( Core.AOS )
-				{
-					damage = GetNewAosDamage( 10, 1, 4, m );
-				}
-				else
-				{
 					damage = Utility.Random( 4, 4 );
 
 					if ( CheckResisted( m ) )
@@ -60,7 +54,6 @@ namespace Server.Spells.First
 					}
 
 					damage *= GetDamageScalar( m );
-				}
 
 				source.MovingParticles( m, 0x36E4, 5, 0, false, false, 3006, 0, 0 );
 				source.PlaySound( 0x1E5 );

@@ -16,53 +16,46 @@ namespace Server.Spells.Seventh
 
 		public override SpellCircle Circle { get { return SpellCircle.Seventh; } }
 
-		public FlameStrikeSpell( Mobile caster, Item scroll ) : base( caster, scroll, m_Info )
+		public FlameStrikeSpell(Mobile caster, Item scroll) : base(caster, scroll, m_Info)
 		{
 		}
 
 		public override void OnCast()
 		{
-			Caster.Target = new InternalTarget( this );
+			Caster.Target = new InternalTarget(this);
 		}
 
-		public override bool DelayedDamage{ get{ return true; } }
+		public override bool DelayedDamage { get { return true; } }
 
-		public void Target( Mobile m )
+		public void Target(Mobile m)
 		{
-			if ( !Caster.CanSee( m ) )
+			if (!Caster.CanSee(m))
 			{
-				Caster.SendLocalizedMessage( 500237 ); // Target can not be seen.
+				Caster.SendLocalizedMessage(500237); // Target can not be seen.
 			}
-			else if ( CheckHSequence( m ) )
+			else if (CheckHSequence(m))
 			{
-				SpellHelper.Turn( Caster, m );
+				SpellHelper.Turn(Caster, m);
 
-				SpellHelper.CheckReflect( (int)this.Circle, Caster, ref m );
+				SpellHelper.CheckReflect((int)this.Circle, Caster, ref m);
 
 				double damage;
 
-				if ( Core.AOS )
+				damage = Utility.Random(27, 22);
+
+				if (CheckResisted(m))
 				{
-					damage = GetNewAosDamage( 48, 1, 5, m );
-				}
-				else
-				{
-					damage = Utility.Random( 27, 22 );
+					damage *= 0.6;
 
-					if ( CheckResisted( m ) )
-					{
-						damage *= 0.6;
-
-						m.SendLocalizedMessage( 501783 ); // You feel yourself resisting magical energy.
-					}
-
-					damage *= GetDamageScalar( m );
+					m.SendLocalizedMessage(501783); // You feel yourself resisting magical energy.
 				}
 
-				m.FixedParticles( 0x3709, 10, 30, 5052, EffectLayer.LeftFoot );
-				m.PlaySound( 0x208 );
+				damage *= GetDamageScalar(m);
 
-				SpellHelper.Damage( this, m, damage, 0, 100, 0, 0, 0 );
+				m.FixedParticles(0x3709, 10, 30, 5052, EffectLayer.LeftFoot);
+				m.PlaySound(0x208);
+
+				SpellHelper.Damage(this, m, damage, 0, 100, 0, 0, 0);
 			}
 
 			FinishSequence();
@@ -72,20 +65,20 @@ namespace Server.Spells.Seventh
 		{
 			private FlameStrikeSpell m_Owner;
 
-			public InternalTarget( FlameStrikeSpell owner ) : base(Spell.DefaultRange,  false, TargetFlags.Harmful )
+			public InternalTarget(FlameStrikeSpell owner) : base(Spell.DefaultRange, false, TargetFlags.Harmful)
 			{
 				m_Owner = owner;
 			}
 
-			protected override void OnTarget( Mobile from, object o )
+			protected override void OnTarget(Mobile from, object o)
 			{
-				if ( o is Mobile )
+				if (o is Mobile)
 				{
-					m_Owner.Target( (Mobile)o );
+					m_Owner.Target((Mobile)o);
 				}
 			}
 
-			protected override void OnTargetFinish( Mobile from )
+			protected override void OnTargetFinish(Mobile from)
 			{
 				m_Owner.FinishSequence();
 			}
