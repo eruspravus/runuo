@@ -5,8 +5,8 @@ namespace Server.Items
 {
 	public class GreaterExplosionPotion : BaseExplosionPotion
 	{
-		public override int MinDamage { get { return Core.AOS ? 20 : 15; } }
-		public override int MaxDamage { get { return Core.AOS ? 40 : 30; } }
+		public override int MinDamage { get { return 14; } }
+		public override int MaxDamage { get { return 18; } }
 
 		[Constructable]
 		public GreaterExplosionPotion() : base( PotionEffect.ExplosionGreater )
