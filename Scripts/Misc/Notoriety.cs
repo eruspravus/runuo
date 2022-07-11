@@ -11,6 +11,7 @@ using Server.Factions;
 //using Server.Spells.Necromancy;
 //using Server.Spells.Ninjitsu;
 using Server.Spells;
+using Server.Mobiles.Duels;
 
 namespace Server.Misc
 {
@@ -373,7 +374,12 @@ namespace Server.Misc
 				return Notoriety.Invulnerable;
 
 			#region Dueling
-			if( source is PlayerMobile && target is PlayerMobile )
+			if (source is PlayerMobile && target is CombatDummy)
+			{
+				return Notoriety.Enemy;
+			}
+
+			if ( source is PlayerMobile && target is PlayerMobile )
 			{
 				PlayerMobile pmFrom = (PlayerMobile)source;
 				PlayerMobile pmTarg = (PlayerMobile)target;

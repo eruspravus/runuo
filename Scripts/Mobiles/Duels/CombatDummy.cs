@@ -9,7 +9,7 @@ namespace Server.Mobiles.Duels
 	public class CombatDummy : BaseCreature
 	{
 		[Constructable]
-		public CombatDummy(AIType iAI, FightMode iFightMode, int iRangePerception, int iRangeFight, double dActiveSpeed, double dPassiveSpeed) : base(iAI, iFightMode, iRangePerception, iRangeFight, dActiveSpeed, dPassiveSpeed)
+		public CombatDummy() : base(AIType.AI_Melee, FightMode.None, 0, 0, 0D, 0D)
 		{
 			this.Body = 400 + Utility.Random(2);
 			this.Hue = Utility.RandomSkinHue();
@@ -18,10 +18,13 @@ namespace Server.Mobiles.Duels
 			this.Str = 90;
 			this.Dex = 35;
 			this.Int = 100;
+			this.Hits = 100;
 
 			Utility.AssignRandomHair(this);
 
 			this.Skills[SkillName.MagicResist].Base = 100;
+
+			
 		}
 		public CombatDummy(Serial serial) : base(serial)
 		{
@@ -45,6 +48,10 @@ namespace Server.Mobiles.Duels
 		{
 			return true;
 			//return base.IsEnemy(m);
+		}
+		protected override bool OnMove(Direction d)
+		{
+			return false;
 		}
 
 		public override bool OnBeforeDeath()
