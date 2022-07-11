@@ -19,15 +19,15 @@ namespace Server.Spells.First
 
 		public override SpellCircle Circle { get { return SpellCircle.First; } }
 
-		public HealSpell( Mobile caster, Item scroll ) : base( caster, scroll, m_Info )
+		public HealSpell(Mobile caster, Item scroll) : base(caster, scroll, m_Info)
 		{
 		}
 
 		public override bool CheckCast()
 		{
-			if ( Engines.ConPVP.DuelContext.CheckSuddenDeath( Caster ) )
+			if (Engines.ConPVP.DuelContext.CheckSuddenDeath(Caster))
 			{
-				Caster.SendMessage( 0x22, "You cannot cast this spell when in sudden death." );
+				Caster.SendMessage(0x22, "You cannot cast this spell when in sudden death.");
 				return false;
 			}
 
@@ -36,56 +36,46 @@ namespace Server.Spells.First
 
 		public override void OnCast()
 		{
-			Caster.Target = new InternalTarget( this );
+			Caster.Target = new InternalTarget(this);
 		}
 
-		public void Target( Mobile m )
+		public void Target(Mobile m)
 		{
-			if ( !Caster.CanSee( m ) )
+			if (!Caster.CanSee(m))
 			{
-				Caster.SendLocalizedMessage( 500237 ); // Target can not be seen.
+				Caster.SendLocalizedMessage(500237); // Target can not be seen.
 			}
-			else if ( m.IsDeadBondedPet )
+			else if (m.IsDeadBondedPet)
 			{
-				Caster.SendLocalizedMessage( 1060177 ); // You cannot heal a creature that is already dead!
+				Caster.SendLocalizedMessage(1060177); // You cannot heal a creature that is already dead!
 			}
-			else if ( m is BaseCreature && ((BaseCreature)m).IsAnimatedDead )
+			else if (m is BaseCreature && ((BaseCreature)m).IsAnimatedDead)
 			{
-				Caster.SendLocalizedMessage( 1061654 ); // You cannot heal that which is not alive.
+				Caster.SendLocalizedMessage(1061654); // You cannot heal that which is not alive.
 			}
-			else if ( m is Golem )
+			else if (m is Golem)
 			{
-				Caster.LocalOverheadMessage( MessageType.Regular, 0x3B2, 500951 ); // You cannot heal that.
+				Caster.LocalOverheadMessage(MessageType.Regular, 0x3B2, 500951); // You cannot heal that.
 			}
-			else if ( m.Poisoned || Server.Items.MortalStrike.IsWounded( m ) )
+			else if (m.Poisoned || Server.Items.MortalStrike.IsWounded(m))
 			{
-				Caster.LocalOverheadMessage( MessageType.Regular, 0x22, (Caster == m) ? 1005000 : 1010398 );
+				Caster.LocalOverheadMessage(MessageType.Regular, 0x22, (Caster == m) ? 1005000 : 1010398);
 			}
-			else if ( CheckBSequence( m ) )
+			else if (CheckBSequence(m))
 			{
-				SpellHelper.Turn( Caster, m );
+				SpellHelper.Turn(Caster, m);
 
-				int toHeal;
+				int toHeal = Utility.Random(8, 14); ;
 
-				if ( Core.AOS )
-				{
-					toHeal = Caster.Skills.Magery.Fixed / 120;
-					toHeal += Utility.RandomMinMax( 1, 4 );
-
-					if( Core.SE && Caster != m )
-						toHeal = (int)(toHeal * 1.5);
-				}
-				else
-				{
-					toHeal = (int)(Caster.Skills[SkillName.Magery].Value * 0.1);
-					toHeal += Utility.Random( 1, 5 );
-				}
+				//OldWay
+				//toHeal = (int)(Caster.Skills[SkillName.Magery].Value * 0.8);
+				//toHeal += Utility.Random(1, 5);
 
 				//m.Heal( toHeal, Caster );
-				SpellHelper.Heal( toHeal, m, Caster );
+				SpellHelper.Heal(toHeal, m, Caster);
 
-				m.FixedParticles( 0x376A, 9, 32, 5005, EffectLayer.Waist );
-				m.PlaySound( 0x1F2 );
+				m.FixedParticles(0x376A, 9, 32, 5005, EffectLayer.Waist);
+				m.PlaySound(0x1F2);
 			}
 
 			FinishSequence();
@@ -95,20 +85,20 @@ namespace Server.Spells.First
 		{
 			private HealSpell m_Owner;
 
-			public InternalTarget( HealSpell owner ) : base(Spell.DefaultRange,  false, TargetFlags.Beneficial )
+			public InternalTarget(HealSpell owner) : base(Spell.DefaultRange, false, TargetFlags.Beneficial)
 			{
 				m_Owner = owner;
 			}
 
-			protected override void OnTarget( Mobile from, object o )
+			protected override void OnTarget(Mobile from, object o)
 			{
-				if ( o is Mobile )
+				if (o is Mobile)
 				{
-					m_Owner.Target( (Mobile)o );
+					m_Owner.Target((Mobile)o);
 				}
 			}
 
-			protected override void OnTargetFinish( Mobile from )
+			protected override void OnTargetFinish(Mobile from)
 			{
 				m_Owner.FinishSequence();
 			}
