@@ -15,7 +15,7 @@ namespace Server.Items
 			};
 
 		public override CureLevelInfo[] LevelInfo{ get{ return levelInfo; } }
-		public override double Delay { get { return 2; } }
+		public override double Delay { get { return 3; } }
 
 		[Constructable]
 		public GreaterCurePotion() : base( PotionEffect.CureGreater )

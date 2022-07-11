@@ -7,7 +7,7 @@ namespace Server.Items
 	{
 		private static CureLevelInfo[] m_LevelInfo = new CureLevelInfo[]
 			{
-				new CureLevelInfo( Poison.Lesser,  0.100 ), // 75% chance to cure lesser poison
+				new CureLevelInfo( Poison.Lesser,  1.00 ), // 75% chance to cure lesser poison
 				new CureLevelInfo( Poison.Regular, 0.75 ), // 50% chance to cure regular poison
 				new CureLevelInfo( Poison.Greater, 0.25 )  // 15% chance to cure greater poison
 			};
