@@ -16,58 +16,51 @@ namespace Server.Spells.Sixth
 
 		public override SpellCircle Circle { get { return SpellCircle.Sixth; } }
 
-		public EnergyBoltSpell( Mobile caster, Item scroll ) : base( caster, scroll, m_Info )
+		public EnergyBoltSpell(Mobile caster, Item scroll) : base(caster, scroll, m_Info)
 		{
 		}
 
 		public override void OnCast()
 		{
-			Caster.Target = new InternalTarget( this );
+			Caster.Target = new InternalTarget(this);
 		}
 
-		public override bool DelayedDamage{ get{ return true; } }
+		public override bool DelayedDamage { get { return true; } }
 
-		public void Target( Mobile m )
+		public void Target(Mobile m)
 		{
-			if ( !Caster.CanSee( m ) )
+			if (!Caster.CanSee(m))
 			{
-				Caster.SendLocalizedMessage( 500237 ); // Target can not be seen.
+				Caster.SendLocalizedMessage(500237); // Target can not be seen.
 			}
-			else if ( CheckHSequence( m ) )
+			else if (CheckHSequence(m))
 			{
 				Mobile source = Caster;
 
-				SpellHelper.Turn( Caster, m );
+				SpellHelper.Turn(Caster, m);
 
-				SpellHelper.CheckReflect( (int)this.Circle, ref source, ref m );
+				SpellHelper.CheckReflect((int)this.Circle, ref source, ref m);
 
 				double damage;
 
-				if ( Core.AOS )
+				damage = Utility.Random(24, 18);
+
+				if (CheckResisted(m))
 				{
-					damage = GetNewAosDamage( 40, 1, 5, m );
+					damage *= 0.75;
+
+					m.SendLocalizedMessage(501783); // You feel yourself resisting magical energy.
 				}
-				else
-				{
-					damage = Utility.Random( 24, 18 );
 
-					if ( CheckResisted( m ) )
-					{
-						damage *= 0.75;
-
-						m.SendLocalizedMessage( 501783 ); // You feel yourself resisting magical energy.
-					}
-
-					// Scale damage based on evalint and resist
-					damage *= GetDamageScalar( m );
-				}
+				// Scale damage based on evalint and resist
+				damage *= GetDamageScalar(m);
 
 				// Do the effects
-				source.MovingParticles( m, 0x379F, 7, 0, false, true, 3043, 4043, 0x211 );
-				source.PlaySound( 0x20A );
+				source.MovingParticles(m, 0x379F, 7, 0, false, true, 3043, 4043, 0x211);
+				source.PlaySound(0x20A);
 
 				// Deal the damage
-				SpellHelper.Damage( this, m, damage, 0, 0, 0, 0, 100 );
+				SpellHelper.Damage(this, m, damage, 0, 0, 0, 0, 100);
 			}
 
 			FinishSequence();
@@ -77,18 +70,18 @@ namespace Server.Spells.Sixth
 		{
 			private EnergyBoltSpell m_Owner;
 
-			public InternalTarget( EnergyBoltSpell owner ) : base( Core.ML ? 10 : 12, false, TargetFlags.Harmful )
+			public InternalTarget(EnergyBoltSpell owner) : base(Spell.DefaultRange, false, TargetFlags.Harmful)
 			{
 				m_Owner = owner;
 			}
 
-			protected override void OnTarget( Mobile from, object o )
+			protected override void OnTarget(Mobile from, object o)
 			{
-				if ( o is Mobile )
-					m_Owner.Target( (Mobile)o );
+				if (o is Mobile)
+					m_Owner.Target((Mobile)o);
 			}
 
-			protected override void OnTargetFinish( Mobile from )
+			protected override void OnTargetFinish(Mobile from)
 			{
 				m_Owner.FinishSequence();
 			}
