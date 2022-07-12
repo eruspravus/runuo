@@ -273,7 +273,7 @@ namespace Server.Mobiles
 		}
 	}
 
-	public class PlayerVendor : Mobile
+	public class PlayerVendor : Mobile, IPlayerVendorGump
 	{
 		private Dictionary<Item, VendorItem> m_SellItems;
 
@@ -312,7 +312,7 @@ namespace Server.Mobiles
 
 			CantWalk = true;
 
-			if ( !Core.AOS )
+			//if ( !Core.AOS )
 				NameHue = 0x35;
 
 			InitStats( 100, 100, 25 );
@@ -478,7 +478,7 @@ namespace Server.Mobiles
 			Hue = Utility.RandomSkinHue();
 			SpeechHue = 0x3B2;
 
-			if ( !Core.AOS )
+			//if ( !Core.AOS )
 				NameHue = 0x35;
 
 			if ( this.Female = Utility.RandomBool() )
@@ -576,26 +576,27 @@ namespace Server.Mobiles
 		public int ChargePerDay
 		{
 			get
-			{ 
-				if ( BaseHouse.NewVendorSystem )
-				{
-					return ChargePerRealWorldDay / 12;
-				}
-				else
-				{
-					long total = 0;
-					foreach ( VendorItem vi in m_SellItems.Values )
-					{
-						total += vi.Price;
-					}
+			{
+				return 10;
+				//if ( BaseHouse.NewVendorSystem )
+				//{
+				//	return ChargePerRealWorldDay / 12;
+				//}
+				//else
+				//{
+				//	long total = 0;
+				//	foreach ( VendorItem vi in m_SellItems.Values )
+				//	{
+				//		total += vi.Price;
+				//	}
 
-					total -= 500;
+				//	total -= 500;
 
-					if ( total < 0 )
-						total = 0;
+				//	if ( total < 0 )
+				//		total = 0;
 
-					return (int)( 20 + (total / 500) );
-				}
+				//	return (int)( 20 + (total / 500) );
+				//}
 			}
 		}
 
@@ -603,20 +604,21 @@ namespace Server.Mobiles
 		{
 			get
 			{
-				if ( BaseHouse.NewVendorSystem )
-				{
-					long total = 0;
-					foreach ( VendorItem vi in m_SellItems.Values )
-					{
-						total += vi.Price;
-					}
+				return this.ChargePerDay * 12;
+				//if ( BaseHouse.NewVendorSystem )
+				//{
+				//	long total = 0;
+				//	foreach ( VendorItem vi in m_SellItems.Values )
+				//	{
+				//		total += vi.Price;
+				//	}
 
-					return (int)( 60 + (total / 500) * 3 );
-				}
-				else
-				{
-					return ChargePerDay * 12;
-				}
+				//	return (int)( 60 + (total / 500) * 3 );
+				//}
+				//else
+				//{
+				//	return ChargePerDay * 12;
+				//}
 			}
 		}
 

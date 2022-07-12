@@ -165,9 +165,9 @@ namespace Server.Gumps
 
 	public class NewPlayerVendorOwnerGump : Gump
 	{
-		private PlayerVendor m_Vendor;
+		private IPlayerVendorGump m_Vendor;
 
-		public NewPlayerVendorOwnerGump( PlayerVendor vendor ) : base( 50, 200 )
+		public NewPlayerVendorOwnerGump( IPlayerVendorGump vendor ) : base( 50, 200 )
 		{
 			m_Vendor = vendor;
 
@@ -297,6 +297,33 @@ namespace Server.Gumps
 				}
 			}
 		}
+	}
+
+	public interface IPlayerVendorGump
+	{
+		int ChargePerRealWorldDay { get; }
+		int HoldGold { get; }
+		string ShopName { get; }
+		bool Female { get; set; }
+		Direction Direction { get; set; }
+		int BodyValue { get; set; }
+		int FacialHairItemID { get; set; }
+		int HairItemID { get; set; }
+		int HairHue { get; set; }
+		int FacialHairHue { get; set; }
+
+		bool CanInteractWith(Mobile from, bool v);
+		bool CheckTeleport(Mobile from);
+		void CollectGold(Mobile from);
+		void Dismiss(Mobile from);
+		void DisplayPaperdollTo(Mobile from);
+		void OpenBackpack(Mobile from);
+		void Rename(Mobile from);
+		void RenameShop(Mobile from);
+		void Animate(int v1, int v2, int v3, bool v4, bool v5, int v6);
+		void SayTo(Mobile from, int v);
+		Direction GetDirectionTo(IPoint2D p);
+		void ProcessDelta();
 	}
 
 	public class PlayerVendorCustomizeGump : Gump
@@ -785,7 +812,7 @@ namespace Server.Gumps
 
 	public class NewPlayerVendorCustomizeGump : Gump
 	{
-		private PlayerVendor m_Vendor;
+		private IPlayerVendorGump m_Vendor;
 
 		private class HairOrBeard
 		{
@@ -826,7 +853,7 @@ namespace Server.Gumps
 				new HairOrBeard( 0x204D,	1011401 )	// Vandyke
 			};
 
-		public NewPlayerVendorCustomizeGump( PlayerVendor vendor ) : base( 50, 50 )
+		public NewPlayerVendorCustomizeGump( IPlayerVendorGump vendor ) : base( 50, 50 )
 		{
 			m_Vendor = vendor;
 
@@ -1025,11 +1052,11 @@ namespace Server.Gumps
 
 		private class PVHuePicker : HuePicker
 		{
-			private PlayerVendor m_Vendor;
+			private IPlayerVendorGump m_Vendor;
 			private bool m_FacialHair;
 			private Mobile m_From;
 
-			public PVHuePicker( PlayerVendor vendor, bool facialHair, Mobile from ) : base( 0xFAB )
+			public PVHuePicker(IPlayerVendorGump vendor, bool facialHair, Mobile from ) : base( 0xFAB )
 			{
 				m_Vendor = vendor;
 				m_FacialHair = facialHair;

@@ -2295,6 +2295,7 @@
     <Compile Include="Mobiles\Vendors\NPC\Weaponsmith.cs" />
     <Compile Include="Mobiles\Vendors\NPC\Weaver.cs" />
     <Compile Include="Mobiles\Vendors\PlayerBarkeeper.cs" />
+    <Compile Include="Mobiles\Vendors\PlayerShopkeeper.cs" />
     <Compile Include="Mobiles\Vendors\PlayerVendor.cs" />
     <Compile Include="Mobiles\Vendors\PresetMapBuy.cs" />
     <Compile Include="Mobiles\Vendors\RentedVendor.cs" />

@@ -19,7 +19,7 @@ namespace Server.Multis
 {
 	public abstract class BaseHouse : BaseMulti
 	{
-		public static bool NewVendorSystem{ get{ return Core.AOS; } } // Is new player vendor system enabled?
+		public static bool NewVendorSystem{ get{ return true; } } // Is new player vendor system enabled?
 
 		public const int MaxCoOwners = 15;
 		public static int MaxFriends { get { return !Core.AOS ? 50 : 140; } }
