@@ -31,7 +31,7 @@ namespace Server.Spells
 		public Item Scroll{ get{ return m_Scroll; } }
 		public long StartCastTime { get { return m_StartCastTime; } }
 
-		private static TimeSpan NextSpellDelay = TimeSpan.FromSeconds( 0.75 );
+		private static TimeSpan NextSpellDelay = TimeSpan.FromMilliseconds( 600 );
 		private static TimeSpan AnimateDelay = TimeSpan.FromSeconds( 1.5 );
 
 		public virtual SkillName CastSkill{ get{ return SkillName.Magery; } }
@@ -686,38 +686,40 @@ namespace Server.Spells
 			if ( m_Scroll is BaseWand )
 				return Core.ML ? CastDelayBase : TimeSpan.Zero; // TODO: Should FC apply to wands?
 
-			// Faster casting cap of 2 (if not using the protection spell) 
-			// Faster casting cap of 0 (if using the protection spell) 
-			// Paladin spells are subject to a faster casting cap of 4 
-			// Paladins with magery of 70.0 or above are subject to a faster casting cap of 2 
-			int fcMax = 4;
 
-			//if ( CastSkill == SkillName.Magery || CastSkill == SkillName.Necromancy || ( CastSkill == SkillName.Chivalry && m_Caster.Skills[SkillName.Magery].Value >= 70.0 ) )
-			//	fcMax = 2;
+			return CastDelayBase;
 
-			int fc = 0; //AosAttributes.GetValue( m_Caster, AosAttribute.CastSpeed );
+			//// Faster casting cap of 2 (if not using the protection spell) 
+			//// Faster casting cap of 0 (if using the protection spell) 
+			//// Paladin spells are subject to a faster casting cap of 4 
+			//// Paladins with magery of 70.0 or above are subject to a faster casting cap of 2 
+			//int fcMax = 4;
 
-			if ( fc > fcMax )
-				fc = fcMax;
+			////if ( CastSkill == SkillName.Magery || CastSkill == SkillName.Necromancy || ( CastSkill == SkillName.Chivalry && m_Caster.Skills[SkillName.Magery].Value >= 70.0 ) )
+			////	fcMax = 2;
 
-			if ( ProtectionSpell.Registry.Contains( m_Caster ) )
-				fc -= 2;
+			//int fc = 1; //AosAttributes.GetValue( m_Caster, AosAttribute.CastSpeed );
 
-			//if( EssenceOfWindSpell.IsDebuffed( m_Caster ) )
-			//	fc -= EssenceOfWindSpell.GetFCMalus( m_Caster );
+			//if ( fc > fcMax )
+			//	fc = fcMax;
 
-			TimeSpan baseDelay = CastDelayBase;
+			//if ( ProtectionSpell.Registry.Contains( m_Caster ) )
+			//	fc -= 2;
 
-			TimeSpan fcDelay = TimeSpan.FromSeconds( -(CastDelayFastScalar * fc * CastDelaySecondsPerTick) );
+			////if( EssenceOfWindSpell.IsDebuffed( m_Caster ) )
+			////	fc -= EssenceOfWindSpell.GetFCMalus( m_Caster );
 
-			//int delay = CastDelayBase + circleDelay + fcDelay;
-			TimeSpan delay = baseDelay + fcDelay;
+			//TimeSpan baseDelay = CastDelayBase;
 
-			if ( delay < CastDelayMinimum )
-				delay = CastDelayMinimum;
+			//TimeSpan fcDelay = TimeSpan.FromSeconds( -(CastDelayFastScalar * fc * CastDelaySecondsPerTick) );
 
-			//return TimeSpan.FromSeconds( (double)delay / CastDelayPerSecond );
-			return delay;
+			////int delay = CastDelayBase + circleDelay + fcDelay;
+			//TimeSpan delay = baseDelay + fcDelay;
+
+			//if ( delay < CastDelayMinimum )
+			//	delay = CastDelayMinimum;
+
+			////return TimeSpan.FromSeconds( (double)delay / CastDelayPerSecond );
 		}
 
 		public virtual void FinishSequence()

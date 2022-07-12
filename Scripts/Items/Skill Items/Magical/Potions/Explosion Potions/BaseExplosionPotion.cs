@@ -13,7 +13,7 @@ namespace Server.Items
 		public abstract int MinDamage { get; }
 		public abstract int MaxDamage { get; }
 
-		public override bool RequireFreeHand{ get{ return false; } }
+		public override bool RequireFreeHand{ get{ return false; } }		
 
 		private static bool LeveledExplosion = false; // Should explosion potions explode other nearby potions?
 		private static bool InstantExplosion = false; // Should explosion potions explode on impact?
@@ -24,10 +24,12 @@ namespace Server.Items
 
 		public BaseExplosionPotion( PotionEffect effect ) : base( 0xF0D, effect )
 		{
+			this.Stackable = false;
 		}
 
 		public BaseExplosionPotion( Serial serial ) : base( serial )
 		{
+			this.Stackable = false;
 		}
 
 		public override void Serialize( GenericWriter writer )

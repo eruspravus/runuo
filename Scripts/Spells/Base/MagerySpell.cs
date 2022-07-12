@@ -106,7 +106,7 @@ namespace Server.Spells
 		{
 			get
 			{
-				return TimeSpan.FromSeconds( (3 + (int)Circle) * CastDelaySecondsPerTick );
+				return TimeSpan.FromSeconds( (2 + (int)Circle) * CastDelaySecondsPerTick );
 			}
 		}
 	}
