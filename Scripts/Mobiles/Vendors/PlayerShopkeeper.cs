@@ -282,7 +282,7 @@ namespace Server.Mobiles
 
 		private ShopkeeperPlaceholder m_Placeholder;
 
-		public PlayerShopkeeper(Mobile owner, BaseHouse house) : base("Shopkeep")
+		public PlayerShopkeeper(Mobile owner, BaseHouse house) : base("the Player Shopkeep")
 		{
 			Owner = owner;
 			House = house;
@@ -497,7 +497,7 @@ namespace Server.Mobiles
 
 			Utility.AssignRandomHair(this);
 
-			Container pack = new VendorBackpack();
+			Container pack = new ShopkeepBackpack();
 			pack.Movable = false;
 			AddItem(pack);
 		}
@@ -613,6 +613,13 @@ namespace Server.Mobiles
 				//	return ChargePerDay * 12;
 				//}
 			}
+		}
+
+		protected override void OnPurchase(int totalCost)
+		{
+			this.HoldGold += totalCost;
+
+			base.OnPurchase(totalCost);
 		}
 
 		public virtual bool IsOwner(Mobile m)
@@ -1039,21 +1046,22 @@ namespace Server.Mobiles
 			}
 			else if (CanInteractWith(from, false))
 			{
-				OpenBackpack(from);
+				LoadSBInfo();
+				this.VendorBuy(from);
 			}
 		}
 
-		public override void DisplayPaperdollTo(Mobile m)
-		{
-			if (BaseHouse.NewVendorSystem)
-			{
-				base.DisplayPaperdollTo(m);
-			}
-			else if (CanInteractWith(m, false))
-			{
-				OpenBackpack(m);
-			}
-		}
+		//public override void DisplayPaperdollTo(Mobile m)
+		//{
+		//	if (BaseHouse.NewVendorSystem)
+		//	{
+		//		base.DisplayPaperdollTo(m);
+		//	}
+		//	else if (CanInteractWith(m, false))
+		//	{
+		//		OpenBackpack(m);
+		//	}
+		//}
 
 		public void SendOwnerGump(Mobile to)
 		{
@@ -1080,6 +1088,11 @@ namespace Server.Mobiles
 				SayTo(from, IsOwner(from) ? 1010642 : 503208); // Take a look at my/your goods.
 
 				this.Backpack.DisplayTo(from);
+				if (IsOwner(from))
+				{
+					LoadSBInfo();
+					this.VendorBuy(from);
+				}
 			}
 		}
 
@@ -1765,6 +1778,11 @@ namespace Server.Mobiles
 		{
 			public InternalBuyInfo(PlayerShopkeeper playerShopkeeper)
 			{
+				if (playerShopkeeper == null)
+					return;
+				if (playerShopkeeper.SellItems == null)
+					return;
+
 				foreach (KeyValuePair<Item, ShopkeepItem> saleRow in playerShopkeeper.SellItems)
 				{
 					if (!saleRow.Value.IsForSale)
@@ -1773,7 +1791,7 @@ namespace Server.Mobiles
 					Item itemForSale = saleRow.Key;
 					ShopkeepItem saleInfo = saleRow.Value;
 
-					Add(new GenericBuyInfo(itemForSale.GetType(), saleInfo.Price, itemForSale.Amount, itemForSale.ItemID, itemForSale.Hue));
+					Add(new ShopBuyInfo(itemForSale, saleInfo.Price, itemForSale.Amount, itemForSale.ItemID, itemForSale.Hue));
 				}
 				//Add(new GenericBuyInfo(typeof(BlankScroll), 5, 20, 0x0E34, 0));
 				//Add(new GenericBuyInfo(typeof(ScribesPen), 8, 20, 0xFBF, 0));

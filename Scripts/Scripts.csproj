@@ -982,6 +982,7 @@
     <Compile Include="Items\Deeds\HolidayTreeDeed.cs" />
     <Compile Include="Items\Deeds\NameChangeDeed.cs" />
     <Compile Include="Items\Deeds\NewPlayerTicket.cs" />
+    <Compile Include="Items\Deeds\PlayerShopkeepDeed.cs" />
     <Compile Include="Items\Deeds\VendorRentalContract.cs" />
     <Compile Include="Items\Facial\Beard.cs" />
     <Compile Include="Items\Facial\Hair.cs" />
@@ -1148,7 +1149,7 @@
     <Compile Include="Items\Misc\Palace of Paroxysmus\StringOfPartsOfParoxysmusVictims.cs" />
     <Compile Include="Items\Misc\Palace of Paroxysmus\SweatOfParoxysmus.cs" />
     <Compile Include="Items\Misc\PlayerBulletinBoards.cs" />
-    <Compile Include="Items\Misc\PlayerVendorDeed.cs" />
+    <Compile Include="Items\Deeds\ContractOfEmploymentDeed.cs" />
     <Compile Include="Items\Misc\PoolOfAcid.cs" />
     <Compile Include="Items\Misc\PowerCrystal.cs" />
     <Compile Include="Items\Misc\PowerGenerator.cs" />
@@ -2226,6 +2227,7 @@
     <Compile Include="Mobiles\Vendors\AnimalBuy.cs" />
     <Compile Include="Mobiles\Vendors\BaseVendor.cs" />
     <Compile Include="Mobiles\Vendors\BeverageBuy.cs" />
+    <Compile Include="Mobiles\Vendors\ShopBuy.cs" />
     <Compile Include="Mobiles\Vendors\GenericBuy.cs" />
     <Compile Include="Mobiles\Vendors\GenericSell.cs" />
     <Compile Include="Mobiles\Vendors\NPC\Alchemist.cs" />

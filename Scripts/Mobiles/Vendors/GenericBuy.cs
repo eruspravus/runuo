@@ -8,7 +8,7 @@ namespace Server.Mobiles
 {
 	public class GenericBuyInfo : IBuyItemInfo
 	{
-		private class DisplayCache : Container
+		protected class DisplayCache : Container
 		{
 			private static DisplayCache m_Cache;
 
@@ -211,13 +211,13 @@ namespace Server.Mobiles
 			set{ m_Hue = value; }
 		}
 
-		public int Amount
+		public virtual int Amount
 		{
 			get{ return m_Amount; }
 			set{ if ( value < 0 ) value = 0; m_Amount = value; }
 		}
 
-		public int MaxAmount
+		public virtual int MaxAmount
 		{
 			get{ return m_MaxAmount; }
 			set{ m_MaxAmount = value; }

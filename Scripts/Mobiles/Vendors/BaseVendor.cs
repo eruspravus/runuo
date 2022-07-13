@@ -156,7 +156,7 @@ namespace Server.Mobiles
 		public BaseVendor( string title )
 			: base( AIType.AI_Vendor, FightMode.None, 2, 1, 0.5, 2 )
 		{
-			LoadSBInfo();
+			//LoadSBInfo();
 
 			this.Title = title;
 			InitBody();
@@ -505,7 +505,7 @@ namespace Server.Mobiles
 				}
 			}
 
-			PackGold( 100, 200 );
+			//PackGold( 100, 200 );
 		}
 
 		public virtual void Restock()
@@ -859,7 +859,7 @@ namespace Server.Mobiles
 				Item item = (Item)o;
 
 				if ( item.Stackable )
-				{
+				{					
 					item.Amount = amount;
 
 					if ( cont == null || !cont.TryDropItem( buyer, item, false ) )
@@ -1041,6 +1041,8 @@ namespace Server.Mobiles
 			if ( cont == null )
 				cont = buyer.BankBox;
 
+			this.OnPurchase(totalCost);
+
 			foreach ( BuyItemResponse buy in validBuy )
 			{
 				Serial ser = buy.Serial;
@@ -1111,24 +1113,25 @@ namespace Server.Mobiles
 
 			if ( fullPurchase )
 			{
-				if ( buyer.AccessLevel >= AccessLevel.GameMaster )
-					SayTo( buyer, true, "I would not presume to charge thee anything.  Here are the goods you requested." );
-				else if ( fromBank )
+				if ( fromBank )
                     SayTo(buyer, 1151638, totalCost.ToString());//The total of your purchase is ~1_val~ gold, which has been drawn from your bank account.  My thanks for the patronage.
 				else
                     SayTo(buyer, 1151639, totalCost.ToString());//The total of your purchase is ~1_val~ gold.  My thanks for the patronage.
 			}
 			else
 			{
-				if ( buyer.AccessLevel >= AccessLevel.GameMaster )
-					SayTo( buyer, true, "I would not presume to charge thee anything.  Unfortunately, I could not sell you all the goods you requested." );
-				else if ( fromBank )
+				if ( fromBank )
 					SayTo( buyer, true, "The total of thy purchase is {0} gold, which has been withdrawn from your bank account.  My thanks for the patronage.  Unfortunately, I could not sell you all the goods you requested.", totalCost );
 				else
 					SayTo( buyer, true, "The total of thy purchase is {0} gold.  My thanks for the patronage.  Unfortunately, I could not sell you all the goods you requested.", totalCost );
 			}
 
 			return true;
+		}
+
+		protected virtual void OnPurchase(int totalCost)
+		{
+
 		}
 
 		public virtual bool CheckVendorAccess( Mobile from )
