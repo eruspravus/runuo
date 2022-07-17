@@ -88,14 +88,7 @@ namespace Server
 		Meditation = 46,
 		Stealth = 47,
 		RemoveTrap = 48,
-		Focus = 50,
-		//Chivalry = 51,
-		//Bushido = 52,
-		//Ninjitsu = 53,
-		//Spellweaving = 54,
-		//Mysticism = 55,
-		//Imbuing = 56,
-		//Throwing = 57
+		Focus = 49
 	}
 
 	[PropertyObject]
