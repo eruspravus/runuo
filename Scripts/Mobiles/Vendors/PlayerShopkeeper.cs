@@ -438,6 +438,12 @@ namespace Server.Mobiles
 				NameHue = -1;
 		}
 
+		internal void AddSellItem(Item itemToAdd, Mobile from)
+		{
+			from.CloseGump(typeof(ItemSettingsVendorGump));
+			from.SendGump(new ItemSettingsVendorGump(this, from, itemToAdd));
+		}
+
 		private void UpgradeFromVersion0(object newVendorSystem)
 		{
 			List<Item> toRemove = new List<Item>();
@@ -1454,6 +1460,23 @@ namespace Server.Mobiles
 				}
 			}
 		}
+		public class ShopSellTarget : Target
+		{
+			PlayerShopkeeper shopkeeper;
+			public ShopSellTarget(PlayerShopkeeper playerShopkeeper) : base(3, false, TargetFlags.None)
+			{
+				shopkeeper = playerShopkeeper;
+				AllowNonlocal = true;
+			}
+
+			protected override void OnTarget(Mobile from, object targeted)
+			{
+				if (targeted is Item)
+				{
+					shopkeeper.AddSellItem((Item)targeted, from);
+				}
+			}
+		}
 
 		private class ShopkeepPricePrompt : Prompt
 		{
@@ -1802,7 +1825,7 @@ namespace Server.Mobiles
 		{
 			public InternalSellInfo(PlayerShopkeeper playerShopkeeper)
 			{
-				//Add(typeof(ScribesPen), 4);
+				Add(typeof(ScribesPen), 4);
 				//Add(typeof(BlankScroll), 2);
 			}
 		}
