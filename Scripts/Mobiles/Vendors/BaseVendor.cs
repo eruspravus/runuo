@@ -859,7 +859,7 @@ namespace Server.Mobiles
 				Item item = (Item)o;
 
 				if ( item.Stackable )
-				{					
+				{
 					item.Amount = amount;
 
 					if ( cont == null || !cont.TryDropItem( buyer, item, false ) )
@@ -1305,11 +1305,11 @@ namespace Server.Mobiles
 			for ( int i = 0; sbInfos != null && i < sbInfos.Count; ++i )
 			{
 				SBInfo sbInfo = sbInfos[i];
-				List<GenericBuyInfo> buyInfo = sbInfo.BuyInfo;
+				List<IBuyItemInfo> buyInfo = sbInfo.BuyInfo;
 
 				for ( int j = 0; buyInfo != null && j < buyInfo.Count; ++j )
 				{
-					GenericBuyInfo gbi = (GenericBuyInfo)buyInfo[j];
+					IBuyItemInfo gbi = (IBuyItemInfo)buyInfo[j];
 
 					int maxAmount = gbi.MaxAmount;
 					int doubled = 0;
@@ -1364,7 +1364,7 @@ namespace Server.Mobiles
 								if ( sbInfoIndex >= 0 && sbInfoIndex < sbInfos.Count )
 								{
 									SBInfo sbInfo = sbInfos[sbInfoIndex];
-									List<GenericBuyInfo> buyInfo = sbInfo.BuyInfo;
+									List<IBuyItemInfo> buyInfo = sbInfo.BuyInfo;
 
 									if ( buyInfo != null && buyInfoIndex >= 0 && buyInfoIndex < buyInfo.Count )
 									{

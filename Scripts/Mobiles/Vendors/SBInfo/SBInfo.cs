@@ -13,6 +13,6 @@ namespace Server.Mobiles
 		}
 
 		public abstract IShopSellInfo SellInfo { get; }
-		public abstract List<GenericBuyInfo> BuyInfo { get; }
+		public abstract List<IBuyItemInfo> BuyInfo { get; }
 	}
 }

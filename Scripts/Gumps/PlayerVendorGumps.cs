@@ -179,11 +179,11 @@ namespace Server.Gumps
 
 			AddBackground(25, 10, 530, height, 0x13BE);
 
-			AddImageTiled(35, 20, 510, height-20, 0xA40);
+			AddImageTiled(35, 20, 510, height - 20, 0xA40);
 			AddAlphaRegion(35, 20, 510, height - 20);
 
 			AddImage(10, 0, 0x28DC);
-			AddImage(537, height-5, 0x28DC);
+			AddImage(537, height - 5, 0x28DC);
 			AddImage(10, height - 5, 0x28DC);
 			AddImage(537, 0, 0x28DC);
 
@@ -308,10 +308,10 @@ namespace Server.Gumps
 					}
 				case 8:
 					{
-						PlayerShopkeeper shopkeep = m_Vendor as PlayerShopkeeper;
-						//ToDo: A message about targeting the type of item.
-						from.SendMessage("Target item");
-						from.Target = new PlayerShopkeeper.ShopSellTarget(shopkeep);
+						//PlayerShopkeeper shopkeep = m_Vendor as PlayerShopkeeper;
+						////ToDo: A message about targeting the type of item.
+						//from.SendMessage("Target item");
+						//from.Target = new PlayerShopkeeper.ShopSellTarget(shopkeep);
 
 						break;
 					}
@@ -321,13 +321,15 @@ namespace Server.Gumps
 
 	public class ItemSettingsVendorGump : Gump
 	{
-		private PlayerShopkeeper m_Vendor;
+		private ShopkeepStrongbox shopkeepStrongbox;
+		private ItemShopkeepInfo itemShopkeepInfo;
 
-		public ItemSettingsVendorGump(PlayerShopkeeper vendor, Mobile from, Item item) : base(50, 200)
+		public ItemSettingsVendorGump(ShopkeepStrongbox strongbox, Mobile from, ItemShopkeepInfo item) : base(50, 200)
 		{
-			m_Vendor = vendor;
+			shopkeepStrongbox = strongbox;
+			itemShopkeepInfo = item;
 
-			int height = 220 ;
+			int height = 220;
 
 			AddBackground(25, 10, 530, height, 0x13BE);
 
@@ -340,18 +342,18 @@ namespace Server.Gumps
 			AddImage(537, 0, 0x28DC);
 
 			AddLabel(40, 40, 0x480, @"Item Settings");
-			AddItem(40, 62, item.ItemID, item.Hue);
+			AddItem(40, 62, item.Item.ItemID, item.Item.Hue);
 
 			AddLabel(100, 84, 0x480, @"Sell");
-			AddTextEntry(125, 106, 113, 20, 0, 0, @"0");
+			AddTextEntry(125, 106, 113, 20, 0, 0, item.BuyPrice.ToString());
 			AddCheck(100, 106, 210, 211, false, 0);
 
 			AddLabel(100, 97, 0x480, @"Buy");
-			AddTextEntry(125, 120, 113, 20, 1, 0, @"0");
+			AddTextEntry(125, 120, 113, 20, 0, 1, item.SellPrice.ToString());
 			AddCheck(100, 120, 210, 211, false, 0);
 
 			AddLabel(110, 151, 0x480, @"If less");
-			AddTextEntry(130, 180, 105, 20, 2, 0, @"0");
+			AddTextEntry(130, 180, 105, 20, 0, 2, item.SellLimit.ToString());
 			AddCheck(110, 178, 210, 211, false, 0);
 
 
@@ -369,7 +371,33 @@ namespace Server.Gumps
 			{
 				case 1: // Save
 					{
-						m_Vendor.OpenBackpack(from);
+						TextRelay entryBuyPrice = info.GetTextEntry(0);
+						if (entryBuyPrice != null)
+						{
+							int newBuyPrice = itemShopkeepInfo.BuyPrice;
+							if (int.TryParse(entryBuyPrice.Text.Trim(), out newBuyPrice))
+							{
+								itemShopkeepInfo.BuyPrice = newBuyPrice;
+							}
+						}
+						TextRelay entrySellPrice = info.GetTextEntry(1);
+						if (entrySellPrice != null)
+						{
+							int newSellPrice = itemShopkeepInfo.SellPrice;
+							if (int.TryParse(entrySellPrice.Text.Trim(), out newSellPrice))
+							{
+								itemShopkeepInfo.SellPrice = newSellPrice;
+							}
+						}
+						TextRelay entrySellLimit = info.GetTextEntry(2);
+						if (entrySellLimit != null)
+						{
+							int newSellLimit = itemShopkeepInfo.SellLimit;
+							if (int.TryParse(entrySellLimit.Text.Trim(), out newSellLimit))
+							{
+								itemShopkeepInfo.SellLimit = newSellLimit;
+							}
+						}
 
 						break;
 					}

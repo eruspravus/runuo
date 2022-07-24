@@ -7,12 +7,14 @@ namespace Server.Items
 {
 	public class ContractOfShopkeeper : Item
 	{
-		public override int LabelNumber{ get{ return 1041243; } } // a contract of employment
+		//public override int LabelNumber{ get{ return 1041243; } } // a contract of employment
+		public override string DefaultName { get { return "a contract of Shopkeeper-employment"; } }
 
 		[Constructable]
 		public ContractOfShopkeeper() : base( 0x14F0 )
 		{
 			Weight = 1.0;
+			Name = "a contract of Shopkeeper-employment";
 			//LootType = LootType.Blessed;
 		}
 
@@ -40,19 +42,6 @@ namespace Server.Items
 			{
 				from.SendLocalizedMessage( 1042001 ); // That must be in your pack for you to use it.
 			}
-			else if ( from.AccessLevel >= AccessLevel.GameMaster )
-			{
-				from.SendLocalizedMessage( 503248 ); // Your godly powers allow you to place this vendor whereever you wish.
-
-				Mobile v = new PlayerShopkeeper( from, BaseHouse.FindHouseAt( from ) );
-
-				v.Direction = from.Direction & Direction.Mask;
-				v.MoveToWorld( from.Location, from.Map );
-
-				v.SayTo( from, 503246 ); // Ah! it feels good to be working again.
-
-				this.Delete();
-			}
 			else
 			{
 				BaseHouse house = BaseHouse.FindHouseAt( from );
@@ -60,6 +49,13 @@ namespace Server.Items
 				if ( house == null )
 				{
 					from.SendLocalizedMessage( 503240 ); // Vendors can only be placed in houses.	
+				}
+				else if (from.AccessLevel >= AccessLevel.GameMaster)
+				{
+					from.SendLocalizedMessage(503248); // Your godly powers allow you to place this vendor whereever you wish.
+
+					this.PlaceVendor(from, house);
+					this.Delete();
 				}
 				else if ( !BaseHouse.NewVendorSystem && !house.IsFriend( from ) )
 				{
@@ -88,17 +84,26 @@ namespace Server.Items
 					}
 					else
 					{
-						Mobile v = new PlayerShopkeeper( from, house );
-
-						v.Direction = from.Direction & Direction.Mask;
-						v.MoveToWorld( from.Location, from.Map );
-
-						v.SayTo( from, 503246 ); // Ah! it feels good to be working again.
-
+						this.PlaceVendor(from, house);
 						this.Delete();
 					}
 				}
 			}
+		}
+
+		private void PlaceVendor(Mobile from, BaseHouse house)
+		{
+			ShopkeepStrongbox strongbox = new ShopkeepStrongbox(from, house);
+			strongbox.Movable = false;
+			strongbox.IsLockedDown = false;
+			strongbox.IsSecure = true;
+			house.Secures.Add(new SecureInfo(strongbox, SecureLevel.CoOwners));
+			strongbox.MoveToWorld(from.Location, from.Map);
+
+			Mobile shopkeeper = new PlayerShopkeeper(strongbox);
+			shopkeeper.Direction = from.Direction & Direction.Mask;
+			shopkeeper.MoveToWorld(from.Location, from.Map);
+			shopkeeper.SayTo(from, 503246); // Ah! it feels good to be working again.
 		}
 	}
 }

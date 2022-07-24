@@ -6,7 +6,7 @@ namespace Server.Mobiles
 { 
 	public class SBMiller : SBInfo 
 	{ 
-		private List<GenericBuyInfo> m_BuyInfo = new InternalBuyInfo(); 
+		private List<IBuyItemInfo> m_BuyInfo = new InternalBuyInfo(); 
 		private IShopSellInfo m_SellInfo = new InternalSellInfo(); 
 
 		public SBMiller() 
@@ -14,9 +14,9 @@ namespace Server.Mobiles
 		} 
 
 		public override IShopSellInfo SellInfo { get { return m_SellInfo; } } 
-		public override List<GenericBuyInfo> BuyInfo { get { return m_BuyInfo; } } 
+		public override List<IBuyItemInfo> BuyInfo { get { return m_BuyInfo; } } 
 
-		public class InternalBuyInfo : List<GenericBuyInfo> 
+		public class InternalBuyInfo : List<IBuyItemInfo> 
 		{ 
 			public InternalBuyInfo() 
 			{ 

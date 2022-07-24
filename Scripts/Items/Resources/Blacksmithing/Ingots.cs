@@ -461,6 +461,15 @@ namespace Server.Items
 
 			int version = reader.ReadInt();
 		}
+
+		public override int LabelNumber
+		{
+			get
+			{
+				return 1061261;
+			}
+		}
+
 		public override void AddNameProperty(ObjectPropertyList list)
 		{
 			if (Amount > 1)

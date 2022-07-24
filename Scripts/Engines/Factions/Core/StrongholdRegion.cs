@@ -27,22 +27,24 @@ namespace Server.Factions
 		{
 			return true;
 
-			//if ( !base.OnMoveInto( m, d, newLocation, oldLocation ) )
-			//	return false;
+			if (!base.OnMoveInto(m, d, newLocation, oldLocation))
+				return false;
 
-			//if ( m.AccessLevel >= AccessLevel.Counselor || Contains( oldLocation ) )
-			//	return true;
-			
-			//if ( m is PlayerMobile ) {
-			//	PlayerMobile pm = (PlayerMobile)m;
+			if (m.AccessLevel >= AccessLevel.Counselor || Contains(oldLocation))
+				return true;
 
-			//	if ( pm.DuelContext != null ) {
-			//		m.SendMessage( "You may not enter this area while participating in a duel or a tournament." );
-			//		return false;
-			//	}
-			//}
+			if (m is PlayerMobile)
+			{
+				PlayerMobile pm = (PlayerMobile)m;
 
-			//return true; // ( Faction.Find( m, true, true ) != null );
+				if (pm.DuelContext != null)
+				{
+					m.SendMessage("You may not enter this area while participating in a duel or a tournament.");
+					return false;
+				}
+			}
+
+			return ( Faction.Find( m, true, true ) != null );
 		}
 
 		public override bool AllowHousing( Mobile from, Point3D p )

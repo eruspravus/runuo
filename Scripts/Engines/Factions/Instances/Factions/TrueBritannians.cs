@@ -44,14 +44,13 @@ namespace Server.Factions
 					new StrongholdDefinition(
 						new Rectangle2D[]
 						{
-							new Rectangle2D( 0, 0, 1, 1 )
-						//	new Rectangle2D( 1292, 1556, 25, 25 ),
-						//	new Rectangle2D( 1292, 1676, 120, 25 ),
-						//	new Rectangle2D( 1388, 1556, 25, 25 ),
-						//	new Rectangle2D( 1317, 1563, 71, 18 ),
-						//	new Rectangle2D( 1300, 1581, 105, 95 ),
-						//	new Rectangle2D( 1405, 1612, 12, 21 ),
-						//	new Rectangle2D( 1405, 1633, 11, 5 )
+							new Rectangle2D( 1292, 1556, 25, 25 ),
+							new Rectangle2D( 1292, 1676, 120, 25 ),
+							new Rectangle2D( 1388, 1556, 25, 25 ),
+							new Rectangle2D( 1317, 1563, 71, 18 ),
+							new Rectangle2D( 1300, 1581, 105, 95 ),
+							new Rectangle2D( 1405, 1612, 12, 21 ),
+							new Rectangle2D( 1405, 1633, 11, 5 )
 						},
 						new Point3D(1419, 1622, 20),
 						new Point3D(1330, 1621, 50),
