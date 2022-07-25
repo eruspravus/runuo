@@ -64,11 +64,25 @@ namespace Server.Items
 			from.CloseGump(typeof(ItemSettingsVendorGump));
 			from.SendGump(new ItemSettingsVendorGump(this, from, itemShopkeepInfo));
 		}
-
-		public override bool OnDragDrop(Mobile from, Item dropped)
+		private void RemoveItemInfo(Item item)
 		{
-			AddItemInfo(from, dropped);
-			return base.OnDragDrop(from, dropped);
+			Type itemType = item.GetType();
+			if (!ItemSettings.ContainsKey(itemType))
+				return;
+
+			if (!this.Items.Any(i => i.GetType() == itemType))
+				ItemSettings.Remove(itemType);
+		}
+
+		public override void OnItemAdded(Item item)
+		{
+			AddItemInfo(Owner, item);
+			base.OnItemAdded(item);
+		}
+		public override void OnItemRemoved(Item item)
+		{
+			RemoveItemInfo(item);
+			base.OnItemRemoved(item);
 		}
 	}
 }

@@ -329,39 +329,41 @@ namespace Server.Gumps
 			shopkeepStrongbox = strongbox;
 			itemShopkeepInfo = item;
 
-			int height = 220;
+			int height = 300;
+			int width = 400;
+			int borderWidth = 10;
 
-			AddBackground(25, 10, 530, height, 0x13BE);
+			AddBackground(25, 10, width, height, 0x13BE);
 
-			AddImageTiled(35, 20, 510, 160, 0xA40);
-			AddAlphaRegion(35, 20, 510, 160);
+			AddImageTiled(25 + borderWidth, 10 + borderWidth, width - (borderWidth * 2), height - (borderWidth * 2), 0xA40);
+			AddAlphaRegion(25 + borderWidth, 10 + borderWidth, width - (borderWidth * 2), height - (borderWidth * 2));
 
 			AddImage(10, 0, 0x28DC);
-			AddImage(537, height - 5, 0x28DC);
+			AddImage(10 + width, height - 5, 0x28DC);
 			AddImage(10, height - 5, 0x28DC);
-			AddImage(537, 0, 0x28DC);
+			AddImage(10 + width, 0, 0x28DC);
 
-			AddLabel(40, 40, 0x480, @"Item Settings");
-			AddItem(40, 62, item.Item.ItemID, item.Item.Hue);
+			AddLabel(width / 2, 10, 0x480, @"Item Settings");
+			AddItem(40, 40, item.Item.ItemID, item.Item.Hue);
 
-			AddLabel(100, 84, 0x480, @"Sell");
-			AddTextEntry(125, 106, 113, 20, 0, 0, item.BuyPrice.ToString());
-			AddCheck(100, 106, 210, 211, false, 0);
+			AddLabel(100, 40, 0x480, @"Sell Price");
+			AddTextEntry(100, 62, 200, 22, 1, 0, item.BuyPrice.ToString());
+			//AddCheck(100, 106, 210, 211, false, 0);
 
-			AddLabel(100, 97, 0x480, @"Buy");
-			AddTextEntry(125, 120, 113, 20, 0, 1, item.SellPrice.ToString());
-			AddCheck(100, 120, 210, 211, false, 0);
+			AddLabel(100, 100, 0x480, @"Buy Price");
+			AddTextEntry(100, 122, 200, 22, 1, 1, item.SellPrice.ToString());
+			//AddCheck(100, 120, 210, 211, false, 0);
 
-			AddLabel(110, 151, 0x480, @"If less");
-			AddTextEntry(130, 180, 105, 20, 0, 2, item.SellLimit.ToString());
-			AddCheck(110, 178, 210, 211, false, 0);
+			AddLabel(130, 150, 0x480, @"Buy if less than");
+			AddTextEntry(130, 172, 200, 22, 1, 2, item.SellLimit.ToString());
+			//AddCheck(110, 178, 210, 211, false, 0);
 
+			int oneFifthWidth = width / 5;
+			AddButton(oneFifthWidth, height - 30, 4005, 4007, 1, GumpButtonType.Reply, 0);
+			AddLabel(oneFifthWidth, height - 28, 0x480, "Save");
 
-			AddButton(110, 190, 0x15E1, 0x15E5, 1, GumpButtonType.Reply, 0);
-			AddLabel(110, 188, 0x480, "Save");
-
-			AddButton(210, 190, 0x15E1, 0x15E5, 0, GumpButtonType.Reply, 0);
-			AddHtmlLocalized(210, 189, 120, 20, 1011012, 0x7FFF, false, false); // CANCEL
+			AddButton(oneFifthWidth * 3, height - 30, 4005, 4007, 0, GumpButtonType.Reply, 0);
+			AddHtmlLocalized(oneFifthWidth * 3, height - 29, 120, 20, 1011012, 0x7FFF, false, false); // CANCEL
 		}
 
 		public override void OnResponse(NetState sender, RelayInfo info)

@@ -73,25 +73,25 @@ namespace Server.Mobiles
 		}
 		public class InternalBuyInfo : List<IBuyItemInfo>
 		{
-			public InternalBuyInfo(PlayerShopkeeper playerShopkeeper)
+			private PlayerShopkeeper playerShopkeeper;
+			new public IBuyItemInfo this[int index]
 			{
-				if (playerShopkeeper == null)
-					return;
-				if (playerShopkeeper.Strongbox == null)
-					return;
-
-				foreach (KeyValuePair<Type, ItemShopkeepInfo> saleRow in playerShopkeeper.Strongbox.ItemSettings)
+				get
 				{
-					ItemShopkeepInfo saleInfo = saleRow.Value;
-					if (saleInfo == null)
-						continue;
-					if (saleInfo.Item.Amount <= 0)
-						continue;
-					if (saleInfo.BuyPrice <= 0)
-						continue;
+					if (playerShopkeeper == null)
+						return null;
+					if (playerShopkeeper.Strongbox == null)
+						return null;
+					if (index > playerShopkeeper.Strongbox.ItemSettings.Count)
+						return null;
 
-					Add(new VendorBuyItemInfo(saleInfo.Item, saleInfo.BuyPrice));
+					var infoArray = playerShopkeeper.Strongbox.ItemSettings.Values.Where(ii => ii.BuyPrice > 0 && ii.Item.Amount > 0).ToArray();
+					return new VendorBuyItemInfo(infoArray[index].Item, infoArray[index].BuyPrice);
 				}
+			}
+			public InternalBuyInfo(PlayerShopkeeper shopkeeper)
+			{
+				playerShopkeeper = shopkeeper;
 			}
 		}
 		public class VendorBuyItemInfo : IBuyItemInfo
