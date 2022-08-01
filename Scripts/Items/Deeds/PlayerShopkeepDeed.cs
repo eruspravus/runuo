@@ -93,14 +93,14 @@ namespace Server.Items
 
 		private void PlaceVendor(Mobile from, BaseHouse house)
 		{
-			ShopkeepStrongbox strongbox = new ShopkeepStrongbox(from, house);
-			strongbox.Movable = false;
-			strongbox.IsLockedDown = false;
-			strongbox.IsSecure = true;
-			house.Secures.Add(new SecureInfo(strongbox, SecureLevel.CoOwners));
-			strongbox.MoveToWorld(from.Location, from.Map);
+			//ShopkeepStrongbox strongbox = new ShopkeepStrongbox(from, house);
+			//strongbox.Movable = false;
+			//strongbox.IsLockedDown = false;
+			//strongbox.IsSecure = true;
+			//house.Secures.Add(new SecureInfo(strongbox, SecureLevel.CoOwners));
+			//strongbox.MoveToWorld(from.Location, from.Map);
 
-			Mobile shopkeeper = new PlayerShopkeeper(strongbox);
+			Mobile shopkeeper = new PlayerShopkeeper(from); // (strongbox);
 			shopkeeper.Direction = from.Direction & Direction.Mask;
 			shopkeeper.MoveToWorld(from.Location, from.Map);
 			shopkeeper.SayTo(from, 503246); // Ah! it feels good to be working again.

@@ -9,14 +9,18 @@ using System.Threading.Tasks;
 
 namespace Server.Items
 {
-	public class ShopkeepStrongbox : StrongBox
+	public class ShopkeepStrongbox : Backpack
 	{
+		private Mobile vendorOwner;
 		private Dictionary<Type, ItemShopkeepInfo> itemSettings;
 		public override int DefaultMaxWeight { get { return 0; } }
 		public Dictionary<Type, ItemShopkeepInfo> ItemSettings { get { return itemSettings; } }
 
-		public ShopkeepStrongbox(Mobile owner, BaseHouse house) : base(owner, house)
+		public Mobile Owner { get { return vendorOwner; } }
+
+		public ShopkeepStrongbox(Mobile owner) : base()
 		{
+			vendorOwner = owner;
 			itemSettings = new Dictionary<Type, ItemShopkeepInfo>();
 		}
 		public ShopkeepStrongbox(Serial serial) : base(serial)
@@ -27,6 +31,8 @@ namespace Server.Items
 			base.Serialize(writer);
 
 			writer.Write((int)0); // version
+
+			writer.WriteMobile(vendorOwner);
 
 			writer.Write((int)ItemSettings.Count);
 			foreach (ItemShopkeepInfo vi in ItemSettings.Values)
@@ -40,6 +46,10 @@ namespace Server.Items
 		public override void Deserialize(GenericReader reader)
 		{
 			base.Deserialize(reader);
+
+			int version = reader.ReadInt();
+
+			vendorOwner = reader.ReadMobile();
 
 			int count = reader.ReadInt();
 			itemSettings = new Dictionary<Type, ItemShopkeepInfo>(count);
@@ -76,7 +86,7 @@ namespace Server.Items
 
 		public override void OnItemAdded(Item item)
 		{
-			AddItemInfo(Owner, item);
+			AddItemInfo(vendorOwner, item);
 			base.OnItemAdded(item);
 		}
 		public override void OnItemRemoved(Item item)

@@ -1,5 +1,6 @@
 using Server.Items;
 using Server.Multis;
+using Server.Network;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -14,15 +15,22 @@ namespace Server.Mobiles
 		private List<SBInfo> sbInfos = new List<SBInfo>();
 
 		public ShopkeepStrongbox Strongbox { get { return strongbox; } set { strongbox = value; } }
+
 		protected override List<SBInfo> SBInfos { get { return sbInfos; } }
 
-		public PlayerShopkeeper(ShopkeepStrongbox shopkeepStrongbox) : base("the Shopkeeper")
+		public PlayerShopkeeper(Mobile creator) : base("the Shopkeeper")
 		{
-			strongbox = shopkeepStrongbox;
+			//strongbox = shopkeepStrongbox;
 
 			InitStats(100, 100, 25);
 			InitBody();
 			InitOutfit();
+
+			strongbox = new ShopkeepStrongbox(creator);
+			strongbox.Layer = Layer.ShopBuy;
+			strongbox.Movable = false;
+			strongbox.Visible = false;
+			AddItem(strongbox);
 		}
 		public PlayerShopkeeper(Serial serial) : base(serial)
 		{
@@ -46,6 +54,10 @@ namespace Server.Mobiles
 				case 0:
 					{
 						strongbox = reader.ReadItem() as ShopkeepStrongbox;
+						strongbox.Layer = Layer.ShopBuy;
+						strongbox.Movable = false;
+						strongbox.Visible = false;
+						AddItem(strongbox);
 
 						break;
 					}
@@ -53,7 +65,140 @@ namespace Server.Mobiles
 		}
 		public override void InitSBInfo()
 		{
-			sbInfos.Add(new SBPlayerShopkeeper(this));
+			//sbInfos.Add(new SBPlayerShopkeeper(this));
+		}
+
+		public override void VendorBuy(Mobile from)
+		{
+			if (!IsActiveSeller)
+				return;
+
+			if (!from.CheckAlive())
+				return;
+
+			if (!CheckVendorAccess(from))
+			{
+				Say(501522); // I shall not treat with scum like thee!
+				return;
+			}
+
+			List<BuyItemState> list = new List<BuyItemState>(Strongbox.ItemSettings.Count);
+			List<ObjectPropertyList> opls = null;
+			foreach (var keyPair in Strongbox.ItemSettings)
+			{
+				ItemShopkeepInfo itemShopkeepInfo = keyPair.Value;
+				Item buyItem = itemShopkeepInfo.Item;
+
+				if (buyItem.Amount <= 0 || itemShopkeepInfo.BuyPrice <= 0)
+					continue;
+
+				//buyItem.Name
+				list.Add(new BuyItemState(buyItem.Name, Strongbox.Serial, buyItem.Serial, itemShopkeepInfo.BuyPrice, buyItem.Amount, buyItem.ItemID, buyItem.Hue));
+
+				if (opls == null)
+				{
+					opls = new List<ObjectPropertyList>();
+				}
+
+				if (buyItem is Item)
+				{
+					opls.Add(((Item)buyItem).PropertyList);
+				}
+				//else if (disp is Mobile)
+				//{
+				//	opls.Add(((Mobile)disp).PropertyList);
+				//}
+			}
+
+			Console.WriteLine(list.Count);
+			if (list.Count > 0)
+			{
+				list.Sort(new BuyItemStateComparer());
+
+				//SendPacksTo(from);
+				from.Send(new EquipUpdate(strongbox));
+				Console.WriteLine(from.Name);
+
+				NetState ns = from.NetState;
+
+				if (ns == null)
+					return;
+
+				if (ns.ContainerGridLines)
+				{
+					from.Send(new VendorBuyContent6017(list));
+					Console.WriteLine("VendorBuyContent6017 sent.");
+				}
+				else
+					from.Send(new VendorBuyContent(list));
+
+				from.Send(new VendorBuyList(this, list));
+				Console.WriteLine("VendorBuyList sent.");
+
+				if (ns.HighSeas)
+				{
+					from.Send(new DisplayBuyListHS(this));
+					Console.WriteLine("DisplayBuyListHS sent.");
+				}
+				else
+					from.Send(new DisplayBuyList(this));
+
+				from.Send(new MobileStatusExtended(from));//make sure their gold amount is sent
+				Console.WriteLine("MobileStatusExtended sent.");
+
+				if (opls != null)
+				{
+					for (int i = 0; i < opls.Count; ++i)
+					{
+						from.Send(opls[i]);
+					}
+				}
+
+				SayTo(from, 500186); // Greetings.  Have a look around.
+			}
+			else
+				SayTo(from, "I have nothing to sell");
+
+
+		}
+		public override void SendPacksTo(Mobile from)
+		{
+			//from.Send(new EquipUpdate(strongbox));
+		}
+		public override bool OnBuyItems(Mobile buyer, List<BuyItemResponse> list)
+		{
+			if (!IsActiveSeller)
+				return false;
+
+			if (!buyer.CheckAlive())
+				return false;
+
+			if (!CheckVendorAccess(buyer))
+			{
+				Say(501522); // I shall not treat with scum like thee!
+				return false;
+			}
+
+			//return base.OnBuyItems(buyer, list);
+			return true;
+		}
+		protected override void OnPurchase(int totalCost)
+		{
+			//base.OnPurchase(totalCost);
+		}
+
+		public override void VendorSell(Mobile from)
+		{
+		}
+
+		public override void OnDoubleClick(Mobile from)
+		{
+			if (from == strongbox.Owner)
+			{
+				strongbox.DisplayTo(from);
+			}
+			else
+				base.OnDoubleClick(from);
 		}
 	}
 
@@ -93,6 +238,8 @@ namespace Server.Mobiles
 			{
 				playerShopkeeper = shopkeeper;
 			}
+
+			new public int Count { get { return playerShopkeeper.Strongbox.ItemSettings.Count; } }
 		}
 		public class VendorBuyItemInfo : IBuyItemInfo
 		{
@@ -154,6 +301,11 @@ namespace Server.Mobiles
 			{
 				return true;
 			}
+
+			public IEntity GetDisplayEntity()
+			{
+				return item;
+			}
 		}
 		public class InternalSellInfo : IShopSellInfo
 		{
@@ -201,23 +353,23 @@ namespace Server.Mobiles
 
 			public bool IsResellable(Item item)
 			{
-				return false;
+				return true;
 			}
 
 			public bool IsSellable(Item item)
 			{
-				ItemShopkeepInfo itemInfo;
-				playerShopkeeper.Strongbox.ItemSettings.TryGetValue(item.GetType(), out itemInfo);
-				if (itemInfo == null)
-					return false;
+				//ItemShopkeepInfo itemInfo;
+				//playerShopkeeper.Strongbox.ItemSettings.TryGetValue(item.GetType(), out itemInfo);
+				//if (itemInfo == null)
+				//	return false;
 
-				int strongBoxAmount = 0;
-				Item[] strongBoxItems = playerShopkeeper.Strongbox.FindItemsByType(item.GetType());
-				foreach (Item strongBoxItem in strongBoxItems)
-					strongBoxAmount += strongBoxItem.Amount;
+				//int strongBoxAmount = 0;
+				//Item[] strongBoxItems = playerShopkeeper.Strongbox.FindItemsByType(item.GetType());
+				//foreach (Item strongBoxItem in strongBoxItems)
+				//	strongBoxAmount += strongBoxItem.Amount;
 
-				if (itemInfo.SellLimit <= strongBoxAmount)
-					return false;
+				//if (itemInfo.SellLimit <= strongBoxAmount)
+				//	return false;
 
 				return true;
 			}
@@ -227,7 +379,7 @@ namespace Server.Mobiles
 	public class ItemShopkeepInfo
 	{
 		private Item item;
-		private int sellPrice, buyPrice, sellLimit;
+		private int sellPrice = 100, buyPrice = 100, sellLimit = 1000;
 
 		public Item Item { get { return item; } set { item = value; } }
 
