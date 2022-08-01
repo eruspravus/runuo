@@ -9,7 +9,57 @@ using System.Threading.Tasks;
 
 namespace Server.Items
 {
-	public class ShopkeepStrongbox : MetalChest
+	public class ShopkeepChest : Item
+	{
+		private ShopkeepPack strongbox;
+		public ShopkeepPack Strongbox { get { return strongbox; } set { strongbox = value; } }
+
+		public ShopkeepChest(ShopkeepPack shopkeepStrongbox) : base(0x9AB)
+		{
+			strongbox = shopkeepStrongbox;
+		}
+
+		public ShopkeepChest(Serial serial) : base(serial)
+		{
+		}
+
+		public override void Serialize(GenericWriter writer)
+		{
+			base.Serialize(writer);
+
+			writer.Write((int)0); // version
+
+			writer.Write(strongbox);
+		}
+		public override void Deserialize(GenericReader reader)
+		{
+			base.Deserialize(reader);
+
+			int version = reader.ReadInt();
+			switch (version)
+			{
+				case 0:
+					{
+						strongbox = reader.ReadItem() as ShopkeepPack;
+
+						break;
+					}
+			}
+		}
+		public override bool IsAccessibleTo(Mobile m)
+		{
+			if (strongbox.Owner == null || strongbox.Owner.Deleted || m.AccessLevel >= AccessLevel.GameMaster)
+				return true;
+
+			return m == strongbox.Owner && base.IsAccessibleTo(m); //&& m_House.IsCoOwner(m)
+		}
+		public override void OnDoubleClick(Mobile from)
+		{
+			if (from == strongbox.Owner)
+				strongbox.DisplayTo(from);
+		}
+	}
+	public class ShopkeepPack : MetalChest
 	{
 		private Mobile vendorOwner;
 		private Dictionary<Type, ItemShopkeepInfo> itemSettings;
@@ -18,19 +68,19 @@ namespace Server.Items
 
 		public Mobile Owner { get { return vendorOwner; } }
 
-		public ShopkeepStrongbox(Mobile owner) : base()
+		public ShopkeepPack(Mobile owner) : base()
 		{
 			vendorOwner = owner;
 			itemSettings = new Dictionary<Type, ItemShopkeepInfo>();
 		}
-		public ShopkeepStrongbox(Serial serial) : base(serial)
+		public ShopkeepPack(Serial serial) : base(serial)
 		{
 		}
 		public override void Serialize(GenericWriter writer)
 		{
 			base.Serialize(writer);
 
-			writer.Write((int)0); // version
+			writer.Write((int)1); // version
 
 			writer.WriteMobile(vendorOwner);
 
@@ -41,6 +91,7 @@ namespace Server.Items
 				writer.Write((int)vi.BuyPrice);
 				writer.Write((int)vi.SellPrice);
 				writer.Write((int)vi.SellLimit);
+				writer.Write((bool)vi.KeepOne);
 			}
 		}
 		public override void Deserialize(GenericReader reader)
@@ -59,8 +110,11 @@ namespace Server.Items
 				int buyPrice = reader.ReadInt();
 				int sellPrice = reader.ReadInt();
 				int sellLimit = reader.ReadInt();
+				bool keepOne = false;
+				if (version >= 2)
+					keepOne = reader.ReadBool();
 
-				itemSettings.Add(item.GetType(), new ItemShopkeepInfo() { Item = item, BuyPrice = buyPrice, SellPrice = sellPrice, SellLimit = sellLimit });
+				itemSettings.Add(item.GetType(), new ItemShopkeepInfo() { Item = item, BuyPrice = buyPrice, SellPrice = sellPrice, SellLimit = sellLimit, KeepOne = keepOne });
 			}
 		}
 

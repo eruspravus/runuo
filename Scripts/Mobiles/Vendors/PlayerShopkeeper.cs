@@ -9,82 +9,32 @@ using System.Threading.Tasks;
 
 namespace Server.Mobiles
 {
-	public class ShopkeepChest : Item
-	{
-		private ShopkeepStrongbox strongbox;
-		public ShopkeepStrongbox Strongbox { get { return strongbox; } set { strongbox = value; } }
-
-		public ShopkeepChest(ShopkeepStrongbox shopkeepStrongbox) : base(0x9AB)
-		{
-			strongbox = shopkeepStrongbox;
-		}
-
-		public ShopkeepChest(Serial serial) : base(serial)
-		{
-		}
-
-		public override void Serialize(GenericWriter writer)
-		{
-			base.Serialize(writer);
-
-			writer.Write((int)0); // version
-
-			writer.Write(strongbox);
-		}
-		public override void Deserialize(GenericReader reader)
-		{
-			base.Deserialize(reader);
-
-			int version = reader.ReadInt();
-			switch (version)
-			{
-				case 0:
-					{
-						strongbox = reader.ReadItem() as ShopkeepStrongbox;
-
-						break;
-					}
-			}
-		}
-		public override bool IsAccessibleTo(Mobile m)
-		{
-			if (strongbox.Owner == null || strongbox.Owner.Deleted || m.AccessLevel >= AccessLevel.GameMaster)
-				return true;
-
-			return m == strongbox.Owner && base.IsAccessibleTo(m); //&& m_House.IsCoOwner(m)
-		}
-		public override void OnDoubleClick(Mobile from)
-		{
-			if (from == strongbox.Owner)
-				strongbox.DisplayTo(from);
-		}
-	}
 
 	public class PlayerShopkeeper : BaseVendor, ISpawnable
 	{
-		private ShopkeepStrongbox strongbox;
-		public ShopkeepStrongbox Strongbox { get { return strongbox; } set { strongbox = value; } }
+		private ShopkeepPack pack;
+		public ShopkeepPack ShopkeepPack { get { return pack; } set { pack = value; } }
 
 
 		private List<SBInfo> sbInfos = new List<SBInfo>();
 		protected override List<SBInfo> SBInfos { get { return sbInfos; } }
 
-		public PlayerShopkeeper(Mobile creator, ShopkeepStrongbox shopkeepStrongbox) : base("the Shopkeeper")
+		public PlayerShopkeeper(Mobile creator, ShopkeepPack shopkeepPack) : base("the Shopkeeper")
 		{
-			strongbox = shopkeepStrongbox;
+			pack = shopkeepPack;
+
+			InitStats(100, 100, 25);
+			InitBody();
+			InitOutfit();
 
 			Container oldBuyPack = this.BuyPack;
 			RemoveItem(oldBuyPack);
 			oldBuyPack.Delete();
 
-			strongbox.Layer = Layer.ShopBuy;
-			strongbox.Movable = false;
-			strongbox.Visible = true;
-			AddItem(strongbox);
-
-			InitStats(100, 100, 25);
-			InitBody();
-			InitOutfit();
+			pack.Layer = Layer.ShopBuy;
+			pack.Movable = false;
+			pack.Visible = true;
+			AddItem(pack);
 		}
 		public PlayerShopkeeper(Serial serial) : base(serial)
 		{
@@ -96,7 +46,7 @@ namespace Server.Mobiles
 
 			writer.Write((int)0); // version
 
-			writer.Write(strongbox);
+			writer.Write(pack);
 		}
 		public override void Deserialize(GenericReader reader)
 		{
@@ -107,7 +57,7 @@ namespace Server.Mobiles
 			{
 				case 0:
 					{
-						strongbox = reader.ReadItem() as ShopkeepStrongbox;
+						pack = reader.ReadItem() as ShopkeepPack;
 
 						break;
 					}
@@ -131,7 +81,7 @@ namespace Server.Mobiles
 				return;
 			}
 
-			Container cont = this.Strongbox;
+			Container cont = this.ShopkeepPack;
 			List<Item> vendorItems = cont.Items;
 
 			List<ObjectPropertyList> opls = null;
@@ -139,60 +89,46 @@ namespace Server.Mobiles
 
 			for (int i = 0; i < vendorItems.Count; ++i)
 			{
-				Item item = vendorItems[i];
-				Type itemType = item.GetType();
-				ItemShopkeepInfo itemShopkeepInfo;
-				this.Strongbox.ItemSettings.TryGetValue(itemType, out itemShopkeepInfo);
+				Type itemType = vendorItems[i].GetType();
+				Item[] items = pack.FindItemsByType(itemType);
+				int totalAmount = items.Sum(item => item.Amount);
 
+				ItemShopkeepInfo itemShopkeepInfo;
+				this.ShopkeepPack.ItemSettings.TryGetValue(itemType, out itemShopkeepInfo);
 				if (itemShopkeepInfo != null && list.Count < 250)
 				{
-					list.Add(new BuyItemState(itemShopkeepInfo.Name, cont.Serial, item.Serial, itemShopkeepInfo.BuyPrice, item.Amount, item.ItemID, item.Hue));
+					if (itemShopkeepInfo.KeepOne)
+						totalAmount--;
+					if (totalAmount <= 0)
+						continue;
+
+					list.Add(new BuyItemState(itemShopkeepInfo.Name, cont.Serial, items[0].Serial, itemShopkeepInfo.BuyPrice, totalAmount > 9999 ? 9999 : totalAmount, items[0].ItemID, items[0].Hue));
 
 					if (opls == null)
 					{
 						opls = new List<ObjectPropertyList>();
 					}
 
-					opls.Add(item.PropertyList);
+					opls.Add(items[0].PropertyList);
 				}
 			}
-			//foreach (var keyPair in Strongbox.ItemSettings)
-			//{
-			//	ItemShopkeepInfo itemShopkeepInfo = keyPair.Value;
-			//	Item buyItem = itemShopkeepInfo.Item;
-
-			//	if (buyItem.Amount <= 0 || itemShopkeepInfo.BuyPrice <= 0)
-			//		continue;
-
-			//	//buyItem.Name
-			//	list.Add(new BuyItemState("Test", Strongbox.Serial, buyItem.Serial, itemShopkeepInfo.BuyPrice, buyItem.Amount, buyItem.ItemID, buyItem.Hue));
-
-			//	if (opls == null)
-			//		opls = new List<ObjectPropertyList>();
-
-			//	opls.Add(buyItem.PropertyList);
-			//}
-
-
 
 			if (list.Count > 0)
 			{
 				list.Sort(new BuyItemStateComparer());
 
-				//SendPacksTo(from);
-				from.Send(new EquipUpdate(this.BuyPack));
-
 				NetState ns = from.NetState;
-
 				if (ns == null)
 					return;
+
+				from.Send(new EquipUpdate(this.BuyPack));
 
 				if (ns.ContainerGridLines)
 					from.Send(new VendorBuyContent6017(list));
 				else
 					from.Send(new VendorBuyContent(list));
 
-				from.Send(new VendorBuyList(this, list, this.Strongbox));
+				from.Send(new VendorBuyList(this, list, this.ShopkeepPack));
 				from.Send(new DisplayBuyListHS(this));
 
 				from.Send(new MobileStatusExtended(from));//make sure their gold amount is sent
@@ -209,8 +145,6 @@ namespace Server.Mobiles
 			}
 			else
 				SayTo(from, "I have nothing to sell");
-
-
 		}
 		public override bool OnBuyItems(Mobile buyer, List<BuyItemResponse> list)
 		{
@@ -229,204 +163,89 @@ namespace Server.Mobiles
 			//return base.OnBuyItems(buyer, list);
 			return true;
 		}
-		protected override void OnPurchase(int totalCost)
-		{
-			//base.OnPurchase(totalCost);
-		}
 
 		public override void VendorSell(Mobile from)
 		{
+			if (!IsActiveBuyer)
+				return;
+
+			if (!from.CheckAlive())
+				return;
+
+			if (!CheckVendorAccess(from))
+			{
+				Say(501522); // I shall not treat with scum like thee!
+				return;
+			}
+
+			Container fromPack = from.Backpack;
+
+			if (fromPack != null)
+			{
+				List<SellItemState> table = new List<SellItemState>();
+				foreach (var keyPair in pack.ItemSettings)
+				{
+					Type itemType = keyPair.Key;
+					ItemShopkeepInfo shopkeepInfo = keyPair.Value;
+					if (shopkeepInfo.SellPrice <= 0)
+						continue;
+
+					int count = 0;
+					Item[] vendorItems = pack.FindItemsByType(itemType);
+					count = vendorItems.Sum(i => i.Amount);
+
+					if (shopkeepInfo.SellLimit < count)
+						continue;
+
+					Item[] fromItems = fromPack.FindItemsByType(itemType);
+					foreach (Item item in fromItems)
+					{
+						if (item is Container && ((Container)item).Items.Count != 0)
+							continue;
+
+						LockableContainer parentcon = item.Parent as LockableContainer;
+						if (parentcon != null && parentcon.Locked)
+							continue;
+
+
+						table.Add(new SellItemState(item, shopkeepInfo.SellPrice, shopkeepInfo.Name));
+					}
+				}
+
+				if (table.Count > 0)
+				{
+					//SendPacksTo(from);
+
+					from.Send(new VendorSellList(this, table));
+				}
+				else
+				{
+					Say(true, "You have nothing I would be interested in.");
+				}
+			}
 		}
+		public override bool OnSellItems(Mobile seller, List<SellItemResponse> list)
+		{
+			return base.OnSellItems(seller, list);
+		}
+
 
 		public override void OnDoubleClick(Mobile from)
 		{
-			if (from == strongbox.Owner)
+			if (from == pack.Owner)
 			{
-				strongbox.DisplayTo(from);
+				pack.DisplayTo(from);
 			}
 			else
 				base.OnDoubleClick(from);
 		}
 	}
 
-	//public class SBPlayerShopkeeper : SBInfo
-	//{
-	//	private PlayerShopkeeper shopkeeper;
-
-	//	public SBPlayerShopkeeper(PlayerShopkeeper playerShopkeeper)
-	//	{
-	//		shopkeeper = playerShopkeeper;
-	//	}
-
-	//	public override IShopSellInfo SellInfo { get { return new InternalSellInfo(shopkeeper); } }
-	//	public override List<IBuyItemInfo> BuyInfo
-	//	{
-	//		get { return new InternalBuyInfo(shopkeeper); }
-	//	}
-	//	public class InternalBuyInfo : List<IBuyItemInfo>
-	//	{
-	//		private PlayerShopkeeper playerShopkeeper;
-	//		new public IBuyItemInfo this[int index]
-	//		{
-	//			get
-	//			{
-	//				if (playerShopkeeper == null)
-	//					return null;
-	//				if (playerShopkeeper.Strongbox == null)
-	//					return null;
-	//				if (index > playerShopkeeper.Strongbox.ItemSettings.Count)
-	//					return null;
-
-	//				var infoArray = playerShopkeeper.Strongbox.ItemSettings.Values.Where(ii => ii.BuyPrice > 0 && ii.Item.Amount > 0).ToArray();
-	//				return new VendorBuyItemInfo(infoArray[index].Item, infoArray[index].BuyPrice);
-	//			}
-	//		}
-	//		public InternalBuyInfo(PlayerShopkeeper shopkeeper)
-	//		{
-	//			playerShopkeeper = shopkeeper;
-	//		}
-
-	//		new public int Count { get { return playerShopkeeper.Strongbox.ItemSettings.Count; } }
-	//	}
-	//	public class VendorBuyItemInfo : IBuyItemInfo
-	//	{
-	//		private Item item;
-	//		private int price;
-
-	//		public int ControlSlots { get { return 0; } }
-
-	//		public int PriceScalar { get { return price; } set { } }
-
-	//		public int Price
-	//		{
-	//			get { return price; }
-	//		}
-
-	//		public string Name
-	//		{
-	//			get { return item.Name; }
-	//		}
-
-	//		public int Hue
-	//		{
-	//			get { return item.Hue; }
-	//		}
-
-	//		public int ItemID
-	//		{
-	//			get { return item.ItemID; }
-	//		}
-
-	//		public int Amount { get { return item.Amount; } set { item.Amount = value; } }
-
-	//		public int MaxAmount { get { return item.Amount; } set { item.Amount = value; } }
-
-	//		public VendorBuyItemInfo(Item itemForSale, int priceToBuy)
-	//		{
-	//			price = priceToBuy;
-	//			item = itemForSale;
-	//		}
-
-	//		public IEntity GetEntity()
-	//		{
-	//			if (item.Stackable)
-	//			{
-	//				if (item.Amount > 1)
-	//				{
-	//					return (Item)Activator.CreateInstance(item.GetType());
-	//				}
-	//			}
-
-	//			return item;
-	//		}
-
-	//		public void OnRestock()
-	//		{
-	//		}
-
-	//		public bool Restock(Item item, int amount)
-	//		{
-	//			return true;
-	//		}
-
-	//		public IEntity GetDisplayEntity()
-	//		{
-	//			return item;
-	//		}
-	//	}
-	//	public class InternalSellInfo : IShopSellInfo
-	//	{
-	//		private PlayerShopkeeper playerShopkeeper;
-
-	//		public Type[] Types
-	//		{
-	//			get
-	//			{
-	//				return playerShopkeeper.Strongbox.ItemSettings.Keys.ToArray();
-	//			}
-	//		}
-	//		public InternalSellInfo(PlayerShopkeeper shopkeeper)
-	//		{
-	//			playerShopkeeper = shopkeeper;
-	//		}
-
-	//		public int GetBuyPriceFor(Item item)
-	//		{
-	//			ItemShopkeepInfo itemInfo;
-	//			playerShopkeeper.Strongbox.ItemSettings.TryGetValue(item.GetType(), out itemInfo);
-	//			if (itemInfo == null)
-	//				return 0;
-
-	//			return itemInfo.BuyPrice;
-	//		}
-
-	//		public string GetNameFor(Item item)
-	//		{
-	//			if (item.Name != null)
-	//				return item.Name;
-	//			else
-	//				return item.LabelNumber.ToString();
-	//		}
-
-	//		public int GetSellPriceFor(Item item)
-	//		{
-	//			ItemShopkeepInfo itemInfo;
-	//			playerShopkeeper.Strongbox.ItemSettings.TryGetValue(item.GetType(), out itemInfo);
-	//			if (itemInfo == null)
-	//				return 0;
-
-	//			return itemInfo.SellPrice;
-	//		}
-
-	//		public bool IsResellable(Item item)
-	//		{
-	//			return true;
-	//		}
-
-	//		public bool IsSellable(Item item)
-	//		{
-	//			//ItemShopkeepInfo itemInfo;
-	//			//playerShopkeeper.Strongbox.ItemSettings.TryGetValue(item.GetType(), out itemInfo);
-	//			//if (itemInfo == null)
-	//			//	return false;
-
-	//			//int strongBoxAmount = 0;
-	//			//Item[] strongBoxItems = playerShopkeeper.Strongbox.FindItemsByType(item.GetType());
-	//			//foreach (Item strongBoxItem in strongBoxItems)
-	//			//	strongBoxAmount += strongBoxItem.Amount;
-
-	//			//if (itemInfo.SellLimit <= strongBoxAmount)
-	//			//	return false;
-
-	//			return true;
-	//		}
-	//	}
-	//}
-
 	public class ItemShopkeepInfo
 	{
 		private Item item;
 		private int sellPrice = 100, buyPrice = 100, sellLimit = 1000;
+		private bool keepOne = false;
 
 		public Item Item { get { return item; } set { item = value; } }
 
@@ -434,6 +253,7 @@ namespace Server.Mobiles
 
 		public int SellPrice { get { return sellPrice; } set { sellPrice = value; } }
 		public int SellLimit { get { return sellLimit; } set { sellLimit = value; } }
+		public bool KeepOne { get { return keepOne; } set { keepOne = value; } }
 
 		public string Name
 		{

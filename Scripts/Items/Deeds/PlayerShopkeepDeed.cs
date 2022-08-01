@@ -93,7 +93,7 @@ namespace Server.Items
 
 		private void PlaceVendor(Mobile from, BaseHouse house)
 		{
-			ShopkeepStrongbox strongbox = new ShopkeepStrongbox(from);
+			ShopkeepPack strongbox = new ShopkeepPack(from);
 			strongbox.Movable = false;
 			//strongbox.IsLockedDown = false;
 			//strongbox.IsSecure = false;

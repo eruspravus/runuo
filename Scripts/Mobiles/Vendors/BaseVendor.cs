@@ -1041,8 +1041,6 @@ namespace Server.Mobiles
 			if ( cont == null )
 				cont = buyer.BankBox;
 
-			this.OnPurchase(totalCost);
-
 			foreach ( BuyItemResponse buy in validBuy )
 			{
 				Serial ser = buy.Serial;
@@ -1127,11 +1125,6 @@ namespace Server.Mobiles
 			}
 
 			return true;
-		}
-
-		protected virtual void OnPurchase(int totalCost)
-		{
-
 		}
 
 		public virtual bool CheckVendorAccess( Mobile from )

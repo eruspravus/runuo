@@ -321,10 +321,10 @@ namespace Server.Gumps
 
 	public class ItemSettingsVendorGump : Gump
 	{
-		private ShopkeepStrongbox shopkeepStrongbox;
+		private ShopkeepPack shopkeepStrongbox;
 		private ItemShopkeepInfo itemShopkeepInfo;
 
-		public ItemSettingsVendorGump(ShopkeepStrongbox strongbox, Mobile from, ItemShopkeepInfo item) : base(50, 200)
+		public ItemSettingsVendorGump(ShopkeepPack strongbox, Mobile from, ItemShopkeepInfo item) : base(50, 200)
 		{
 			shopkeepStrongbox = strongbox;
 			itemShopkeepInfo = item;
