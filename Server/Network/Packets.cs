@@ -366,12 +366,15 @@ namespace Server.Network
 
 	public sealed class VendorBuyList : Packet
 	{
-		public VendorBuyList( Mobile vendor, List<BuyItemState> list )
+		public VendorBuyList(Mobile vendor, List<BuyItemState> list) : this(vendor, list, vendor.FindItemOnLayer(Layer.ShopBuy) as Container)
+		{
+		}
+		public VendorBuyList( Mobile vendor, List<BuyItemState> list, Container buyPack)
 			: base( 0x74 )
 		{
 			this.EnsureCapacity( 256 );
 
-			Container BuyPack = vendor.FindItemOnLayer( Layer.ShopBuy ) as Container;
+			Container BuyPack = buyPack; // vendor.FindItemOnLayer( Layer.ShopBuy ) as Container;
 			m_Stream.Write( (int)(BuyPack == null ? Serial.MinusOne : BuyPack.Serial) );
 
 			m_Stream.Write( (byte)list.Count );

@@ -93,16 +93,25 @@ namespace Server.Items
 
 		private void PlaceVendor(Mobile from, BaseHouse house)
 		{
-			//ShopkeepStrongbox strongbox = new ShopkeepStrongbox(from, house);
-			//strongbox.Movable = false;
+			ShopkeepStrongbox strongbox = new ShopkeepStrongbox(from);
+			strongbox.Movable = false;
 			//strongbox.IsLockedDown = false;
-			//strongbox.IsSecure = true;
+			//strongbox.IsSecure = false;
 			//house.Secures.Add(new SecureInfo(strongbox, SecureLevel.CoOwners));
-			//strongbox.MoveToWorld(from.Location, from.Map);
 
-			Mobile shopkeeper = new PlayerShopkeeper(from); // (strongbox);
+
+			//Spawner shopkeepSpawner = new Spawner(1, TimeSpan.FromSeconds(3), TimeSpan.FromSeconds(10), 0, 5, "PlayerShopkeeper");
+			//shopkeepSpawner.WalkingRange = 5;
+			ShopkeepChest shopkeepChest = new ShopkeepChest(strongbox);
+			shopkeepChest.Movable = false;
+			shopkeepChest.MoveToWorld(from.Location, from.Map);
+
+
+			Mobile shopkeeper = new PlayerShopkeeper(from, strongbox); // (strongbox);
+			shopkeeper.WalkRegion = house.Region;
 			shopkeeper.Direction = from.Direction & Direction.Mask;
 			shopkeeper.MoveToWorld(from.Location, from.Map);
+			house.AddCoOwner(from, shopkeeper);
 			shopkeeper.SayTo(from, 503246); // Ah! it feels good to be working again.
 		}
 	}

@@ -9,7 +9,7 @@ using System.Threading.Tasks;
 
 namespace Server.Items
 {
-	public class ShopkeepStrongbox : Backpack
+	public class ShopkeepStrongbox : MetalChest
 	{
 		private Mobile vendorOwner;
 		private Dictionary<Type, ItemShopkeepInfo> itemSettings;
@@ -93,6 +93,12 @@ namespace Server.Items
 		{
 			RemoveItemInfo(item);
 			base.OnItemRemoved(item);
+		}
+
+		public override void OnDoubleClick(Mobile from)
+		{
+			if (from == vendorOwner)
+				base.OnDoubleClick(from);
 		}
 	}
 }
