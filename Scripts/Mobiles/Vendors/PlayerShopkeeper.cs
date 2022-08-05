@@ -104,12 +104,13 @@ namespace Server.Mobiles
 
 					list.Add(new BuyItemState(itemShopkeepInfo.Name, cont.Serial, items[0].Serial, itemShopkeepInfo.BuyPrice, totalAmount > 9999 ? 9999 : totalAmount, items[0].ItemID, items[0].Hue));
 
-					if (opls == null)
-					{
-						opls = new List<ObjectPropertyList>();
-					}
+					//Not sending the itemProps remove the count in front of name in shop-list.
+					//if (opls == null)
+					//{
+					//	opls = new List<ObjectPropertyList>();
+					//}
 
-					opls.Add(items[0].PropertyList);
+					//opls.Add(items[0].PropertyList);
 				}
 			}
 
@@ -133,13 +134,14 @@ namespace Server.Mobiles
 
 				from.Send(new MobileStatusExtended(from));//make sure their gold amount is sent
 
-				if (opls != null)
-				{
-					for (int i = 0; i < opls.Count; ++i)
-					{
-						from.Send(opls[i]);
-					}
-				}
+				//Not sending the itemProps remove the count in front of name in shop-list.
+				//if (opls != null)
+				//{
+				//	for (int i = 0; i < opls.Count; ++i)
+				//	{
+				//		from.Send(opls[i]);
+				//	}
+				//}
 
 				SayTo(from, 500186); // Greetings.  Have a look around.
 			}
@@ -160,7 +162,128 @@ namespace Server.Mobiles
 				return false;
 			}
 
-			//return base.OnBuyItems(buyer, list);
+			int totalCost = 0;
+			bool fromBank = false;
+			bool fullPurchase = true;
+			List<BuyItemResponse> validBuy = new List<BuyItemResponse>(list.Count);
+			Container cont;
+			bool bought = false;
+
+			foreach (BuyItemResponse buy in list)
+			{
+				Serial ser = buy.Serial;
+				int amount = buy.Amount;
+
+				if (ser.IsItem)
+				{
+					Item item = World.FindItem(ser);
+
+					if (item == null)
+						continue;
+
+					if (amount > item.Amount)
+						amount = item.Amount;
+
+					ItemShopkeepInfo itemShopkeepInfo;
+					if (this.ShopkeepPack.ItemSettings.TryGetValue(item.GetType(), out itemShopkeepInfo))
+					{
+						totalCost += itemShopkeepInfo.SellPrice * amount;
+						validBuy.Add(buy);
+					}
+				}
+			}
+
+			if (fullPurchase && validBuy.Count == 0)
+				SayTo(buyer, 500190); // Thou hast bought nothing!
+			else if (validBuy.Count == 0)
+				SayTo(buyer, 500187); // Your order cannot be fulfilled, please try again.
+
+			if (validBuy.Count == 0)
+				return false;
+
+			bought = (buyer.AccessLevel >= AccessLevel.GameMaster);
+
+			cont = buyer.Backpack;
+			if (!bought && cont != null)
+			{
+				if (cont.ConsumeTotal(typeof(Gold), totalCost))
+					bought = true;
+				else if (totalCost < 2000)
+					SayTo(buyer, 500192); // Begging thy pardon, but thou canst not afford that.
+			}
+
+			if (!bought && totalCost >= 2000)
+			{
+				cont = buyer.FindBankNoCreate();
+				if (cont != null && cont.ConsumeTotal(typeof(Gold), totalCost))
+				{
+					bought = true;
+					fromBank = true;
+				}
+				else
+				{
+					SayTo(buyer, 500191); //Begging thy pardon, but thy bank account lacks these funds.
+				}
+			}
+
+			if (!bought)
+				return false;
+			else
+				buyer.PlaySound(0x32);
+
+			pack.Gold += totalCost;
+			cont = buyer.Backpack;
+			if (cont == null)
+				cont = buyer.BankBox;
+
+			foreach (BuyItemResponse buy in validBuy)
+			{
+				Serial ser = buy.Serial;
+				int amount = buy.Amount;
+
+				if (amount < 1)
+					continue;
+
+				if (ser.IsItem)
+				{
+					Item item = World.FindItem(ser);
+
+					if (item == null)
+						continue;
+
+					Item buyItem;
+					if (amount >= item.Amount)
+					{
+						buyItem = item;
+					}
+					else
+					{
+						buyItem = Mobile.LiftItemDupe(item, item.Amount - amount);
+
+						if (buyItem == null)
+							buyItem = item;
+					}
+
+					if (cont == null || !cont.TryDropItem(buyer, buyItem, false))
+						buyItem.MoveToWorld(buyer.Location, buyer.Map);
+				}
+			}
+
+			if (fullPurchase)
+			{
+				if (fromBank)
+					SayTo(buyer, 1151638, totalCost.ToString());//The total of your purchase is ~1_val~ gold, which has been drawn from your bank account.  My thanks for the patronage.
+				else
+					SayTo(buyer, 1151639, totalCost.ToString());//The total of your purchase is ~1_val~ gold.  My thanks for the patronage.
+			}
+			else
+			{
+				if (fromBank)
+					SayTo(buyer, true, "The total of thy purchase is {0} gold, which has been withdrawn from your bank account.  My thanks for the patronage.  Unfortunately, I could not sell you all the goods you requested.", totalCost);
+				else
+					SayTo(buyer, true, "The total of thy purchase is {0} gold.  My thanks for the patronage.  Unfortunately, I could not sell you all the goods you requested.", totalCost);
+			}
+
 			return true;
 		}
 
@@ -226,10 +349,10 @@ namespace Server.Mobiles
 		}
 		public override bool OnSellItems(Mobile seller, List<SellItemResponse> list)
 		{
-			return base.OnSellItems(seller, list);
+
+
+			return true;
 		}
-
-
 		public override void OnDoubleClick(Mobile from)
 		{
 			if (from == pack.Owner)
@@ -238,6 +361,75 @@ namespace Server.Mobiles
 			}
 			else
 				base.OnDoubleClick(from);
+		}
+		public override bool OnDragDrop(Mobile from, Item item)
+		{
+			if (from != pack.Owner)
+			{
+				SayTo(from, 503209); // I can only take item from the shop owner.
+				return false;
+			}
+
+			if (item is Gold)
+			{
+				if (pack.Gold < 999999999)
+				{
+					SayTo(from, 503210); // I'll take that to fund my services.
+
+					pack.Gold += item.Amount;
+					item.Delete();
+
+					return true;
+				}
+				else
+				{
+					from.SendLocalizedMessage(1062493); // Your vendor has sufficient funds for operation and cannot accept this gold.
+
+					return false;
+				}
+			}
+			else
+			{
+				if (pack != null && pack.TryDropItem(from, item, false))
+				{
+					return true;
+				}
+				else
+				{
+					SayTo(from, 503211); // I can't carry any more.
+					return false;
+				}
+			}
+		}
+		public override bool IsSnoop(Mobile from)
+		{
+			return false;
+		}
+
+		public override void OnSpeech(SpeechEventArgs e)
+		{
+			Mobile from = e.Mobile;
+
+			if (e.Handled || !from.Alive || from.GetDistanceToSqrt(this) > 3)
+				return;
+
+			if (e.HasKeyword(0x3F) || (e.HasKeyword(0x174) && WasNamed(e.Speech))) // vendor status, *status
+			{
+				if (from == pack.Owner)
+				{
+					SayTo(from, "Gold: " + pack.Gold);
+
+					e.Handled = true;
+				}
+				else
+				{
+					SayTo(from, 503226); // What do you care? You don't run this shop.	
+				}
+			}
+		}
+		public bool WasNamed(string speech)
+		{
+			return this.Name != null && Insensitive.StartsWith(speech, this.Name);
 		}
 	}
 
@@ -262,8 +454,13 @@ namespace Server.Mobiles
 				if (item == null)
 					return "Error";
 
-				if (item.Name != null)
+				//Cliloc.Convert(item.LabelNumber, null);
+
+
+				if (!string.IsNullOrEmpty(item.Name))
 					return item.Name;
+				else if (!string.IsNullOrEmpty(item.DefaultName))
+					return item.DefaultName;
 				else
 					return item.LabelNumber.ToString();
 			}

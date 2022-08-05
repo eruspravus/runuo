@@ -48,6 +48,9 @@ namespace Server.Items
 		}
 		public override bool IsAccessibleTo(Mobile m)
 		{
+			if (strongbox == null)
+				return true;
+
 			if (strongbox.Owner == null || strongbox.Owner.Deleted || m.AccessLevel >= AccessLevel.GameMaster)
 				return true;
 
@@ -63,10 +66,12 @@ namespace Server.Items
 	{
 		private Mobile vendorOwner;
 		private Dictionary<Type, ItemShopkeepInfo> itemSettings;
+		private int gold;
 		public override int DefaultMaxWeight { get { return 0; } }
 		public Dictionary<Type, ItemShopkeepInfo> ItemSettings { get { return itemSettings; } }
 
 		public Mobile Owner { get { return vendorOwner; } }
+		public int Gold { get { return gold; } set { gold = value; } }
 
 		public ShopkeepPack(Mobile owner) : base()
 		{
@@ -93,6 +98,8 @@ namespace Server.Items
 				writer.Write((int)vi.SellLimit);
 				writer.Write((bool)vi.KeepOne);
 			}
+
+			writer.Write((int)gold);
 		}
 		public override void Deserialize(GenericReader reader)
 		{
@@ -111,11 +118,13 @@ namespace Server.Items
 				int sellPrice = reader.ReadInt();
 				int sellLimit = reader.ReadInt();
 				bool keepOne = false;
-				if (version >= 2)
+				if (version >= 1)
 					keepOne = reader.ReadBool();
 
 				itemSettings.Add(item.GetType(), new ItemShopkeepInfo() { Item = item, BuyPrice = buyPrice, SellPrice = sellPrice, SellLimit = sellLimit, KeepOne = keepOne });
 			}
+
+			gold = reader.ReadInt();
 		}
 
 		private void AddItemInfo(Mobile from, Item item)
