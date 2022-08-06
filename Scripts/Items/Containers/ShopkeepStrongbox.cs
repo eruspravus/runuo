@@ -163,5 +163,18 @@ namespace Server.Items
 			if (from == vendorOwner)
 				base.OnDoubleClick(from);
 		}
+
+		public int GetCountOfItemType(Type itemType)
+		{
+			int count = 0;
+
+			Item[] vendorItems = this.FindItemsByType(itemType);
+			foreach (var item in vendorItems)
+			{
+				count += item.Amount;
+			}
+
+			return count;
+		}
 	}
 }

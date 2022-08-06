@@ -295,9 +295,18 @@ namespace Server.Mobiles
 			if (!from.CheckAlive())
 				return;
 
+			if (pack.ItemSettings.Count == 0)
+				return;
+
 			if (!CheckVendorAccess(from))
 			{
 				Say(501522); // I shall not treat with scum like thee!
+				return;
+			}
+
+			if (pack.Gold <= 0)
+			{
+				Say("I have no gold to trade with.");
 				return;
 			}
 
@@ -313,9 +322,7 @@ namespace Server.Mobiles
 					if (shopkeepInfo.SellPrice <= 0)
 						continue;
 
-					int count = 0;
-					Item[] vendorItems = pack.FindItemsByType(itemType);
-					count = vendorItems.Sum(i => i.Amount);
+					int count = pack.GetCountOfItemType(itemType);
 
 					if (shopkeepInfo.SellLimit < count)
 						continue;
@@ -337,8 +344,6 @@ namespace Server.Mobiles
 
 				if (table.Count > 0)
 				{
-					//SendPacksTo(from);
-
 					from.Send(new VendorSellList(this, table));
 				}
 				else
@@ -349,7 +354,113 @@ namespace Server.Mobiles
 		}
 		public override bool OnSellItems(Mobile seller, List<SellItemResponse> list)
 		{
+			if (!IsActiveBuyer)
+				return false;
 
+			if (!seller.CheckAlive())
+				return false;
+
+			if (!CheckVendorAccess(seller))
+			{
+				Say(501522); // I shall not treat with scum like thee!
+				return false;
+			}
+
+			if (pack.Gold <= 0)
+			{
+				Say("I have no gold to trade with.");
+				return false;
+			}
+
+			bool allSold = true;
+			int giveGold = 0;
+			int sold = 0;
+
+			foreach (SellItemResponse resp in list)
+			{
+				if (resp.Item.RootParent != seller || resp.Amount <= 0 || !resp.Item.Movable || (resp.Item is Container && ((Container)resp.Item).Items.Count != 0))
+					continue;
+
+				if (giveGold >= pack.Gold)
+					continue;
+
+				ItemShopkeepInfo shopkeepInfo;
+				Type itemType = resp.Item.GetType();
+				if (pack.ItemSettings.TryGetValue(itemType, out shopkeepInfo))
+				{
+					int vendorCount = pack.GetCountOfItemType(itemType);
+					if (shopkeepInfo.SellPrice > 0 && vendorCount < shopkeepInfo.SellLimit)
+					{
+						int amount = resp.Amount;
+
+						if (amount > resp.Item.Amount)
+							amount = resp.Item.Amount;
+						if (amount + vendorCount > shopkeepInfo.SellLimit)
+							amount = shopkeepInfo.SellLimit - vendorCount;
+
+						int goldCost = amount * shopkeepInfo.SellPrice;
+						if (giveGold + goldCost > pack.Gold)
+						{
+							amount = (pack.Gold - giveGold) / shopkeepInfo.SellPrice;
+							goldCost = amount * shopkeepInfo.SellPrice;
+							allSold = false;
+						}
+
+						if (amount < resp.Item.Amount)
+						{
+							Item item = Mobile.LiftItemDupe(resp.Item, resp.Item.Amount - amount);
+
+							if (item != null)
+							{
+								item.SetLastMoved();
+								pack.TryDropItem(seller, item, false);
+							}
+							else
+							{
+								resp.Item.SetLastMoved();
+								pack.TryDropItem(seller, resp.Item, false);
+							}
+						}
+						else
+						{
+							resp.Item.SetLastMoved();
+							pack.TryDropItem(seller, resp.Item, false);
+						}
+
+						giveGold += amount * shopkeepInfo.SellPrice;
+						sold++;
+					}
+				}
+			}
+
+			if (sold > MaxSell)
+			{
+				SayTo(seller, true, "You may only sell {0} items at a time!", MaxSell);
+				return false;
+			}
+			else if (sold == 0)
+			{
+				return true;
+			}
+
+			if (!allSold)
+			{
+				SayTo(seller, true, "Sorry, I can not afford to complete your request.");
+			}
+
+			if (giveGold > 0)
+			{
+				pack.Gold -= giveGold;
+				while (giveGold > 60000)
+				{
+					seller.AddToBackpack(new Gold(60000));
+					giveGold -= 60000;
+				}
+
+				seller.AddToBackpack(new Gold(giveGold));
+
+				seller.PlaySound(0x0037);//Gold dropping sound
+			}
 
 			return true;
 		}
@@ -453,9 +564,6 @@ namespace Server.Mobiles
 			{
 				if (item == null)
 					return "Error";
-
-				//Cliloc.Convert(item.LabelNumber, null);
-
 
 				if (!string.IsNullOrEmpty(item.Name))
 					return item.Name;

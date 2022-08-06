@@ -23,7 +23,7 @@ namespace Server.Mobiles
 
 	public abstract class BaseVendor : BaseCreature, IVendor
 	{
-		private const int MaxSell = 500;
+		protected const int MaxSell = 5;
 
 		protected abstract List<SBInfo> SBInfos { get; }
 
