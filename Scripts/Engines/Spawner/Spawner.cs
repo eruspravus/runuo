@@ -279,7 +279,7 @@ namespace Server.Mobiles
 			get { return "Spawner"; }
 		}
 
-		private void InitSpawner( int amount, TimeSpan minDelay, TimeSpan maxDelay, int team, int homeRange, List<string> spawnNames )
+		protected void InitSpawner( int amount, TimeSpan minDelay, TimeSpan maxDelay, int team, int homeRange, List<string> spawnNames )
 		{
 			Visible = false;
 			Movable = false;

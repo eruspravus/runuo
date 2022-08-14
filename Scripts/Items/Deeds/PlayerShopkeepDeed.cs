@@ -107,12 +107,12 @@ namespace Server.Items
 			shopkeepChest.MoveToWorld(from.Location, from.Map);
 
 
-			Mobile shopkeeper = new PlayerShopkeeper(from, strongbox); // (strongbox);
-			shopkeeper.WalkRegion = house.Region;
-			shopkeeper.Direction = from.Direction & Direction.Mask;
-			shopkeeper.MoveToWorld(from.Location, from.Map);
-			house.AddCoOwner(from, shopkeeper);
-			shopkeeper.SayTo(from, 503246); // Ah! it feels good to be working again.
+			//Mobile shopkeeper = new PlayerShopkeeper(); // (strongbox);
+			//shopkeeper.WalkRegion = house.Region;
+			//shopkeeper.Direction = from.Direction & Direction.Mask;
+			//shopkeeper.MoveToWorld(from.Location, from.Map);
+			//house.AddCoOwner(from, shopkeeper);
+			//shopkeeper.SayTo(from, 503246); // Ah! it feels good to be working again.
 		}
 	}
 }

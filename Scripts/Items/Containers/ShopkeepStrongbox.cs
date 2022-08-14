@@ -11,12 +11,16 @@ namespace Server.Items
 {
 	public class ShopkeepChest : Item
 	{
-		private ShopkeepPack strongbox;
-		public ShopkeepPack Strongbox { get { return strongbox; } set { strongbox = value; } }
+		private ShopkeepPack pack;
+		public ShopkeepPack Strongbox { get { return pack; } set { pack = value; } }
+
+		private ShopkeepSpawner spawner;
 
 		public ShopkeepChest(ShopkeepPack shopkeepStrongbox) : base(0x9AB)
 		{
-			strongbox = shopkeepStrongbox;
+			pack = shopkeepStrongbox;
+			spawner = new ShopkeepSpawner();
+			spawner.UsesSpawnerHome = true;
 		}
 
 		public ShopkeepChest(Serial serial) : base(serial)
@@ -27,9 +31,11 @@ namespace Server.Items
 		{
 			base.Serialize(writer);
 
-			writer.Write((int)0); // version
+			writer.Write((int)1); // version
 
-			writer.Write(strongbox);
+			writer.Write(pack);
+
+			writer.WriteItem(spawner);
 		}
 		public override void Deserialize(GenericReader reader)
 		{
@@ -40,7 +46,15 @@ namespace Server.Items
 			{
 				case 0:
 					{
-						strongbox = reader.ReadItem() as ShopkeepPack;
+						pack = reader.ReadItem() as ShopkeepPack;
+
+						break;
+					}
+				case 1:
+					{
+						pack = reader.ReadItem() as ShopkeepPack;
+						spawner = reader.ReadItem() as ShopkeepSpawner;
+						spawner.Start();
 
 						break;
 					}
@@ -48,18 +62,70 @@ namespace Server.Items
 		}
 		public override bool IsAccessibleTo(Mobile m)
 		{
-			if (strongbox == null)
+			if (pack == null)
 				return true;
 
-			if (strongbox.Owner == null || strongbox.Owner.Deleted || m.AccessLevel >= AccessLevel.GameMaster)
+			if (pack.Owner == null || pack.Owner.Deleted || m.AccessLevel >= AccessLevel.GameMaster)
 				return true;
 
-			return m == strongbox.Owner && base.IsAccessibleTo(m); //&& m_House.IsCoOwner(m)
+			return m == pack.Owner && base.IsAccessibleTo(m); //&& m_House.IsCoOwner(m)
 		}
 		public override void OnDoubleClick(Mobile from)
 		{
-			if (from == strongbox.Owner)
-				strongbox.DisplayTo(from);
+			if (spawner.Count == 0)
+				spawner.Spawn();
+
+			if (from == pack.Owner)
+				pack.DisplayTo(from);
+		}
+
+		public override void OnLocationChange(Point3D oldLocation)
+		{
+			base.OnLocationChange(oldLocation);
+			spawner.SpawnArea = new Rectangle2D(this.Location.X, this.Location.Y, 1, 1);
+			spawner.Location = this.Location;
+			//spawner.MoveToWorld(this.Location, this.Map);
+		}
+		public override void OnMapChange()
+		{
+			base.OnMapChange();
+			spawner.Map = this.Map;
+		}
+
+		private void spawnerAfterSpawn()
+		{
+			ISpawnable spawned = spawner.Spawned.FirstOrDefault();
+			if (spawned == null)
+				return;
+
+			Mobile mob = World.FindMobile(spawned.Serial);
+			if (mob == null)
+				return;
+
+			PlayerShopkeeper shopkeep = mob as PlayerShopkeeper;
+			if (shopkeep == null)
+				return;
+
+			shopkeep.SetBuyPack(pack);
+		}
+	}
+
+	public class ShopkeepSpawner : Spawner
+	{
+		public ShopkeepSpawner() : base(1, TimeSpan.FromSeconds(2), TimeSpan.FromSeconds(8), 0, 5, new List<string>() { "PlayerShopkeeper" })
+		{
+		}
+
+		public ShopkeepSpawner(Serial serial) : base(serial)
+		{
+		}
+		public override void Serialize(GenericWriter writer)
+		{
+			base.Serialize(writer);
+		}
+		public override void Deserialize(GenericReader reader)
+		{
+			base.Deserialize(reader);
 		}
 	}
 	public class ShopkeepPack : MetalChest

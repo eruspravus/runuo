@@ -15,26 +15,15 @@ namespace Server.Mobiles
 		private ShopkeepPack pack;
 		public ShopkeepPack ShopkeepPack { get { return pack; } set { pack = value; } }
 
-
 		private List<SBInfo> sbInfos = new List<SBInfo>();
 		protected override List<SBInfo> SBInfos { get { return sbInfos; } }
 
-		public PlayerShopkeeper(Mobile creator, ShopkeepPack shopkeepPack) : base("the Shopkeeper")
+		[Constructable]
+		public PlayerShopkeeper() : base("the Shopkeeper")
 		{
-			pack = shopkeepPack;
-
 			InitStats(100, 100, 25);
 			InitBody();
 			InitOutfit();
-
-			Container oldBuyPack = this.BuyPack;
-			RemoveItem(oldBuyPack);
-			oldBuyPack.Delete();
-
-			pack.Layer = Layer.ShopBuy;
-			pack.Movable = false;
-			pack.Visible = true;
-			AddItem(pack);
 		}
 		public PlayerShopkeeper(Serial serial) : base(serial)
 		{
@@ -148,6 +137,19 @@ namespace Server.Mobiles
 			else
 				SayTo(from, "I have nothing to sell");
 		}
+
+		internal void SetBuyPack(ShopkeepPack pack)
+		{
+			Container oldBuyPack = this.BuyPack;
+			RemoveItem(oldBuyPack);
+			oldBuyPack.Delete();
+
+			pack.Layer = Layer.ShopBuy;
+			pack.Movable = false;
+			pack.Visible = true;
+			AddItem(pack);
+		}
+
 		public override bool OnBuyItems(Mobile buyer, List<BuyItemResponse> list)
 		{
 			if (!IsActiveSeller)
@@ -537,6 +539,12 @@ namespace Server.Mobiles
 					SayTo(from, 503226); // What do you care? You don't run this shop.	
 				}
 			}
+		}
+		public override bool OnBeforeDeath()
+		{
+			return base.OnBeforeDeath();
+
+
 		}
 		public bool WasNamed(string speech)
 		{
