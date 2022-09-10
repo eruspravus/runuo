@@ -612,6 +612,7 @@ namespace Server.Mobiles
 			return ( m_Spawned.Count >= m_Count );
 		}
 
+		public Action<ISpawnable> OnSpawn { get; internal set; }
 		public void Spawn( int index )
 		{
 			Map map = Map;
@@ -637,6 +638,7 @@ namespace Server.Mobiles
 			spawned.OnBeforeSpawn( loc, map );
 			spawned.MoveToWorld( loc, map );
 			spawned.OnAfterSpawn();
+			this.OnSpawn(spawned);
 
 			if ( spawned is BaseCreature )
 			{

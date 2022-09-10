@@ -14,17 +14,37 @@ namespace Server.Items
 		private ShopkeepPack pack;
 		public ShopkeepPack Strongbox { get { return pack; } set { pack = value; } }
 
-		private ShopkeepSpawner spawner;
+		private Spawner spawner;
 
 		public ShopkeepChest(ShopkeepPack shopkeepStrongbox) : base(0x9AB)
 		{
 			pack = shopkeepStrongbox;
-			spawner = new ShopkeepSpawner();
+			spawner = new Spawner(1, TimeSpan.FromSeconds(2), TimeSpan.FromSeconds(8), 0, 5, new List<string>() { "PlayerShopkeeper" });
 			spawner.UsesSpawnerHome = true;
+			spawner.OnSpawn += spawnerOnSpawn;
 		}
 
 		public ShopkeepChest(Serial serial) : base(serial)
 		{
+		}
+
+		private void spawnerOnSpawn(ISpawnable spawned)
+		{
+			if (spawned == null)
+				return;
+
+			if (!spawned.Serial.IsMobile)
+				return;
+
+			Mobile mob = World.FindMobile(spawned.Serial);
+			if (mob == null)
+				return;
+
+			PlayerShopkeeper shopkeep = mob as PlayerShopkeeper;
+			if (shopkeep == null)
+				return;
+
+			shopkeep.SetBuyPack(pack);
 		}
 
 		public override void Serialize(GenericWriter writer)
@@ -54,7 +74,7 @@ namespace Server.Items
 					{
 						pack = reader.ReadItem() as ShopkeepPack;
 						spawner = reader.ReadItem() as ShopkeepSpawner;
-						spawner.Start();
+						spawner.OnSpawn += spawnerOnSpawn;
 
 						break;
 					}
@@ -90,23 +110,6 @@ namespace Server.Items
 		{
 			base.OnMapChange();
 			spawner.Map = this.Map;
-		}
-
-		private void spawnerAfterSpawn()
-		{
-			ISpawnable spawned = spawner.Spawned.FirstOrDefault();
-			if (spawned == null)
-				return;
-
-			Mobile mob = World.FindMobile(spawned.Serial);
-			if (mob == null)
-				return;
-
-			PlayerShopkeeper shopkeep = mob as PlayerShopkeeper;
-			if (shopkeep == null)
-				return;
-
-			shopkeep.SetBuyPack(pack);
 		}
 	}
 
