@@ -9,7 +9,10 @@ namespace Server.Misc
 	public class Titles
 	{
 		public const int MinFame = 0;
-		public const int MaxFame = 15000;
+		public const int MaxFame = 150000;
+
+		public const int MinKarma = -150000;
+		public const int MaxKarma = 150000;
 
 		public static readonly int RedKarma = -5000;
 		public static readonly int GrayKarma = -1250;
@@ -65,41 +68,39 @@ namespace Server.Misc
 			}
 		}
 
-		public const int MinKarma = -15000;
-		public const int MaxKarma =  15000;
-
-		public static void AwardKarma( Mobile m, int offset, bool message )
+		public static void AwardKarma(Mobile m, int offset, bool message)
 		{
-			if ( offset > 0 )
+			if (offset > 0)
 			{
-				if ( m is PlayerMobile && ((PlayerMobile)m).KarmaLocked )
+				if (m is PlayerMobile && ((PlayerMobile)m).KarmaLocked)
 					return;
 
-				if ( m.Karma >= MaxKarma )
+				if (m.Karma >= MaxKarma)
 					return;
 
 				offset -= m.Karma / 100;
 
-				if ( offset < 0 )
+				if (offset < 0)
 					offset = 0;
 			}
-			else if ( offset < 0 )
+			else if (offset < 0)
 			{
-				if ( m.Karma <= MinKarma )
+				if (m.Karma <= MinKarma)
 					return;
 
 				offset -= m.Karma / 100;
 
-				if ( offset > 0 )
+				if (offset > 0)
 					offset = 0;
 			}
 
-			if ( (m.Karma + offset) > MaxKarma )
+			if ((m.Karma + offset) > MaxKarma)
 				offset = MaxKarma - m.Karma;
-			else if ( (m.Karma + offset) < MinKarma )
+			else if ((m.Karma + offset) < MinKarma)
 				offset = MinKarma - m.Karma;
 
-			bool wasPositiveKarma = ( m.Karma >= 0 );
+			KarmaEntry karmaLockThreshold = m_FameEntries[0].m_Karma[3];
+			bool wasPositiveKarma = ( m.Karma >= karmaLockThreshold.m_Karma);
 
 			m.Karma += offset;
 
@@ -123,7 +124,7 @@ namespace Server.Misc
 					m.SendLocalizedMessage( 1019063 ); // You have lost a little karma.
 			}
 
-			if ( !Core.AOS && wasPositiveKarma && m.Karma < 0 && m is PlayerMobile && !((PlayerMobile)m).KarmaLocked )
+			if (wasPositiveKarma && m.Karma < karmaLockThreshold.m_Karma && m is PlayerMobile && !((PlayerMobile)m).KarmaLocked )
 			{
 				((PlayerMobile)m).KarmaLocked = true;
 				m.SendLocalizedMessage( 1042511, "", 0x22 ); // Karma is locked.  A mantra spoken at a shrine will unlock it again.
@@ -139,7 +140,9 @@ namespace Server.Misc
 			int fame = beheld.Fame;
 			int karma = beheld.Karma;
 
-			bool showSkillTitle = beheld.ShowFameTitle && ( (beholder == beheld) || (fame >= 5000) );
+			FameEntry fameSkillTitleThreshold = m_FameEntries[3];
+
+			bool showSkillTitle = beheld.ShowFameTitle && ( (beholder == beheld) || (fame >= fameSkillTitleThreshold.m_Fame) );
 
 			/*if ( beheld.Karma > Titles.RedKarma )
 			{
@@ -248,9 +251,6 @@ namespace Server.Misc
 		{
 			Skills skills = m.Skills;
 
-			if ( !Core.AOS )
-				return skills.Highest;
-
 			Skill highest = null;
 
 			for ( int i = 0; i < m.Skills.Length; ++i )
@@ -266,33 +266,23 @@ namespace Server.Misc
 			return highest;
 		}
 
-		private static string[,] m_Levels = new string[,]
+		private static string[] m_Levels = new string[]
 			{
-				{ "Neophyte",		"Neophyte",		"Neophyte"		},
-				{ "Novice",			"Novice",		"Novice"		},
-				{ "Apprentice",		"Apprentice",	"Apprentice"	},
-				{ "Journeyman",		"Journeyman",	"Journeyman"	},
-				{ "Expert",			"Expert",		"Expert"		},
-				{ "Adept",			"Adept",		"Adept"			},
-				{ "Master",			"Master",		"Master"		},
-				{ "Grandmaster",	"Grandmaster",	"Grandmaster"	},
-				{ "Elder",			"Tatsujin",		"Shinobi"		},
-				{ "Legendary",		"Kengo",		"Ka-ge"			}
+				 "Neophyte",
+				 "Novice",
+				 "Apprentice",
+				 "Journeyman",
+				 "Expert",
+				 "Adept",
+				 "Master",
+				 "Grandmaster",
+				 "Elder",
+				 "Legendary"
 			};
 
 		private static string GetSkillLevel( Skill skill )
 		{
-			return m_Levels[GetTableIndex( skill ), GetTableType( skill )];
-		}
-
-		private static int GetTableType( Skill skill )
-		{
-			switch ( skill.SkillName )
-			{
-				default: return 0;
-				//case SkillName.Bushido: return 1;
-				//case SkillName.Ninjitsu: return 2;
-			}
+			return m_Levels[GetTableIndex( skill )];
 		}
 
 		private static int GetTableIndex( Skill skill )
