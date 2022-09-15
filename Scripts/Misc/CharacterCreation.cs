@@ -420,11 +420,11 @@ namespace Server.Misc
 
 		private static void FillBankbox(Mobile m)
 		{
-			if (Core.AOS)
-			{
-				FillBankAOS(m);
-				return;
-			}
+			//if (Core.AOS)
+			//{
+			//	FillBankAOS(m);
+			//	return;
+			//}
 
 			BankBox bank = m.BankBox;
 
