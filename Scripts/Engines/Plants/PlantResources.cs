@@ -18,6 +18,9 @@ namespace Server.Engines.Plants
 				new PlantResourceInfo( PlantType.BarrelCactus, PlantHue.BrightGreen, typeof( GreenThorns ) ),
 				new PlantResourceInfo( PlantType.CocoaTree, PlantHue.Plain, typeof( CocoaPulp ) ),
 				new PlantResourceInfo( PlantType.Garlic, PlantHue.Plain, typeof( Garlic ) ),
+				new PlantResourceInfo( PlantType.Mandrake, PlantHue.Plain, typeof( MandrakeRoot ) ),
+				new PlantResourceInfo( PlantType.Nightshade, PlantHue.Plain, typeof( Nightshade ) ),
+				new PlantResourceInfo( PlantType.Ginseng, PlantHue.Plain, typeof( Ginseng ) ),
 			};
 
 		public static PlantResourceInfo GetInfo( PlantType plantType, PlantHue plantHue )

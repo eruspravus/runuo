@@ -71,6 +71,8 @@ namespace Server.Mobiles
 			}
 
 			Container cont = this.ShopkeepPack;
+			if (cont == null)
+				return;
 			List<Item> vendorItems = cont.Items;
 
 			List<ObjectPropertyList> opls = null;
