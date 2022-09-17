@@ -1727,7 +1727,7 @@ namespace Server.Engines.ConPVP
 			mob.RemoveStatMod("blood-rose");
 			mob.RemoveStatMod("clarity-potion");
 
-			OrangePetals.RemoveContext(mob);
+			//OrangePetals.RemoveContext(mob);
 
 			mob.Paralyzed = false;
 			mob.Hidden = false;

@@ -22,14 +22,6 @@ namespace Server.Engines.Plants
 		PricklyPearCactus,
 		BarrelCactus,
 		TribarrelCactus,
-		CommonGreenBonsai,
-		CommonPinkBonsai,
-		UncommonGreenBonsai,
-		UncommonPinkBonsai,
-		RareGreenBonsai,
-		RarePinkBonsai,
-		ExceptionalBonsai,
-		ExoticBonsai,
 		Cactus,
 		FlaxFlowers,
 		FoxgloveFlowers,
@@ -47,7 +39,8 @@ namespace Server.Engines.Plants
 		HedgeTall,
 		HopsSouth,
 		SugarCanes,
-		CocoaTree
+		CocoaTree,
+		Garlic
 	}
 
 	public enum PlantCategory
@@ -59,7 +52,8 @@ namespace Server.Engines.Plants
 		Exceptional	= 1063341, //
 		Exotic		= 1063342, //
 		Peculiar	= 1080528,
-		Fragrant	= 1080529
+		Fragrant	= 1080529,
+		Resources	= 1099999
 	}
 
 	public class PlantTypeInfo
@@ -83,14 +77,14 @@ namespace Server.Engines.Plants
 			new PlantTypeInfo( 0xD2C, 0, 10,		PlantType.PricklyPearCactus,	false, false, true, true,		PlantCategory.Default ),
 			new PlantTypeInfo( 0xD26, 0, 10,		PlantType.BarrelCactus,			false, false, true, true,		PlantCategory.Default ),
 			new PlantTypeInfo( 0xD27, 0, 10,		PlantType.TribarrelCactus,		false, false, true, true,		PlantCategory.Default ),
-			new PlantTypeInfo( 0x28DC, -5, 5,		PlantType.CommonGreenBonsai,	true, false, false, false,		PlantCategory.Common ),
-			new PlantTypeInfo( 0x28DF, -5, 5,		PlantType.CommonPinkBonsai,		true, false, false, false,		PlantCategory.Common ),
-			new PlantTypeInfo( 0x28DD, -5, 5,		PlantType.UncommonGreenBonsai,	true, false, false, false,		PlantCategory.Uncommon ),
-			new PlantTypeInfo( 0x28E0, -5, 5,		PlantType.UncommonPinkBonsai,	true, false, false, false,		PlantCategory.Uncommon ),
-			new PlantTypeInfo( 0x28DE, -5, 5,		PlantType.RareGreenBonsai,		true, false, false, false,		PlantCategory.Rare ),
-			new PlantTypeInfo( 0x28E1, -5, 5,		PlantType.RarePinkBonsai,		true, false, false, false,		PlantCategory.Rare ),
-			new PlantTypeInfo( 0x28E2, -5, 5,		PlantType.ExceptionalBonsai,	true, false, false, false,		PlantCategory.Exceptional ),
-			new PlantTypeInfo( 0x28E3, -5, 5,		PlantType.ExoticBonsai,			true, false, false, false,		PlantCategory.Exotic ),
+			//new PlantTypeInfo( 0x28DC, -5, 5,		PlantType.CommonGreenBonsai,	true, false, false, false,		PlantCategory.Common ),
+			//new PlantTypeInfo( 0x28DF, -5, 5,		PlantType.CommonPinkBonsai,		true, false, false, false,		PlantCategory.Common ),
+			//new PlantTypeInfo( 0x28DD, -5, 5,		PlantType.UncommonGreenBonsai,	true, false, false, false,		PlantCategory.Uncommon ),
+			//new PlantTypeInfo( 0x28E0, -5, 5,		PlantType.UncommonPinkBonsai,	true, false, false, false,		PlantCategory.Uncommon ),
+			//new PlantTypeInfo( 0x28DE, -5, 5,		PlantType.RareGreenBonsai,		true, false, false, false,		PlantCategory.Rare ),
+			//new PlantTypeInfo( 0x28E1, -5, 5,		PlantType.RarePinkBonsai,		true, false, false, false,		PlantCategory.Rare ),
+			//new PlantTypeInfo( 0x28E2, -5, 5,		PlantType.ExceptionalBonsai,	true, false, false, false,		PlantCategory.Exceptional ),
+			//new PlantTypeInfo( 0x28E3, -5, 5,		PlantType.ExoticBonsai,			true, false, false, false,		PlantCategory.Exotic ),
 			new PlantTypeInfo( 0x0D25, 0, 0,		PlantType.Cactus,				false, false, false, false,		PlantCategory.Peculiar ),
 			new PlantTypeInfo( 0x1A9A, 5, 10,		PlantType.FlaxFlowers,			false, true, false, false,		PlantCategory.Peculiar ),
 			new PlantTypeInfo( 0x0C84, 0, 0,		PlantType.FoxgloveFlowers,		false, true, false, false,		PlantCategory.Peculiar ),
@@ -108,7 +102,8 @@ namespace Server.Engines.Plants
 			new PlantTypeInfo( 0x0DB8, 0, -20,		PlantType.HedgeTall,			false, false, false, false,		PlantCategory.Peculiar ),
 			new PlantTypeInfo( 0x1AA1, 10, -25,		PlantType.HopsSouth,			false, false, false, false,		PlantCategory.Peculiar ),
 			new PlantTypeInfo( 0x246C, -25, -20,	PlantType.SugarCanes,			false, false, false, false,		PlantCategory.Peculiar,		1114898, 1114898, 1094702, 1094703, 1095221, 1113715 ),
-			new PlantTypeInfo( 0xC9E, -40, -30,		PlantType.CocoaTree,			false, false, false, true,		PlantCategory.Fragrant,		1080536, 1080536, 1080534, 1080531, 1080533, 1113716 )
+			new PlantTypeInfo( 0xC9E, -40, -30,		PlantType.CocoaTree,			false, false, false, true,		PlantCategory.Fragrant,		1080536, 1080536, 1080534, 1080531, 1080533, 1113716 ),
+			new PlantTypeInfo( 0xCA5, -8, 0,        PlantType.Garlic,				false, false, false, true,      PlantCategory.Resources ),
 		};
 
 		public static PlantTypeInfo GetInfo( PlantType plantType )
@@ -178,52 +173,6 @@ namespace Server.Engines.Plants
 				case 3: return PlantType.CocoaTree;
 				default: return PlantType.SugarCanes;
 			}
-		}
-
-		public static PlantType RandomBonsai( double increaseRatio )
-		{
-			/* Chances of each plant type are equal to the chances of the previous plant type * increaseRatio:
-			 * E.g.:
-			 *  chances_of_uncommon = chances_of_common * increaseRatio
-			 *  chances_of_rare = chances_of_uncommon * increaseRatio
-			 *  ...
-			 *
-			 * If increaseRatio < 1 -> rare plants are actually rarer than the others
-			 * If increaseRatio > 1 -> rare plants are actually more common than the others (it might be the case with certain monsters)
-			 *
-			 * If a plant type (common, uncommon, ...) has 2 different colors, they have the same chances:
-			 *  chances_of_green_common = chances_of_pink_common = chances_of_common / 2
-			 *  ...
-			 */
-
-			double k1 = increaseRatio >= 0.0 ? increaseRatio : 0.0;
-			double k2 = k1 * k1;
-			double k3 = k2 * k1;
-			double k4 = k3 * k1;
-
-			double exp1 = k1 + 1.0;
-			double exp2 = k2 + exp1;
-			double exp3 = k3 + exp2;
-			double exp4 = k4 + exp3;
-
-			double rand = Utility.RandomDouble();
-
-			if ( rand < 0.5 / exp4 )
-				return PlantType.CommonGreenBonsai;
-			else if ( rand < 1.0 / exp4 )
-				return PlantType.CommonPinkBonsai;
-			else if ( rand < (k1 * 0.5 + 1.0) / exp4 )
-				return PlantType.UncommonGreenBonsai;
-			else if ( rand < exp1 / exp4 )
-				return PlantType.UncommonPinkBonsai;
-			else if ( rand < (k2 * 0.5 + exp1) / exp4 )
-				return PlantType.RareGreenBonsai;
-			else if ( rand < exp2 / exp4 )
-				return PlantType.RarePinkBonsai;
-			else if ( rand < exp3 / exp4 )
-				return PlantType.ExceptionalBonsai;
-			else
-				return PlantType.ExoticBonsai;
 		}
 
 		public static bool IsCrossable( PlantType plantType )

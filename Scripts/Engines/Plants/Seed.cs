@@ -47,16 +47,6 @@ namespace Server.Engines.Plants
 
 		public override int LabelNumber{ get { return 1060810; } } // seed
 
-		public static Seed RandomBonsaiSeed()
-		{
-			return RandomBonsaiSeed( 0.5 );
-		}
-
-		public static Seed RandomBonsaiSeed( double increaseRatio )
-		{
-			return new Seed( PlantTypeInfo.RandomBonsai( increaseRatio ), PlantHue.Plain, false );
-		}
-
 		public static Seed RandomPeculiarSeed( int group )
 		{
 			switch ( group )
@@ -77,7 +67,7 @@ namespace Server.Engines.Plants
 		public Seed( PlantType plantType, PlantHue plantHue, bool showType ) : base( 0xDCF )
 		{
 			Weight = 1.0;
-			Stackable = Core.SA;
+			Stackable = true;
 
 			m_PlantType = plantType;
 			m_PlantHue = plantHue;

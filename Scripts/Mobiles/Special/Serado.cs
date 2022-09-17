@@ -63,7 +63,7 @@ namespace Server.Mobiles
 			Fame = 22500;
 			Karma = -22500;
 
-			PackItem( Engines.Plants.Seed.RandomBonsaiSeed() );
+			//PackItem( Engines.Plants.Seed.RandomBonsaiSeed() );
 		}
 
 		public override void GenerateLoot()
