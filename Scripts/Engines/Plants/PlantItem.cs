@@ -480,40 +480,61 @@ namespace Server.Engines.Plants
 
 			bool full = false;
 
-			if ( effect == PotionEffect.PoisonGreater || effect == PotionEffect.PoisonDeadly )
+			if ( effect == PotionEffect.PoisonLesser )
 			{
 				if ( m_PlantSystem.IsFullPoisonPotion )
 					full = true;
 				else if ( !testOnly )
 					m_PlantSystem.PoisonPotion++;
 			}
-			else if ( effect == PotionEffect.CureGreater )
+			else if ( effect == PotionEffect.CureLesser )
 			{
 				if ( m_PlantSystem.IsFullCurePotion )
 					full = true;
 				else if ( !testOnly )
 					m_PlantSystem.CurePotion++;
 			}
-			else if ( effect == PotionEffect.HealGreater )
+			else if (effect == PotionEffect.Cure || effect == PotionEffect.CureGreater)
+			{
+				if (m_PlantSystem.IsFullCurePotion)
+					full = true;
+				else if (!testOnly)
+					m_PlantSystem.CurePotion+=2;
+			}
+			else if ( effect == PotionEffect.HealLesser )
 			{
 				if ( m_PlantSystem.IsFullHealPotion )
 					full = true;
 				else if ( !testOnly )
 					m_PlantSystem.HealPotion++;
 			}
-			else if ( effect == PotionEffect.StrengthGreater )
+			else if (effect == PotionEffect.Heal || effect == PotionEffect.HealGreater)
+			{
+				if (m_PlantSystem.IsFullHealPotion)
+					full = true;
+				else if (!testOnly)
+					m_PlantSystem.HealPotion+=2;
+			}
+			else if ( effect == PotionEffect.Strength )
 			{
 				if ( m_PlantSystem.IsFullStrengthPotion )
 					full = true;
 				else if ( !testOnly )
 					m_PlantSystem.StrengthPotion++;
 			}
-			else if ( effect == PotionEffect.PoisonLesser || effect == PotionEffect.Poison || effect == PotionEffect.CureLesser || effect == PotionEffect.Cure ||
-				effect == PotionEffect.HealLesser || effect == PotionEffect.Heal ||	effect == PotionEffect.Strength )
+			else if (effect == PotionEffect.StrengthGreater)
 			{
-				message = 1053068; // This potion is not powerful enough to use on a plant!
-				return false;
+				if (m_PlantSystem.IsFullStrengthPotion)
+					full = true;
+				else if (!testOnly)
+					m_PlantSystem.StrengthPotion+=2;
 			}
+			//else if ( effect == PotionEffect.PoisonLesser || effect == PotionEffect.Poison || effect == PotionEffect.CureLesser || effect == PotionEffect.Cure ||
+			//	effect == PotionEffect.HealLesser || effect == PotionEffect.Heal ||	effect == PotionEffect.Strength )
+			//{
+			//	message = 1053068; // This potion is not powerful enough to use on a plant!
+			//	return false;
+			//}
 			else
 			{
 				message = 1053069; // You can't use that on a plant!

@@ -3,6 +3,8 @@ using System.Collections;
 using Server;
 using Server.Items;
 using System.Collections.Generic;
+using Server.Commands;
+using Server.Targeting;
 
 namespace Server.Engines.Plants
 {
@@ -26,6 +28,45 @@ namespace Server.Engines.Plants
 
 	public class PlantSystem
 	{
+		public static void Initialize()
+		{
+			CommandSystem.Register("Grow", AccessLevel.GameMaster, new CommandEventHandler(Grow_OnCommand));
+		}
+
+		[Usage("Dupe [amount]")]
+		[Description("Dupes a targeted item.")]
+		private static void Grow_OnCommand(CommandEventArgs e)
+		{
+			int amount = 1;
+			if (e.Length >= 1)
+				amount = e.GetInt32(0);
+			e.Mobile.Target = new GrowTarget();
+			e.Mobile.SendMessage("What do you wish to grow?");
+		}
+		private class GrowTarget : Target
+		{
+			private bool m_InBag;
+			private int m_Amount;
+
+			public GrowTarget()
+				: base(15, false, TargetFlags.None)
+			{
+			}
+
+			protected override void OnTarget(Mobile from, object targ)
+			{
+				PlantItem plantToGrow = targ as PlantItem;
+				if (plantToGrow == null)
+				{
+					from.SendMessage("You can only grow PlantItems.");
+					return;
+				}
+
+				plantToGrow.PlantSystem.m_NextGrowth = DateTime.UtcNow.AddSeconds(-1);
+				plantToGrow.PlantSystem.DoGrowthCheck();
+			}
+		}
+
 		public static readonly TimeSpan CheckDelay = TimeSpan.FromHours( 23.0 );
 
 		private PlantItem m_Plant;
