@@ -168,21 +168,21 @@ namespace Server.Engines.Harvest
 						if ( item.Stackable )
 						{
 							int amount = def.ConsumedPerHarvest;
-							int feluccaAmount = def.ConsumedPerFeluccaHarvest;
+							//int feluccaAmount = def.ConsumedPerFeluccaHarvest;
 
-							int racialAmount = (int)Math.Ceiling( amount * 1.1 );
-							int feluccaRacialAmount = (int)Math.Ceiling( feluccaAmount * 1.1 );
+							//int racialAmount = (int)Math.Ceiling( amount * 1.1 );
+							//int feluccaRacialAmount = (int)Math.Ceiling( feluccaAmount * 1.1 );
 
-							bool eligableForRacialBonus = ( def.RaceBonus && from.Race == Race.Human );
-							bool inFelucca = (map == Map.Felucca);
+							//bool eligableForRacialBonus = ( def.RaceBonus && from.Race == Race.Human );
+							//bool inFelucca = (map == Map.Felucca);
 
-							if( eligableForRacialBonus && inFelucca && bank.Current >= feluccaRacialAmount && 0.1 > Utility.RandomDouble() )
-								item.Amount = feluccaRacialAmount;
-							else if( inFelucca && bank.Current >= feluccaAmount )
-								item.Amount = feluccaAmount;
-							else if( eligableForRacialBonus && bank.Current >= racialAmount && 0.1 > Utility.RandomDouble() )
-								item.Amount = racialAmount;
-							else
+							//if( eligableForRacialBonus && inFelucca && bank.Current >= feluccaRacialAmount && 0.1 > Utility.RandomDouble() )
+							//	item.Amount = feluccaRacialAmount;
+							//else if( inFelucca && bank.Current >= feluccaAmount )
+							//	item.Amount = feluccaAmount;
+							//else if( eligableForRacialBonus && bank.Current >= racialAmount && 0.1 > Utility.RandomDouble() )
+							//	item.Amount = racialAmount;
+							//else
 								item.Amount = amount;
 						}
 

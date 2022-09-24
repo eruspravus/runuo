@@ -23,7 +23,7 @@
       <go x="2275" y="1210" z="0" />
       <music name="Cove" />
     </region>
-    <region type="TownRegion" priority="50" name="Britain">
+    <region type="TownRegion" priority="52" name="Britain">
       <rect x="1416" y="1498" width="324" height="279" zmin="-10" />
       <rect x="1500" y="1408" width="46" height="90" />
       <rect x="1385" y="1538" width="31" height="239" zmin="-10" />
@@ -486,6 +486,40 @@
         <region type="DungeonRegion" name="Rikktors Lair">
           <rune name="Rikktors Lair" />
           <rect x="5186" y="769" width="148" height="108" />
+        </region>
+        <region type="DungeonRegion" name="Center Lake">
+          <rect x="5223" y="910" width="11" height="4" />
+          <spawning>
+            <object id="101" type="WaterElemental" minSpawnTime="PT15S" maxSpawnTime="PT120S" amount="2" />
+          </spawning>
+        </region>
+        <region type="DungeonRegion" name="East Lake">
+          <rect x="5345" y="924" width="17" height="22" />
+          <spawning>
+            <object id="102" type="WaterElemental" minSpawnTime="PT15S" maxSpawnTime="PT30S" amount="5" />
+          </spawning>
+        </region>
+        <region type="DungeonRegion" name="Dragon Spawn">
+          <rect x="5237" y="920" width="15" height="12" />
+          <rect x="5266" y="915" width="13" height="13" />
+          <rect x="5206" y="929" width="21" height="15" />
+          <spawning>
+            <object id="103" type="Dragon" minSpawnTime="PT15S" maxSpawnTime="PT60S" amount="3" />
+          </spawning>
+        </region>
+        <region type="DungeonRegion" name="Drake Spawn">
+          <rect x="5201" y="904" width="84" height="72" />
+          <spawning>
+            <object id="104" type="Drake" minSpawnTime="PT60S" maxSpawnTime="PT90S" amount="5" />
+          </spawning>
+        </region>
+        <region type="DungeonRegion" name="Wyvern Spawn">
+          <rect x="5161" y="936" width="14" height="30" />
+          <rect x="5145" y="902" width="12" height="13" />
+          <rect x="5312" y="955" width="17" height="30" />
+          <spawning>
+            <object id="105" type="Wyvern" minSpawnTime="PT20S" maxSpawnTime="PT40S" amount="3" />
+          </spawning>
         </region>
       </region>
     </region>

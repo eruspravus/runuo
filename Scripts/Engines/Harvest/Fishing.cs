@@ -63,7 +63,7 @@ namespace Server.Engines.Harvest
 
 			// One fish per harvest action
 			fish.ConsumedPerHarvest = 1;
-			fish.ConsumedPerFeluccaHarvest = 1;
+			//fish.ConsumedPerFeluccaHarvest = 1;
 
 			// The fishing
 			fish.EffectActions = new int[]{ 12 };

@@ -63,8 +63,8 @@ namespace Server.Engines.Harvest
 			oreAndStone.MaxRange = 2;
 
 			// One ore per harvest action
-			oreAndStone.ConsumedPerHarvest = 1;
-			oreAndStone.ConsumedPerFeluccaHarvest = 2;
+			oreAndStone.ConsumedPerHarvest = 2;
+			//oreAndStone.ConsumedPerFeluccaHarvest = 2;
 
 			// The digging effect
 			oreAndStone.EffectActions = new int[]{ 11 };
@@ -110,11 +110,10 @@ namespace Server.Engines.Harvest
 			oreAndStone.Resources = res;
 			oreAndStone.Veins = veins;
 
-			if ( Core.ML )
-			{
 				oreAndStone.BonusResources = new BonusHarvestResource[]
 				{
-					new BonusHarvestResource( 0, 99.4, null, null ),	//Nothing
+					new BonusHarvestResource( 0, 99.0, null, null ),	//Nothing
+					new BonusHarvestResource( 100, .4, 1072562, typeof( SulfurousAsh ) ),
 					new BonusHarvestResource( 100, .1, 1072562, typeof( BlueDiamond ) ),
 					new BonusHarvestResource( 100, .1, 1072567, typeof( DarkSapphire ) ),
 					new BonusHarvestResource( 100, .1, 1072570, typeof( EcruCitrine ) ),
@@ -122,10 +121,9 @@ namespace Server.Engines.Harvest
 					new BonusHarvestResource( 100, .1, 1072566, typeof( PerfectEmerald ) ),
 					new BonusHarvestResource( 100, .1, 1072568, typeof( Turquoise ) )
 				};
-			}
 
-			oreAndStone.RaceBonus = Core.ML;
-			oreAndStone.RandomizeVeins = Core.ML;
+			oreAndStone.RaceBonus = false;
+			oreAndStone.RandomizeVeins = false;
 
 			Definitions.Add( oreAndStone );
 			#endregion
@@ -156,7 +154,6 @@ namespace Server.Engines.Harvest
 
 			// One sand per harvest action
 			sand.ConsumedPerHarvest = 1;
-			sand.ConsumedPerFeluccaHarvest = 1;
 
 			// The digging effect
 			sand.EffectActions = new int[]{ 11 };
@@ -352,7 +349,7 @@ namespace Server.Engines.Harvest
 		{
 			base.OnHarvestStarted( from, tool, def, toHarvest );
 
-			if ( Core.ML )
+			//if ( Core.ML )
 				from.RevealingAction();
 		}
 

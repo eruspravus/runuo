@@ -11,7 +11,7 @@ namespace Server.Engines.Harvest
 		private bool m_RangedTiles;
 		private TimeSpan m_MinRespawn, m_MaxRespawn;
 		private int m_MaxRange;
-		private int m_ConsumedPerHarvest, m_ConsumedPerFeluccaHarvest;
+		private int m_ConsumedPerHarvest;
 		private bool m_PlaceAtFeetIfFull;
 		private SkillName m_Skill;
 		private int[] m_EffectActions;
@@ -36,7 +36,6 @@ namespace Server.Engines.Harvest
 		public TimeSpan MaxRespawn{ get{ return m_MaxRespawn; } set{ m_MaxRespawn = value; } }
 		public int MaxRange{ get{ return m_MaxRange; } set{ m_MaxRange = value; } }
 		public int ConsumedPerHarvest{ get{ return m_ConsumedPerHarvest; } set{ m_ConsumedPerHarvest = value; } }
-		public int ConsumedPerFeluccaHarvest{ get{ return m_ConsumedPerFeluccaHarvest; } set{ m_ConsumedPerFeluccaHarvest = value; } }
 		public bool PlaceAtFeetIfFull{ get{ return m_PlaceAtFeetIfFull; } set{ m_PlaceAtFeetIfFull = value; } }
 		public SkillName Skill{ get{ return m_Skill; } set{ m_Skill = value; } }
 		public int[] EffectActions{ get{ return m_EffectActions; } set{ m_EffectActions = value; } }

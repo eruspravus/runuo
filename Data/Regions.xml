@@ -164,7 +164,8 @@
         </region>
       </region>
     </region>
-    <region type="TownRegion" priority="50" name="Minoc">
+    <region priority="50" name="Ruins of Minoc">
+      <rune name="ruins of Minoc" />
       <rect x="2411" y="366" width="135" height="241" />
       <rect x="2548" y="495" width="72" height="55" />
       <rect x="2564" y="585" width="3" height="42" />
@@ -172,12 +173,6 @@
       <rect x="2499" y="627" width="68" height="63" />
       <go x="2466" y="544" z="0" />
       <music name="Minoc" />
-      <region>
-        <rect x="2457" y="397" width="40" height="8" />
-        <rect x="2465" y="405" width="8" height="8" />
-        <rect x="2481" y="405" width="8" height="8" />
-        <logoutDelay active="false" />
-      </region>
     </region>
     <region type="TownRegion" priority="50" name="Ocllo">
       <rect x="3587" y="2456" width="119" height="99" />
@@ -216,22 +211,14 @@
         <logoutDelay active="false" />
       </region>
     </region>
-    <region type="TownRegion" priority="50" name="Vesper">
+    <region priority="50" name="Ruins of Vesper">
+      <rune name="ruins of Vesper" />
       <rect x="2893" y="598" width="121" height="50" />
       <rect x="2816" y="648" width="249" height="365" />
       <rect x="2734" y="944" width="82" height="4" />
       <rect x="2728" y="948" width="88" height="53" />
       <go x="2899" y="676" z="0" />
       <music name="Vesper" />
-      <region>
-        <rect x="2952" y="864" width="16" height="32" />
-        <rect x="2968" y="872" width="8" height="16" />
-        <rect x="2776" y="952" width="16" height="32" />
-        <rect x="2768" y="960" width="8" height="16" />
-        <rect x="2892" y="901" width="16" height="19" />
-        <rect x="2908" y="904" width="8" height="8" />
-        <logoutDelay active="false" />
-      </region>
     </region>
     <region type="TownRegion" priority="50" name="Yew">
       <rect x="92" y="656" width="349" height="225" />
@@ -490,7 +477,7 @@
         <region type="DungeonRegion" name="Center Lake">
           <rect x="5223" y="910" width="11" height="4" />
           <spawning>
-            <object id="101" type="WaterElemental" minSpawnTime="PT15S" maxSpawnTime="PT120S" amount="2" />
+            <object id="101" type="WaterElemental" minSpawnTime="PT15S" maxSpawnTime="PT0S" amount="2" />
           </spawning>
         </region>
         <region type="DungeonRegion" name="East Lake">
@@ -504,13 +491,13 @@
           <rect x="5266" y="915" width="13" height="13" />
           <rect x="5206" y="929" width="21" height="15" />
           <spawning>
-            <object id="103" type="Dragon" minSpawnTime="PT15S" maxSpawnTime="PT60S" amount="3" />
+            <object id="103" type="Dragon" minSpawnTime="PT15S" maxSpawnTime="PT0S" amount="3" />
           </spawning>
         </region>
         <region type="DungeonRegion" name="Drake Spawn">
           <rect x="5201" y="904" width="84" height="72" />
           <spawning>
-            <object id="104" type="Drake" minSpawnTime="PT60S" maxSpawnTime="PT90S" amount="5" />
+            <object id="104" type="Drake" minSpawnTime="PT0S" maxSpawnTime="PT30S" amount="5" />
           </spawning>
         </region>
         <region type="DungeonRegion" name="Wyvern Spawn">
@@ -730,33 +717,70 @@
         <object id="312" type="FarmableCotton" minSpawnTime="PT10S" maxSpawnTime="PT30S" amount="6" />
       </spawning>
     </region>
-    <region priority="50" name="MandrakeRoot Forest 1">
-      <rect x="1858" y="575" width="64" height="64" />
-      <go x="1858" y="575" z="0" />
-      <spawning>
-        <object id="313" type="FarmableMandrakeRoot" minSpawnTime="PT10S" maxSpawnTime="PT30S" amount="14" />
-      </spawning>
-    </region>
-    <region priority="50" name="MandrakeRoot Forest 2">
-      <rect x="1945" y="660" width="64" height="64" />
-      <go x="1945" y="660" z="0" />
-      <spawning>
-        <object id="314" type="FarmableMandrakeRoot" minSpawnTime="PT10S" maxSpawnTime="PT30S" amount="14" />
-      </spawning>
-    </region>
     <region priority="50" name="Bog of Desolation">
-      <rect x="1980" y="950" width="74" height="90" />
-      <go x="2035" y="1005" z="0" />
+      <rune name="bog of desolation" />
+      <rect x="1996" y="940" width="60" height="120" />
+      <rect x="2052" y="979" width="29" height="72" />
+      <rect x="2079" y="1013" width="17" height="25" />
+      <rect x="2012" y="1049" width="65" height="24" />
+      <rect x="2045" y="1074" width="16" height="28" />
+      <rect x="1977" y="974" width="13" height="82" />
+      <rect x="1967" y="1010" width="11" height="32" />
+      <go x="2030" y="1005" z="0" />
       <spawning>
-        <object id="315" type="FarmableNightshade" minSpawnTime="PT10S" maxSpawnTime="PT30S" amount="14" />
+        <object id="315" type="FarmableMandrakeRoot" minSpawnTime="PT10S" maxSpawnTime="PT30S" amount="14" />
       </spawning>
     </region>
     <region priority="50" name="Fens of the Dead">
       <rect x="1800" y="2300" width="64" height="180" />
       <go x="1950" y="2320" z="0" />
       <spawning>
-        <object id="316" type="FarmableNightshade" minSpawnTime="PT10S" maxSpawnTime="PT30S" amount="28" />
+        <object id="316" type="FarmableMandrakeRoot" minSpawnTime="PT10S" maxSpawnTime="PT30S" amount="28" />
       </spawning>
+    </region>
+    <region priority="50" name="Spiritwoods">
+      <rune name="spiritwoods" />
+      <region priority="50" name="Northen">
+        <rune name="northen spiritwoods" />
+        <rect x="1199" y="2368" width="165" height="179" />
+        <rect x="1077" y="2364" width="145" height="124" />
+        <rect x="1028" y="2345" width="78" height="104" />
+        <rect x="1030" y="2310" width="235" height="61" />
+        <rect x="1267" y="2185" width="112" height="125" />
+        <rect x="1267" y="2148" width="58" height="42" />
+        <rect x="1227" y="2095" width="52" height="58" />
+        <rect x="1277" y="2115" width="21" height="43" />
+        <rect x="1297" y="2127" width="16" height="22" />
+        <go x="1200" y="2400" z="0" />
+        <spawning>
+		  <object id="320" type="FarmableNightshade" minSpawnTime="PT10S" maxSpawnTime="PT60S" amount="64" />
+          <object id="321" type="Wisp" minSpawnTime="PT120S" maxSpawnTime="PT300S" amount="20" />
+          <object id="322" type="Reaper" minSpawnTime="PT120S" maxSpawnTime="PT500S" amount="5" />
+        </spawning>
+      </region>
+      <region priority="50" name="Suthern">
+        <rune name="suthern spiritwoods" />
+        <rect x="1111" y="2686" width="65" height="48" />
+        <rect x="1124" y="2735" width="59" height="81" />
+        <rect x="1116" y="2812" width="52" height="59" />
+        <rect x="1141" y="2869" width="43" height="58" />
+        <rect x="1178" y="2879" width="18" height="48" />
+        <rect x="1139" y="2915" width="56" height="70" />
+        <rect x="1112" y="2938" width="42" height="55" />
+        <rect x="1094" y="2972" width="33" height="38" />
+        <rect x="1194" y="2937" width="64" height="39" />
+        <rect x="1104" y="2791" width="18" height="64" />
+        <rect x="1196" y="2799" width="29" height="18" />
+        <rect x="1194" y="2785" width="21" height="12" />
+        <go x="1130" y="2750" z="0" />
+        <spawning>
+		<object id="330" type="FarmableNightshade" minSpawnTime="PT10S" maxSpawnTime="PT60S" amount="32" />
+		<object id="331" type="Wisp" minSpawnTime="PT120S" maxSpawnTime="PT300S" amount="2" />
+        <object id="332" type="DarkWisp" minSpawnTime="PT120S" maxSpawnTime="PT500S" amount="5" />
+        <object id="333" type="ShadowWisp" minSpawnTime="PT120S" maxSpawnTime="PT500S" amount="5" />
+		<object id="334" type="Reaper" minSpawnTime="PT120S" maxSpawnTime="PT300S" amount="5" />
+	  </spawning>
+      </region>
     </region>
   </Facet>
   <Facet name="Trammel" />
