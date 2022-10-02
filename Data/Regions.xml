@@ -753,9 +753,9 @@
         <rect x="1297" y="2127" width="16" height="22" />
         <go x="1200" y="2400" z="0" />
         <spawning>
-		  <object id="320" type="FarmableNightshade" minSpawnTime="PT10S" maxSpawnTime="PT60S" amount="64" />
-          <object id="321" type="Wisp" minSpawnTime="PT120S" maxSpawnTime="PT300S" amount="20" />
-          <object id="322" type="Reaper" minSpawnTime="PT120S" maxSpawnTime="PT500S" amount="5" />
+          <object id="320" type="FarmableNightshade" minSpawnTime="PT10S" maxSpawnTime="PT0S" amount="64" />
+          <object id="321" type="Wisp" minSpawnTime="PT0S" maxSpawnTime="PT0S" amount="20" />
+          <object id="322" type="Reaper" minSpawnTime="PT0S" maxSpawnTime="PT20S" amount="5" />
         </spawning>
       </region>
       <region priority="50" name="Suthern">
@@ -774,12 +774,26 @@
         <rect x="1194" y="2785" width="21" height="12" />
         <go x="1130" y="2750" z="0" />
         <spawning>
-		<object id="330" type="FarmableNightshade" minSpawnTime="PT10S" maxSpawnTime="PT60S" amount="32" />
-		<object id="331" type="Wisp" minSpawnTime="PT120S" maxSpawnTime="PT300S" amount="2" />
-        <object id="332" type="DarkWisp" minSpawnTime="PT120S" maxSpawnTime="PT500S" amount="5" />
-        <object id="333" type="ShadowWisp" minSpawnTime="PT120S" maxSpawnTime="PT500S" amount="5" />
-		<object id="334" type="Reaper" minSpawnTime="PT120S" maxSpawnTime="PT300S" amount="5" />
-	  </spawning>
+          <object id="330" type="FarmableNightshade" minSpawnTime="PT10S" maxSpawnTime="PT0S" amount="32" />
+          <object id="331" type="Wisp" minSpawnTime="PT0S" maxSpawnTime="PT0S" amount="2" />
+          <object id="332" type="DarkWisp" minSpawnTime="PT0S" maxSpawnTime="PT20S" amount="5" />
+          <object id="333" type="ShadowWisp" minSpawnTime="PT0S" maxSpawnTime="PT20S" amount="5" />
+          <object id="334" type="Reaper" minSpawnTime="PT0S" maxSpawnTime="PT0S" amount="5" />
+        </spawning>
+      </region>
+    </region>
+    <region priority="50" name="Shrine Sacrifice">
+      <rune name="sacrifice shrine " />
+      <rect x="3340" y="276" width="30" height="27" />
+      <go x="3355" y="290" z="0" />
+      <region name="Sacrifice Nightshade Spawn">
+        <rect x="3338" y="276" width="7" height="29" />
+        <rect x="3344" y="298" width="31" height="8" />
+        <rect x="3366" y="271" width="7" height="27" />
+        <rect x="3337" y="270" width="29" height="8" />
+        <spawning>
+          <object id="350" type="FarmableNightshade" minSpawnTime="PT0S" maxSpawnTime="PT0S" amount="50" />
+        </spawning>
       </region>
     </region>
   </Facet>

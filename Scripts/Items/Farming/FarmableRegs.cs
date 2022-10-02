@@ -13,7 +13,7 @@ namespace Server.Items
 
 		public override Item GetCropObject(Mobile from)
 		{
-			return new UncutMandrakeRoot(GetForencicsCount(from.Skills.Forensics.Value, 1, 5));
+			return new UncutMandrakeRoot() { Amount = GetForencicsCount(from.Skills.Forensics.Value, 2, 4) };
 		}
 
 		public override int GetPickedID()
@@ -44,11 +44,25 @@ namespace Server.Items
 			int version = reader.ReadEncodedInt();
 		}
 	}
-	public class UncutMandrakeRoot : Item, ICarvable
+	public class UncutMandrakeRoot : Item, ICarvable, IScissorable
 	{
 		public void Carve(Mobile from, Item item)
 		{
 			base.ScissorHelper(from, new MandrakeRoot(), GetForencicsCount(from.Skills.Forensics.Value, 4, 13));
+		}
+
+		public bool Scissor(Mobile from, Scissors scissors)
+		{
+			base.ScissorHelper(from, new MandrakeRoot(), GetForencicsCount(from.Skills.Forensics.Value, 4, 13));
+			return true;
+		}
+
+		public override int LabelNumber
+		{
+			get
+			{
+				return 1064000;
+			}
 		}
 
 		[Constructable]
@@ -86,7 +100,7 @@ namespace Server.Items
 
 		public override Item GetCropObject(Mobile from)
 		{
-			return new UncutGinseng(GetForencicsCount(from.Skills.Forensics.Value, 1, 5));
+			return new UncutGinseng() { Amount = GetForencicsCount(from.Skills.Forensics.Value, 2, 4) };
 		}
 
 		public override int GetPickedID()
@@ -117,11 +131,25 @@ namespace Server.Items
 			int version = reader.ReadEncodedInt();
 		}
 	}
-	public class UncutGinseng : Item, ICarvable
+	public class UncutGinseng : Item, ICarvable, IScissorable
 	{
 		public void Carve(Mobile from, Item item)
 		{
 			base.ScissorHelper(from, new Ginseng(), GetForencicsCount(from.Skills.Forensics.Value, 4, 13));
+		}
+
+		public bool Scissor(Mobile from, Scissors scissors)
+		{
+			base.ScissorHelper(from, new Garlic(), GetForencicsCount(from.Skills.Forensics.Value, 4, 13));
+			return true;
+		}
+
+		public override int LabelNumber
+		{
+			get
+			{
+				return 1064001;
+			}
 		}
 
 		[Constructable]
@@ -159,7 +187,7 @@ namespace Server.Items
 
 		public override Item GetCropObject(Mobile from)
 		{
-			return new UncutGarlic(GetForencicsCount(from.Skills.Forensics.Value, 1, 5));
+			return new UncutGarlic() { Amount = GetForencicsCount(from.Skills.Forensics.Value, 2, 4) };
 		}
 
 		public override int GetPickedID()
@@ -190,11 +218,25 @@ namespace Server.Items
 			int version = reader.ReadEncodedInt();
 		}
 	}
-	public class UncutGarlic : Item, ICarvable
+	public class UncutGarlic : Item, ICarvable, IScissorable
 	{
 		public void Carve(Mobile from, Item item)
 		{
 			base.ScissorHelper(from, new Garlic(), GetForencicsCount(from.Skills.Forensics.Value, 4, 13));
+		}
+
+		public bool Scissor(Mobile from, Scissors scissors)
+		{
+			base.ScissorHelper(from, new Garlic(), GetForencicsCount(from.Skills.Forensics.Value, 4, 13));
+			return true;
+		}
+
+		public override int LabelNumber
+		{
+			get
+			{
+				return 1064002;
+			}
 		}
 
 		[Constructable]
@@ -232,7 +274,7 @@ namespace Server.Items
 
 		public override Item GetCropObject(Mobile from)
 		{
-			return new UncutNightshade(GetForencicsCount(from.Skills.Forensics.Value, 1, 5));
+			return new Nightshade() { Amount = GetForencicsCount(from.Skills.Forensics.Value, 8, 22) };
 		}
 
 		public override int GetPickedID()
@@ -261,38 +303,6 @@ namespace Server.Items
 			base.Deserialize(reader);
 
 			int version = reader.ReadEncodedInt();
-		}
-	}
-	public class UncutNightshade : Item, ICarvable
-	{
-		public void Carve(Mobile from, Item item)
-		{
-			base.ScissorHelper(from, new Nightshade(), GetForencicsCount(from.Skills.Forensics.Value, 4, 13));
-		}
-
-		[Constructable]
-		public UncutNightshade() : base(0x18E7)
-		{
-			Movable = true;
-			Stackable = true;
-		}
-
-		public UncutNightshade(Serial serial) : base(serial)
-		{
-		}
-
-		public override void Serialize(GenericWriter writer)
-		{
-			base.Serialize(writer);
-
-			writer.Write((int)0);
-		}
-
-		public override void Deserialize(GenericReader reader)
-		{
-			base.Deserialize(reader);
-
-			int version = reader.ReadInt();
 		}
 	}
 
