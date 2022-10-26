@@ -38,6 +38,10 @@ namespace Server.Mobiles
 			Fame = 4000;
 			Karma = -4000;
 
+			Tamable = true;
+			ControlSlots = 3;
+			MinTameSkill = 84.3;
+
 			VirtualArmor = 40;
 
 			PackItem( new LesserPoisonPotion() );

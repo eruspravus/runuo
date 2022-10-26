@@ -39,11 +39,6 @@ namespace Server.Mobiles
 			get { return true; } // ( m_Mobile is BaseVendor || m_Mobile is BaseEscortable || m_Mobile is Changeling ); }
 		}
 
-		public virtual bool IsNecromancer
-		{
-			get { return ( Core.AOS && m_Mobile.Skills[ SkillName.SpiritSpeak].Value > 50 ); }
-		}
-
 		private const double HealChance = 0.10; // 10% chance to heal at gm magery
 		private const double TeleportChance = 0.05; // 5% chance to teleport at gm magery
 		private const double DispelChance = 0.75; // 75% chance to dispel at gm magery
@@ -507,7 +502,7 @@ namespace Server.Mobiles
 
 			if( m_Combo == 3 && spell == null )
 			{
-				switch( Utility.Random( IsNecromancer ? 4 : 3 ) )
+				switch( Utility.Random( 3 ) )
 				{
 					case 0:
 						{
