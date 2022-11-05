@@ -74,6 +74,9 @@ namespace Server.Commands
 					SignEntry e = list[i];
 					Map[] maps = null;
 
+					if (e.m_Map > 1)
+						continue;
+
 					switch ( e.m_Map )
 					{
 						case 0: maps = brit; break; // Trammel and Felucca
