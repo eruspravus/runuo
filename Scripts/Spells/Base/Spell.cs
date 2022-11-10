@@ -296,15 +296,16 @@ namespace Server.Spells
 			//{
 				double casterEI = m_Caster.Skills[DamageSkill].Value;
 				double targetRS = target.Skills[SkillName.MagicResist].Value;
+				double targetParry = target.Skills[SkillName.Parry].Value;
 
-				/*
-				if( Core.AOS )
-					targetRS = 0;
-				*/
+			/*
+			if( Core.AOS )
+				targetRS = 0;
+			*/
 
-				//m_Caster.CheckSkill( DamageSkill, 0.0, 120.0 );
+			m_Caster.CheckSkill(DamageSkill, 0.0, 120.0);
 
-				if( casterEI > targetRS )
+			if ( casterEI > targetRS )
 					scalar = (1.0 + ((casterEI - targetRS) / 500.0));
 				else
 					scalar = (1.0 + ((casterEI - targetRS) / 200.0));
@@ -319,8 +320,14 @@ namespace Server.Spells
 			if ( target is BaseCreature )
 				((BaseCreature)target).AlterDamageScalarFrom( m_Caster, ref scalar );
 
-			if ( m_Caster is BaseCreature )
-				((BaseCreature)m_Caster).AlterDamageScalarTo( target, ref scalar );
+			if (m_Caster is BaseCreature)
+			{
+				((BaseCreature)m_Caster).AlterDamageScalarTo(target, ref scalar);
+				if (target.ShieldArmor != null && targetParry > 80.0 && targetRS > 80.0)
+				{
+					scalar *= .5;
+				}
+			}
 
 			//if( Core.SE )
 			//	scalar *= GetSlayerDamageScalar( target );
@@ -886,7 +893,7 @@ namespace Server.Spells
 				if ( !m_Spell.Caster.Mounted && m_Spell.m_Info.Action >= 0 )
 				{
 					if ( m_Spell.Caster.Body.IsHuman )
-						m_Spell.Caster.Animate( m_Spell.m_Info.Action, 7, 1, true, false, 0 );
+						m_Spell.Caster.Animate( 16, 7, 1, true, false, 0 ); //m_Spell.m_Info.Action - Action return 204 for some reson.
 					else if ( m_Spell.Caster.Player && m_Spell.Caster.Body.IsMonster )
 						m_Spell.Caster.Animate( 12, 7, 1, true, false, 0 );
 				}

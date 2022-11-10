@@ -120,52 +120,52 @@ namespace Server.Misc
 			double rate;
 			double armorPenalty = GetArmorOffset( from );
 
-			if ( Core.AOS )
-			{
-				double medPoints = from.Int + (from.Skills[SkillName.Meditation].Value * 3);
+			//if ( Core.AOS )
+			//{
+			//	double medPoints = from.Int + (from.Skills[SkillName.Meditation].Value * 3);
 
-				medPoints *= ( from.Skills[SkillName.Meditation].Value < 100.0 ) ? 0.025 : 0.0275;
+			//	medPoints *= ( from.Skills[SkillName.Meditation].Value < 100.0 ) ? 0.025 : 0.0275;
 
-				CheckBonusSkill( from, from.Mana, from.ManaMax, SkillName.Focus );
+			//	CheckBonusSkill( from, from.Mana, from.ManaMax, SkillName.Focus );
 
-				double focusPoints = (from.Skills[SkillName.Focus].Value * 0.05);
+			//	double focusPoints = (from.Skills[SkillName.Focus].Value * 0.05);
 
-				if ( armorPenalty > 0 )
-					medPoints = 0; // In AOS, wearing any meditation-blocking armor completely removes meditation bonus
+			//	if ( armorPenalty > 0 )
+			//		medPoints = 0; // In AOS, wearing any meditation-blocking armor completely removes meditation bonus
 
-				double totalPoints = focusPoints + medPoints + (from.Meditating ? (medPoints > 13.0 ? 13.0 : medPoints) : 0.0);
+			//	double totalPoints = focusPoints + medPoints + (from.Meditating ? (medPoints > 13.0 ? 13.0 : medPoints) : 0.0);
 
-				if( (from is BaseCreature && ((BaseCreature)from).IsParagon) || from is Leviathan )
-					totalPoints += 40;
+			//	if( (from is BaseCreature && ((BaseCreature)from).IsParagon) || from is Leviathan )
+			//		totalPoints += 40;
 
-				int cappedPoints = 0;// AosAttributes.GetValue( from, AosAttribute.RegenMana );
+			//	int cappedPoints = 0;// AosAttributes.GetValue( from, AosAttribute.RegenMana );
 
-				//if ( CheckTransform( from, typeof( VampiricEmbraceSpell ) ) )
-				//	cappedPoints += 3;
-				//else if ( CheckTransform( from, typeof( LichFormSpell ) ) )
-				//	cappedPoints += 13;
+			//	//if ( CheckTransform( from, typeof( VampiricEmbraceSpell ) ) )
+			//	//	cappedPoints += 3;
+			//	//else if ( CheckTransform( from, typeof( LichFormSpell ) ) )
+			//	//	cappedPoints += 13;
 
-				if( Core.ML && from is PlayerMobile )
-					cappedPoints = Math.Min( cappedPoints, 18 );
+			//	if( Core.ML && from is PlayerMobile )
+			//		cappedPoints = Math.Min( cappedPoints, 18 );
 
-				totalPoints += cappedPoints;
+			//	totalPoints += cappedPoints;
 
-				if ( totalPoints < -1 )
-					totalPoints = -1;
+			//	if ( totalPoints < -1 )
+			//		totalPoints = -1;
 
-				if ( Core.ML )
-					totalPoints = Math.Floor( totalPoints );
+			//	if ( Core.ML )
+			//		totalPoints = Math.Floor( totalPoints );
 
-				rate = 1.0 / (0.1 * (2 + totalPoints));
-			}
-			else
-			{
+			//	rate = 1.0 / (0.1 * (2 + totalPoints));
+			//}
+			//else
+			//{
 				double medPoints = (from.Int + from.Skills[SkillName.Meditation].Value) * 0.5;
 
 				if ( medPoints <= 0 )
 					rate = 7.0;
 				else if ( medPoints <= 100 )
-					rate = 7.0 - (239*medPoints/2400) + (19*medPoints*medPoints/48000);
+					rate = 7.0 - (239*medPoints/2400) + (19*medPoints*medPoints/48000); //WTF
 				else if ( medPoints < 120 )
 					rate = 1.0;
 				else
@@ -174,13 +174,13 @@ namespace Server.Misc
 				rate += armorPenalty;
 
 				if ( from.Meditating )
-					rate *= 0.5;
+					rate *= 0.3;
 
-				if ( rate < 0.5 )
-					rate = 0.5;
+				if ( rate < 0.3 )
+					rate = 0.3;
 				else if ( rate > 7.0 )
 					rate = 7.0;
-			}
+			//}
 
 			return TimeSpan.FromSeconds( rate );
 		}
