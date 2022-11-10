@@ -11,6 +11,14 @@ namespace Server.Mobiles.Duels
 	{
 		public Timer m_BandageTimer;
 
+		public override Mobile Combatant { get { return null; } set { base.Combatant = null; } }
+		public override void OnWarmodeChanged()
+		{
+			//base.OnWarmodeChanged();
+			if (this.Warmode)
+				this.Warmode = false;
+		}
+
 		[Constructable]
 		public CombatDummy() : base(AIType.AI_Melee, FightMode.None, 0, 0, 0D, 0D)
 		{
@@ -28,6 +36,7 @@ namespace Server.Mobiles.Duels
 			this.Skills[SkillName.MagicResist].Base = 100.0D;
 			this.Skills[SkillName.Healing].Base = 100.0D;
 			this.Skills[SkillName.Anatomy].Base = 100.0D;
+			this.Skills[SkillName.Wrestling].Base = 100.0D;
 
 			//m_BandageTimer = new BandageTimer(this);
 			//m_BandageTimer.Start();
@@ -79,7 +88,7 @@ namespace Server.Mobiles.Duels
 				//m_Owner.Use(new Bandage());
 				//m_Owner.Target = new InternalTarget()
 				//Stop();
-			}
+			}			
 		}
 	}
 }

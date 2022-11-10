@@ -43,7 +43,7 @@ namespace Server.Spells.Sixth
 
 				double damage;
 
-				damage = Utility.Random(24, 18);
+				damage = 28 + Utility.Random(1, 6) + Utility.Random(1, 6); //Utility.Random(24, 18);
 
 				if (CheckResisted(m))
 				{
