@@ -131,6 +131,8 @@ namespace Server.Engines.ConPVP
 			}
 		}
 
+		public int Wins { get; set; }
+
 		public void Nullify( DuelPlayer player )
 		{
 			if ( player == null )

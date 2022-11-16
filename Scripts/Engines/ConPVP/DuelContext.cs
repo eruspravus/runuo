@@ -13,12 +13,7 @@ using Server.Items;
 using Server.Mobiles;
 using Server.Network;
 using Server.Spells;
-//using Server.Spells.Bushido;
-//using Server.Spells.Spellweaving;
-//using Server.Spells.Necromancy;
-//using Server.Spells.Ninjitsu;
 using Server.Spells.Seventh;
-//using Server.Spells.Spellweaving;
 
 namespace Server.Engines.ConPVP
 {
@@ -259,7 +254,7 @@ namespace Server.Engines.ConPVP
 				if (armor.ProtectionLevel > ArmorProtectionLevel.Regular && !m_Ruleset.GetOption("Armor", "Magical"))
 					return false;
 
-				if (!Core.AOS && armor.Resource != armor.DefaultResource && !m_Ruleset.GetOption("Armor", "Colored"))
+				if (armor.Resource != armor.DefaultResource && !m_Ruleset.GetOption("Armor", "Colored"))
 					return false;
 
 				if (armor is BaseShield && !m_Ruleset.GetOption("Armor", "Shields"))
@@ -272,7 +267,7 @@ namespace Server.Engines.ConPVP
 				if ((weapon.DamageLevel > WeaponDamageLevel.Regular || weapon.AccuracyLevel > WeaponAccuracyLevel.Regular) && !m_Ruleset.GetOption("Weapons", "Magical"))
 					return false;
 
-				if (!Core.AOS && weapon.Resource != CraftResource.Iron && weapon.Resource != CraftResource.None && !m_Ruleset.GetOption("Weapons", "Runics"))
+				if (weapon.Resource != CraftResource.Iron && weapon.Resource != CraftResource.None && !m_Ruleset.GetOption("Weapons", "Runics"))
 					return false;
 
 				if (weapon is BaseRanged && !m_Ruleset.GetOption("Weapons", "Ranged"))
@@ -531,7 +526,6 @@ namespace Server.Engines.ConPVP
 				DelayBounce(TimeSpan.FromSeconds(4.0), mob, corpse);
 
 				Participant winner = CheckCompletion();
-
 				if (winner != null)
 				{
 					Finish(winner);
@@ -677,6 +671,7 @@ namespace Server.Engines.ConPVP
 			}
 
 			winner.Broadcast(0x59, null, winner.Players.Length == 1 ? "{0} has won the duel." : "{0} and {1} team have won the duel.", winner.Players.Length == 1 ? "You have won the duel." : "Your team has won the duel.");
+			winner.Wins++;
 
 			if (m_Tournament != null && winner.TournyPart != null)
 			{
@@ -726,7 +721,9 @@ namespace Server.Engines.ConPVP
 			if (m_EventGame != null)
 				m_EventGame.OnStop();
 
+
 			Timer.DelayCall(TimeSpan.FromSeconds(9.0), new TimerCallback(UnregisterRematch));
+
 		}
 
 		public void Award(Mobile us, Mobile them, bool won)
@@ -798,6 +795,8 @@ namespace Server.Engines.ConPVP
 
 			Type[] types = new Type[] { typeof(DuelGump), typeof(DuelTemplateGump) }; // { typeof(BeginGump), typeof(DuelContextGump), typeof(ParticipantGump), typeof(PickRulesetGump), typeof(ReadyGump), typeof(ReadyUpGump), typeof(RulesetGump) };
 
+			int winsNeeded = this.DuelSettings.Wins.Index + 1;
+			bool allRoundsFinished = false;
 			for (int i = 0; i < m_Participants.Count; ++i)
 			{
 				Participant p = (Participant)m_Participants[i];
@@ -814,18 +813,61 @@ namespace Server.Engines.ConPVP
 
 					for (int k = 0; k < types.Length; ++k)
 						pl.Mobile.CloseGump(types[k]);
+
+					if (p.Wins >= winsNeeded)
+						allRoundsFinished = true;
 				}
 			}
 
-			if (queryRematch && m_Tournament == null)
+
+			if (!allRoundsFinished)
+			{
+				StartNextRound();
+			}
+			else if (queryRematch && m_Tournament == null)
 				QueryRematch();
 		}
 
+		public void StartNextRound()
+		{
+			DuelContext dc = new DuelContext(m_Initiator, m_Ruleset.Layout, false);
+
+			dc.m_Ruleset = m_Ruleset;
+			dc.duelSettings = duelSettings;
+			dc.m_Rematch = true;
+
+			dc.m_Participants.Clear();
+
+			for (int i = 0; i < m_Participants.Count; ++i)
+			{
+				Participant oldPart = (Participant)m_Participants[i];
+				Participant newPart = new Participant(dc, oldPart.Players.Length);
+				newPart.Wins = oldPart.Wins;
+
+				for (int j = 0; j < oldPart.Players.Length; ++j)
+				{
+					DuelPlayer oldPlayer = oldPart.Players[j];
+
+					if (oldPlayer != null)
+					{
+						newPart.Players[j] = new DuelPlayer(oldPlayer.Mobile, newPart);
+						newPart.Players[j].Ready = true;
+					}
+				}
+
+				dc.m_Participants.Add(newPart);
+			}
+
+			dc.CloseAllGumps();
+			//dc.SendDuelGump(); // dc.SendReadyUpGump();
+			dc.AllReadyDuelGumpCountdown(0);
+		}
 		public void QueryRematch()
 		{
 			DuelContext dc = new DuelContext(m_Initiator, m_Ruleset.Layout, false);
 
 			dc.m_Ruleset = m_Ruleset;
+			dc.duelSettings = duelSettings;
 			dc.m_Rematch = true;
 
 			dc.m_Participants.Clear();
@@ -2684,7 +2726,7 @@ namespace Server.Engines.ConPVP
 				ArenaMoongate mg = new ArenaMoongate(arena.GateIn == Point3D.Zero ? arena.Outside : arena.GateIn, arena.Facet, tp);
 
 				m_StartedBeginCountdown = true;
-
+				//ToDo: Could use StartFightCountdown(arena), ExitTeleporter stuff stopping.
 				for (int i = 0; i < m_Participants.Count; ++i)
 				{
 					Participant p = (Participant)m_Participants[i];
@@ -2735,6 +2777,7 @@ namespace Server.Engines.ConPVP
 				StartCountdown(10, new CountdownCallback(callbackAction));
 			}
 		}
+
 		public void SendReadyGump(int count)
 		{
 			if (!m_Registered)
@@ -2806,6 +2849,7 @@ namespace Server.Engines.ConPVP
 			m_ReadyWait = true;
 
 			bool isAllReady = true;
+			int playerCount = 0;
 
 			Type[] types = new Type[] { typeof(DuelGump) };
 
@@ -2825,12 +2869,16 @@ namespace Server.Engines.ConPVP
 					if (m_Tournament == null)
 						CloseAndSendGump(mob, new DuelGump(mob, this, count), types);
 
+					playerCount++;
 					if (!pl.Ready)
 					{
 						isAllReady = false;
 					}
 				}
 			}
+
+			if (playerCount <= 1)
+				isAllReady = false;
 
 			if (count == -1 && isAllReady)
 				StartCountdown(3, new CountdownCallback(AllReadyDuelGumpCountdown));
