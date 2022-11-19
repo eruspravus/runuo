@@ -706,7 +706,6 @@ namespace Server.Engines.ConPVP
 
 			winner.Broadcast(0x59, null, winner.Players.Length == 1 ? "{0} has won the round." : "{0} and {1} team have won the round.", winner.Players.Length == 1 ? "You have won the round." : "Your team has won the round.");
 
-			//ToDo: Could use StartFightCountdown(arena), ExitTeleporter stuff stopping.
 			for (int i = 0; i < m_Participants.Count; ++i)
 			{
 				Participant p = (Participant)m_Participants[i];
@@ -722,7 +721,7 @@ namespace Server.Engines.ConPVP
 					pl.Mobile.Frozen = false; // reset timer just in case
 					pl.Mobile.Frozen = true;
 
-					//RemoveAggressions(pl.Mobile);
+					//RemoveAggressions(pl.Mobile); //If we remove aggression; Participants cant fight, maybe needs to be resetted.
 					CancelExploPots(pl.Mobile);
 					Debuff(pl.Mobile);
 					CancelSpell(pl.Mobile);
