@@ -30,6 +30,7 @@ namespace Server.Engines.ConPVP
 
 		private bool m_ReadyWait;
 		private int m_ReadyCount;
+		private int round;
 
 		private bool m_Rematch;
 
@@ -73,6 +74,10 @@ namespace Server.Engines.ConPVP
 		public void DelayBounce(TimeSpan ts, Mobile mob, Container corpse)
 		{
 			Timer.DelayCall(ts, new TimerStateCallback(DelayBounce_Callback), new object[] { mob, corpse });
+		}
+		public void DelaySpectate(TimeSpan ts, Mobile mob, Container corpse)
+		{
+			Timer.DelayCall(ts, new TimerStateCallback(DelaySpectate_Callback), new object[] { mob, corpse });
 		}
 
 		public static bool AllowSpecialMove(Mobile from, string name, SpecialMove move)
@@ -429,14 +434,29 @@ namespace Server.Engines.ConPVP
 			Container corpse = (Container)states[1];
 
 			RemoveAggressions(mob);
+			CancelExploPots(mob);
 			SendOutside(mob);
 			Refresh(mob, corpse);
 			Debuff(mob);
 			CancelSpell(mob);
 			mob.Frozen = false;
 		}
+		private void DelaySpectate_Callback(object state)
+		{
+			object[] states = (object[])state;
+			Mobile mob = (Mobile)states[0];
+			Container corpse = (Container)states[1];
 
-        internal void RefreshGumps()
+			RemoveAggressions(mob);
+			CancelExploPots(mob);
+			SendSpectatorBench(mob);
+			Refresh(mob, corpse);
+			Debuff(mob);
+			CancelSpell(mob);
+			mob.Frozen = false;
+		}
+
+		internal void RefreshGumps()
 		{
 			foreach (Participant p in this.Participants)
 			{
@@ -523,15 +543,28 @@ namespace Server.Engines.ConPVP
 					mob.Poison = null;
 
 				Requip(mob, corpse);
-				DelayBounce(TimeSpan.FromSeconds(4.0), mob, corpse);
 
+				int winsNeeded = this.DuelSettings.Wins.Index + 1;
 				Participant winner = CheckCompletion();
 				if (winner != null)
 				{
-					Finish(winner);
+					winner.Wins++;
+
+					if (winner.Wins >= winsNeeded)
+					{
+						DelayBounce(TimeSpan.FromSeconds(4.0), mob, corpse);
+						Finish(winner);
+					}
+					else
+					{
+						round++;
+						Refresh(pl.Mobile, corpse);
+						NextRound(winner);
+					}
 				}
 				else if (!m_Yielding)
 				{
+					DelaySpectate(TimeSpan.FromSeconds(4.0), mob, corpse);
 					mob.LocalOverheadMessage(MessageType.Regular, 0x22, false, "You have been defeated.");
 					mob.NonlocalOverheadMessage(MessageType.Regular, 0x22, false, String.Format("{0} has been defeated.", mob.Name));
 				}
@@ -648,10 +681,64 @@ namespace Server.Engines.ConPVP
 			mob.Combatant = null;
 			mob.MoveToWorld(m_Arena.Outside, m_Arena.OutsideFacet);
 		}
+		public void SendSpectatorBench(Mobile mob)
+		{
+			if (m_Arena == null)
+				return;
+
+			mob.Combatant = null;
+			mob.MoveToWorld(m_Arena.Outside, m_Arena.OutsideFacet);
+		}
 
 		private Point3D m_GatePoint;
 		private Map m_GateFacet;
 
+		public void NextRound(Participant winner)
+		{
+			if (m_Finished)
+				return;
+
+			EndAutoTie();
+			StopSDTimers();
+
+			m_StartedBeginCountdown = true;
+			m_Started = false;
+
+			winner.Broadcast(0x59, null, winner.Players.Length == 1 ? "{0} has won the round." : "{0} and {1} team have won the round.", winner.Players.Length == 1 ? "You have won the round." : "Your team has won the round.");
+
+			//ToDo: Could use StartFightCountdown(arena), ExitTeleporter stuff stopping.
+			for (int i = 0; i < m_Participants.Count; ++i)
+			{
+				Participant p = (Participant)m_Participants[i];
+
+				for (int j = 0; j < p.Players.Length; ++j)
+				{
+					DuelPlayer pl = p.Players[j];
+
+					if (pl == null)
+						continue;
+
+					pl.Eliminated = false;
+					pl.Mobile.Frozen = false; // reset timer just in case
+					pl.Mobile.Frozen = true;
+
+					//RemoveAggressions(pl.Mobile);
+					CancelExploPots(pl.Mobile);
+					Debuff(pl.Mobile);
+					CancelSpell(pl.Mobile);
+
+					pl.Mobile.Delta(MobileDelta.Noto);
+				}
+
+				m_Arena.MoveInside(p.Players, i);
+			}
+
+			if (m_EventGame != null)
+				m_EventGame.OnStart();
+
+			StartCountdown(10, new CountdownCallback(SendBeginGump));
+
+		}
 		public void Finish(Participant winner)
 		{
 			if (m_Finished)
@@ -795,8 +882,6 @@ namespace Server.Engines.ConPVP
 
 			Type[] types = new Type[] { typeof(DuelGump), typeof(DuelTemplateGump) }; // { typeof(BeginGump), typeof(DuelContextGump), typeof(ParticipantGump), typeof(PickRulesetGump), typeof(ReadyGump), typeof(ReadyUpGump), typeof(RulesetGump) };
 
-			int winsNeeded = this.DuelSettings.Wins.Index + 1;
-			bool allRoundsFinished = false;
 			for (int i = 0; i < m_Participants.Count; ++i)
 			{
 				Participant p = (Participant)m_Participants[i];
@@ -813,54 +898,10 @@ namespace Server.Engines.ConPVP
 
 					for (int k = 0; k < types.Length; ++k)
 						pl.Mobile.CloseGump(types[k]);
-
-					if (p.Wins >= winsNeeded)
-						allRoundsFinished = true;
 				}
 			}
-
-
-			if (!allRoundsFinished)
-			{
-				StartNextRound();
-			}
-			else if (queryRematch && m_Tournament == null)
+			if (queryRematch && m_Tournament == null)
 				QueryRematch();
-		}
-
-		public void StartNextRound()
-		{
-			DuelContext dc = new DuelContext(m_Initiator, m_Ruleset.Layout, false);
-
-			dc.m_Ruleset = m_Ruleset;
-			dc.duelSettings = duelSettings;
-			dc.m_Rematch = true;
-
-			dc.m_Participants.Clear();
-
-			for (int i = 0; i < m_Participants.Count; ++i)
-			{
-				Participant oldPart = (Participant)m_Participants[i];
-				Participant newPart = new Participant(dc, oldPart.Players.Length);
-				newPart.Wins = oldPart.Wins;
-
-				for (int j = 0; j < oldPart.Players.Length; ++j)
-				{
-					DuelPlayer oldPlayer = oldPart.Players[j];
-
-					if (oldPlayer != null)
-					{
-						newPart.Players[j] = new DuelPlayer(oldPlayer.Mobile, newPart);
-						newPart.Players[j].Ready = true;
-					}
-				}
-
-				dc.m_Participants.Add(newPart);
-			}
-
-			dc.CloseAllGumps();
-			//dc.SendDuelGump(); // dc.SendReadyUpGump();
-			dc.AllReadyDuelGumpCountdown(0);
 		}
 		public void QueryRematch()
 		{
@@ -1808,6 +1849,22 @@ namespace Server.Engines.ConPVP
 			mob.Poison = null;
 		}
 
+		public static void CancelExploPots(Mobile mob)
+		{
+			Container pack = mob.Backpack;
+			for (int i = 0; i < pack.Items.Count; i++)
+			{
+				if (pack.Items[i] is BaseExplosionPotion)
+				{
+					BaseExplosionPotion explosionPotion = pack.Items[i] as BaseExplosionPotion;
+					if (explosionPotion != null)
+					{
+						if (explosionPotion.IsCooking)
+							explosionPotion.Defuse();
+					}
+				}
+			}
+		}
 		public static void CancelSpell(Mobile mob)
 		{
 			if (mob.Spell is Spells.Spell)

@@ -105,6 +105,13 @@ namespace Server.Items
 			}
 		}
 
+		public void Defuse()
+		{
+			if (m_Timer != null)
+				m_Timer.Stop();
+			m_Timer = null;
+		}
+
 		private void Detonate_OnTick( object state )
 		{
 			if ( Deleted )
