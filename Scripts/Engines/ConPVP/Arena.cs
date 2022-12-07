@@ -163,6 +163,7 @@ namespace Server.Engines.ConPVP
 		private Point3D m_Wall;
 		private Point3D m_GateIn;
 		private Point3D m_GateOut;
+		private Point3D m_SpectatorIn;
 		private ArenaStartPoints m_Points;
 		private bool m_Active;
 		private string m_Name;
@@ -329,6 +330,9 @@ namespace Server.Engines.ConPVP
 
 		[CommandProperty(AccessLevel.GameMaster)]
 		public Point3D GateOut { get { return m_GateOut; } set { m_GateOut = value; if (m_Teleporter != null) m_Teleporter.Location = m_GateOut; } }
+
+		[CommandProperty(AccessLevel.GameMaster)]
+		public Point3D SpectatorIn { get { return m_SpectatorIn; } set { m_SpectatorIn = value; } }
 
 		[CommandProperty(AccessLevel.GameMaster)]
 		public Point3D Wall { get { return m_Wall; } set { m_Wall = value; } }
@@ -499,6 +503,13 @@ namespace Server.Engines.ConPVP
 
 			switch (version)
 			{
+				case 9:
+					{
+						m_SpectatorIn = reader.ReadPoint3D();
+						
+
+						goto case 8;
+					}
 				case 8:
 					{
 						m_OutsideFacet = reader.ReadMap();
@@ -671,7 +682,9 @@ namespace Server.Engines.ConPVP
 
 		public void Serialize(GenericWriter writer)
 		{
-			writer.WriteEncodedInt((int)8);
+			writer.WriteEncodedInt((int)9);
+
+			writer.Write((Point3D)m_SpectatorIn);
 
 			writer.Write((Map)m_OutsideFacet);
 

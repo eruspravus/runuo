@@ -687,7 +687,7 @@ namespace Server.Engines.ConPVP
 				return;
 
 			mob.Combatant = null;
-			mob.MoveToWorld(m_Arena.Outside, m_Arena.OutsideFacet);
+			mob.MoveToWorld(m_Arena.SpectatorIn, m_Arena.Facet);
 		}
 
 		private Point3D m_GatePoint;
