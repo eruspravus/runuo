@@ -170,8 +170,8 @@ namespace Server.Spells
 		public virtual void OnCasterHurt()
 		{
 			//Confirm: Monsters and pets cannot be disturbed.
-			if ( !Caster.Player )
-				return;
+			//if ( !Caster.Player )
+			//	return;
 
 			if ( IsCasting )
 			{

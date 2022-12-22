@@ -1054,7 +1054,7 @@ namespace Server.Spells
 
 				WeightOverloading.DFA = dfa;
 
-				int damageGiven = AOS.Damage( target, from, iDamage, phys, fire, cold, pois, nrgy );
+				int damageGiven =  AOS.Damage( target, from, iDamage, phys, fire, cold, pois, nrgy );
 
 				//if ( from != null ) // sanity check
 				//{
