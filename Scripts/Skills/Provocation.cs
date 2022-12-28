@@ -42,19 +42,15 @@ namespace Server.SkillHandlers
 			{
 				from.RevealingAction();
 
-				if ( targeted is BaseCreature && from.CanBeHarmful( (Mobile)targeted, true ) )
+				if (!m_Instrument.IsChildOf(from.Backpack))
+				{
+					from.SendLocalizedMessage(1062488); // The instrument you are trying to play is no longer in your backpack!
+				}
+				else if ( targeted is BaseCreature && from.CanBeHarmful( (Mobile)targeted, true ) )
 				{
 					BaseCreature creature = (BaseCreature)targeted;
 
-					if ( !m_Instrument.IsChildOf( from.Backpack ) )
-					{
-						from.SendLocalizedMessage( 1062488 ); // The instrument you are trying to play is no longer in your backpack!
-					}
-					else if ( creature.Controlled )
-					{
-						from.SendLocalizedMessage( 501590 ); // They are too loyal to their master to be provoked.
-					}
-					else if ( creature.IsParagon && BaseInstrument.GetBaseDifficulty( creature ) >= 160.0 )
+					if ( creature.IsParagon && BaseInstrument.GetBaseDifficulty( creature ) >= 160.0 )
 					{
 						from.SendLocalizedMessage( 1049446 ); // You have no chance of provoking those creatures.
 					}
@@ -64,6 +60,51 @@ namespace Server.SkillHandlers
 						m_Instrument.PlayInstrumentWell( from );
 						from.SendLocalizedMessage( 1008085 ); // You play your music and your target becomes angered.  Whom do you wish them to attack?
 						from.Target = new InternalSecondTarget( from, m_Instrument, creature );
+					}
+				}
+				else if(targeted is PlayerMobile && from.CanBeHarmful((Mobile)targeted, true))
+				{
+					PlayerMobile player = (PlayerMobile)targeted;
+					from.RevealingAction();
+					m_Instrument.PlayInstrumentWell(from);
+					//from.SendLocalizedMessage(1008085); // You play your music and your target becomes angered.  Whom do you wish them to attack?
+
+					from.NextSkillTime = Core.TickCount + 10000;
+
+					double diff = ((m_Instrument.GetDifficultyFor(player) + m_Instrument.GetDifficultyFor(player)) * 0.5) - 5.0;
+					double music = from.Skills[SkillName.Musicianship].Value;
+
+					if (music > 100.0)
+						diff -= (music - 100.0) * 0.5;
+
+					if (from.CanBeHarmful(player, true) && from.CanBeHarmful(from, true))
+					{
+						if (!BaseInstrument.CheckMusicianship(from))
+						{
+							from.NextSkillTime = Core.TickCount + 5000;
+							from.SendLocalizedMessage(500612); // You play poorly, and there is no effect.
+							m_Instrument.PlayInstrumentBadly(from);
+							m_Instrument.ConsumeUse(from);
+						}
+						else
+						{
+							from.DoHarmful(player);
+
+							if (!from.CheckTargetSkill(SkillName.Provocation, player, diff - 25.0, diff + 25.0))
+							{
+								from.NextSkillTime = Core.TickCount + 5000;
+								from.SendLocalizedMessage(501599); // Your music fails to incite enough anger.
+								m_Instrument.PlayInstrumentBadly(from);
+								m_Instrument.ConsumeUse(from);
+							}
+							else
+							{
+								from.SendLocalizedMessage(501602); // Your music succeeds, as you start a fight.
+								m_Instrument.PlayInstrumentWell(from);
+								m_Instrument.ConsumeUse(from);
+								player.Provoke(from);
+							}
+						}
 					}
 				}
 				else
@@ -108,7 +149,11 @@ namespace Server.SkillHandlers
 					{
 						from.SendLocalizedMessage( 1049450 ); // The creatures you are trying to provoke are too far away from each other for your music to have an effect.
 					}
-					else if ( m_Creature != creature )
+					else if (m_Creature == creature)
+					{
+						from.SendLocalizedMessage(501593); // You can't tell someone to attack themselves!
+					}
+					else 
 					{
 						from.NextSkillTime = Core.TickCount + 10000;
 
@@ -129,8 +174,8 @@ namespace Server.SkillHandlers
 							}
 							else
 							{
-								//from.DoHarmful( m_Creature );
-								//from.DoHarmful( creature );
+								from.DoHarmful(m_Creature);
+								from.DoHarmful(creature);
 
 								if ( !from.CheckTargetSkill( SkillName.Provocation, creature, diff-25.0, diff+25.0 ) )
 								{
@@ -148,10 +193,6 @@ namespace Server.SkillHandlers
 								}
 							}
 						}
-					}
-					else
-					{
-						from.SendLocalizedMessage( 501593 ); // You can't tell someone to attack themselves!
 					}
 				}
 				else

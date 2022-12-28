@@ -11363,5 +11363,10 @@ namespace Server
 		public virtual void OnSectorDeactivate()
 		{
 		}
+
+		public virtual bool OnTarget(Target target, ref object targeted)
+		{
+			return false;
+		}
 	}
 }

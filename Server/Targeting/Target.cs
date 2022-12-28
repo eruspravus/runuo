@@ -275,20 +275,22 @@ namespace Server.Targeting
 			}
 			else
 			{
-				if ( !from.CanSee( targeted ) )
-					OnCantSeeTarget( from, targeted );
-				else if ( m_CheckLOS && !from.InLOS( targeted ) )
-					OnTargetOutOfLOS( from, targeted );
-				else if ( targeted is Item && ((Item)targeted).InSecureTrade )
-					OnTargetInSecureTrade( from, targeted );
-				else if ( targeted is Item && !((Item)targeted).IsAccessibleTo( from ) )
-					OnTargetNotAccessible( from, targeted );
-				else if ( targeted is Item && !((Item)targeted).CheckTarget( from, this, targeted ) )
-					OnTargetUntargetable( from, targeted );
-				else if ( targeted is Mobile && !((Mobile)targeted).CheckTarget( from, this, targeted ) )
-					OnTargetUntargetable( from, targeted );
-				else if ( from.Region.OnTarget( from, this, targeted ) )
-					OnTarget( from, targeted );
+				if (!from.CanSee(targeted))
+					OnCantSeeTarget(from, targeted);
+				else if (m_CheckLOS && !from.InLOS(targeted))
+					OnTargetOutOfLOS(from, targeted);
+				else if (targeted is Item && ((Item)targeted).InSecureTrade)
+					OnTargetInSecureTrade(from, targeted);
+				else if (targeted is Item && !((Item)targeted).IsAccessibleTo(from))
+					OnTargetNotAccessible(from, targeted);
+				else if (targeted is Item && !((Item)targeted).CheckTarget(from, this, targeted))
+					OnTargetUntargetable(from, targeted);
+				else if (targeted is Mobile && !((Mobile)targeted).CheckTarget(from, this, targeted))
+					OnTargetUntargetable(from, targeted);
+				else if (targeted is Mobile && from.OnTarget(this, ref targeted))
+					OnTarget(from, targeted);
+				else if (from.Region.OnTarget(from, this, targeted))
+					OnTarget(from, targeted);
 			}
 
 			OnTargetFinish( from );

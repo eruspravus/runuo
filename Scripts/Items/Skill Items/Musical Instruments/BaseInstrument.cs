@@ -264,29 +264,36 @@ namespace Server.Items
 			if ( val > 700 )
 				val = 700 + (int)((val - 700) * (3.0 / 11));
 
-			BaseCreature bc = targ as BaseCreature;
+			if (targ is BaseCreature)
+			{
+				BaseCreature bc = targ as BaseCreature;
 
-			if ( IsMageryCreature( bc ) )
-				val += 100;
+				if (IsMageryCreature(bc))
+					val += 100;
 
-			if ( IsFireBreathingCreature( bc ) )
-				val += 100;
+				if (IsFireBreathingCreature(bc))
+					val += 100;
 
-			if ( IsPoisonImmune( bc ) )
-				val += 100;
+				if (IsPoisonImmune(bc))
+					val += 100;
 
-			//if ( targ is VampireBat || targ is VampireBatFamiliar )
-			//	val += 100;
+				//if ( targ is VampireBat || targ is VampireBatFamiliar )
+				//	val += 100;
 
-			val += GetPoisonLevel( bc ) * 20;
+				val += GetPoisonLevel(bc) * 20;
+
+				if (bc != null && bc.IsParagon)
+					val += 400.0;
+
+				//if (Core.SE && val > 160.0)
+				//	val = 160.0;
+			}
+			else if (targ is PlayerMobile)
+			{
+				val += 200.0;
+			}
 
 			val /= 10;
-
-			if ( bc != null && bc.IsParagon )
-				val += 40.0;
-
-			if ( Core.SE && val > 160.0 )
-				val = 160.0;
 
 			return val;
 		}

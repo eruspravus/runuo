@@ -24,6 +24,7 @@ using Server.Engines.CannedEvil;
 using Server.Engines.Craft;
 //using Server.Spells.Spellweaving;
 using Server.Engines.PartySystem;
+//using static Server.Commands.Add;
 //using Server.Engines.MLQuests;
 
 namespace Server.Mobiles
@@ -149,8 +150,8 @@ namespace Server.Mobiles
 				//}
 				//else
 				//{
-					Flying = false;
-					BuffInfo.RemoveBuff(this, BuffIcon.Fly);
+				Flying = false;
+				BuffInfo.RemoveBuff(this, BuffIcon.Fly);
 				//}
 			}
 		}
@@ -5201,6 +5202,131 @@ namespace Server.Mobiles
 			}
 
 			m_AutoStabled.Clear();
+		}
+
+		private DateTime m_timeBardEnd;
+		private bool m_bBardProvoked = false;
+		private bool m_bBardPacified = false;
+		//private Mobile m_bBardMaster = null;
+		private Mobile m_bBardTarget = null;
+		[CommandProperty(AccessLevel.GameMaster)]
+		public DateTime BardEndTime
+		{
+			get
+			{
+				return m_timeBardEnd;
+			}
+			set
+			{
+				m_timeBardEnd = value;
+			}
+		}
+		[CommandProperty(AccessLevel.GameMaster)]
+		public bool BardProvoked
+		{
+			get
+			{
+				return m_bBardProvoked;
+			}
+			set
+			{
+				m_bBardProvoked = value;
+			}
+		}
+		[CommandProperty(AccessLevel.GameMaster)]
+		public Mobile BardTarget
+		{
+			get
+			{
+				return m_bBardTarget;
+			}
+			set
+			{
+				m_bBardTarget = value;
+			}
+		}
+
+		[CommandProperty(AccessLevel.GameMaster)]
+		public bool BardPacified
+		{
+			get
+			{
+				return m_bBardPacified;
+			}
+			set
+			{
+				m_bBardPacified = value;
+			}
+		}
+
+		public override bool OnTarget(Target target, ref object targeted)
+		{
+			if (BardProvoked)
+			{
+				if (target.Flags == TargetFlags.Harmful && targeted != this)
+				{
+					if (DateTime.UtcNow < this.BardEndTime)
+					{
+						targeted = this.BardTarget;
+					}
+					else
+					{
+						this.BardProvoked = false;
+						//this.BardMaster = null;
+						this.BardTarget = null;
+					}
+				}
+			}
+
+			return BardProvoked;
+		}
+
+		internal void Provoke(Mobile from)
+		{
+			this.PublicOverheadMessage(MessageType.Emote, EmoteHue, false, "*looks furious*");
+			this.BardEndTime = DateTime.UtcNow + TimeSpan.FromSeconds(5.0);
+			this.Combatant = from;
+			this.BardProvoked = true;
+			this.BardTarget = from;
+
+			//BardProvoked = true;
+
+			//if (!Core.ML)
+			//{
+			//	this.PublicOverheadMessage(MessageType.Emote, EmoteHue, false, "*looks furious*");
+			//}
+
+			//if (bSuccess)
+			//{
+			//	PlaySound(GetIdleSound());
+
+			//	BardMaster = master;
+			//	BardTarget = target;
+			//	Combatant = target;
+			//	BardEndTime = DateTime.UtcNow + TimeSpan.FromSeconds(30.0);
+
+			//	if (target is BaseCreature)
+			//	{
+			//		BaseCreature t = (BaseCreature)target;
+
+			//		if (t.Unprovokable || (t.IsParagon && BaseInstrument.GetBaseDifficulty(t) >= 160.0))
+			//			return;
+
+			//		t.BardProvoked = true;
+
+			//		t.BardMaster = master;
+			//		t.BardTarget = this;
+			//		t.Combatant = this;
+			//		t.BardEndTime = DateTime.UtcNow + TimeSpan.FromSeconds(30.0);
+			//	}
+			//}
+			//else
+			//{
+			//	PlaySound(GetAngerSound());
+
+			//	BardMaster = master;
+			//	BardTarget = target;
+			//}
 		}
 	}
 }
