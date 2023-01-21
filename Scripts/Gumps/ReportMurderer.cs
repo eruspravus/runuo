@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using Server.Misc;
 using Server.Network;
 using Server.Mobiles;
+using Server.Ethics;
 
 namespace Server.Gumps
 {
@@ -14,21 +15,21 @@ namespace Server.Gumps
 
 		public static void Initialize()
 		{
-			EventSink.PlayerDeath += new PlayerDeathEventHandler( EventSink_PlayerDeath );
+			EventSink.PlayerDeath += new PlayerDeathEventHandler(EventSink_PlayerDeath);
 		}
 
-		public static void EventSink_PlayerDeath( PlayerDeathEventArgs e )
+		public static void EventSink_PlayerDeath(PlayerDeathEventArgs e)
 		{
 			Mobile m = e.Mobile;
 
 			List<Mobile> killers = new List<Mobile>();
-			List<Mobile> toGive  = new List<Mobile>();
+			List<Mobile> toGive = new List<Mobile>();
 
-			foreach ( AggressorInfo ai in m.Aggressors )
+			foreach (AggressorInfo ai in m.Aggressors)
 			{
-				if ( ai.Attacker.Player && ai.CanReportMurder && !ai.Reported )
+				if (ai.Attacker.Player && ai.CanReportMurder && !ai.Reported)
 				{
-					if (!Core.SE || !((PlayerMobile)m).RecentlyReported.Contains(ai.Attacker))
+					if (!((PlayerMobile)m).RecentlyReported.Contains(ai.Attacker)) //!Core.SE || 
 					{
 						killers.Add(ai.Attacker);
 						ai.Reported = true;
@@ -36,41 +37,41 @@ namespace Server.Gumps
 					}
 				}
 
-				if ( ai.Attacker.Player && (DateTime.UtcNow - ai.LastCombatTime) < TimeSpan.FromSeconds( 30.0 ) && !toGive.Contains( ai.Attacker ) )
-					toGive.Add( ai.Attacker );
+				if (ai.Attacker.Player && (DateTime.UtcNow - ai.LastCombatTime) < TimeSpan.FromSeconds(30.0) && !toGive.Contains(ai.Attacker))
+					toGive.Add(ai.Attacker);
 			}
 
-			foreach ( AggressorInfo ai in m.Aggressed )
+			foreach (AggressorInfo ai in m.Aggressed)
 			{
-				if ( ai.Defender.Player && (DateTime.UtcNow - ai.LastCombatTime) < TimeSpan.FromSeconds( 30.0 ) && !toGive.Contains( ai.Defender ) )
-					toGive.Add( ai.Defender );
+				if (ai.Defender.Player && (DateTime.UtcNow - ai.LastCombatTime) < TimeSpan.FromSeconds(30.0) && !toGive.Contains(ai.Defender))
+					toGive.Add(ai.Defender);
 			}
 
-			foreach ( Mobile g in toGive )
+			foreach (Mobile g in toGive)
 			{
-				int n = Notoriety.Compute( g, m );
+				int n = Notoriety.Compute(g, m);
 
 				int theirKarma = m.Karma, ourKarma = g.Karma;
-				bool innocent = ( n == Notoriety.Innocent );
-				bool criminal = ( n == Notoriety.Criminal || n == Notoriety.Murderer );
+				bool innocent = (n == Notoriety.Innocent);
+				bool criminal = (n == Notoriety.Criminal || n == Notoriety.Murderer);
 
 				int fameAward = m.Fame / 200;
 				int karmaAward = 0;
 
-				if ( innocent )
-					karmaAward = ( ourKarma > -2500 ? -850 : -110 - (m.Karma / 100) );
-				else if ( criminal )
+				if (innocent)
+					karmaAward = (ourKarma > -2500 ? -850 : -110 - (m.Karma / 100));
+				else if (criminal)
 					karmaAward = 50;
 
-				Titles.AwardFame( g, fameAward, false );
-				Titles.AwardKarma( g, karmaAward, true );
+				Titles.AwardFame(g, fameAward, false);
+				Titles.AwardKarma(g, karmaAward, true);
 			}
 
-			if ( m is PlayerMobile && ((PlayerMobile)m).NpcGuild == NpcGuild.ThievesGuild )
+			if (m is PlayerMobile && ((PlayerMobile)m).NpcGuild == NpcGuild.ThievesGuild)
 				return;
 
-			if ( killers.Count > 0 )
-				new GumpTimer( m, killers ).Start();
+			if (killers.Count > 0)
+				new GumpTimer(m, killers).Start();
 		}
 
 		private class GumpTimer : Timer
@@ -78,7 +79,7 @@ namespace Server.Gumps
 			private Mobile m_Victim;
 			private List<Mobile> m_Killers;
 
-			public GumpTimer( Mobile victim, List<Mobile> killers ) : base( TimeSpan.FromSeconds( 4.0 ) )
+			public GumpTimer(Mobile victim, List<Mobile> killers) : base(TimeSpan.FromSeconds(4.0))
 			{
 				m_Victim = victim;
 				m_Killers = killers;
@@ -86,15 +87,15 @@ namespace Server.Gumps
 
 			protected override void OnTick()
 			{
-				m_Victim.SendGump( new ReportMurdererGump( m_Victim, m_Killers ) );
+				m_Victim.SendGump(new ReportMurdererGump(m_Victim, m_Killers));
 			}
 		}
 
-		public ReportMurdererGump( Mobile victum, List<Mobile> killers ) : this( victum, killers, 0 )
+		public ReportMurdererGump(Mobile victum, List<Mobile> killers) : this(victum, killers, 0)
 		{
 		}
 
-		private ReportMurdererGump( Mobile victum, List<Mobile> killers, int idx ) : base( 0, 0 )
+		private ReportMurdererGump(Mobile victum, List<Mobile> killers, int idx) : base(0, 0)
 		{
 			m_Killers = killers;
 			m_Victum = victum;
@@ -102,36 +103,61 @@ namespace Server.Gumps
 			BuildGump();
 		}
 
+		//private void BuildGump()
+		//{
+		//	AddBackground( 265, 205, 320, 290, 5054 );
+		//	Closable = false;
+		//	Resizable = false;
+
+		//	AddPage( 0 );
+
+		//	AddImageTiled( 225, 175, 50, 45, 0xCE );   //Top left corner
+		//	AddImageTiled( 267, 175, 315, 44, 0xC9 );  //Top bar
+		//	AddImageTiled( 582, 175, 43, 45, 0xCF );   //Top right corner
+		//	AddImageTiled( 225, 219, 44, 270, 0xCA );  //Left side
+		//	AddImageTiled( 582, 219, 44, 270, 0xCB );  //Right side
+		//	AddImageTiled( 225, 489, 44, 43, 0xCC );   //Lower left corner
+		//	AddImageTiled( 267, 489, 315, 43, 0xE9 );  //Lower Bar
+		//	AddImageTiled( 582, 489, 43, 43, 0xCD );   //Lower right corner
+
+		//	AddPage( 1 );
+
+		//	AddHtml( 260, 234, 300, 140, ((Mobile)m_Killers[m_Idx]).Name, false, false ); // Player's Name
+		//	AddHtmlLocalized( 260, 254, 300, 140, 1049066, false, false ); // Would you like to report...
+
+		//	AddButton( 260, 300, 0xFA5, 0xFA7, 1, GumpButtonType.Reply, 0 );
+		//	AddHtmlLocalized( 300, 300, 300, 50, 1046362, false, false ); // Yes
+
+		//	AddButton( 360, 300, 0xFA5, 0xFA7, 2, GumpButtonType.Reply, 0 );
+		//	AddHtmlLocalized( 400, 300, 300, 50, 1046363, false, false ); // No
+		//}
 		private void BuildGump()
 		{
-			AddBackground( 265, 205, 320, 290, 5054 );
+			AddBackground(265, 205, 393, 270, 70000);
+			AddImage(265, 205, 1140);
+
 			Closable = false;
 			Resizable = false;
 
-			AddPage( 0 );
+			AddPage(0);
 
-			AddImageTiled( 225, 175, 50, 45, 0xCE );   //Top left corner
-			AddImageTiled( 267, 175, 315, 44, 0xC9 );  //Top bar
-			AddImageTiled( 582, 175, 43, 45, 0xCF );   //Top right corner
-			AddImageTiled( 225, 219, 44, 270, 0xCA );  //Left side
-			AddImageTiled( 582, 219, 44, 270, 0xCB );  //Right side
-			AddImageTiled( 225, 489, 44, 43, 0xCC );   //Lower left corner
-			AddImageTiled( 267, 489, 315, 43, 0xE9 );  //Lower Bar
-			AddImageTiled( 582, 489, 43, 43, 0xCD );   //Lower right corner
+			AddHtml(325, 255, 300, 60,
+				"<BIG>Would you like to report " + m_Killers[m_Idx].Name + " as a murderer?</BIG>", false, false);
 
-			AddPage( 1 );
+			var bountymax = Banker.GetBalance(m_Victum);
 
-			AddHtml( 260, 234, 300, 140, ((Mobile)m_Killers[m_Idx]).Name, false, false ); // Player's Name
-			AddHtmlLocalized( 260, 254, 300, 140, 1049066, false, false ); // Would you like to report...
+			if (bountymax > 0) //m_Killers[m_Idx].Kills >= 4 && 
+			{
+				AddHtml(325, 325, 300, 60, "<BIG>Optional Bounty: [" + bountymax + " max] </BIG>", false, false);
+				AddImage(323, 343, 0x475);
+				AddTextEntry(329, 346, 311, 16, 0, 1, "");
+			}
 
-			AddButton( 260, 300, 0xFA5, 0xFA7, 1, GumpButtonType.Reply, 0 );
-			AddHtmlLocalized( 300, 300, 300, 50, 1046362, false, false ); // Yes
-
-			AddButton( 360, 300, 0xFA5, 0xFA7, 2, GumpButtonType.Reply, 0 );
-			AddHtmlLocalized( 400, 300, 300, 50, 1046363, false, false ); // No
+			AddButton(385, 395, 0x47B, 0x47D, 1, GumpButtonType.Reply, 0);
+			AddButton(465, 395, 0x478, 0x47A, 2, GumpButtonType.Reply, 0);
 		}
 
-		public static void ReportedListExpiry_Callback( object state )
+		public static void ReportedListExpiry_Callback(object state)
 		{
 			object[] states = (object[])state;
 
@@ -144,56 +170,75 @@ namespace Server.Gumps
 			}
 		}
 
-		public override void OnResponse( NetState state, RelayInfo info )
+		public override void OnResponse(NetState state, RelayInfo info)
 		{
 			Mobile from = state.Mobile;
 
-			switch ( info.ButtonID )
+			switch (info.ButtonID)
 			{
 				case 1:
-				{
-					Mobile killer = m_Killers[m_Idx];
-					if ( killer != null && !killer.Deleted )
 					{
+						Mobile killer = m_Killers[m_Idx];
+						if (killer != null && !killer.Deleted)
+						{
 							//killer.Kills++;
 							//killer.ShortTermMurders++;
-							int killerPrevKarma = killer.Karma;
-							if (from.Karma > Misc.Titles.GrayKarma)
-								killer.Karma -= from.Karma;
 
-						if (Core.SE)
-						{
+							//ToDo: Killer karma loss.
+							int killerPrevKarma = killer.Karma;
+							//if (from.Karma > Misc.Titles.GrayKarma)
+							//	killer.Karma -= from.Karma;
+
+							//if (Core.SE)
+							//{
 							((PlayerMobile)from).RecentlyReported.Add(killer);
 							Timer.DelayCall(TimeSpan.FromMinutes(10), new TimerStateCallback(ReportedListExpiry_Callback), new object[] { from, killer });
-						}
-
-						if (killer is PlayerMobile)
-						{
-							PlayerMobile pk = (PlayerMobile)killer;
-							//pk.ResetKillTime();
-							pk.SendLocalizedMessage(1049067);//You have been reported for murder!
-
-							if (pk.Karma <= Misc.Titles.RedKarma && killerPrevKarma > Misc.Titles.RedKarma)
-							{
-								pk.SendLocalizedMessage(502134);//You are now known as a murderer!
-							}
-							//else if (SkillHandlers.Stealing.SuspendOnMurder && pk.Kills == 1 && pk.NpcGuild == NpcGuild.ThievesGuild)
-							//{
-							//	pk.SendLocalizedMessage(501562); // You have been suspended by the Thieves Guild.
 							//}
+
+							if (killer is PlayerMobile)
+							{
+								PlayerMobile pk = (PlayerMobile)killer;
+								pk.SendLocalizedMessage(1049067);//You have been reported for murder!
+
+								if (pk.Karma <= Misc.Titles.RedKarma && killerPrevKarma > Misc.Titles.RedKarma)
+								{
+									pk.SendLocalizedMessage(502134);//You are now known as a murderer!
+								}
+
+								if (info.GetTextEntry(1) != null)
+								{
+									var c = info.GetTextEntry(1);
+									if (c != null)
+									{
+										var bounty = Math.Min(Utility.ToInt32(c.Text), Banker.GetBalance(from));
+
+										if (bounty > 0)
+										{
+											Banker.Withdraw(from, bounty);
+											Bounty.AddBounty(from, pk, bounty);
+
+											pk.SendMessage("{0} has placed a bounty of {1} {2} on your head!", from.Name,
+												bounty, bounty == 1 ? "gold piece" : "gold pieces");
+											pk.Say(500546); // I am now bounty hunted!
+
+											from.SendMessage("You place a bounty of {0}gp on {1}'s head.", bounty, pk.Name);
+										}
+									}
+								}
+							}
 						}
+						break;
 					}
-					break;
-				}
 				case 2:
-				{
-					break;
-				}
+					{
+						break;
+					}
 			}
 
 			m_Idx++;
-			if ( m_Idx < m_Killers.Count )
-				from.SendGump( new ReportMurdererGump( from, m_Killers, m_Idx ) );
+			if (m_Idx < m_Killers.Count)
+				from.SendGump(new ReportMurdererGump(from, m_Killers, m_Idx));
 		}
 	}
+
 }

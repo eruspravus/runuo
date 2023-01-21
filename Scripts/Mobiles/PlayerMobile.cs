@@ -24,6 +24,8 @@ using Server.Engines.CannedEvil;
 using Server.Engines.Craft;
 //using Server.Spells.Spellweaving;
 using Server.Engines.PartySystem;
+using System.Linq;
+using System.Runtime.InteropServices;
 //using static Server.Commands.Add;
 //using Server.Engines.MLQuests;
 
@@ -827,7 +829,7 @@ namespace Server.Mobiles
 			UpdateResistances();
 		}
 
-		public override int MaxWeight { get { return (((Core.ML && this.Race == Race.Human) ? 100 : 40) + (int)(3.5 * this.Str)); } }
+		public override int MaxWeight { get { return (100 + (int)(3.5 * this.Str)); } }
 
 		private int m_LastGlobalLight = -1, m_LastPersonalLight = -1;
 
@@ -3378,6 +3380,17 @@ namespace Server.Mobiles
 
 			switch (version)
 			{
+				case 30:
+					{
+						m_Bounty = reader.ReadItem<PlayerBounty>();
+						if (m_Bounty != null)
+						{
+							m_Bounty.Player = this;
+							PlayerBounty.Register(m_Bounty);
+						}
+
+						goto case 29;
+					}
 				case 29:
 					{
 						if (reader.ReadBool())
@@ -3689,7 +3702,9 @@ namespace Server.Mobiles
 
 			base.Serialize(writer);
 
-			writer.Write((int)29); // version
+			writer.Write((int)30); // version
+
+			writer.Write(this.Bounty);
 
 			if (m_StuckMenuUses != null)
 			{
@@ -3807,6 +3822,7 @@ namespace Server.Mobiles
 
 			//writer.Write(m_LongTermElapse);
 			//writer.Write(m_ShortTermElapse);
+
 			writer.Write(TimeSpan.Zero);
 			writer.Write(TimeSpan.Zero);
 			writer.Write(this.GameTime);
@@ -5327,6 +5343,219 @@ namespace Server.Mobiles
 			//	BardMaster = master;
 			//	BardTarget = target;
 			//}
+		}
+
+		private PlayerBounty m_Bounty;
+		[CommandProperty(AccessLevel.GameMaster)]
+		public PlayerBounty Bounty
+		{
+			get
+			{
+				return m_Bounty;
+			}
+			set
+			{
+				m_Bounty = value;
+			}
+		}
+	}
+
+
+
+	public class PlayerBounty : BulletinMessage
+	{
+		internal static List<Item> AllBounties = new List<Item>(1000);
+		internal static void Register(PlayerBounty playerBounty)
+		{
+			PlayerBounty.AllBounties.Add(playerBounty);
+		}
+
+		private PlayerMobile player;
+		//private int bounty;
+		private DateTime lastBounty;
+		private List<Bounty> bounties;
+
+		public PlayerBounty(PlayerMobile from) : base(from, null, "", new string[0])
+		{
+			bounties = new List<Bounty>();
+			player = from;
+
+			PlayerBounty.AllBounties.Add(this);
+		}
+		public PlayerBounty(Serial serial) : base(serial)
+		{
+
+		}
+
+		[CommandProperty(AccessLevel.GameMaster)]
+		public PlayerMobile Player
+		{
+			get
+			{
+				return player;
+			}
+			set
+			{
+				player = value;
+			}
+		}
+
+		[CommandProperty(AccessLevel.GameMaster)]
+		public int Bounty
+		{
+			get
+			{
+				return bounties.Sum(b => b.Amount);
+			}
+		}
+
+		[CommandProperty(AccessLevel.GameMaster)]
+		public DateTime LastBounty
+		{
+			get
+			{
+				return lastBounty;
+			}
+			set
+			{
+				lastBounty = value;
+			}
+		}
+
+		[CommandProperty(AccessLevel.GameMaster)]
+		public List<Bounty> Bounties
+		{
+			get
+			{
+				return bounties;
+			}
+			set
+			{
+				bounties = value;
+			}
+		}
+
+		protected override string OnGetSubject(string subject)
+		{
+			subject = this.Bounty + " gp";
+			return base.OnGetSubject(subject);
+		}
+
+		protected override string[] OnGetLines(string[] lines)
+		{
+			if (lines.Length == Bounties.Count)
+				return lines;
+
+			lines = new string[Bounties.Count];
+			for (int i = 0; i < Bounties.Count; i++)
+			{
+				lines[i] = (Bounties[i].Player.Name ?? String.Empty) + ": " + Bounties[i].Amount.ToString() + " gp - " + Bounties[i].Added.ToString("dd MMM YYYY");
+			}
+
+			this.Lines = lines;
+			return base.OnGetLines(lines);
+		}
+
+		public override void Serialize(GenericWriter writer)
+		{
+			base.Serialize(writer);
+
+			writer.Write((int)1); // version
+
+			writer.Write(bounties.Count);
+			foreach (var bounty in bounties)
+			{
+				writer.Write(bounty.Amount);
+				writer.Write(bounty.Player);
+				writer.Write(bounty.Added);
+			}
+			writer.Write(lastBounty);
+		}
+
+		public override void Deserialize(GenericReader reader)
+		{
+			base.Deserialize(reader);
+
+			int version = reader.ReadInt();
+
+			int count = reader.ReadInt();
+			bounties = new List<Bounty>(count);
+			for (int i = 0; i < count; i++)
+			{
+				Bounty bounty = new Bounty();
+				bounty.Amount = reader.ReadInt();
+				bounty.Player = reader.ReadMobile();
+				if (version > 0)
+					bounty.Added = reader.ReadDateTime();
+				else
+					bounty.Added = DateTime.Now;
+
+				bounties.Add(bounty);
+			}
+			lastBounty = reader.ReadDateTime();
+		}
+
+		internal void Add(Bounty bounty)
+		{
+			bounties.Add(bounty);
+		}
+	}
+
+	public class Bounty
+	{
+		internal static void AddBounty(Mobile from, PlayerMobile pk, int bounty)
+		{
+			if (pk.Bounty == null)
+				pk.Bounty = new PlayerBounty(pk);
+
+			pk.Bounty.Add(new Bounty() { Player = from, Amount = bounty, Added = DateTime.Now });
+		}
+
+		private Mobile player;
+		private int amount;
+		private DateTime added;
+
+		public Bounty()
+		{
+		}
+
+		[CommandProperty(AccessLevel.GameMaster)]
+		public Mobile Player
+		{
+			get
+			{
+				return player;
+			}
+			set
+			{
+				player = value;
+			}
+		}
+
+		[CommandProperty(AccessLevel.GameMaster)]
+		public int Amount
+		{
+			get
+			{
+				return amount;
+			}
+			set
+			{
+				amount = value;
+			}
+		}
+
+		[CommandProperty(AccessLevel.GameMaster)]
+		public DateTime Added
+		{
+			get
+			{
+				return added;
+			}
+			set
+			{
+				added = value;
+			}
 		}
 	}
 }

@@ -3,6 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Text;
 using Server;
+using Server.Mobiles;
 using Server.Network;
 
 namespace Server.Items
@@ -314,6 +315,9 @@ namespace Server.Items
 			if ( from.AccessLevel < AccessLevel.GameMaster && msg.Poster != from )
 				return;
 
+			if (msg is PlayerBounty)
+				return;
+
 			msg.Delete();
 		}
 	}
@@ -386,14 +390,23 @@ namespace Server.Items
 
 		public Mobile Poster{ get{ return m_Poster; } }
 		public BulletinMessage Thread{ get{ return m_Thread; } }
-		public string Subject{ get{ return m_Subject; } }
+		public string Subject { get { return OnGetSubject(m_Subject); } protected set { m_Subject = value; } }
 		public DateTime Time{ get{ return m_Time; } }
 		public DateTime LastPostTime{ get{ return m_LastPostTime; } set{ m_LastPostTime = value; } }
 		public string PostedName{ get{ return m_PostedName; } }
 		public int PostedBody{ get{ return m_PostedBody; } }
 		public int PostedHue{ get{ return m_PostedHue; } }
 		public BulletinEquip[] PostedEquip{ get{ return m_PostedEquip; } }
-		public string[] Lines{ get{ return m_Lines; } }
+		public string[] Lines{ get{ return OnGetLines(m_Lines); } protected set { m_Lines = value; } }
+
+		protected virtual string OnGetSubject(string subject)
+		{
+			return subject;
+		}
+		protected virtual string[] OnGetLines(string[] lines)
+		{
+			return lines;
+		}
 
 		public BulletinMessage( Serial serial ) : base( serial )
 		{

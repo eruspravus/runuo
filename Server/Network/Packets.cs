@@ -2001,7 +2001,7 @@ namespace Server.Network
 			{
 				Item child = items[i];
 
-				if ( !child.Deleted && beholder.CanSee( child ) )
+				if ( !child.Deleted && beholder.CanSee( child ))
 				{
 					Point3D loc = child.Location;
 

@@ -1109,6 +1109,7 @@
     <Compile Include="Items\Misc\Blood.cs" />
     <Compile Include="Items\Misc\Bola.cs" />
     <Compile Include="Items\Misc\BolaBall.cs" />
+    <Compile Include="Items\Misc\BountyBoards.cs" />
     <Compile Include="Items\Misc\BulletinBoards.cs" />
     <Compile Include="Items\Misc\ClockworkAssembly.cs" />
     <Compile Include="Items\Misc\CommunicationCrystals.cs" />
@@ -2214,11 +2215,10 @@
     <Compile Include="Mobiles\Townfolk\Merchant.cs" />
     <Compile Include="Mobiles\Townfolk\Messenger.cs" />
     <Compile Include="Mobiles\Townfolk\Minter.cs" />
-    <Compile Include="Mobiles\Townfolk\Ninja.cs" />
+    <Compile Include="Mobiles\Townfolk\Bondsman.cs" />
     <Compile Include="Mobiles\Townfolk\Noble.cs" />
     <Compile Include="Mobiles\Townfolk\Peasant.cs" />
     <Compile Include="Mobiles\Townfolk\Prisoner.cs" />
-    <Compile Include="Mobiles\Townfolk\Samurai.cs" />
     <Compile Include="Mobiles\Townfolk\Sculptor.cs" />
     <Compile Include="Mobiles\Townfolk\SeekerOfAdventure.cs" />
     <Compile Include="Mobiles\Townfolk\TownCrier.cs" />

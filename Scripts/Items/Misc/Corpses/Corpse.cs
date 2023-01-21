@@ -1280,7 +1280,7 @@ namespace Server.Items
 				new LeftArm().MoveToWorld( Location, Map );
 				new RightLeg().MoveToWorld( Location, Map );
 				new RightArm().MoveToWorld( Location, Map );
-				new Head( dead.Name ).MoveToWorld( Location, Map );
+				new Head( dead.Name, dead.Serial ).MoveToWorld( Location, Map );
 
 				SetFlag( CorpseFlag.Carved, true );
 
