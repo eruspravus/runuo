@@ -4045,7 +4045,7 @@ namespace Server.Mobiles
 						if ((AllowedStealthSteps -= 2) <= 0)
 							RevealingAction();
 					}
-					else if (AllowedStealthSteps-- <= 0)
+					else if (AllowedStealthSteps-- <= 0 && Skills.Stealth.Value >= 80.0)
 					{
 						Server.SkillHandlers.Stealth.OnUse(this);
 					}
