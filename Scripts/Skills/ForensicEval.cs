@@ -18,7 +18,9 @@ namespace Server.SkillHandlers
 		public static TimeSpan OnUse( Mobile m )
 		{
 			m.Target = new ForensicTarget();
-			m.RevealingAction();
+
+			if (m.Skills[SkillName.Stealth].Value < 80.0D)
+				m.RevealingAction();
 
 			m.SendLocalizedMessage( 501000 ); // Show me the crime.
 
