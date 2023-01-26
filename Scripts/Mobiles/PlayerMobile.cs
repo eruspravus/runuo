@@ -396,29 +396,29 @@ namespace Server.Mobiles
 		[CommandProperty(AccessLevel.GameMaster)]
 		public bool Glassblowing
 		{
-			get { return GetFlag(PlayerFlag.Glassblowing); }
-			set { SetFlag(PlayerFlag.Glassblowing, value); }
+			get { return this.Skills.Carpentry.Value >= 100.0; }
+			//set { SetFlag(PlayerFlag.Glassblowing, value); }
 		}
 
 		[CommandProperty(AccessLevel.GameMaster)]
 		public bool Masonry
 		{
-			get { return GetFlag(PlayerFlag.Masonry); }
-			set { SetFlag(PlayerFlag.Masonry, value); }
+			get { return this.Skills.Carpentry.Value >= 100.0; }
+			//set { SetFlag(PlayerFlag.Masonry, value); }
 		}
 
 		[CommandProperty(AccessLevel.GameMaster)]
 		public bool SandMining
 		{
-			get { return GetFlag(PlayerFlag.SandMining); }
-			set { SetFlag(PlayerFlag.SandMining, value); }
+			get { return this.Skills.Mining.Value >= 100.0; }
+			//set { SetFlag(PlayerFlag.SandMining, value); }
 		}
 
 		[CommandProperty(AccessLevel.GameMaster)]
 		public bool StoneMining
 		{
-			get { return GetFlag(PlayerFlag.StoneMining); }
-			set { SetFlag(PlayerFlag.StoneMining, value); }
+			get { return this.Skills.Mining.Value >= 100.0; }
+			//set { SetFlag(PlayerFlag.StoneMining, value); }
 		}
 
 		[CommandProperty(AccessLevel.GameMaster)]
@@ -1783,7 +1783,7 @@ namespace Server.Mobiles
 
 		private bool CanInsure(Item item)
 		{
-			if ((item is Container && !(item is BaseQuiver)) || item is BagOfSending || item is KeyRing || item is PotionKeg || item is Sigil)
+			if ((item is Container && !(item is BaseQuiver)) || item is KeyRing || item is PotionKeg || item is Sigil)
 				return false;
 
 			if (item.Stackable)
