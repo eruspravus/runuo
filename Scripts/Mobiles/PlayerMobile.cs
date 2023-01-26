@@ -2590,6 +2590,8 @@ namespace Server.Mobiles
 				if (!EquipItem(deathRobe))
 					deathRobe.Delete();
 			}
+
+			SendDeltaForMobiles();
 		}
 
 		public override double RacialSkillBonus
@@ -2607,6 +2609,18 @@ namespace Server.Mobiles
 		{
 			if (!Warmode)
 				Timer.DelayCall(TimeSpan.FromSeconds(10), new TimerCallback(RecoverAmmo));
+
+			if (!Alive)
+			{
+				if (!Warmode)
+				{
+					SendRemovePacketForMobiles();
+				}
+				else
+				{
+					SendDeltaForMobiles();
+				}
+			}
 		}
 
 		private Mobile m_InsuranceAward;
@@ -2800,7 +2814,7 @@ namespace Server.Mobiles
 			}
 			#endregion
 
-			SkillHandlers.StolenItem.ReturnOnDeath(this, c);
+			//SkillHandlers.StolenItem.ReturnOnDeath(this, c);
 
 			if (m_PermaFlags.Count > 0)
 			{
@@ -2899,6 +2913,8 @@ namespace Server.Mobiles
 					RemoveBuff(list[i]);
 				}
 			}
+
+			SendRemovePacketForMobiles();
 		}
 
 		#region Stuck Menu
@@ -2944,7 +2960,6 @@ namespace Server.Mobiles
 
 		private List<Mobile> m_PermaFlags;
 		private List<Mobile> m_VisList;
-		//private Hashtable m_AntiMacroTable;
 		private TimeSpan m_GameTime;
 		//private TimeSpan m_ShortTermElapse;
 		//private TimeSpan m_LongTermElapse;
@@ -3774,6 +3789,9 @@ namespace Server.Mobiles
 
 			if (m is PlayerMobile && ((PlayerMobile)m).m_VisList.Contains(this))
 				return true;
+
+			//if (!this.Alive && !this.Warmode)
+			//	return false;
 
 			if (m_DuelContext != null && m_DuelPlayer != null && !m_DuelContext.Finished && m_DuelContext.m_Tournament != null && !m_DuelPlayer.Eliminated)
 			{
