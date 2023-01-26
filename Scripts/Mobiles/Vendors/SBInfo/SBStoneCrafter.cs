@@ -44,8 +44,8 @@ namespace Server.Mobiles
 		{
 			public InternalSellInfo()
 			{
-				Add( typeof( MasonryBook ), 5000 );
-				Add( typeof( StoneMiningBook ), 5000 );
+				//Add( typeof( MasonryBook ), 5000 );
+				//Add( typeof( StoneMiningBook ), 5000 );
 				Add( typeof( MalletAndChisel ), 1 );
 
 				Add( typeof( WoodenBox ), 7 );
