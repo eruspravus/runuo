@@ -1688,7 +1688,6 @@
     <Compile Include="Items\Special\Solen Items\PowderOfTranslocation.cs" />
     <Compile Include="Items\Special\Solen Items\ZoogiFungus.cs" />
     <Compile Include="Items\Special\SoulStone.cs" />
-    <Compile Include="Items\Special\Special Scrolls\PowerScroll.cs" />
     <Compile Include="Items\Special\Special Scrolls\ScrollofAlacrity.cs" />
     <Compile Include="Items\Special\Special Scrolls\ScrollofTranscendence.cs" />
     <Compile Include="Items\Special\Special Scrolls\SpecialScroll.cs" />
