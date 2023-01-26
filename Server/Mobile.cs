@@ -756,6 +756,7 @@ namespace Server
 		private Timer m_CombatTimer;
 		private Timer m_ManaTimer, m_HitsTimer, m_StamTimer;
 		private long m_NextSkillTime;
+		private long[] m_NextSkillTimeSpec;
 		private long m_NextActionTime;
 		private long m_NextActionMessage;
 		private bool m_Paralyzed;
@@ -2217,6 +2218,17 @@ namespace Server
 			set
 			{
 				m_NextSkillTime = value;
+			}
+		}
+		public long[] NextSkillTimeSpec
+		{
+			get
+			{
+				return m_NextSkillTimeSpec;
+			}
+			set
+			{
+				m_NextSkillTimeSpec = value;
 			}
 		}
 

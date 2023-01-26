@@ -32,36 +32,36 @@ namespace Server.SkillHandlers
 
 		public static int GetArmorRating( Mobile m )
 		{
-			if( !Core.AOS )
+			//if( !Core.AOS )
 				return (int)m.ArmorRating;
 
-			int ar = 0;
+			//int ar = 0;
 
-			for( int i = 0; i < m.Items.Count; i++ )
-			{
-				BaseArmor armor = m.Items[i] as BaseArmor;
+			//for( int i = 0; i < m.Items.Count; i++ )
+			//{
+			//	BaseArmor armor = m.Items[i] as BaseArmor;
 
-				if( armor == null )
-					continue;
+			//	if( armor == null )
+			//		continue;
 
-				int materialType = (int)armor.MaterialType;
-				int bodyPosition = (int)armor.BodyPosition;
+			//	int materialType = (int)armor.MaterialType;
+			//	int bodyPosition = (int)armor.BodyPosition;
 
-				if( materialType >= m_ArmorTable.GetLength( 0 ) || bodyPosition >= m_ArmorTable.GetLength( 1 ) )
-					continue;
+			//	if( materialType >= m_ArmorTable.GetLength( 0 ) || bodyPosition >= m_ArmorTable.GetLength( 1 ) )
+			//		continue;
 
-				//if( armor.ArmorAttributes.MageArmor == 0 )
-				//	ar += m_ArmorTable[materialType, bodyPosition];
-			}
+			//	//if( armor.ArmorAttributes.MageArmor == 0 )
+			//	//	ar += m_ArmorTable[materialType, bodyPosition];
+			//}
 
-			return ar;
+			//return ar;
 		}
 
 		public static TimeSpan OnUse( Mobile m )
 		{
-			if ( !m.Hidden )
+			if (!m.Hidden && m.Skills[SkillName.Hiding].Base < 100.0)
 			{
-				m.SendLocalizedMessage( 502725 ); // You must hide first
+				m.SendLocalizedMessage(502725); // You must hide first
 			}
 			else if ( m.Skills[SkillName.Hiding].Base < HidingRequirement )
 			{
@@ -93,8 +93,11 @@ namespace Server.SkillHandlers
 
 					PlayerMobile pm = m as PlayerMobile; // IsStealthing should be moved to Server.Mobiles
 
-					if( pm != null )
+					if (pm != null)
+					{
+						pm.Hidden = true;
 						pm.IsStealthing = true;
+					}
 
 					m.SendLocalizedMessage( 502730 ); // You begin to move quietly.
 

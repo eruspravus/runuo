@@ -69,7 +69,7 @@ namespace Server.SkillHandlers
 				else
 				{
 					m_SetSkillTime = false;
-					from.NextSkillTime = Core.TickCount + 10000;
+					from.NextSkillTimeSpec[(int)SkillName.Peacemaking] = Core.TickCount + 10000;
 
 					if ( targeted == from )
 					{
@@ -89,7 +89,7 @@ namespace Server.SkillHandlers
 						}
 						else
 						{
-							from.NextSkillTime = Core.TickCount + 5000;
+							from.NextSkillTimeSpec[(int)SkillName.Peacemaking] = Core.TickCount + 5000;
 							m_Instrument.PlayInstrumentWell( from );
 							m_Instrument.ConsumeUse( from );
 
@@ -147,7 +147,7 @@ namespace Server.SkillHandlers
 						else if ( !BaseInstrument.CheckMusicianship( from ) )
 						{
 							from.SendLocalizedMessage( 500612 ); // You play poorly, and there is no effect.
-							from.NextSkillTime = Core.TickCount + 5000;
+							from.NextSkillTimeSpec[(int)SkillName.Peacemaking] = Core.TickCount + 5000;
 							m_Instrument.PlayInstrumentBadly( from );
 							m_Instrument.ConsumeUse( from );
 						}
@@ -170,7 +170,7 @@ namespace Server.SkillHandlers
 								m_Instrument.PlayInstrumentWell( from );
 								m_Instrument.ConsumeUse( from );
 
-								from.NextSkillTime = Core.TickCount + 5000;
+								from.NextSkillTimeSpec[(int)SkillName.Peacemaking] = Core.TickCount + 5000;
 								if ( targ is BaseCreature )
 								{
 									BaseCreature bc = (BaseCreature)targ;

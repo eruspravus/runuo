@@ -936,11 +936,11 @@ namespace Server
 
 				if ( info.Callback != null )
 				{
-					if (Core.TickCount - from.NextSkillTime >= 0 && from.Spell == null)
+					if (Core.TickCount - from.NextSkillTime >= 0 && from.Spell == null && Core.TickCount - from.NextSkillTimeSpec[info.SkillID] >= 0)
 					{
 						from.DisruptiveAction();
 
-						from.NextSkillTime = Core.TickCount + (int)(info.Callback(from)).TotalMilliseconds;
+						from.NextSkillTimeSpec[info.SkillID] = Core.TickCount + (int)(info.Callback(from)).TotalMilliseconds;
 
 						return true;
 					}

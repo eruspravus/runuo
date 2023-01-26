@@ -39,7 +39,7 @@ namespace Server.Items
 						else if ( o is BaseArmor )
 							((BaseArmor)o).Identified = true;
 
-						if ( !Core.AOS )
+						//if ( !Core.AOS )
 							((Item)o).OnSingleClick( from );
 					}
 					else
@@ -51,9 +51,26 @@ namespace Server.Items
 				{
 					((Mobile)o).OnSingleClick( from );
 				}
+				else if ( o is Container )
+				{
+					RecursiveContainerId((Container)o);
+				}
 				else
 				{
 					from.SendLocalizedMessage( 500353 ); // You are not certain...
+				}
+			}
+
+			private void RecursiveContainerId(Container c)
+			{
+				foreach (Item i in c.Items)
+				{
+					if (i is BaseWeapon)
+						((BaseWeapon)o).Identified = true;
+					else if (i is BaseArmor)
+						((BaseArmor)o).Identified = true;
+					else if (i is Container)
+						RecursiveContainerId((Container)i);
 				}
 			}
 		}

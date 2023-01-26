@@ -69,7 +69,7 @@ namespace Server.SkillHandlers
 					m_Instrument.PlayInstrumentWell(from);
 					//from.SendLocalizedMessage(1008085); // You play your music and your target becomes angered.  Whom do you wish them to attack?
 
-					from.NextSkillTime = Core.TickCount + 10000;
+					from.NextSkillTimeSpec[(int)SkillName.Provocation] = Core.TickCount + 10000;
 
 					double diff = ((m_Instrument.GetDifficultyFor(player) + m_Instrument.GetDifficultyFor(player)) * 0.5) - 5.0;
 					double music = from.Skills[SkillName.Musicianship].Value;
@@ -81,7 +81,7 @@ namespace Server.SkillHandlers
 					{
 						if (!BaseInstrument.CheckMusicianship(from))
 						{
-							from.NextSkillTime = Core.TickCount + 5000;
+							from.NextSkillTimeSpec[(int)SkillName.Provocation] = Core.TickCount + 5000;
 							from.SendLocalizedMessage(500612); // You play poorly, and there is no effect.
 							m_Instrument.PlayInstrumentBadly(from);
 							m_Instrument.ConsumeUse(from);
@@ -92,7 +92,7 @@ namespace Server.SkillHandlers
 
 							if (!from.CheckTargetSkill(SkillName.Provocation, player, diff - 25.0, diff + 25.0))
 							{
-								from.NextSkillTime = Core.TickCount + 5000;
+								from.NextSkillTimeSpec[(int)SkillName.Provocation] = Core.TickCount + 5000;
 								from.SendLocalizedMessage(501599); // Your music fails to incite enough anger.
 								m_Instrument.PlayInstrumentBadly(from);
 								m_Instrument.ConsumeUse(from);
@@ -155,7 +155,7 @@ namespace Server.SkillHandlers
 					}
 					else 
 					{
-						from.NextSkillTime = Core.TickCount + 10000;
+						from.NextSkillTimeSpec[(int)SkillName.Provocation] = Core.TickCount + 10000;
 
 						double diff = ((m_Instrument.GetDifficultyFor( m_Creature ) + m_Instrument.GetDifficultyFor( creature )) * 0.5) - 5.0;
 						double music = from.Skills[SkillName.Musicianship].Value;
@@ -167,7 +167,7 @@ namespace Server.SkillHandlers
 						{
 							if ( !BaseInstrument.CheckMusicianship( from ) )
 							{
-								from.NextSkillTime = Core.TickCount + 5000;
+								from.NextSkillTimeSpec[(int)SkillName.Provocation] = Core.TickCount + 5000;
 								from.SendLocalizedMessage( 500612 ); // You play poorly, and there is no effect.
 								m_Instrument.PlayInstrumentBadly( from );
 								m_Instrument.ConsumeUse( from );
@@ -179,7 +179,7 @@ namespace Server.SkillHandlers
 
 								if ( !from.CheckTargetSkill( SkillName.Provocation, creature, diff-25.0, diff+25.0 ) )
 								{
-									from.NextSkillTime = Core.TickCount + 5000;
+									from.NextSkillTimeSpec[(int)SkillName.Provocation] = Core.TickCount + 5000;
 									from.SendLocalizedMessage( 501599 ); // Your music fails to incite enough anger.
 									m_Instrument.PlayInstrumentBadly( from );
 									m_Instrument.ConsumeUse( from );
