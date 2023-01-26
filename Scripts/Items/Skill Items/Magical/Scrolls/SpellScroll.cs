@@ -19,7 +19,12 @@ namespace Server.Items
 		}
 
 		int ICommodity.DescriptionNumber { get { return LabelNumber; } }
-		bool ICommodity.IsDeedable { get { return (Core.ML); } }
+		bool ICommodity.IsDeedable { get { return true; } }
+
+		public override double DefaultWeight
+		{
+			get { return 0.1; }
+		}
 
 		public SpellScroll( Serial serial ) : base( serial )
 		{
@@ -34,7 +39,7 @@ namespace Server.Items
 		public SpellScroll( int spellID, int itemID, int amount ) : base( itemID )
 		{
 			Stackable = true;
-			Weight = 1.0;
+			Weight = 0.1;
 			Amount = amount;
 
 			m_SpellID = spellID;
