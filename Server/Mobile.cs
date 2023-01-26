@@ -9912,6 +9912,7 @@ namespace Server
 			m_Aggressors = new List<AggressorInfo>();
 			m_Aggressed = new List<AggressorInfo>();
 			m_NextSkillTime = Core.TickCount;
+			m_NextSkillTimeSpec = new long[Skills.Length];
 			m_DamageEntries = new List<DamageEntry>();
 
 			Type ourType = this.GetType();
