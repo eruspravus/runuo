@@ -157,17 +157,17 @@ namespace Server.Mobiles
 
 		public List<Mobile> AutoStabled { get { return m_AutoStabled; } }
 
-		public bool NinjaWepCooldown
-		{
-			get
-			{
-				return m_NinjaWepCooldown;
-			}
-			set
-			{
-				m_NinjaWepCooldown = value;
-			}
-		}
+		//public bool NinjaWepCooldown
+		//{
+		//	get
+		//	{
+		//		return m_NinjaWepCooldown;
+		//	}
+		//	set
+		//	{
+		//		m_NinjaWepCooldown = value;
+		//	}
+		//}
 
 		public List<Mobile> AllFollowers
 		{
@@ -2944,7 +2944,7 @@ namespace Server.Mobiles
 
 		private List<Mobile> m_PermaFlags;
 		private List<Mobile> m_VisList;
-		private Hashtable m_AntiMacroTable;
+		//private Hashtable m_AntiMacroTable;
 		private TimeSpan m_GameTime;
 		//private TimeSpan m_ShortTermElapse;
 		//private TimeSpan m_LongTermElapse;
@@ -3038,7 +3038,7 @@ namespace Server.Mobiles
 
 			m_VisList = new List<Mobile>();
 			m_PermaFlags = new List<Mobile>();
-			m_AntiMacroTable = new Hashtable();
+			//m_AntiMacroTable = new Hashtable();
 			m_RecentlyReported = new List<Mobile>();
 
 			m_BOBFilter = new Engines.BulkOrders.BOBFilter();
@@ -3225,7 +3225,7 @@ namespace Server.Mobiles
 		public PlayerMobile(Serial s) : base(s)
 		{
 			m_VisList = new List<Mobile>();
-			m_AntiMacroTable = new Hashtable();
+			//m_AntiMacroTable = new Hashtable();
 			InvalidateMyRunUO();
 		}
 
@@ -3260,41 +3260,6 @@ namespace Server.Mobiles
 				return false;
 
 			return base.IsHarmfulCriminal(target);
-		}
-
-		public bool AntiMacroCheck(Skill skill, object obj)
-		{
-			if (obj == null || m_AntiMacroTable == null || this.AccessLevel != AccessLevel.Player)
-				return true;
-
-			Hashtable tbl = (Hashtable)m_AntiMacroTable[skill];
-			if (tbl == null)
-				m_AntiMacroTable[skill] = tbl = new Hashtable();
-
-			CountAndTimeStamp count = (CountAndTimeStamp)tbl[obj];
-			if (count != null)
-			{
-				if (count.TimeStamp + SkillCheck.AntiMacroExpire <= DateTime.UtcNow)
-				{
-					count.Count = 1;
-					return true;
-				}
-				else
-				{
-					++count.Count;
-					if (count.Count <= SkillCheck.Allowance)
-						return true;
-					else
-						return false;
-				}
-			}
-			else
-			{
-				tbl[obj] = count = new CountAndTimeStamp();
-				count.Count = 1;
-
-				return true;
-			}
 		}
 
 		private void RevertHair()
@@ -3618,20 +3583,6 @@ namespace Server.Mobiles
 
 		public override void Serialize(GenericWriter writer)
 		{
-			//cleanup our anti-macro table
-			foreach (Hashtable t in m_AntiMacroTable.Values)
-			{
-				ArrayList remove = new ArrayList();
-				foreach (CountAndTimeStamp time in t.Values)
-				{
-					if (time.TimeStamp + SkillCheck.AntiMacroExpire <= DateTime.UtcNow)
-						remove.Add(time);
-				}
-
-				for (int i = 0; i < remove.Count; ++i)
-					t.Remove(remove[i]);
-			}
-
 			//CheckKillDecay();
 
 			CheckAtrophies(this);
