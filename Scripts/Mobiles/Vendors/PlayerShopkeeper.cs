@@ -75,7 +75,7 @@ namespace Server.Mobiles
 				return;
 			List<Item> vendorItems = cont.Items;
 
-			List<ObjectPropertyList> opls = null;
+			//List<ObjectPropertyList> opls = null;
 			List<BuyItemState> list = new List<BuyItemState>(vendorItems.Count);
 
 			for (int i = 0; i < vendorItems.Count; ++i)

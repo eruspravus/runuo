@@ -92,70 +92,7 @@ namespace Server.Mobiles
 		#region Stygian Abyss
 		public override void ToggleFlying()
 		{
-			if (true) //(Race != Race.Gargoyle)
-			{
-				return;
-			}
-			else if (Flying)
-			{
-				Freeze(TimeSpan.FromSeconds(1));
-				Animate(61, 10, 1, true, false, 0);
-				Flying = false;
-				BuffInfo.RemoveBuff(this, BuffIcon.Fly);
-				SendMessage("You have landed.");
-
-				BaseMount.Dismount(this);
-				return;
-			}
-
-			BlockMountType type = MountBlockReason;
-
-			if (!Alive)
-			{
-				SendLocalizedMessage(1113082); // You may not fly while dead.
-			}
-			else if (IsBodyMod && !(BodyMod == 666 || BodyMod == 667))
-			{
-				SendLocalizedMessage(1112453); // You can't fly in your current form!
-			}
-			else if (type != BlockMountType.None)
-			{
-				switch (type)
-				{
-					case BlockMountType.Dazed:
-						SendLocalizedMessage(1112457);
-						break; // You are still too dazed to fly.
-					case BlockMountType.BolaRecovery:
-						SendLocalizedMessage(1112455);
-						break; // You cannot fly while recovering from a bola throw.
-					case BlockMountType.DismountRecovery:
-						SendLocalizedMessage(1112456);
-						break; // You cannot fly while recovering from a dismount maneuver.
-				}
-				return;
-			}
-			else if (Hits < 25) // TODO confirm
-			{
-				SendLocalizedMessage(1112454); // You must heal before flying.
-			}
-			else
-			{
-				//if (!Flying)
-				//{
-				//	// No message?
-				//	if (Spell is FlySpell)
-				//	{
-				//		FlySpell spell = (FlySpell)Spell;
-				//		spell.Stop();
-				//	}
-				//	new FlySpell(this).Cast();
-				//}
-				//else
-				//{
-				Flying = false;
-				BuffInfo.RemoveBuff(this, BuffIcon.Fly);
-				//}
-			}
+			this.Flying = false;
 		}
 		#endregion
 
@@ -4647,7 +4584,7 @@ namespace Server.Mobiles
 				map = this.Map;
 			}
 
-			Point3D[] list;
+			Point3D[] list = m_TrammelDeathDestinations;
 
 			//if ( map == Map.Trammel )
 			//	list = m_TrammelDeathDestinations;
@@ -4658,7 +4595,7 @@ namespace Server.Mobiles
 			//else if ( map == Map.Tokuno )
 			//	list = m_TokunoDeathDestinations;
 			//else
-			return false;
+			//return false;
 
 			Point3D dest = Point3D.Zero;
 			int sqDistance = int.MaxValue;
