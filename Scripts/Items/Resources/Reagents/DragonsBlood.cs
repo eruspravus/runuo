@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using Server;
 
 namespace Server.Items
@@ -6,7 +6,7 @@ namespace Server.Items
 	public class DragonsBlood : BaseReagent, ICommodity
 	{
 		int ICommodity.DescriptionNumber { get { return LabelNumber; } }
-		bool ICommodity.IsDeedable { get { return Core.ML; } }
+		bool ICommodity.IsDeedable { get { return true; } }
 
 		[Constructable]
 		public DragonsBlood()
