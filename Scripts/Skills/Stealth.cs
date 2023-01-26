@@ -59,11 +59,17 @@ namespace Server.SkillHandlers
 
 		public static TimeSpan OnUse( Mobile m )
 		{
-			if (!m.Hidden && m.Skills[SkillName.Hiding].Base < 100.0)
+			if (!m.Hidden)
 			{
-				m.SendLocalizedMessage(502725); // You must hide first
+				if (!Skills.UseSkill(m, SkillName.Hiding))
+				{
+					m.SendLocalizedMessage(502725); // You must hide first
+					return TimeSpan.FromSeconds(1.0);
+				}
 			}
-			else if ( m.Skills[SkillName.Hiding].Base < HidingRequirement )
+
+
+			if ( m.Skills[SkillName.Hiding].Base < HidingRequirement )
 			{
 				m.SendLocalizedMessage( 502726 ); // You are not hidden well enough.  Become better at hiding.
 				m.RevealingAction();
@@ -108,9 +114,11 @@ namespace Server.SkillHandlers
 					m.SendLocalizedMessage( 502731 ); // You fail in your attempt to move unnoticed.
 					m.RevealingAction();
 				}
+
+				return TimeSpan.FromSeconds(10.0);
 			}
 
-			return TimeSpan.FromSeconds( 10.0 );
+			return TimeSpan.FromSeconds( 1.0 );
 		}
 	}
 }

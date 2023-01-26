@@ -66,9 +66,9 @@ namespace Server.Items
 				foreach (Item i in c.Items)
 				{
 					if (i is BaseWeapon)
-						((BaseWeapon)o).Identified = true;
+						((BaseWeapon)i).Identified = true;
 					else if (i is BaseArmor)
-						((BaseArmor)o).Identified = true;
+						((BaseArmor)i).Identified = true;
 					else if (i is Container)
 						RecursiveContainerId((Container)i);
 				}
