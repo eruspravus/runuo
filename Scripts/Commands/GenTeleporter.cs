@@ -309,136 +309,153 @@ namespace Server.Commands
 				CreateTeleporter( 2685, 2063, 39, 2685, 2063, -20, map, false ); // that should not be a teleporter: on OSI you simply fall under the ground 
 
 				// Misc
+
+				//Wind
 				CreateTeleporter( 5217, 18, 15, 5204, 74, 17, map, false );
 				CreateTeleporter( 5200, 71, 17, 5211, 22, 15, map, false );
-				CreateTeleporter( 1997, 81, 7, 5881, 242, 0, map, false );
-				CreateTeleporter( 5704, 146, -45, 5705, 305, 7, map, false );
-				CreateTeleporter( 5704, 147, -45, 5705, 306, 7, map, false );
-				CreateTeleporter( 5874, 146, 27, 5208, 2323, 31, map, false );
-				CreateTeleporter( 5875, 146, 27, 5208, 2322, 32, map, false );
-				CreateTeleporter( 5876, 146, 27, 5208, 2322, 32, map, false ); 
-				CreateTeleporter( 5877, 146, 27, 5208, 2322, 32, map, false ); 
-				CreateTeleporter( 5923, 169, 1, 5925, 171, 22, map, false );
-				CreateTeleporter( 2399, 198, 0, 5753, 436, 79, map, false );
-				CreateTeleporter( 2400, 198, 0, 5754, 436, 80, map, false );
-				DestroyTeleporter( 5166, 245, 15, map );
-				DestroyTeleporter( 1361, 883, 0, map );
-				CreateTeleporter( 5191, 152, 0, 1367, 891, 0, map, false );
-				CreateTeleporter( 5849, 239, -25, 5831, 324, 27, map, false );
-				CreateTeleporter( 5850, 239, -25, 5832, 324, 26, map, false );
-				CreateTeleporter( 5851, 239, -25, 5833, 324, 28, map, false );
-				CreateTeleporter( 5852, 239, -25, 5834, 324, 27, map, false );
-				CreateTeleporter( 5853, 239, -23, 5835, 324, 27, map, false );
-				CreateTeleporter( 5882, 241, 0, 1998, 81, 5, map, false );
-				CreateTeleporter( 5882, 242, 0, 1998, 81, 5, map, false );
-				CreateTeleporter( 5882, 243, 0, 1998, 81, 5, map, false );
-				CreateTeleporter( 5706, 305, 12, 5705, 146, -45, map, false );
-				CreateTeleporter( 5706, 306, 12, 5705, 147, -45, map, false );
-				CreateTeleporter( 5748, 362, 2, 313, 786, -24, map, false );
-				CreateTeleporter( 5749, 362, 0, 313, 786, -24, map, false );
-				CreateTeleporter( 5750, 362, 3, 314, 786, -24, map, false );
-				CreateTeleporter( 5753, 324, 21, 5670, 2391, 40, map, false );
-				CreateTeleporter( 5831, 323, 34, 5849, 238, -25, map, false );
-				CreateTeleporter( 5832, 323, 34, 5850, 238, -25, map, false );
-				CreateTeleporter( 5833, 323, 33, 5851, 238, -25, map, false );
-				CreateTeleporter( 5834, 323, 33, 5852, 238, -25, map, false );
-				CreateTeleporter( 5835, 323, 33, 5853, 238, -23, map, false );
-				CreateTeleporter( 5658, 423, 8, 5697, 3659, 2, map, false );
-				CreateTeleporter( 5686, 385, 2, 2777, 894, -23, map, false );
-				CreateTeleporter( 5686, 386, 2, 2777, 894, -23, map, false );
-				CreateTeleporter( 5686, 387, 2, 2777, 895, -23, map, false );
-				CreateTeleporter( 5731, 445, -18, 6087, 3676, 18, map, false );
-				CreateTeleporter( 5753, 437, 78, 2400, 199, 0, map, false );
-				CreateTeleporter( 5850, 432, 0, 5127, 3143, 97, map, false );
-				CreateTeleporter( 5850, 433, -2, 5127, 3143, 97, map, false );
-				CreateTeleporter( 5850, 434, -1, 5127, 3143, 97, map, false );
-				CreateTeleporter( 5850, 431, 2, 5127, 3143, 97, map, false );
-				CreateTeleporter( 5826, 465, -1, 1987, 2063, -40, map, false );
-				CreateTeleporter( 5827, 465, -1, 1988, 2063, -40, map, false );
-				CreateTeleporter( 5828, 465, 0, 1989, 2063, -40, map, false );
-				CreateTeleporter( 313, 786, -24, 5748, 361, 2, map, false );
-				CreateTeleporter( 314, 786, -24, 5749, 361, 2, map, false );
-				CreateTeleporter( 2776, 895, -23, 5685, 387, 2, map, false );
-				//CreateTeleporter( 4545, 851, 30, 5736, 3196, 8, map, false );
-				DestroyTeleporter( 4545, 851, 30, map );
-				CreateTeleporter( 4540, 898, 32, 4442, 1122, 5, map, false );
-				CreateTeleporter( 4300, 968, 5, 4442, 1122, 5, map, false );
-				CreateTeleporter( 4436, 1107, 5, 4300, 992, 5, map, false );
-				CreateTeleporter( 4443, 1137, 5, 4487, 1475, 5, map, false );
-				CreateTeleporter( 4449, 1107, 5, 4539, 890, 28, map, false );
-				CreateTeleporter( 4449, 1115, 5, 4671, 1135, 10, map, false );
-				CreateTeleporter( 4663, 1134, 13, 4442, 1122, 5, map, false );
-				CreateTeleporter( 5701, 1320, 16, 5786, 1336, -8, map, false );
-				CreateTeleporter( 5702, 1320, 16, 5787, 1336, -8, map, false );
-				CreateTeleporter( 5703, 1320, 16, 5788, 1336, -8, map, false );
-				CreateTeleporter( 5786, 1335, -13, 5701, 1319, 13, map, false );
-				CreateTeleporter( 5787, 1335, -13, 5702, 1319, 13, map, false );
-				CreateTeleporter( 5788, 1335, -13, 5703, 1319, 13, map, false );
-				CreateTeleporter( 6005, 1380, 1, 5151, 4063, 37, map, false );
-				CreateTeleporter( 6005, 1378, 0, 5151, 4062, 37, map, false );
-				CreateTeleporter( 6005, 1379, 2, 5151, 4062, 37, map, false );
-				CreateTeleporter( 6025, 1344, -26, 5137, 3664, 27, map, false );
-				CreateTeleporter( 6025, 1345, -26, 5137, 3664, 27, map, false );
-				CreateTeleporter( 6025, 1346, -26, 5137, 3665, 31, map, false );
-				CreateTeleporter( 5687, 1424, 38, 2923, 3406, 8, map, false );
-				CreateTeleporter( 5792, 1416, 41, 5758, 2908, 15, map, false );
-				CreateTeleporter( 5792, 1417, 41, 5758, 2909, 15, map, false );
-				CreateTeleporter( 5792, 1415, 41, 5758, 2907, 15, map, false );
-				CreateTeleporter( 5899, 1411, 43, 1630, 3320, 0, map, false );
-				CreateTeleporter( 5900, 1411, 42, 1630, 3320, 0, map, false );
-				CreateTeleporter( 5918, 1412, -29, 5961, 1409, 59, map, false );
-				CreateTeleporter( 5918, 1410, -29, 5961, 1408, 59, map, false );
-				CreateTeleporter( 5918, 1411, -29, 5961, 1408, 59, map, false );
-				CreateTeleporter( 5961, 1408, 59, 5918, 1411, -29, map, false );
-				CreateTeleporter( 5961, 1409, 59, 5918, 1412, -29, map, false );
-				CreateTeleporter( 6125, 1411, 15, 6075, 3332, 4, map, false );
-				CreateTeleporter( 6126, 1411, 15, 6075, 3332, 4, map, false );
-				CreateTeleporter( 6127, 1411, 15, 6075, 3332, 4, map, false );
-				CreateTeleporter( 6137, 1409, 2, 6140, 1432, 4, map, false );
-				CreateTeleporter( 6138, 1409, 2, 6140, 1432, 4, map, false );
-				CreateTeleporter( 6140, 1431, 4, 6137, 1408, 2, map, false );
-				CreateTeleporter( 4496, 1475, 15, 4442, 1122, 5, map, false );
-				CreateTeleporter( 6031, 1501, 42, 1491, 1642, 24, map, false );
-				CreateTeleporter( 6031, 1499, 42, 1491, 1640, 24, map, false );
-				CreateTeleporter( 1491, 1640, 24, 6032, 1499, 31, map, false );
-				CreateTeleporter( 1491, 1642, 24, 6032, 1501, 31, map, false );
-				DestroyTeleporter( 5341, 1602, 0, map );
-				CreateTeleporter( 5340, 1599, 40, 5426, 3122, -74, map, false ); 
-				CreateTeleporter( 5341, 1599, 40, 5426, 3122, -74, map, false );
-				CreateTeleporter( 1987, 2062, -40, 5826, 464, 0, map, false );
-				CreateTeleporter( 1988, 2062, -40, 5827, 464, -1, map, false );
-				CreateTeleporter( 1989, 2062, -40, 5828, 464, -1, map, false );
-				CreateTeleporter( 5203, 2327, 27, 5876, 147, 25, map, false );
-				CreateTeleporter( 5207, 2322, 27, 5877, 147, 25, map, false );
-				CreateTeleporter( 5207, 2323, 26, 5876, 147, 25, map, false );
-				CreateTeleporter( 5670, 2391, 40, 5753, 325, 10, map, false );
-				CreateTeleporter( 5974, 2697, 35, 2985, 2890, 35, map, false );
-				CreateTeleporter( 5267, 2757, 35, 424, 3283, 35, map, false );
-				CreateTeleporter( 5757, 2908, 14, 5791, 1416, 38, map, false );
-				CreateTeleporter( 5757, 2909, 15, 5791, 1417, 40, map, false );
-				CreateTeleporter( 5757, 2907, 15, 5791, 1415, 38, map, false );
-				CreateTeleporter( 1653, 2963, 0, 1677, 2987, 0, map, false );
-				CreateTeleporter( 1677, 2987, 0, 1675, 2987, 20, map, false );
-				CreateTeleporter( 5426, 3123, -80, 5341, 1602, 0, map, false );
-				CreateTeleporter( 5126, 3143, 99, 5849, 432, 1, map, false );
-				//CreateTeleporter( 5736, 3196, 8, 4545, 851, 30, map, false );
-				DestroyTeleporter( 5736, 3196, 8, map );
-				CreateTeleporter( 424, 3283, 35, 5267, 2757, 35, map, false );
-				CreateTeleporter( 1629, 3320, 0, 5899, 1411, 43, map, false );
-				CreateTeleporter( 6075, 3332, 4, 6126, 1410, 15, map, false );
-				CreateTeleporter( 2923, 3405, 6, 5687, 1423, 39, map, false );
-				CreateTeleporter( 1142, 3621, 5, 1414, 3828, 5, map, false );
-				CreateTeleporter( 5137, 3664, 27, 6025, 1344, -26, map, false );
-				CreateTeleporter( 5137, 3665, 31, 6025, 1345, -26, map, false );
-				CreateTeleporter( 5697, 3660, -5, 5658, 424, 0, map, false );
-				CreateTeleporter( 6086, 3676, 16, 5731, 446, -16, map, false );
-				CreateTeleporter( 1409, 3824, 5, 1124, 3623, 5, map, false );
-				CreateTeleporter( 1419, 3832, 5, 1466, 4015, 5, map, false );
-				CreateTeleporter( 1406, 3996, 5, 1414, 3828, 5, map, false );
-				CreateTeleporter( 5150, 4062, 38, 6005, 1378, 0, map, false );
-				CreateTeleporter( 5150, 4063, 38, 6005, 1380, 1, map, false );
-				CreateTeleporter( 5906, 4069, 26, 2494, 3576, 5, map, true );
-				CreateTeleporter( 2985, 2890, 35, 5974, 2697, 35, map, false );
+				DestroyTeleporter(5166, 245, 15, map); //Make One-Way
+				DestroyTeleporter(1361, 883, 0, map); 
+				CreateTeleporter(5191, 152, 0, 1367, 891, 0, map, false);
+
+				//Moonglow
+				DestroyTeleporter(4545, 851, 30, map); //Recsu/Recdu
+
+				CreateTeleporter(4540, 898, 32, 4442, 1122, 5, map, false);
+				CreateTeleporter(4300, 968, 5, 4442, 1122, 5, map, false);
+				CreateTeleporter(4436, 1107, 5, 4300, 992, 5, map, false);
+				CreateTeleporter(4443, 1137, 5, 4487, 1475, 5, map, false);
+				CreateTeleporter(4449, 1107, 5, 4539, 890, 28, map, false);
+				CreateTeleporter(4449, 1115, 5, 4671, 1135, 10, map, false);
+				CreateTeleporter(4663, 1134, 13, 4442, 1122, 5, map, false);
+				CreateTeleporter(4496, 1475, 15, 4442, 1122, 5, map, false);
+
+				//Hidden Valley
+				CreateTeleporter(1653, 2963, 0, 1677, 2987, 0, map, false);
+				CreateTeleporter(1677, 2987, 0, 1675, 2987, 20, map, false);
+
+				//Jhelom Teleporters
+				CreateTeleporter(1142, 3621, 5, 1414, 3828, 5, map, false);
+				CreateTeleporter(1409, 3824, 5, 1124, 3623, 5, map, false);
+				CreateTeleporter(1419, 3832, 5, 1466, 4015, 5, map, false);
+				CreateTeleporter(1406, 3996, 5, 1414, 3828, 5, map, false);
+
+				//ICE
+				DestroyTeleporter(1997, 81, 7, map);
+				//CreateTeleporter( 1997, 81, 7, 5881, 242, 0, map, false ); //Entrance
+				//CreateTeleporter( 5704, 146, -45, 5705, 305, 7, map, false ); //Lvl2
+				//CreateTeleporter( 5704, 147, -45, 5705, 306, 7, map, false );
+				//CreateTeleporter( 5874, 146, 27, 5208, 2323, 31, map, false );
+				//CreateTeleporter( 5875, 146, 27, 5208, 2322, 32, map, false );
+				//CreateTeleporter( 5876, 146, 27, 5208, 2322, 32, map, false ); 
+				//CreateTeleporter( 5877, 146, 27, 5208, 2322, 32, map, false ); 
+				//CreateTeleporter( 5923, 169, 1, 5925, 171, 22, map, false );
+				//CreateTeleporter(5849, 239, -25, 5831, 324, 27, map, false); //RatCave
+				//CreateTeleporter(5850, 239, -25, 5832, 324, 26, map, false);
+				//CreateTeleporter(5851, 239, -25, 5833, 324, 28, map, false);
+				//CreateTeleporter(5852, 239, -25, 5834, 324, 27, map, false); 
+				//CreateTeleporter(5853, 239, -23, 5835, 324, 27, map, false);
+				//CreateTeleporter(5882, 241, 0, 1998, 81, 5, map, false); //Exit
+				//CreateTeleporter(5882, 242, 0, 1998, 81, 5, map, false);
+				//CreateTeleporter(5882, 243, 0, 1998, 81, 5, map, false);
+				//CreateTeleporter(5706, 305, 12, 5705, 146, -45, map, false); //Lvl2Exit
+				//CreateTeleporter(5706, 306, 12, 5705, 147, -45, map, false);
+				//CreateTeleporter(5748, 362, 2, 313, 786, -24, map, false);
+				//CreateTeleporter(5749, 362, 0, 313, 786, -24, map, false);
+				//CreateTeleporter(5750, 362, 3, 314, 786, -24, map, false);
+				//CreateTeleporter(5753, 324, 21, 5670, 2391, 40, map, false);
+				//CreateTeleporter(5831, 323, 34, 5849, 238, -25, map, false);
+				//CreateTeleporter(5832, 323, 34, 5850, 238, -25, map, false);
+				//CreateTeleporter(5833, 323, 33, 5851, 238, -25, map, false);
+				//CreateTeleporter(5834, 323, 33, 5852, 238, -25, map, false);
+				//CreateTeleporter(5835, 323, 33, 5853, 238, -23, map, false);
+
+				//T2A
+				//CreateTeleporter( 2399, 198, 0, 5753, 436, 79, map, false );//T2A Entrance Minoc
+				//CreateTeleporter( 2400, 198, 0, 5754, 436, 80, map, false );
+				//CreateTeleporter( 5658, 423, 8, 5697, 3659, 2, map, false );//Lost Cemetery - Interesting
+				//CreateTeleporter( 5686, 385, 2, 2777, 894, -23, map, false );
+				//CreateTeleporter( 5686, 386, 2, 2777, 894, -23, map, false );
+				//CreateTeleporter( 5686, 387, 2, 2777, 895, -23, map, false );
+				//CreateTeleporter( 5731, 445, -18, 6087, 3676, 18, map, false );
+				//CreateTeleporter( 5753, 437, 78, 2400, 199, 0, map, false );
+				//CreateTeleporter( 5850, 432, 0, 5127, 3143, 97, map, false );
+				//CreateTeleporter( 5850, 433, -2, 5127, 3143, 97, map, false );
+				//CreateTeleporter( 5850, 434, -1, 5127, 3143, 97, map, false );
+				//CreateTeleporter( 5850, 431, 2, 5127, 3143, 97, map, false );
+				//CreateTeleporter( 5826, 465, -1, 1987, 2063, -40, map, false );
+				//CreateTeleporter( 5827, 465, -1, 1988, 2063, -40, map, false );
+				//CreateTeleporter( 5828, 465, 0, 1989, 2063, -40, map, false );
+				//CreateTeleporter( 313, 786, -24, 5748, 361, 2, map, false ); //Yew Prison Entrance
+				//CreateTeleporter( 314, 786, -24, 5749, 361, 2, map, false );
+				//CreateTeleporter( 2776, 895, -23, 5685, 387, 2, map, false ); //Vesper GY
+				////CreateTeleporter( 4545, 851, 30, 5736, 3196, 8, map, false ); //Recsu To Papua
+				//CreateTeleporter( 5701, 1320, 16, 5786, 1336, -8, map, false ); //Khaldun 
+				//CreateTeleporter( 5702, 1320, 16, 5787, 1336, -8, map, false );
+				//CreateTeleporter( 5703, 1320, 16, 5788, 1336, -8, map, false );
+				//CreateTeleporter( 5786, 1335, -13, 5701, 1319, 13, map, false );
+				//CreateTeleporter( 5787, 1335, -13, 5702, 1319, 13, map, false );
+				//CreateTeleporter( 5788, 1335, -13, 5703, 1319, 13, map, false );
+				//CreateTeleporter( 6005, 1380, 1, 5151, 4063, 37, map, false );
+				//CreateTeleporter( 6005, 1378, 0, 5151, 4062, 37, map, false );
+				//CreateTeleporter( 6005, 1379, 2, 5151, 4062, 37, map, false );
+				//CreateTeleporter( 6025, 1344, -26, 5137, 3664, 27, map, false );
+				//CreateTeleporter( 6025, 1345, -26, 5137, 3664, 27, map, false );
+				//CreateTeleporter( 6025, 1346, -26, 5137, 3665, 31, map, false );
+
+				//CreateTeleporter( 5687, 1424, 38, 2923, 3406, 8, map, false ); //Fire
+				//CreateTeleporter( 5792, 1416, 41, 5758, 2908, 15, map, false );
+				//CreateTeleporter( 5792, 1417, 41, 5758, 2909, 15, map, false );
+				//CreateTeleporter( 5792, 1415, 41, 5758, 2907, 15, map, false );
+				//CreateTeleporter( 5899, 1411, 43, 1630, 3320, 0, map, false ); //Delucia Entrance
+				//CreateTeleporter( 5900, 1411, 42, 1630, 3320, 0, map, false );
+				//CreateTeleporter( 5918, 1412, -29, 5961, 1409, 59, map, false );
+				//CreateTeleporter( 5918, 1410, -29, 5961, 1408, 59, map, false );
+				//CreateTeleporter( 5918, 1411, -29, 5961, 1408, 59, map, false );
+				//CreateTeleporter( 5961, 1408, 59, 5918, 1411, -29, map, false );
+				//CreateTeleporter( 5961, 1409, 59, 5918, 1412, -29, map, false );
+				//CreateTeleporter( 6125, 1411, 15, 6075, 3332, 4, map, false );
+				//CreateTeleporter( 6126, 1411, 15, 6075, 3332, 4, map, false );
+				//CreateTeleporter( 6127, 1411, 15, 6075, 3332, 4, map, false );
+				//CreateTeleporter( 6137, 1409, 2, 6140, 1432, 4, map, false );
+				//CreateTeleporter( 6138, 1409, 2, 6140, 1432, 4, map, false );
+				//CreateTeleporter( 6140, 1431, 4, 6137, 1408, 2, map, false );
+				//CreateTeleporter( 6031, 1501, 42, 1491, 1642, 24, map, false );
+				//CreateTeleporter( 6031, 1499, 42, 1491, 1640, 24, map, false );
+
+				//CreateTeleporter( 1491, 1640, 24, 6032, 1499, 31, map, false ); //Brit Sewers
+				//CreateTeleporter( 1491, 1642, 24, 6032, 1501, 31, map, false );
+
+				//DestroyTeleporter( 5341, 1602, 0, map ); //Terra Keep
+				//CreateTeleporter( 5340, 1599, 40, 5426, 3122, -74, map, false ); 
+				//CreateTeleporter( 5341, 1599, 40, 5426, 3122, -74, map, false );
+				//CreateTeleporter( 1987, 2062, -40, 5826, 464, 0, map, false ); //Marble Island
+				//CreateTeleporter( 1988, 2062, -40, 5827, 464, -1, map, false );
+				//CreateTeleporter( 1989, 2062, -40, 5828, 464, -1, map, false );
+				//CreateTeleporter( 5203, 2327, 27, 5876, 147, 25, map, false );
+				//CreateTeleporter( 5207, 2322, 27, 5877, 147, 25, map, false );
+				//CreateTeleporter( 5207, 2323, 26, 5876, 147, 25, map, false );
+				//CreateTeleporter( 5670, 2391, 40, 5753, 325, 10, map, false );
+				//CreateTeleporter( 5974, 2697, 35, 2985, 2890, 35, map, false );
+				//CreateTeleporter( 5267, 2757, 35, 424, 3283, 35, map, false );
+				//CreateTeleporter( 5757, 2908, 14, 5791, 1416, 38, map, false );
+				//CreateTeleporter( 5757, 2909, 15, 5791, 1417, 40, map, false );
+				//CreateTeleporter( 5757, 2907, 15, 5791, 1415, 38, map, false );
+				//CreateTeleporter(5426, 3123, -80, 5341, 1602, 0, map, false);
+				//CreateTeleporter(5126, 3143, 99, 5849, 432, 1, map, false);
+				////CreateTeleporter( 5736, 3196, 8, 4545, 851, 30, map, false );
+				//DestroyTeleporter(5736, 3196, 8, map);
+				//CreateTeleporter( 424, 3283, 35, 5267, 2757, 35, map, false ); //SerpentPillar
+				//CreateTeleporter(2985, 2890, 35, 5974, 2697, 35, map, false);//SerpentPillar
+				//CreateTeleporter( 1629, 3320, 0, 5899, 1411, 43, map, false ); //DelPassage
+				//CreateTeleporter( 6075, 3332, 4, 6126, 1410, 15, map, false );
+				//CreateTeleporter( 2923, 3405, 6, 5687, 1423, 39, map, false ); //SerpHoldPassage
+				//CreateTeleporter( 5137, 3664, 27, 6025, 1344, -26, map, false ); 
+				//CreateTeleporter( 5137, 3665, 31, 6025, 1345, -26, map, false );
+				//CreateTeleporter( 5697, 3660, -5, 5658, 424, 0, map, false );
+				//CreateTeleporter( 6086, 3676, 16, 5731, 446, -16, map, false );
+				//CreateTeleporter(5150, 4062, 38, 6005, 1378, 0, map, false);
+				//CreateTeleporter(5150, 4063, 38, 6005, 1380, 1, map, false);
+				//CreateTeleporter(5906, 4069, 26, 2494, 3576, 5, map, true);
 			}
 
 			public void CreateTeleportersArena(Map map)

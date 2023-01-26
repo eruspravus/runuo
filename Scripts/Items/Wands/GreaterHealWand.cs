@@ -8,13 +8,14 @@ namespace Server.Items
 	public class GreaterHealWand : BaseWand
 	{
 		[Constructable]
-		public GreaterHealWand() : base( WandEffect.GreaterHealing, 1, Core.ML ? 109 : 5 )
+		public GreaterHealWand() : base( WandEffect.GreaterHealing, 1, 5 )
 		{
 		}
 
 		public GreaterHealWand( Serial serial ) : base( serial )
 		{
 		}
+		public override TimeSpan GetUseDelay { get { return TimeSpan.FromSeconds(15.0); } }
 
 		public override void Serialize( GenericWriter writer )
 		{

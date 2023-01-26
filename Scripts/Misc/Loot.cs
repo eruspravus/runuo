@@ -409,11 +409,11 @@ namespace Server
 
 		public static BaseWand RandomWand()
 		{
-			if ( Core.ML )
-				return Construct( m_NewWandTypes ) as BaseWand;
-			else if ( Core.AOS )
-				return Construct( m_WandTypes, m_NewWandTypes ) as BaseWand;
-			else
+			//if ( Core.ML )
+			//	return Construct( m_NewWandTypes ) as BaseWand;
+			//else if ( Core.AOS )
+			//	return Construct( m_WandTypes, m_NewWandTypes ) as BaseWand;
+			//else
 				return Construct( m_OldWandTypes, m_WandTypes, m_NewWandTypes ) as BaseWand;
 		}
 

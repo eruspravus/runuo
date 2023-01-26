@@ -8,13 +8,14 @@ namespace Server.Items
 	public class LightningWand : BaseWand
 	{
 		[Constructable]
-		public LightningWand() : base( WandEffect.Lightning, 5, Core.ML ? 109 : 20 )
+		public LightningWand() : base( WandEffect.Lightning, 5, 20 )
 		{
 		}
 
 		public LightningWand( Serial serial ) : base( serial )
 		{
 		}
+		public override TimeSpan GetUseDelay { get { return TimeSpan.FromSeconds(1.0); } }
 
 		public override void Serialize( GenericWriter writer )
 		{

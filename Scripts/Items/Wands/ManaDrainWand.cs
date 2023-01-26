@@ -15,6 +15,7 @@ namespace Server.Items
 		public ManaDrainWand( Serial serial ) : base( serial )
 		{
 		}
+		public override TimeSpan GetUseDelay { get { return TimeSpan.Zero; } }
 
 		public override void Serialize( GenericWriter writer )
 		{
