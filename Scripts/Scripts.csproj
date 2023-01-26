@@ -1389,11 +1389,7 @@
     <Compile Include="Items\Skill Items\Musical Instruments\TambourineTassel.cs" />
     <Compile Include="Items\Skill Items\Stealth\EggBomb.cs" />
     <Compile Include="Items\Skill Items\Stealth\SmokeBomb.cs" />
-    <Compile Include="Items\Skill Items\Specialized\GlassblowingBook.cs" />
-    <Compile Include="Items\Skill Items\Specialized\MasonryBook.cs" />
     <Compile Include="Items\Skill Items\Specialized\Sand.cs" />
-    <Compile Include="Items\Skill Items\Specialized\SandMiningBook.cs" />
-    <Compile Include="Items\Skill Items\Specialized\StoneMiningBook.cs" />
     <Compile Include="Items\Skill Items\Tailor Items\Dyetubs\BlackDyeTub.cs" />
     <Compile Include="Items\Skill Items\Tailor Items\Dyetubs\BlazeDyeTub.cs" />
     <Compile Include="Items\Skill Items\Tailor Items\Dyetubs\CustomHuePicker.cs" />
