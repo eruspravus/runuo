@@ -9905,6 +9905,7 @@ namespace Server
 
 		internal int m_TypeRef;
 
+		private static int SkillCount = Enum.GetValues(typeof(SkillName)).Length;
 		public Mobile( Serial serial )
 		{
 			m_Region = Map.Internal.DefaultRegion;
@@ -9912,7 +9913,7 @@ namespace Server
 			m_Aggressors = new List<AggressorInfo>();
 			m_Aggressed = new List<AggressorInfo>();
 			m_NextSkillTime = Core.TickCount;
-			m_NextSkillTimeSpec = new long[Skills.Length];
+			m_NextSkillTimeSpec = new long[SkillCount];
 			m_DamageEntries = new List<DamageEntry>();
 
 			Type ourType = this.GetType();
