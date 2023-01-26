@@ -2608,22 +2608,21 @@ namespace Server.Mobiles
 
 		public override void OnDamage(int amount, Mobile from, bool willKill)
 		{
-			int disruptThreshold;
+			//int disruptThreshold;
 
-			if (!Core.AOS)
-				disruptThreshold = 0;
-			else if (from != null && from.Player)
-				disruptThreshold = 18;
-			else
-				disruptThreshold = 25;
+			//if (!Core.AOS)
+			//	disruptThreshold = 0;
+			//else if (from != null && from.Player)
+			//	disruptThreshold = 18;
+			//else
+			//	disruptThreshold = 25;
 
-			if (amount > disruptThreshold)
-			{
+			//if (amount > disruptThreshold)
+			//{
 				BandageContext c = BandageContext.GetContext(this);
-
 				if (c != null)
 					c.Slip();
-			}
+			//}
 
 			//if (Confidence.IsRegenerating(this))
 			//	Confidence.StopRegenerating(this);
@@ -4034,12 +4033,19 @@ namespace Server.Mobiles
 			if (AccessLevel != AccessLevel.Player)
 				return true;
 
+			bool running = (d & Direction.Running) != 0;
+
+			if (running)
+			{
+				BandageContext c = BandageContext.GetContext(this);
+				if (c != null)
+					c.Slip();
+			}
+
 			if (Hidden && DesignContext.Find(this) == null) //Hidden & NOT customizing a house
 			{
 				if (!Mounted && Skills.Stealth.Value >= 25.0)
 				{
-					bool running = (d & Direction.Running) != 0;
-
 					if (running)
 					{
 						if ((AllowedStealthSteps -= 2) <= 0)
