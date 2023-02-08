@@ -191,21 +191,14 @@ namespace Server.Engines.Craft
 			AddCraft( typeof( YewWoodTable ),				1044291, 1044307,	63.1,  88.1,	typeof( Log ), 1044041, 23, 1044351 );
 			AddCraft( typeof( LargeTable ),					1044291, 1044308,	84.2, 109.2,	typeof( Log ), 1044041, 27, 1044351 );
 
-			if( Core.SE )
-			{
-				index = AddCraft( typeof( ElegantLowTable ),	1044291, 1030265,	80.0, 105.0,	typeof( Log ), 1044041, 35, 1044351 );
-				SetNeededExpansion( index, Expansion.SE );
+			//if( Core.SE )
+			//{
+			//	index = AddCraft( typeof( ElegantLowTable ),	1044291, 1030265,	80.0, 105.0,	typeof( Log ), 1044041, 35, 1044351 );
+			//	SetNeededExpansion( index, Expansion.SE );
 
-				index = AddCraft( typeof( PlainLowTable ),		1044291, 1030266,	80.0, 105.0,	typeof( Log ), 1044041, 35, 1044351 );
-				SetNeededExpansion( index, Expansion.SE );
-			}
-
-			if ( Core.ML )
-			{
-				index = AddCraft( typeof( OrnateElvenChair ), 1044291, 1072870, 80.0, 105.0, typeof( Log ), 1044041, 30, 1044351 );
-				AddRecipe( index, 305 );
-				SetNeededExpansion( index, Expansion.ML );
-			}
+			//	index = AddCraft( typeof( PlainLowTable ),		1044291, 1030266,	80.0, 105.0,	typeof( Log ), 1044041, 35, 1044351 );
+			//	SetNeededExpansion( index, Expansion.SE );
+			//}
 
 			// Containers
 			AddCraft( typeof( WoodenBox ),					1044292, 1023709,	21.0,  46.0,	typeof( Log ), 1044041, 10, 1044351 );
@@ -217,87 +210,10 @@ namespace Server.Engines.Craft
 			AddCraft( typeof( FancyArmoire ),				1044292, 1044312,	84.2, 109.2,	typeof( Log ), 1044041, 35, 1044351 );
 			AddCraft( typeof( Armoire ),					1044292, 1022643,	84.2, 109.2,	typeof( Log ), 1044041, 35, 1044351 );
 
-			if( Core.SE )
-			{
-				index = AddCraft( typeof( PlainWoodenChest ),	1044292, 1030251, 90.0, 115.0,	typeof( Log ), 1044041, 30, 1044351 );
-				SetNeededExpansion( index, Expansion.SE );
-
-				index = AddCraft( typeof( OrnateWoodenChest ),	1044292, 1030253, 90.0, 115.0,	typeof( Log ), 1044041, 30, 1044351 );
-				SetNeededExpansion( index, Expansion.SE );
-
-				index = AddCraft( typeof( GildedWoodenChest ),	1044292, 1030255, 90.0, 115.0,	typeof( Log ), 1044041, 30, 1044351 );
-				SetNeededExpansion( index, Expansion.SE );
-
-				index = AddCraft( typeof( WoodenFootLocker ),	1044292, 1030257, 90.0, 115.0,	typeof( Log ), 1044041, 30, 1044351 );
-				SetNeededExpansion( index, Expansion.SE );
-
-				index = AddCraft( typeof( FinishedWoodenChest ),1044292, 1030259, 90.0, 115.0,	typeof( Log ), 1044041, 30, 1044351 );
-				SetNeededExpansion( index, Expansion.SE );
-
-				index = AddCraft( typeof( TallCabinet ),	1044292, 1030261, 90.0, 115.0,	typeof( Log ), 1044041, 35, 1044351 );
-				SetNeededExpansion( index, Expansion.SE );
-
-				index = AddCraft( typeof( ShortCabinet ),	1044292, 1030263, 90.0, 115.0,	typeof( Log ), 1044041, 35, 1044351 );
-				SetNeededExpansion( index, Expansion.SE );
-
-				index = AddCraft( typeof( RedArmoire ),	1044292, 1030328, 90.0, 115.0,	typeof( Log ), 1044041, 40, 1044351 );
-				SetNeededExpansion( index, Expansion.SE );
-
-				index = AddCraft( typeof( ElegantArmoire ),	1044292, 1030330, 90.0, 115.0,	typeof( Log ), 1044041, 40, 1044351 );
-				SetNeededExpansion( index, Expansion.SE );
-
-				index = AddCraft( typeof( MapleArmoire ),	1044292, 1030332, 90.0, 115.0,	typeof( Log ), 1044041, 40, 1044351 );
-				SetNeededExpansion( index, Expansion.SE );
-
-				index = AddCraft( typeof( CherryArmoire ),	1044292, 1030334, 90.0, 115.0,	typeof( Log ), 1044041, 40, 1044351 );
-				SetNeededExpansion( index, Expansion.SE );
-			}
-
 			index = AddCraft( typeof( Keg ), 1044292, 1023711, 57.8, 82.8, typeof( BarrelStaves ), 1044288, 3, 1044253 );
 			AddRes( index, typeof( BarrelHoops ), 1044289, 1, 1044253 );
 			AddRes( index, typeof( BarrelLid ), 1044251, 1, 1044253 );
 
-			if ( Core.ML )
-			{
-				index = AddCraft( typeof( ArcaneBookshelfSouthDeed ), 1044292, 1072871, 94.7, 119.7, typeof( Log ), 1044041, 80, 1044351 );
-				AddRecipe( index, 306 );
-				ForceNonExceptional( index );
-				SetNeededExpansion( index, Expansion.ML );
-
-				index = AddCraft( typeof( ArcaneBookshelfEastDeed ), 1044292, 1073371, 94.7, 119.7, typeof( Log ), 1044041, 80, 1044351 );
-				AddRecipe( index, 307 );
-				ForceNonExceptional( index );
-				SetNeededExpansion( index, Expansion.ML );
-
-				/* TODO
-				index = AddCraft( typeof( OrnateElvenChestSouthDeed ), 1044292, 1072862, 94.7, 119.7, typeof( Log ), 1044041, 40, 1044351 );
-				AddRecipe( index, 308 );
-				ForceNonExceptional( index );
-				SetNeededExpansion( index, Expansion.ML );
-
-				index = AddCraft( typeof( OrnateElvenChestEastDeed ), 1044292, 1073383, 94.7, 119.7, typeof( Log ), 1044041, 40, 1044351 );
-				AddRecipe( index, 309 );
-				ForceNonExceptional( index );
-				SetNeededExpansion( index, Expansion.ML );
-				*/
-
-				index = AddCraft( typeof( ElvenDresserSouthDeed ), 1044292, 1072864, 75.0, 100.0, typeof( Log ), 1044041, 45, 1044351 );
-				AddRecipe( index, 310 );
-				ForceNonExceptional( index );
-				SetNeededExpansion( index, Expansion.ML );
-
-				index = AddCraft( typeof( ElvenDresserEastDeed ), 1044292, 1073388, 75.0, 100.0, typeof( Log ), 1044041, 45, 1044351 );
-				AddRecipe( index, 311 );
-				ForceNonExceptional( index );
-				SetNeededExpansion( index, Expansion.ML );
-
-				/* TODO
-				index = AddCraft( typeof( FancyElvenArmoire ), 1044292, 1072866, 80.0, 105.0, typeof( Log ), 1044041, 60, 1044351 );
-				AddRecipe( index, 312 );
-				ForceNonExceptional( index );
-				SetNeededExpansion( index, Expansion.ML );
-				*/
-			}
 
 			// Staves and Shields
 			AddCraft( typeof( ShepherdsCrook ), Core.ML ? 1044566 : 1044295, 1023713, 78.9, 103.9, typeof( Log ), 1044041, 7, 1044351 );
@@ -311,69 +227,6 @@ namespace Server.Engines.Craft
 				AddSkill( index, SkillName.Tailoring, 40.0, 45.0 );
 				AddRes( index, typeof( Cloth ), 1044286, 5, 1044287 );
 			}
-
-			//if( Core.SE )
-			//{
-			//	index = AddCraft( typeof( Bokuto ), Core.ML ? 1044566 : 1044295, 1030227, 70.0, 95.0, typeof( Log ), 1044041, 6, 1044351 );
-			//	SetNeededExpansion( index, Expansion.SE );
-
-			//	index = AddCraft( typeof( Fukiya ), Core.ML ? 1044566 : 1044295, 1030229, 60.0, 85.0, typeof( Log ), 1044041, 6, 1044351 );
-			//	SetNeededExpansion( index, Expansion.SE );
-
-			//	index = AddCraft( typeof( Tetsubo ), Core.ML ? 1044566 : 1044295, 1030225, 80.0, 140.3, typeof( Log ), 1044041, 10, 1044351 );
-			//	SetNeededExpansion( index, Expansion.SE );
-			//}
-
-			//if ( Core.ML )
-			//{
-			//	index = AddCraft( typeof( PhantomStaff ), 1044566, 1072919, 90.0, 130.0, typeof( Log ), 1044041, 16, 1044351 );
-			//	AddRes( index, typeof( DiseasedBark ), 1032683, 1, 1053098 );
-			//	AddRes( index, typeof( Putrefication ), 1032678, 10, 1053098 );
-			//	AddRes( index, typeof( Taint ), 1032679, 10, 1053098 );
-			//	AddRareRecipe( index, 313 );
-			//	ForceNonExceptional( index );
-			//	SetNeededExpansion( index, Expansion.ML );
-
-			//	index = AddCraft( typeof( ArcanistsWildStaff ), 1044566, 1073549, 63.8, 113.8, typeof( Log ), 1044041, 16, 1044351 );
-			//	AddRes( index, typeof( WhitePearl ), 1026253, 1, 1053098 );
-			//	AddRecipe( index, 314 );
-			//	SetNeededExpansion( index, Expansion.ML );
-
-			//	index = AddCraft( typeof( AncientWildStaff ), 1044566, 1073550, 63.8, 113.8, typeof( Log ), 1044041, 16, 1044351 );
-			//	AddRes( index, typeof( PerfectEmerald ), 1026251, 1, 1053098 );
-			//	AddRecipe( index, 315 );
-			//	SetNeededExpansion( index, Expansion.ML );
-
-			//	index = AddCraft( typeof( ThornedWildStaff ), 1044566, 1073551, 63.8, 113.8, typeof( Log ), 1044041, 16, 1044351 );
-			//	AddRes( index, typeof( FireRuby ), 1026254, 1, 1053098 );
-			//	AddRecipe( index, 316 );
-			//	SetNeededExpansion( index, Expansion.ML );
-
-			//	index = AddCraft( typeof( HardenedWildStaff ), 1044566, 1073552, 63.8, 113.8, typeof( Log ), 1044041, 16, 1044351 );
-			//	AddRes( index, typeof( Turquoise ), 1026250, 1, 1053098 );
-			//	AddRecipe( index, 317 );
-			//	SetNeededExpansion( index, Expansion.ML );
-			//}
-
-			// Armor
-			//if ( Core.ML )
-			//{
-			//	index = AddCraft( typeof( IronwoodCrown ), 1062760, 1072924, 85.0, 120.0, typeof( Log ), 1044041, 10, 1044351 );
-			//	AddRes( index, typeof( DiseasedBark ), 1032683, 1, 1053098 );
-			//	AddRes( index, typeof( Corruption ), 1032676, 10, 1053098 );
-			//	AddRes( index, typeof( Putrefication ), 1032678, 10, 1053098 );
-			//	AddRareRecipe( index, 318 );
-			//	ForceNonExceptional( index );
-			//	SetNeededExpansion( index, Expansion.ML );
-
-			//	index = AddCraft( typeof( BrambleCoat ), 1062760, 1072925, 85.0, 120.0, typeof( Log ), 1044041, 10, 1044351 );
-			//	AddRes( index, typeof( DiseasedBark ), 1032683, 1, 1053098 );
-			//	AddRes( index, typeof( Taint ), 1032679, 10, 1053098 );
-			//	AddRes( index, typeof( Scourge ), 1032677, 10, 1053098 );
-			//	AddRareRecipe( index, 319 );
-			//	ForceNonExceptional( index );
-			//	SetNeededExpansion( index, Expansion.ML );
-			//}
 
 			// Instruments
 			index = AddCraft( typeof( LapHarp ), 1044293, 1023762, 63.1, 88.1, typeof( Log ), 1044041, 20, 1044351 );
@@ -400,29 +253,29 @@ namespace Server.Engines.Craft
 			AddSkill( index, SkillName.Musicianship, 45.0, 50.0 );
 			AddRes( index, typeof( Cloth ), 1044286, 15, 1044287 );
 
-			if( Core.SE )
-			{
-				index = AddCraft( typeof( BambooFlute ), 1044293, 1030247, 80.0, 105.0, typeof( Log ), 1044041, 15, 1044351 );
-				AddSkill( index, SkillName.Musicianship, 45.0, 50.0 );
-				SetNeededExpansion( index, Expansion.SE );
-			}
+			//if( Core.SE )
+			//{
+			//	index = AddCraft( typeof( BambooFlute ), 1044293, 1030247, 80.0, 105.0, typeof( Log ), 1044041, 15, 1044351 );
+			//	AddSkill( index, SkillName.Musicianship, 45.0, 50.0 );
+			//	SetNeededExpansion( index, Expansion.SE );
+			//}
 
-			if ( Core.ML )
-			{
-				index = AddCraft( typeof( TallElvenBedSouthDeed ), 1044290, 1072858, 94.7, 119.7, typeof( Log ), 1044041, 200, 1044351 );
-				AddSkill( index, SkillName.Tailoring, 75.0, 80.0 );
-				AddRes( index, typeof( Cloth ), 1044286, 100, 1044287 );
-				AddRecipe( index, 320 );
-				ForceNonExceptional( index );
-				SetNeededExpansion( index, Expansion.ML );
+			//if ( Core.ML )
+			//{
+			//	index = AddCraft( typeof( TallElvenBedSouthDeed ), 1044290, 1072858, 94.7, 119.7, typeof( Log ), 1044041, 200, 1044351 );
+			//	AddSkill( index, SkillName.Tailoring, 75.0, 80.0 );
+			//	AddRes( index, typeof( Cloth ), 1044286, 100, 1044287 );
+			//	AddRecipe( index, 320 );
+			//	ForceNonExceptional( index );
+			//	SetNeededExpansion( index, Expansion.ML );
 
-				index = AddCraft( typeof( TallElvenBedEastDeed ), 1044290, 1072859, 94.7, 119.7, typeof( Log ), 1044041, 200, 1044351 );
-				AddSkill( index, SkillName.Tailoring, 75.0, 80.0 );
-				AddRes( index, typeof( Cloth ), 1044286, 100, 1044287 );
-				AddRecipe( index, 321 );
-				ForceNonExceptional( index );
-				SetNeededExpansion( index, Expansion.ML );
-			}
+			//	index = AddCraft( typeof( TallElvenBedEastDeed ), 1044290, 1072859, 94.7, 119.7, typeof( Log ), 1044041, 200, 1044351 );
+			//	AddSkill( index, SkillName.Tailoring, 75.0, 80.0 );
+			//	AddRes( index, typeof( Cloth ), 1044286, 100, 1044287 );
+			//	AddRecipe( index, 321 );
+			//	ForceNonExceptional( index );
+			//	SetNeededExpansion( index, Expansion.ML );
+			//}
 
 			// Misc
 			index = AddCraft( typeof( SmallBedSouthDeed ), 1044290, 1044321, 94.7, 119.8, typeof( Log ), 1044041, 100, 1044351 );

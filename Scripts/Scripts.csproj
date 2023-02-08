@@ -1774,7 +1774,6 @@
     <Compile Include="Items\Weapons\Axes\BattleAxe.cs" />
     <Compile Include="Items\Weapons\Axes\DoubleAxe.cs" />
     <Compile Include="Items\Weapons\Axes\ExecutionersAxe.cs" />
-    <Compile Include="Items\Weapons\Axes\GuardianAxe.cs" />
     <Compile Include="Items\Weapons\Axes\Hatchet.cs" />
     <Compile Include="Items\Weapons\Axes\LargeBattleAxe.cs" />
     <Compile Include="Items\Weapons\Axes\Pickaxe.cs" />
@@ -1797,7 +1796,6 @@
     <Compile Include="Items\Weapons\Maces\Mace.cs" />
     <Compile Include="Items\Weapons\Maces\MagicWand.cs" />
     <Compile Include="Items\Weapons\Maces\Maul.cs" />
-    <Compile Include="Items\Weapons\Maces\Scepter.cs" />
     <Compile Include="Items\Weapons\Maces\WarHammer.cs" />
     <Compile Include="Items\Weapons\Maces\WarMace.cs" />
     <Compile Include="Items\Weapons\PoleArms\Bardiche.cs" />
@@ -1812,9 +1810,6 @@
     <Compile Include="Items\Weapons\SlayerGroup.cs" />
     <Compile Include="Items\Weapons\SlayerName.cs" />
     <Compile Include="Items\Weapons\SpearsAndForks\BaseSpear.cs" />
-    <Compile Include="Items\Weapons\SpearsAndForks\BladedStaff.cs" />
-    <Compile Include="Items\Weapons\SpearsAndForks\DoubleBladedStaff.cs" />
-    <Compile Include="Items\Weapons\SpearsAndForks\Pike.cs" />
     <Compile Include="Items\Weapons\SpearsAndForks\Pitchfork.cs" />
     <Compile Include="Items\Weapons\SpearsAndForks\ShortSpear.cs" />
     <Compile Include="Items\Weapons\SpearsAndForks\Spear.cs" />
@@ -2563,7 +2558,6 @@
     <Folder Include="Items\Champion Artifacts\Unique\" />
     <Folder Include="Items\Clothing\Artifacts\" />
     <Folder Include="Items\Shields\Artifacts\" />
-    <Folder Include="Items\Weapons\Artifacts\" />
     <Folder Include="Items\Weapons\Wooden\" />
     <Folder Include="Reputation\" />
   </ItemGroup>
