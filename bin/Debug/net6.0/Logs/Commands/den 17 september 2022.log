@@ -1,0 +1,85 @@
+##############################
+Log started on 2022-09-17 12:08:35
+
+2022-09-17 12:13:46: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'add bed'
+2022-09-17 12:15:52: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'add bowl'
+2022-09-17 12:16:02: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') building at (1442, 1617, 27) in Felucca: "EmptyWoodenBowl"
+2022-09-17 12:16:02: 127.0.0.1: Serials: 0x40000069; 
+2022-09-17 12:16:04: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') building at (1443, 1617, 27) in Felucca: "EmptyWoodenBowl"
+2022-09-17 12:16:04: 127.0.0.1: Serials: 0x40000139; 
+2022-09-17 12:16:13: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') building at (1444, 1615, 27) in Felucca: "PlantBowl"
+2022-09-17 12:16:13: 127.0.0.1: Serials: 0x4000013C; 
+2022-09-17 12:16:14: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') building at (1444, 1616, 27) in Felucca: "PlantBowl"
+2022-09-17 12:16:14: 127.0.0.1: Serials: 0x4000013D; 
+2022-09-17 12:16:15: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') building at (1444, 1615, 27) in Felucca: "PlantBowl"
+2022-09-17 12:16:15: 127.0.0.1: Serials: 0x4000013E; 
+2022-09-17 12:16:17: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') building at (1445, 1615, 27) in Felucca: "PlantBowl"
+2022-09-17 12:16:17: 127.0.0.1: Serials: 0x4000013F; 
+2022-09-17 12:16:17: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') building at (1445, 1615, 27) in Felucca: "PlantBowl"
+2022-09-17 12:16:17: 127.0.0.1: Serials: 0x40000140; 
+2022-09-17 12:16:17: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') building at (1445, 1615, 27) in Felucca: "PlantBowl"
+2022-09-17 12:16:17: 127.0.0.1: Serials: 0x40000141; 
+2022-09-17 12:16:17: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') building at (1445, 1615, 27) in Felucca: "PlantBowl"
+2022-09-17 12:16:17: 127.0.0.1: Serials: 0x40000142; 
+2022-09-17 12:16:17: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') building at (1445, 1615, 27) in Felucca: "PlantBowl"
+2022-09-17 12:16:17: 127.0.0.1: Serials: 0x4000014A; 
+2022-09-17 12:16:18: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') building at (1445, 1615, 27) in Felucca: "PlantBowl"
+2022-09-17 12:16:18: 127.0.0.1: Serials: 0x4000014B; 
+2022-09-17 12:16:18: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') building at (1445, 1615, 27) in Felucca: "PlantBowl"
+2022-09-17 12:16:18: 127.0.0.1: Serials: 0x4000014D; 
+2022-09-17 12:16:22: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') building at (1442, 1618, 27) in Felucca: "WoodenBowl"
+2022-09-17 12:16:22: 127.0.0.1: Serials: 0x40000155; 
+2022-09-17 12:16:23: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') building at (1443, 1618, 27) in Felucca: "WoodenBowl"
+2022-09-17 12:16:23: 127.0.0.1: Serials: 0x40000157; 
+2022-09-17 12:17:31: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'add grave'
+2022-09-17 12:22:17: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') building at (1442, 1617, 27) in Felucca: "WoodenBench"
+2022-09-17 12:22:17: 127.0.0.1: Serials: 0x4000016E; 
+2022-09-17 12:23:08: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'props '
+2022-09-17 12:23:16: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') set property 'PlantHue' of 0x4000020F (PlantItem) to 'Plain'
+2022-09-17 12:23:34: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') set property 'PlantType' of 0x4000020F (PlantItem) to 'Mandrake'
+2022-09-17 12:23:37: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') set property 'PlantStatus' of 0x4000020F (PlantItem) to 'Stage7'
+2022-09-17 12:24:50: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'props '
+2022-09-17 12:25:00: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') set property 'PlantStatus' of 0x40000211 (PlantItem) to 'Stage7'
+2022-09-17 12:25:30: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') set property 'PlantType' of 0x40000211 (PlantItem) to 'Nightshade'
+2022-09-17 12:25:35: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') set property 'PlantHue' of 0x40000211 (PlantItem) to 'Plain'
+2022-09-17 12:25:40: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'dupe '
+2022-09-17 12:25:42: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') duping 0x40000211 (PlantItem) (inBag=False; amount=1)
+2022-09-17 12:25:42: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') duped 0x40000211 (PlantItem) creating 0x4000016F (PlantItem)
+2022-09-17 12:26:04: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'dupe '
+2022-09-17 12:26:11: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'props '
+2022-09-17 12:26:21: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') set property 'PlantType' of 0x4000016F (PlantItem) to 'Ginseng'
+2022-09-17 12:26:49: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'props '
+2022-09-17 12:27:00: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') set property 'Movable' of 0x4000016F (PlantItem) to 'True'
+2022-09-17 12:28:08: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'dupe '
+2022-09-17 12:28:09: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') duping 0x40000157 (WoodenBowl) (inBag=False; amount=1)
+2022-09-17 12:28:09: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') duped 0x40000157 (WoodenBowl) creating 0x40000170 (WoodenBowl)
+2022-09-17 12:28:14: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'dupe '
+2022-09-17 12:28:16: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') duping 0x40000170 (WoodenBowl) (inBag=False; amount=1)
+2022-09-17 12:28:16: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') duped 0x40000170 (WoodenBowl) creating 0x40000179 (WoodenBowl)
+2022-09-17 12:28:19: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'dupe '
+2022-09-17 12:28:21: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') duping 0x40000179 (WoodenBowl) (inBag=False; amount=1)
+2022-09-17 12:28:21: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') duped 0x40000179 (WoodenBowl) creating 0x4000018D (WoodenBowl)
+2022-09-17 12:36:48: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'add garlic'
+2022-09-17 12:36:50: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') building at (1445, 1618, 27) in Felucca: "garlic"
+2022-09-17 12:36:50: 127.0.0.1: Serials: 0x40000202; 
+2022-09-17 12:37:52: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'props '
+2022-09-17 12:38:01: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') set property 'Amount' of 0x40000202 (Garlic) to '5000'
+##############################
+Log started on 2022-09-17 12:39:07
+
+##############################
+Log started on 2022-09-17 12:44:48
+
+2022-09-17 12:59:22: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'add nightshade'
+2022-09-17 12:59:24: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') building at (1442, 1617, 27) in Felucca: "nightshade"
+2022-09-17 12:59:24: 127.0.0.1: Serials: 0x400001A6; 
+2022-09-17 12:59:38: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'props amount 6000'
+2022-09-17 12:59:47: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'set amount 60000'
+2022-09-17 12:59:49: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') set property 'amount' of 0x400001A6 (Nightshade) to '60000'
+2022-09-17 13:00:01: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'add bottle'
+2022-09-17 13:00:02: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') building at (1442, 1617, 27) in Felucca: "bottle"
+2022-09-17 13:00:02: 127.0.0.1: Serials: 0x400001B4; 
+2022-09-17 13:00:09: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'set amount 60000'
+2022-09-17 13:00:11: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') set property 'amount' of 0x40000148 (Bottle) to '60000'
+2022-09-17 13:00:14: 127.0.0.1: Crafting 0x400001B8 (GreaterPoisonPotion) with craft system DefAlchemy
+2022-09-17 13:02:15: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'save '

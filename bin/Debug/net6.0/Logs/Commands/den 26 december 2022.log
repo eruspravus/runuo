@@ -1,0 +1,46 @@
+##############################
+Log started on 2022-12-26 10:28:31
+
+2022-12-26 10:29:49: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'add lute'
+2022-12-26 10:29:51: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') building at (5997, 816, 0) in Felucca: "lute"
+2022-12-26 10:29:51: 127.0.0.1: Serials: 0x40000045; 
+##############################
+Log started on 2022-12-26 10:41:13
+
+2022-12-26 10:43:03: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'props '
+2022-12-26 10:43:43: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'set skills 0'
+2022-12-26 10:43:51: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'setallskills 0'
+2022-12-26 10:43:53: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') set property 'EverySkill.Base' of 0x3 "Generic Player" ('ErusTestus2') to '0'
+2022-12-26 10:44:03: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'help '
+2022-12-26 10:44:38: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'setallskills '
+2022-12-26 10:44:39: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'SetAllSkills 0'
+2022-12-26 10:44:41: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') set property 'EverySkill.Base' of 0x3 "Generic Player" ('ErusTestus2') to '0'
+##############################
+Log started on 2022-12-26 10:46:40
+
+2022-12-26 10:47:06: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'SetAllSkills 0'
+2022-12-26 10:47:07: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') set property 'EverySkill.Base' of 0x3 "Generic Player" ('ErusTestus2') to '0'
+##############################
+Log started on 2022-12-26 10:48:39
+
+2022-12-26 10:49:44: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'SetAllSkills 0'
+2022-12-26 10:49:46: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') set property 'EverySkill.Base' of 0x3 "Generic Player" ('ErusTestus2') to '0'
+2022-12-26 10:50:27: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'set magery 100'
+2022-12-26 10:50:58: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'setskill magery 100'
+2022-12-26 10:51:00: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') set property 'Magery.Base' of 0x3 "Generic Player" ('ErusTestus2') to '100'
+2022-12-26 10:51:09: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'setskill wrestling'
+2022-12-26 10:51:12: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'setskill wrestling 100'
+2022-12-26 10:51:13: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') set property 'Wrestling.Base' of 0x3 "Generic Player" ('ErusTestus2') to '100'
+2022-12-26 10:51:20: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'setskill resist 100'
+2022-12-26 10:51:27: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'setskill magicresist 100'
+2022-12-26 10:51:28: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') set property 'MagicResist.Base' of 0x3 "Generic Player" ('ErusTestus2') to '100'
+2022-12-26 10:51:39: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'setskill evalint 100'
+2022-12-26 10:51:40: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') set property 'EvalInt.Base' of 0x3 "Generic Player" ('ErusTestus2') to '100'
+2022-12-26 10:51:46: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'setskill anatomy 100'
+2022-12-26 10:51:48: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') set property 'Anatomy.Base' of 0x3 "Generic Player" ('ErusTestus2') to '100'
+2022-12-26 10:52:06: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'setskill meditation 100'
+2022-12-26 10:52:08: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') set property 'Meditation.Base' of 0x3 "Generic Player" ('ErusTestus2') to '100'
+2022-12-26 10:52:25: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'setskill healing 100'
+2022-12-26 10:52:26: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') set property 'Healing.Base' of 0x3 "Generic Player" ('ErusTestus2') to '100'
+2022-12-26 10:52:31: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'save '
+2022-12-26 10:54:18: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'save '

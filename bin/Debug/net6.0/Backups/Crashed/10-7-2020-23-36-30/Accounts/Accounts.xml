@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<accounts count="1">
+	<account>
+		<username>erusadmin</username>
+		<email />
+		<newCryptPassword>70-2E-A5-5C-BD-71-26-29-10-FB-77-E7-11-89-49-08-50-B2-1A-DA</newCryptPassword>
+		<accessLevel>Owner</accessLevel>
+		<created>2020-07-10T10:14:54.7591431Z</created>
+		<lastLogin>2020-07-10T23:28:55.1665004Z</lastLogin>
+		<totalGameTime>PT14M1.1111504S</totalGameTime>
+		<chars>
+			<char index="0">241</char>
+			<char index="1">242</char>
+		</chars>
+		<addressList count="1">
+			<ip>127.0.0.1</ip>
+		</addressList>
+		<totalCurrency>0</totalCurrency>
+	</account>
+</accounts>

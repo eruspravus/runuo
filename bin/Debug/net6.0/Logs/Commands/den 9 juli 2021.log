@@ -1,0 +1,128 @@
+##############################
+Log started on 2021-07-09 16:52:53
+
+##############################
+Log started on 2021-07-09 20:33:40
+
+##############################
+Log started on 2021-07-09 20:37:39
+
+##############################
+Log started on 2021-07-09 20:41:25
+
+##############################
+Log started on 2021-07-09 20:45:11
+
+##############################
+Log started on 2021-07-09 20:49:07
+
+2021-07-09 20:49:57: 127.0.0.1: Owner 0x4 "Test" ('ErusAdminus') used command 'admin '
+2021-07-09 20:50:11: 127.0.0.1: Owner 0x4 "Test" ('ErusAdminus') used command 'go '
+2021-07-09 20:52:55: 127.0.0.1: Owner 0x4 "Test" ('ErusAdminus') used command 'go '
+2021-07-09 20:53:10: 127.0.0.1: Owner 0x4 "Test" ('ErusAdminus') used command 'add '
+2021-07-09 20:53:43: 127.0.0.1: Owner 0x4 "Test" ('ErusAdminus') used command 'Add EtherealHiryu'
+2021-07-09 20:53:44: 127.0.0.1: Owner 0x4 "Test" ('ErusAdminus') building at (1364, 1624, 0) in Felucca: "EtherealHiryu"
+2021-07-09 20:53:44: 127.0.0.1: Serials: 0x4000016F; 
+2021-07-09 20:54:15: 127.0.0.1: Owner 0x4 "Test" ('ErusAdminus') used command 'Add EtherealKirin'
+2021-07-09 20:54:16: 127.0.0.1: Owner 0x4 "Test" ('ErusAdminus') building at (1474, 1632, 0) in Felucca: "EtherealKirin"
+2021-07-09 20:54:16: 127.0.0.1: Serials: 0x40000170; 
+2021-07-09 20:54:35: 127.0.0.1: Owner 0x4 "Test" ('ErusAdminus') used command 'Add EtherealCuSidhe'
+2021-07-09 20:54:36: 127.0.0.1: Owner 0x4 "Test" ('ErusAdminus') building at (1475, 1635, 0) in Felucca: "EtherealCuSidhe"
+2021-07-09 20:54:36: 127.0.0.1: Serials: 0x40000171; 
+2021-07-09 20:54:54: 127.0.0.1: Owner 0x4 "Test" ('ErusAdminus') used command 'Add ChargerOfTheFallen'
+2021-07-09 20:54:55: 127.0.0.1: Owner 0x4 "Test" ('ErusAdminus') building at (1446, 1626, 0) in Felucca: "ChargerOfTheFallen"
+2021-07-09 20:54:55: 127.0.0.1: Serials: 0x40000172; 
+2021-07-09 20:55:07: 127.0.0.1: Owner 0x4 "Test" ('ErusAdminus') used command 'Add ChargerOfTheFallen'
+2021-07-09 20:55:10: 127.0.0.1: Owner 0x4 "Test" ('ErusAdminus') building at (1439, 1622, 0) in Felucca: "ChargerOfTheFallen"
+2021-07-09 20:55:10: 127.0.0.1: Serials: 0x40000173; 
+2021-07-09 20:57:47: 127.0.0.1: Owner 0x4 "Test" ('ErusAdminus') used command 'Add AdminRobe'
+2021-07-09 20:57:50: 127.0.0.1: Owner 0x4 "Test" ('ErusAdminus') building at (1405, 1624, 0) in Felucca: "AdminRobe"
+2021-07-09 20:57:50: 127.0.0.1: Serials: 0x40000174; 
+2021-07-09 20:58:15: 127.0.0.1: Owner 0x4 "Test" ('ErusAdminus') used command 'add '
+2021-07-09 20:58:52: 127.0.0.1: Owner 0x4 "Test" ('ErusAdminus') used command 'Add OrnamentOfTheMagician'
+2021-07-09 20:58:53: 127.0.0.1: Owner 0x4 "Test" ('ErusAdminus') building at (1419, 1625, 0) in Felucca: "OrnamentOfTheMagician"
+2021-07-09 20:58:53: 127.0.0.1: Serials: 0x40000175; 
+2021-07-09 21:00:04: 127.0.0.1: Owner 0x4 "Test" ('ErusAdminus') used command 'Add Spear'
+2021-07-09 21:00:05: 127.0.0.1: Owner 0x4 "Test" ('ErusAdminus') building at (1419, 1624, 0) in Felucca: "Spear"
+2021-07-09 21:00:05: 127.0.0.1: Serials: 0x40000176; 
+2021-07-09 21:00:31: 127.0.0.1: Owner 0x4 "Test" ('ErusAdminus') used command 'admin '
+2021-07-09 21:00:50: 127.0.0.1: Owner 0x4 "Test" ('ErusAdminus') used command 'skills '
+2021-07-09 21:01:04: 127.0.0.1: Owner 0x4 "Test" ('ErusAdminus') used command 'props '
+2021-07-09 21:01:11: 127.0.0.1: Owner 0x4 "Test" ('ErusAdminus') set property 'AccuracyLevel' of 0x40000176 (Spear) to 'Supremely'
+2021-07-09 21:01:25: 127.0.0.1: Owner 0x4 "Test" ('ErusAdminus') set property 'DamageLevel' of 0x40000176 (Spear) to 'Vanq'
+2021-07-09 21:01:38: 127.0.0.1: Owner 0x4 "Test" ('ErusAdminus') set property 'DurabilityLevel' of 0x40000176 (Spear) to 'Indestructible'
+2021-07-09 21:01:50: 127.0.0.1: Owner 0x4 "Test" ('ErusAdminus') set property 'Identified' of 0x40000176 (Spear) to 'True'
+2021-07-09 21:02:01: 127.0.0.1: Owner 0x4 "Test" ('ErusAdminus') set property 'HitPoints' of 0x40000176 (Spear) to '255'
+2021-07-09 21:02:14: 127.0.0.1: Owner 0x4 "Test" ('ErusAdminus') set property 'MaxDamage' of 0x40000176 (Spear) to '100'
+2021-07-09 21:02:21: 127.0.0.1: Owner 0x4 "Test" ('ErusAdminus') set property 'MaxHitPoints' of 0x40000176 (Spear) to '255'
+2021-07-09 21:02:29: 127.0.0.1: Owner 0x4 "Test" ('ErusAdminus') set property 'MinDamage' of 0x40000176 (Spear) to '50'
+2021-07-09 21:02:40: 127.0.0.1: Owner 0x4 "Test" ('ErusAdminus') set property 'Poison' of 0x40000176 (Spear) to 'Lethal'
+2021-07-09 21:02:45: 127.0.0.1: Owner 0x4 "Test" ('ErusAdminus') set property 'PoisonCharges' of 0x40000176 (Spear) to '999'
+2021-07-09 21:02:51: 127.0.0.1: Owner 0x4 "Test" ('ErusAdminus') set property 'Quality' of 0x40000176 (Spear) to 'Exceptional'
+2021-07-09 21:02:57: 127.0.0.1: Owner 0x4 "Test" ('ErusAdminus') set property 'Resource' of 0x40000176 (Spear) to 'Valorite'
+2021-07-09 21:03:53: 127.0.0.1: Owner 0x4 "Test" ('ErusAdminus') set property 'Skill_1_Name' of ... to 'Fencing'
+2021-07-09 21:05:06: 127.0.0.1: Owner 0x4 "Test" ('ErusAdminus') used command 'Add Kryss'
+2021-07-09 21:05:07: 127.0.0.1: Owner 0x4 "Test" ('ErusAdminus') building at (1415, 1656, 0) in Felucca: "Kryss"
+2021-07-09 21:05:07: 127.0.0.1: Serials: 0x40000177; 
+2021-07-09 21:05:14: 127.0.0.1: Owner 0x4 "Test" ('ErusAdminus') used command 'props '
+2021-07-09 21:05:25: 127.0.0.1: Owner 0x4 "Test" ('ErusAdminus') set property 'Speed' of 0x40000176 (Spear) to '100'
+2021-07-09 21:08:00: 127.0.0.1: Owner 0x4 "Test" ('ErusAdminus') set property 'Name' of 0x40000176 (Spear) to 'Venomus'
+2021-07-09 21:09:12: 127.0.0.1: Owner 0x4 "Test" ('ErusAdminus') set property 'HitDispel' of ... to '999'
+2021-07-09 21:10:04: 127.0.0.1: Owner 0x4 "Test" ('ErusAdminus') used command 'add bless'
+2021-07-09 21:10:06: 127.0.0.1: Owner 0x4 "Test" ('ErusAdminus') building at (1417, 1659, 0) in Felucca: "bless"
+2021-07-09 21:10:19: 127.0.0.1: Owner 0x4 "Test" ('ErusAdminus') used command 'Add AlbinoFrog'
+2021-07-09 21:13:06: 127.0.0.1: Owner 0x4 "Test" ('ErusAdminus') used command 'Add LargeDragonBoatDeed'
+2021-07-09 21:13:07: 127.0.0.1: Owner 0x4 "Test" ('ErusAdminus') building at (1417, 1659, 0) in Felucca: "LargeDragonBoatDeed"
+2021-07-09 21:13:07: 127.0.0.1: Serials: 0x40000178; 
+2021-07-09 21:13:28: 127.0.0.1: Owner 0x4 "Test" ('ErusAdminus') used command 'Add Harpy'
+2021-07-09 21:13:29: 127.0.0.1: Owner 0x4 "Test" ('ErusAdminus') building at (1442, 1699, 0) in Felucca: "Harpy"
+2021-07-09 21:13:29: 127.0.0.1: Serials: 0xA; 
+##############################
+Log started on 2021-07-09 21:13:34
+
+##############################
+Log started on 2021-07-09 21:17:56
+
+2021-07-09 21:18:25: 127.0.0.1: Owner 0x4 "Test" ('ErusAdminus') used command 'teleport '
+2021-07-09 21:18:29: 127.0.0.1: Owner 0x4 "Test" ('ErusAdminus') used command 'teleport '
+2021-07-09 21:18:31: 127.0.0.1: Owner 0x4 "Test" ('ErusAdminus') used command 'teleport '
+2021-07-09 21:18:42: 127.0.0.1: Owner 0x4 "Test" ('ErusAdminus') used command 'teleport '
+2021-07-09 21:18:44: 127.0.0.1: Owner 0x4 "Test" ('ErusAdminus') used command 'teleport '
+2021-07-09 21:18:49: 127.0.0.1: Owner 0x4 "Test" ('ErusAdminus') used command 'go '
+2021-07-09 21:19:12: 127.0.0.1: Owner 0x4 "Test" ('ErusAdminus') used command 'admin '
+2021-07-09 21:19:18: 127.0.0.1: Owner 0x4 "Test" ('ErusAdminus') used command 'props '
+2021-07-09 21:19:49: 127.0.0.1: Owner 0x4 "Test" ('ErusAdminus') set property 'Dex' of 0x4 "Test" ('ErusAdminus') to '100'
+2021-07-09 21:20:08: 127.0.0.1: Owner 0x4 "Test" ('ErusAdminus') set property 'Int' of 0x4 "Test" ('ErusAdminus') to '1000'
+2021-07-09 21:20:40: 127.0.0.1: Owner 0x4 "Test" ('ErusAdminus') set property 'Str' of 0x4 "Test" ('ErusAdminus') to '100'
+2021-07-09 21:21:51: 127.0.0.1: Owner 0x4 "Test" ('ErusAdminus') used command 'add '
+2021-07-09 21:21:59: 127.0.0.1: Owner 0x4 "Test" ('ErusAdminus') used command 'Add Harpy'
+2021-07-09 21:21:59: 127.0.0.1: Owner 0x4 "Test" ('ErusAdminus') building at (1422, 1626, 0) in Felucca: "Harpy"
+2021-07-09 21:21:59: 127.0.0.1: Serials: 0xA; 
+##############################
+Log started on 2021-07-09 21:22:11
+
+##############################
+Log started on 2021-07-09 21:24:45
+
+2021-07-09 21:24:57: 127.0.0.1: Owner 0x4 "Test" ('ErusAdminus') used command 'go '
+2021-07-09 21:26:46: 127.0.0.1: Owner 0x4 "Test" ('ErusAdminus') used command 'add '
+2021-07-09 21:27:02: 127.0.0.1: Owner 0x4 "Test" ('ErusAdminus') used command 'Add Harpy'
+2021-07-09 21:27:03: 127.0.0.1: Owner 0x4 "Test" ('ErusAdminus') building at (1436, 1533, 0) in Felucca: "Harpy"
+2021-07-09 21:27:03: 127.0.0.1: Serials: 0xA; 
+##############################
+Log started on 2021-07-09 21:33:58
+
+2021-07-09 21:34:11: 127.0.0.1: Owner 0x4 "Test" ('ErusAdminus') used command 'go '
+2021-07-09 21:34:29: 127.0.0.1: Owner 0x4 "Test" ('ErusAdminus') used command 'add '
+2021-07-09 21:34:37: 127.0.0.1: Owner 0x4 "Test" ('ErusAdminus') used command 'Add Harpy'
+2021-07-09 21:34:37: 127.0.0.1: Owner 0x4 "Test" ('ErusAdminus') building at (1434, 1664, 0) in Felucca: "Harpy"
+2021-07-09 21:34:38: 127.0.0.1: Serials: 0xA; 
+##############################
+Log started on 2021-07-09 21:35:03
+
+##############################
+Log started on 2021-07-09 21:35:45
+
+##############################
+Log started on 2021-07-09 21:36:29
+

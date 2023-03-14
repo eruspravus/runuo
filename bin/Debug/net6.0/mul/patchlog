@@ -1,0 +1,8103 @@
+Starting patch session...
+Transferring patch information
+Downloading patch uosa_win32_7-0-11-0.rtp( 64222846 bytes )
+Downloading patch uosa_win32_7-0-11-0.pat( 13 bytes )
+Downloading patch uosa_win32_7-0-11-0.rtp( 64222846 bytes, resuming )
+Downloading patch uosa_win32_7-0-11-0.pat( 13 bytes, resuming )
+Applying patch patch\uosa_win32_7-0-11-0.rtp
+
+-------------------------------------------------------------------------------
+   PATCH  Version 7.00 - RTPatch(R) Professional - Software Update System
+                    DOS/16-bit Windows/32-bit Windows Edition
+
+       (C) Copyright Pocket Soft, Inc., 1991-2002.  All Rights Reserved.
+-------------------------------------------------------------------------------
+
+
+
+----- Processing Patch File -----
+
+
+AnimationFrame2.uop
+Applying MODIFY File Patch for 'AnimationFrame2.uop'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+AnimationSequence.uop
+Applying MODIFY File Patch for 'AnimationSequence.uop'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+animdata.mul
+Applying MODIFY File Patch for 'animdata.mul'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+art.mul
+Applying MODIFY File Patch for 'art.mul'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+artidx.mul
+Applying MODIFY File Patch for 'artidx.mul'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+Bodyconv.def
+Applying MODIFY File Patch for 'Bodyconv.def'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+client.exe
+Applying MODIFY File Patch for 'client.exe'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+Cliloc.enu
+Applying MODIFY File Patch for 'Cliloc.enu'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+Cliloc.jpn
+Applying MODIFY File Patch for 'Cliloc.jpn'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+Credits.dat
+Applying MODIFY File Patch for 'Credits.dat'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+facet00.mul
+Applying MODIFY File Patch for 'facet00.mul'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+facet01.mul
+Applying MODIFY File Patch for 'facet01.mul'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+facet02.mul
+Applying MODIFY File Patch for 'facet02.mul'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+facet03.mul
+Applying MODIFY File Patch for 'facet03.mul'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+facet04.mul
+Applying MODIFY File Patch for 'facet04.mul'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+facet05.mul
+Applying MODIFY File Patch for 'facet05.mul'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+hues.mul
+Applying MODIFY File Patch for 'hues.mul'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+MainMisc.uop
+Applying MODIFY File Patch for 'MainMisc.uop'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+map0x.mul
+Applying MODIFY File Patch for 'map0x.mul'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+mobtypes.txt
+Applying MODIFY File Patch for 'mobtypes.txt'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+multi.idx
+Applying MODIFY File Patch for 'multi.idx'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+multi.mul
+Applying MODIFY File Patch for 'multi.mul'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+staidx0x.mul
+Applying MODIFY File Patch for 'staidx0x.mul'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+statics0x.mul
+Applying MODIFY File Patch for 'statics0x.mul'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+string_dictionary.uop
+Applying MODIFY File Patch for 'string_dictionary.uop'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+texidx.mul
+Applying MODIFY File Patch for 'texidx.mul'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+texmaps.mul
+Applying MODIFY File Patch for 'texmaps.mul'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+tileart.uop
+Applying MODIFY File Patch for 'tileart.uop'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+tiledata.mul
+Applying MODIFY File Patch for 'tiledata.mul'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+
+----- Patch File Processing Complete -----
+
+
+
+
+-----------------------------------------------------
+
+-        Results of Application of Patch File       -
+
+-----------------------------------------------------
+
+File Patches Applied ......................... (  29)
+
+
+   Files Modified .................. (  29)
+
+   Files Renamed. .................. (   0)
+
+   Files Added ..................... (   0)
+
+   Files Deleted ................... (   0)
+
+   Temporary Files Processed........ (   0)
+
+
+File Patches Skipped: New Files Up-To-Date.... (   0)
+
+
+File Patches Ignored: Old Files Missing....... (   0)
+
+                      Old Files Invalid....... (   0)
+
+-----------------------------------------------------
+
+Total File Patches Processed ................. (  29)
+
+-----------------------------------------------------
+
+
+
+
+
+Transferring patch information
+Downloading patch uosa_win32_7-0-11-1.rtp( 57910414 bytes )
+Downloading patch uosa_win32_7-0-11-1.pat( 13 bytes )
+Downloading patch uosa_win32_7-0-11-1.rtp( 57910414 bytes, resuming )
+Downloading patch uosa_win32_7-0-11-1.pat( 13 bytes, resuming )
+Applying patch patch\uosa_win32_7-0-11-1.rtp
+
+-------------------------------------------------------------------------------
+   PATCH  Version 7.00 - RTPatch(R) Professional - Software Update System
+                    DOS/16-bit Windows/32-bit Windows Edition
+
+       (C) Copyright Pocket Soft, Inc., 1991-2002.  All Rights Reserved.
+-------------------------------------------------------------------------------
+
+
+
+----- Processing Patch File -----
+
+
+AnimationFrame2.uop
+Applying MODIFY File Patch for 'AnimationFrame2.uop'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+AnimationSequence.uop
+Applying MODIFY File Patch for 'AnimationSequence.uop'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+client.exe
+Applying MODIFY File Patch for 'client.exe'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+Cliloc.enu
+Applying MODIFY File Patch for 'Cliloc.enu'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+Cliloc.jpn
+Applying MODIFY File Patch for 'Cliloc.jpn'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+radarcol.mul
+Applying MODIFY File Patch for 'radarcol.mul'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+tileart.uop
+Applying MODIFY File Patch for 'tileart.uop'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+tiledata.mul
+Applying MODIFY File Patch for 'tiledata.mul'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+
+----- Patch File Processing Complete -----
+
+
+
+
+-----------------------------------------------------
+
+-        Results of Application of Patch File       -
+
+-----------------------------------------------------
+
+File Patches Applied ......................... (   8)
+
+
+   Files Modified .................. (   8)
+
+   Files Renamed. .................. (   0)
+
+   Files Added ..................... (   0)
+
+   Files Deleted ................... (   0)
+
+   Temporary Files Processed........ (   0)
+
+
+File Patches Skipped: New Files Up-To-Date.... (   0)
+
+
+File Patches Ignored: Old Files Missing....... (   0)
+
+                      Old Files Invalid....... (   0)
+
+-----------------------------------------------------
+
+Total File Patches Processed ................. (   8)
+
+-----------------------------------------------------
+
+
+
+
+
+Transferring patch information
+Downloading patch uosa_win32_7-0-11-2.rtp( 62338658 bytes )
+Downloading patch uosa_win32_7-0-11-2.pat( 13 bytes )
+Downloading patch uosa_win32_7-0-11-2.rtp( 62338658 bytes, resuming )
+Error receiving Starting patch session...
+Transferring patch information
+Downloading patch uosa_win32_7-0-11-2.rtp( 62338658 bytes )
+Downloading patch uosa_win32_7-0-11-2.pat( 13 bytes )
+Downloading patch uosa_win32_7-0-11-2.rtp( 62338658 bytes, resuming )
+Downloading patch uosa_win32_7-0-11-2.pat( 13 bytes, resuming )
+Applying patch patch\uosa_win32_7-0-11-2.rtp
+
+-------------------------------------------------------------------------------
+   PATCH  Version 7.00 - RTPatch(R) Professional - Software Update System
+                    DOS/16-bit Windows/32-bit Windows Edition
+
+       (C) Copyright Pocket Soft, Inc., 1991-2002.  All Rights Reserved.
+-------------------------------------------------------------------------------
+
+
+
+----- Processing Patch File -----
+
+
+AnimationFrame2.uop
+Applying MODIFY File Patch for 'AnimationFrame2.uop'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+AnimationSequence.uop
+Applying MODIFY File Patch for 'AnimationSequence.uop'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+art.mul
+Applying MODIFY File Patch for 'art.mul'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+artidx.mul
+Applying MODIFY File Patch for 'artidx.mul'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+client.exe
+Applying MODIFY File Patch for 'client.exe'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+Cliloc.enu
+Applying MODIFY File Patch for 'Cliloc.enu'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+Cliloc.jpn
+Applying MODIFY File Patch for 'Cliloc.jpn'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+MainMisc.uop
+Applying MODIFY File Patch for 'MainMisc.uop'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+string_dictionary.uop
+Applying MODIFY File Patch for 'string_dictionary.uop'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+tileart.uop
+Applying MODIFY File Patch for 'tileart.uop'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+tiledata.mul
+Applying MODIFY File Patch for 'tiledata.mul'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+
+----- Patch File Processing Complete -----
+
+
+
+
+-----------------------------------------------------
+
+-        Results of Application of Patch File       -
+
+-----------------------------------------------------
+
+File Patches Applied ......................... (  11)
+
+
+   Files Modified .................. (  11)
+
+   Files Renamed. .................. (   0)
+
+   Files Added ..................... (   0)
+
+   Files Deleted ................... (   0)
+
+   Temporary Files Processed........ (   0)
+
+
+File Patches Skipped: New Files Up-To-Date.... (   0)
+
+
+File Patches Ignored: Old Files Missing....... (   0)
+
+                      Old Files Invalid....... (   0)
+
+-----------------------------------------------------
+
+Total File Patches Processed ................. (  11)
+
+-----------------------------------------------------
+
+
+
+
+
+Transferring patch information
+Downloading patch uosa_win32_7-0-11-3.rtp( 131909402 bytes )
+Downloading patch uosa_win32_7-0-11-3.pat( 13 bytes )
+Downloading patch uosa_win32_7-0-11-3.rtp( 131909402 bytes, resuming )
+Downloading patch uosa_win32_7-0-11-3.pat( 13 bytes, resuming )
+Applying patch patch\uosa_win32_7-0-11-3.rtp
+
+-------------------------------------------------------------------------------
+   PATCH  Version 7.00 - RTPatch(R) Professional - Software Update System
+                    DOS/16-bit Windows/32-bit Windows Edition
+
+       (C) Copyright Pocket Soft, Inc., 1991-2002.  All Rights Reserved.
+-------------------------------------------------------------------------------
+
+
+
+----- Processing Patch File -----
+
+
+AnimationFrame2.uop
+Applying MODIFY File Patch for 'AnimationFrame2.uop'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+AnimationFrame3.uop
+Applying MODIFY File Patch for 'AnimationFrame3.uop'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+AnimationSequence.uop
+Applying MODIFY File Patch for 'AnimationSequence.uop'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+art.mul
+Applying MODIFY File Patch for 'art.mul'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+artidx.mul
+Applying MODIFY File Patch for 'artidx.mul'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+client.exe
+Applying MODIFY File Patch for 'client.exe'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+Cliloc.enu
+Applying MODIFY File Patch for 'Cliloc.enu'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+Cliloc.jpn
+Applying MODIFY File Patch for 'Cliloc.jpn'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+hues.mul
+Applying MODIFY File Patch for 'hues.mul'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+MainMisc.uop
+Applying MODIFY File Patch for 'MainMisc.uop'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+map0.mul
+Applying MODIFY File Patch for 'map0.mul'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+multi.idx
+Applying MODIFY File Patch for 'multi.idx'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+multi.mul
+Applying MODIFY File Patch for 'multi.mul'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+radarcol.mul
+Applying MODIFY File Patch for 'radarcol.mul'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+staidx0.mul
+Applying MODIFY File Patch for 'staidx0.mul'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+staidx0x.mul
+Applying MODIFY File Patch for 'staidx0x.mul'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+statics0.mul
+Applying MODIFY File Patch for 'statics0.mul'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+statics0x.mul
+Applying MODIFY File Patch for 'statics0x.mul'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+string_dictionary.uop
+Applying MODIFY File Patch for 'string_dictionary.uop'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+tileart.uop
+Applying MODIFY File Patch for 'tileart.uop'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+tiledata.mul
+Applying MODIFY File Patch for 'tiledata.mul'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+
+----- Patch File Processing Complete -----
+
+
+
+
+-----------------------------------------------------
+
+-        Results of Application of Patch File       -
+
+-----------------------------------------------------
+
+File Patches Applied ......................... (  21)
+
+
+   Files Modified .................. (  21)
+
+   Files Renamed. .................. (   0)
+
+   Files Added ..................... (   0)
+
+   Files Deleted ................... (   0)
+
+   Temporary Files Processed........ (   0)
+
+
+File Patches Skipped: New Files Up-To-Date.... (   0)
+
+
+File Patches Ignored: Old Files Missing....... (   0)
+
+                      Old Files Invalid....... (   0)
+
+-----------------------------------------------------
+
+Total File Patches Processed ................. (  21)
+
+-----------------------------------------------------
+
+
+
+
+
+Transferring patch information
+Downloading patch uosa_win32_7-0-11-4.rtp( 57962051 bytes )
+Downloading patch uosa_win32_7-0-11-4.pat( 13 bytes )
+Downloading patch uosa_win32_7-0-11-4.rtp( 57962051 bytes, resuming )
+Downloading patch uosa_win32_7-0-11-4.pat( 13 bytes, resuming )
+Applying patch patch\uosa_win32_7-0-11-4.rtp
+
+-------------------------------------------------------------------------------
+   PATCH  Version 7.00 - RTPatch(R) Professional - Software Update System
+                    DOS/16-bit Windows/32-bit Windows Edition
+
+       (C) Copyright Pocket Soft, Inc., 1991-2002.  All Rights Reserved.
+-------------------------------------------------------------------------------
+
+
+
+----- Processing Patch File -----
+
+
+AnimationFrame3.uop
+Applying MODIFY File Patch for 'AnimationFrame3.uop'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+AnimationSequence.uop
+Applying MODIFY File Patch for 'AnimationSequence.uop'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+client.exe
+Applying MODIFY File Patch for 'client.exe'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+Cliloc.enu
+Applying MODIFY File Patch for 'Cliloc.enu'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+facet02.mul
+Applying MODIFY File Patch for 'facet02.mul'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+facet05.mul
+Applying MODIFY File Patch for 'facet05.mul'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+MainMisc.uop
+Applying MODIFY File Patch for 'MainMisc.uop'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+map0x.mul
+Applying MODIFY File Patch for 'map0x.mul'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+staidx0x.mul
+Applying MODIFY File Patch for 'staidx0x.mul'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+statics0x.mul
+Applying MODIFY File Patch for 'statics0x.mul'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+string_dictionary.uop
+Applying MODIFY File Patch for 'string_dictionary.uop'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+tileart.uop
+Applying MODIFY File Patch for 'tileart.uop'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+
+----- Patch File Processing Complete -----
+
+
+
+
+-----------------------------------------------------
+
+-        Results of Application of Patch File       -
+
+-----------------------------------------------------
+
+File Patches Applied ......................... (  12)
+
+
+   Files Modified .................. (  12)
+
+   Files Renamed. .................. (   0)
+
+   Files Added ..................... (   0)
+
+   Files Deleted ................... (   0)
+
+   Temporary Files Processed........ (   0)
+
+
+File Patches Skipped: New Files Up-To-Date.... (   0)
+
+
+File Patches Ignored: Old Files Missing....... (   0)
+
+                      Old Files Invalid....... (   0)
+
+-----------------------------------------------------
+
+Total File Patches Processed ................. (  12)
+
+-----------------------------------------------------
+
+
+
+
+
+Transferring patch information
+Downloading patch uosa_win32_7-0-12-0.rtp( 5391103 bytes )
+Downloading patch uosa_win32_7-0-12-0.pat( 13 bytes )
+Downloading patch uosa_win32_7-0-12-0.rtp( 5391103 bytes, resuming )
+Downloading patch uosa_win32_7-0-12-0.pat( 13 bytes, resuming )
+Applying patch patch\uosa_win32_7-0-12-0.rtp
+
+-------------------------------------------------------------------------------
+   PATCH  Version 7.00 - RTPatch(R) Professional - Software Update System
+                    DOS/16-bit Windows/32-bit Windows Edition
+
+       (C) Copyright Pocket Soft, Inc., 1991-2002.  All Rights Reserved.
+-------------------------------------------------------------------------------
+
+
+
+----- Processing Patch File -----
+
+
+AnimationSequence.uop
+Applying MODIFY File Patch for 'AnimationSequence.uop'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+art.mul
+Applying MODIFY File Patch for 'art.mul'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+artidx.mul
+Applying MODIFY File Patch for 'artidx.mul'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+client.exe
+Applying MODIFY File Patch for 'client.exe'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+Cliloc.enu
+Applying MODIFY File Patch for 'Cliloc.enu'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+Cliloc.jpn
+Applying MODIFY File Patch for 'Cliloc.jpn'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+facet00.mul
+Applying MODIFY File Patch for 'facet00.mul'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+facet01.mul
+Applying MODIFY File Patch for 'facet01.mul'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+facet02.mul
+Applying MODIFY File Patch for 'facet02.mul'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+facet03.mul
+Applying MODIFY File Patch for 'facet03.mul'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+facet04.mul
+Applying MODIFY File Patch for 'facet04.mul'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+facet05.mul
+Applying MODIFY File Patch for 'facet05.mul'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+MainMisc.uop
+Applying MODIFY File Patch for 'MainMisc.uop'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+radarcol.mul
+Applying MODIFY File Patch for 'radarcol.mul'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+string_dictionary.uop
+Applying MODIFY File Patch for 'string_dictionary.uop'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+tileart.uop
+Applying MODIFY File Patch for 'tileart.uop'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+tiledata.mul
+Applying MODIFY File Patch for 'tiledata.mul'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+
+----- Patch File Processing Complete -----
+
+
+
+
+-----------------------------------------------------
+
+-        Results of Application of Patch File       -
+
+-----------------------------------------------------
+
+File Patches Applied ......................... (  17)
+
+
+   Files Modified .................. (  17)
+
+   Files Renamed. .................. (   0)
+
+   Files Added ..................... (   0)
+
+   Files Deleted ................... (   0)
+
+   Temporary Files Processed........ (   0)
+
+
+File Patches Skipped: New Files Up-To-Date.... (   0)
+
+
+File Patches Ignored: Old Files Missing....... (   0)
+
+                      Old Files Invalid....... (   0)
+
+-----------------------------------------------------
+
+Total File Patches Processed ................. (  17)
+
+-----------------------------------------------------
+
+
+
+
+
+Transferring patch information
+Downloading patch uosa_win32_7-0-12-1.rtp( 18870 bytes )
+Downloading patch uosa_win32_7-0-12-1.pat( 13 bytes )
+Downloading patch uosa_win32_7-0-12-1.rtp( 18870 bytes, resuming )
+Downloading patch uosa_win32_7-0-12-1.pat( 13 bytes, resuming )
+Applying patch patch\uosa_win32_7-0-12-1.rtp
+
+-------------------------------------------------------------------------------
+   PATCH  Version 7.00 - RTPatch(R) Professional - Software Update System
+                    DOS/16-bit Windows/32-bit Windows Edition
+
+       (C) Copyright Pocket Soft, Inc., 1991-2002.  All Rights Reserved.
+-------------------------------------------------------------------------------
+
+
+
+----- Processing Patch File -----
+
+
+client.exe
+Applying MODIFY File Patch for 'client.exe'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+Cliloc.enu
+Applying MODIFY File Patch for 'Cliloc.enu'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+Cliloc.jpn
+Applying MODIFY File Patch for 'Cliloc.jpn'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+
+----- Patch File Processing Complete -----
+
+
+
+
+-----------------------------------------------------
+
+-        Results of Application of Patch File       -
+
+-----------------------------------------------------
+
+File Patches Applied ......................... (   3)
+
+
+   Files Modified .................. (   3)
+
+   Files Renamed. .................. (   0)
+
+   Files Added ..................... (   0)
+
+   Files Deleted ................... (   0)
+
+   Temporary Files Processed........ (   0)
+
+
+File Patches Skipped: New Files Up-To-Date.... (   0)
+
+
+File Patches Ignored: Old Files Missing....... (   0)
+
+                      Old Files Invalid....... (   0)
+
+-----------------------------------------------------
+
+Total File Patches Processed ................. (   3)
+
+-----------------------------------------------------
+
+
+
+
+
+Transferring patch information
+Downloading patch uosa_win32_7-0-13-0.rtp( 262628737 bytes )
+Downloading patch uosa_win32_7-0-13-0.pat( 13 bytes )
+Downloading patch uosa_win32_7-0-13-0.rtp( 262628737 bytes, resuming )
+Downloading patch uosa_win32_7-0-13-0.pat( 13 bytes, resuming )
+Applying patch patch\uosa_win32_7-0-13-0.rtp
+
+-------------------------------------------------------------------------------
+   PATCH  Version 7.00 - RTPatch(R) Professional - Software Update System
+                    DOS/16-bit Windows/32-bit Windows Edition
+
+       (C) Copyright Pocket Soft, Inc., 1991-2002.  All Rights Reserved.
+-------------------------------------------------------------------------------
+
+
+
+----- Processing Patch File -----
+
+
+AnimationFrame1.uop
+Applying MODIFY File Patch for 'AnimationFrame1.uop'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+AnimationFrame2.uop
+Applying MODIFY File Patch for 'AnimationFrame2.uop'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+AnimationFrame4.uop
+Applying MODIFY File Patch for 'AnimationFrame4.uop'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+AnimationSequence.uop
+Applying MODIFY File Patch for 'AnimationSequence.uop'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+art.mul
+Applying MODIFY File Patch for 'art.mul'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+artidx.mul
+Applying MODIFY File Patch for 'artidx.mul'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+client.exe
+Applying MODIFY File Patch for 'client.exe'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+Cliloc.enu
+Applying MODIFY File Patch for 'Cliloc.enu'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+Cliloc.jpn
+Applying MODIFY File Patch for 'Cliloc.jpn'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+facet00.mul
+Applying MODIFY File Patch for 'facet00.mul'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+facet01.mul
+Applying MODIFY File Patch for 'facet01.mul'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+facet05.mul
+Applying MODIFY File Patch for 'facet05.mul'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+gumpart.mul
+Applying MODIFY File Patch for 'gumpart.mul'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+gumpidx.mul
+Applying MODIFY File Patch for 'gumpidx.mul'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+hues.mul
+Applying MODIFY File Patch for 'hues.mul'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+MainMisc.uop
+Applying MODIFY File Patch for 'MainMisc.uop'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+map0.mul
+Applying MODIFY File Patch for 'map0.mul'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+map0x.mul
+Applying MODIFY File Patch for 'map0x.mul'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+map1.mul
+Applying MODIFY File Patch for 'map1.mul'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+map1x.mul
+Applying ADD File Patch for 'map1x.mul'
+
+
+    Adding New File
+
+    Verifying - Passed!
+
+
+
+End patch
+map5.mul
+Applying MODIFY File Patch for 'map5.mul'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+misc.txt
+Applying MODIFY File Patch for 'misc.txt'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+multi.idx
+Applying MODIFY File Patch for 'multi.idx'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+multi.mul
+Applying MODIFY File Patch for 'multi.mul'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+radarcol.mul
+Applying MODIFY File Patch for 'radarcol.mul'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+staidx0.mul
+Applying MODIFY File Patch for 'staidx0.mul'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+staidx0x.mul
+Applying MODIFY File Patch for 'staidx0x.mul'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+staidx1.mul
+Applying MODIFY File Patch for 'staidx1.mul'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+staidx1x.mul
+Applying ADD File Patch for 'staidx1x.mul'
+
+
+    Adding New File
+
+    Verifying - Passed!
+
+
+
+End patch
+staidx5.mul
+Applying MODIFY File Patch for 'staidx5.mul'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+stairs.txt
+Applying MODIFY File Patch for 'stairs.txt'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+statics0.mul
+Applying MODIFY File Patch for 'statics0.mul'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+statics0x.mul
+Applying MODIFY File Patch for 'statics0x.mul'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+statics1.mul
+Applying MODIFY File Patch for 'statics1.mul'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+statics1x.mul
+Applying ADD File Patch for 'statics1x.mul'
+
+
+    Adding New File
+
+    Verifying - Passed!
+
+
+
+End patch
+statics5.mul
+Applying MODIFY File Patch for 'statics5.mul'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+string_dictionary.uop
+Applying MODIFY File Patch for 'string_dictionary.uop'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+suppinfo.txt
+Applying MODIFY File Patch for 'suppinfo.txt'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+tileart.uop
+Applying MODIFY File Patch for 'tileart.uop'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+tiledata.mul
+Applying MODIFY File Patch for 'tiledata.mul'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+walls.txt
+Applying MODIFY File Patch for 'walls.txt'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+
+----- Patch File Processing Complete -----
+
+
+
+
+-----------------------------------------------------
+
+-        Results of Application of Patch File       -
+
+-----------------------------------------------------
+
+File Patches Applied ......................... (  41)
+
+
+   Files Modified .................. (  38)
+
+   Files Renamed. .................. (   0)
+
+   Files Added ..................... (   3)
+
+   Files Deleted ................... (   0)
+
+   Temporary Files Processed........ (   0)
+
+
+File Patches Skipped: New Files Up-To-Date.... (   0)
+
+
+File Patches Ignored: Old Files Missing....... (   0)
+
+                      Old Files Invalid....... (   0)
+
+-----------------------------------------------------
+
+Total File Patches Processed ................. (  41)
+
+-----------------------------------------------------
+
+
+
+
+
+Transferring patch information
+Downloading patch uosa_win32_7-0-13-1.rtp( 1379075 bytes )
+Downloading patch uosa_win32_7-0-13-1.pat( 13 bytes )
+Downloading patch uosa_win32_7-0-13-1.rtp( 1379075 bytes, resuming )
+Downloading patch uosa_win32_7-0-13-1.pat( 13 bytes, resuming )
+Applying patch patch\uosa_win32_7-0-13-1.rtp
+
+-------------------------------------------------------------------------------
+   PATCH  Version 7.00 - RTPatch(R) Professional - Software Update System
+                    DOS/16-bit Windows/32-bit Windows Edition
+
+       (C) Copyright Pocket Soft, Inc., 1991-2002.  All Rights Reserved.
+-------------------------------------------------------------------------------
+
+
+
+----- Processing Patch File -----
+
+
+AnimationSequence.uop
+Applying MODIFY File Patch for 'AnimationSequence.uop'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+art.mul
+Applying MODIFY File Patch for 'art.mul'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+artidx.mul
+Applying MODIFY File Patch for 'artidx.mul'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+client.exe
+Applying MODIFY File Patch for 'client.exe'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+Cliloc.enu
+Applying MODIFY File Patch for 'Cliloc.enu'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+Cliloc.jpn
+Applying MODIFY File Patch for 'Cliloc.jpn'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+facet01.mul
+Applying MODIFY File Patch for 'facet01.mul'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+MainMisc.uop
+Applying MODIFY File Patch for 'MainMisc.uop'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+staidx1.mul
+Applying MODIFY File Patch for 'staidx1.mul'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+statics1.mul
+Applying MODIFY File Patch for 'statics1.mul'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+string_dictionary.uop
+Applying MODIFY File Patch for 'string_dictionary.uop'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+tileart.uop
+Applying MODIFY File Patch for 'tileart.uop'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+tiledata.mul
+Applying MODIFY File Patch for 'tiledata.mul'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+
+----- Patch File Processing Complete -----
+
+
+
+
+-----------------------------------------------------
+
+-        Results of Application of Patch File       -
+
+-----------------------------------------------------
+
+File Patches Applied ......................... (  13)
+
+
+   Files Modified .................. (  13)
+
+   Files Renamed. .................. (   0)
+
+   Files Added ..................... (   0)
+
+   Files Deleted ................... (   0)
+
+   Temporary Files Processed........ (   0)
+
+
+File Patches Skipped: New Files Up-To-Date.... (   0)
+
+
+File Patches Ignored: Old Files Missing....... (   0)
+
+                      Old Files Invalid....... (   0)
+
+-----------------------------------------------------
+
+Total File Patches Processed ................. (  13)
+
+-----------------------------------------------------
+
+
+
+
+
+Transferring patch information
+Downloading patch uosa_win32_7-0-13-2.rtp( 740264 bytes )
+Downloading patch uosa_win32_7-0-13-2.pat( 13 bytes )
+Downloading patch uosa_win32_7-0-13-2.rtp( 740264 bytes, resuming )
+Downloading patch uosa_win32_7-0-13-2.pat( 13 bytes, resuming )
+Applying patch patch\uosa_win32_7-0-13-2.rtp
+
+-------------------------------------------------------------------------------
+   PATCH  Version 7.00 - RTPatch(R) Professional - Software Update System
+                    DOS/16-bit Windows/32-bit Windows Edition
+
+       (C) Copyright Pocket Soft, Inc., 1991-2002.  All Rights Reserved.
+-------------------------------------------------------------------------------
+
+
+
+----- Processing Patch File -----
+
+
+AnimationSequence.uop
+Applying MODIFY File Patch for 'AnimationSequence.uop'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+artidx.mul
+Applying MODIFY File Patch for 'artidx.mul'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+client.exe
+Applying MODIFY File Patch for 'client.exe'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+Cliloc.enu
+Applying MODIFY File Patch for 'Cliloc.enu'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+Cliloc.jpn
+Applying MODIFY File Patch for 'Cliloc.jpn'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+MainMisc.uop
+Applying MODIFY File Patch for 'MainMisc.uop'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+string_dictionary.uop
+Applying MODIFY File Patch for 'string_dictionary.uop'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+tileart.uop
+Applying MODIFY File Patch for 'tileart.uop'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+
+----- Patch File Processing Complete -----
+
+
+
+
+-----------------------------------------------------
+
+-        Results of Application of Patch File       -
+
+-----------------------------------------------------
+
+File Patches Applied ......................... (   8)
+
+
+   Files Modified .................. (   8)
+
+   Files Renamed. .................. (   0)
+
+   Files Added ..................... (   0)
+
+   Files Deleted ................... (   0)
+
+   Temporary Files Processed........ (   0)
+
+
+File Patches Skipped: New Files Up-To-Date.... (   0)
+
+
+File Patches Ignored: Old Files Missing....... (   0)
+
+                      Old Files Invalid....... (   0)
+
+-----------------------------------------------------
+
+Total File Patches Processed ................. (   8)
+
+-----------------------------------------------------
+
+
+
+
+
+Transferring patch information
+Downloading patch uosa_win32_7-0-13-3.rtp( 1852612 bytes )
+Downloading patch uosa_win32_7-0-13-3.pat( 13 bytes )
+Downloading patch uosa_win32_7-0-13-3.rtp( 1852612 bytes, resuming )
+Downloading patch uosa_win32_7-0-13-3.pat( 13 bytes, resuming )
+Applying patch patch\uosa_win32_7-0-13-3.rtp
+
+-------------------------------------------------------------------------------
+   PATCH  Version 7.00 - RTPatch(R) Professional - Software Update System
+                    DOS/16-bit Windows/32-bit Windows Edition
+
+       (C) Copyright Pocket Soft, Inc., 1991-2002.  All Rights Reserved.
+-------------------------------------------------------------------------------
+
+
+
+----- Processing Patch File -----
+
+
+AnimationSequence.uop
+Applying MODIFY File Patch for 'AnimationSequence.uop'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+art.mul
+Applying MODIFY File Patch for 'art.mul'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+artidx.mul
+Applying MODIFY File Patch for 'artidx.mul'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+client.exe
+Applying MODIFY File Patch for 'client.exe'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+Cliloc.cht
+Applying MODIFY File Patch for 'Cliloc.cht'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+Cliloc.deu
+Applying MODIFY File Patch for 'Cliloc.deu'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+Cliloc.enu
+Applying MODIFY File Patch for 'Cliloc.enu'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+Cliloc.esp
+Applying MODIFY File Patch for 'Cliloc.esp'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+Cliloc.fra
+Applying MODIFY File Patch for 'Cliloc.fra'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+Cliloc.jpn
+Applying MODIFY File Patch for 'Cliloc.jpn'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+Cliloc.kor
+Applying MODIFY File Patch for 'Cliloc.kor'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+MainMisc.uop
+Applying MODIFY File Patch for 'MainMisc.uop'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+map0x.mul
+Applying MODIFY File Patch for 'map0x.mul'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+staidx0x.mul
+Applying MODIFY File Patch for 'staidx0x.mul'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+statics0x.mul
+Applying MODIFY File Patch for 'statics0x.mul'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+string_dictionary.uop
+Applying MODIFY File Patch for 'string_dictionary.uop'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+tileart.uop
+Applying MODIFY File Patch for 'tileart.uop'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+tiledata.mul
+Applying MODIFY File Patch for 'tiledata.mul'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+
+----- Patch File Processing Complete -----
+
+
+
+
+-----------------------------------------------------
+
+-        Results of Application of Patch File       -
+
+-----------------------------------------------------
+
+File Patches Applied ......................... (  18)
+
+
+   Files Modified .................. (  18)
+
+   Files Renamed. .................. (   0)
+
+   Files Added ..................... (   0)
+
+   Files Deleted ................... (   0)
+
+   Temporary Files Processed........ (   0)
+
+
+File Patches Skipped: New Files Up-To-Date.... (   0)
+
+
+File Patches Ignored: Old Files Missing....... (   0)
+
+                      Old Files Invalid....... (   0)
+
+-----------------------------------------------------
+
+Total File Patches Processed ................. (  18)
+
+-----------------------------------------------------
+
+
+
+
+
+Transferring patch information
+Downloading patch uosa_win32_7-0-13-4.rtp( 3813 bytes )
+Downloading patch uosa_win32_7-0-13-4.pat( 13 bytes )
+Downloading patch uosa_win32_7-0-13-4.rtp( 3813 bytes, resuming )
+Downloading patch uosa_win32_7-0-13-4.pat( 13 bytes, resuming )
+Applying patch patch\uosa_win32_7-0-13-4.rtp
+
+-------------------------------------------------------------------------------
+   PATCH  Version 7.00 - RTPatch(R) Professional - Software Update System
+                    DOS/16-bit Windows/32-bit Windows Edition
+
+       (C) Copyright Pocket Soft, Inc., 1991-2002.  All Rights Reserved.
+-------------------------------------------------------------------------------
+
+
+
+----- Processing Patch File -----
+
+
+client.exe
+Applying MODIFY File Patch for 'client.exe'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+Cliloc.cht
+Applying MODIFY File Patch for 'Cliloc.cht'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+Cliloc.deu
+Applying MODIFY File Patch for 'Cliloc.deu'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+Cliloc.enu
+Applying MODIFY File Patch for 'Cliloc.enu'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+Cliloc.esp
+Applying MODIFY File Patch for 'Cliloc.esp'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+Cliloc.fra
+Applying MODIFY File Patch for 'Cliloc.fra'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+Cliloc.jpn
+Applying MODIFY File Patch for 'Cliloc.jpn'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+Cliloc.kor
+Applying MODIFY File Patch for 'Cliloc.kor'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+
+----- Patch File Processing Complete -----
+
+
+
+
+-----------------------------------------------------
+
+-        Results of Application of Patch File       -
+
+-----------------------------------------------------
+
+File Patches Applied ......................... (   8)
+
+
+   Files Modified .................. (   8)
+
+   Files Renamed. .................. (   0)
+
+   Files Added ..................... (   0)
+
+   Files Deleted ................... (   0)
+
+   Temporary Files Processed........ (   0)
+
+
+File Patches Skipped: New Files Up-To-Date.... (   0)
+
+
+File Patches Ignored: Old Files Missing....... (   0)
+
+                      Old Files Invalid....... (   0)
+
+-----------------------------------------------------
+
+Total File Patches Processed ................. (   8)
+
+-----------------------------------------------------
+
+
+
+
+
+Transferring patch information
+Downloading patch uosa_win32_7-0-14-0.rtp( 3788490 bytes )
+Downloading patch uosa_win32_7-0-14-0.pat( 13 bytes )
+Downloading patch uosa_win32_7-0-14-0.rtp( 3788490 bytes, resuming )
+Downloading patch uosa_win32_7-0-14-0.pat( 13 bytes, resuming )
+Applying patch patch\uosa_win32_7-0-14-0.rtp
+
+-------------------------------------------------------------------------------
+   PATCH  Version 7.00 - RTPatch(R) Professional - Software Update System
+                    DOS/16-bit Windows/32-bit Windows Edition
+
+       (C) Copyright Pocket Soft, Inc., 1991-2002.  All Rights Reserved.
+-------------------------------------------------------------------------------
+
+
+
+----- Processing Patch File -----
+
+
+AnimationSequence.uop
+Applying MODIFY File Patch for 'AnimationSequence.uop'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+animdata.mul
+Applying MODIFY File Patch for 'animdata.mul'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+art.mul
+Applying MODIFY File Patch for 'art.mul'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+artidx.mul
+Applying MODIFY File Patch for 'artidx.mul'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+client.exe
+Applying MODIFY File Patch for 'client.exe'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+Cliloc.cht
+Applying MODIFY File Patch for 'Cliloc.cht'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+Cliloc.enu
+Applying MODIFY File Patch for 'Cliloc.enu'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+Cliloc.jpn
+Applying MODIFY File Patch for 'Cliloc.jpn'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+Cliloc.kor
+Applying MODIFY File Patch for 'Cliloc.kor'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+facet00.mul
+Applying MODIFY File Patch for 'facet00.mul'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+facet01.mul
+Applying MODIFY File Patch for 'facet01.mul'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+MainMisc.uop
+Applying MODIFY File Patch for 'MainMisc.uop'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+map0.mul
+Applying MODIFY File Patch for 'map0.mul'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+map0x.mul
+Applying MODIFY File Patch for 'map0x.mul'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+map1.mul
+Applying MODIFY File Patch for 'map1.mul'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+map1x.mul
+Applying MODIFY File Patch for 'map1x.mul'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+misc.txt
+Applying MODIFY File Patch for 'misc.txt'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+multi.idx
+Applying MODIFY File Patch for 'multi.idx'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+multi.mul
+Applying MODIFY File Patch for 'multi.mul'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+radarcol.mul
+Applying MODIFY File Patch for 'radarcol.mul'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+staidx0.mul
+Applying MODIFY File Patch for 'staidx0.mul'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+staidx0x.mul
+Applying MODIFY File Patch for 'staidx0x.mul'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+staidx1.mul
+Applying MODIFY File Patch for 'staidx1.mul'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+staidx1x.mul
+Applying MODIFY File Patch for 'staidx1x.mul'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+stairs.txt
+Applying MODIFY File Patch for 'stairs.txt'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+statics0.mul
+Applying MODIFY File Patch for 'statics0.mul'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+statics0x.mul
+Applying MODIFY File Patch for 'statics0x.mul'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+statics1.mul
+Applying MODIFY File Patch for 'statics1.mul'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+statics1x.mul
+Applying MODIFY File Patch for 'statics1x.mul'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+string_dictionary.uop
+Applying MODIFY File Patch for 'string_dictionary.uop'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+suppinfo.txt
+Applying MODIFY File Patch for 'suppinfo.txt'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+tileart.uop
+Applying MODIFY File Patch for 'tileart.uop'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+tiledata.mul
+Applying MODIFY File Patch for 'tiledata.mul'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+walls.txt
+Applying MODIFY File Patch for 'walls.txt'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+
+----- Patch File Processing Complete -----
+
+
+
+
+-----------------------------------------------------
+
+-        Results of Application of Patch File       -
+
+-----------------------------------------------------
+
+File Patches Applied ......................... (  34)
+
+
+   Files Modified .................. (  34)
+
+   Files Renamed. .................. (   0)
+
+   Files Added ..................... (   0)
+
+   Files Deleted ................... (   0)
+
+   Temporary Files Processed........ (   0)
+
+
+File Patches Skipped: New Files Up-To-Date.... (   0)
+
+
+File Patches Ignored: Old Files Missing....... (   0)
+
+                      Old Files Invalid....... (   0)
+
+-----------------------------------------------------
+
+Total File Patches Processed ................. (  34)
+
+-----------------------------------------------------
+
+
+
+
+
+Transferring patch information
+Downloading patch uosa_win32_7-0-14-2.rtp( 938806 bytes )
+Downloading patch uosa_win32_7-0-14-2.pat( 13 bytes )
+Downloading patch uosa_win32_7-0-14-2.rtp( 938806 bytes, resuming )
+Downloading patch uosa_win32_7-0-14-2.pat( 13 bytes, resuming )
+Applying patch patch\uosa_win32_7-0-14-2.rtp
+
+-------------------------------------------------------------------------------
+   PATCH  Version 7.00 - RTPatch(R) Professional - Software Update System
+                    DOS/16-bit Windows/32-bit Windows Edition
+
+       (C) Copyright Pocket Soft, Inc., 1991-2002.  All Rights Reserved.
+-------------------------------------------------------------------------------
+
+
+
+----- Processing Patch File -----
+
+
+AnimationSequence.uop
+Applying MODIFY File Patch for 'AnimationSequence.uop'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+animdata.mul
+Applying MODIFY File Patch for 'animdata.mul'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+art.mul
+Applying MODIFY File Patch for 'art.mul'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+artidx.mul
+Applying MODIFY File Patch for 'artidx.mul'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+client.exe
+Applying MODIFY File Patch for 'client.exe'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+Cliloc.enu
+Applying MODIFY File Patch for 'Cliloc.enu'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+Cliloc.jpn
+Applying MODIFY File Patch for 'Cliloc.jpn'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+MainMisc.uop
+Applying MODIFY File Patch for 'MainMisc.uop'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+string_dictionary.uop
+Applying MODIFY File Patch for 'string_dictionary.uop'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+tileart.uop
+Applying MODIFY File Patch for 'tileart.uop'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+
+----- Patch File Processing Complete -----
+
+
+
+
+-----------------------------------------------------
+
+-        Results of Application of Patch File       -
+
+-----------------------------------------------------
+
+File Patches Applied ......................... (  10)
+
+
+   Files Modified .................. (  10)
+
+   Files Renamed. .................. (   0)
+
+   Files Added ..................... (   0)
+
+   Files Deleted ................... (   0)
+
+   Temporary Files Processed........ (   0)
+
+
+File Patches Skipped: New Files Up-To-Date.... (   0)
+
+
+File Patches Ignored: Old Files Missing....... (   0)
+
+                      Old Files Invalid....... (   0)
+
+-----------------------------------------------------
+
+Total File Patches Processed ................. (  10)
+
+-----------------------------------------------------
+
+
+
+
+
+Transferring patch information
+Downloading patch uosa_win32_7-0-14-3.rtp( 872563 bytes )
+Downloading patch uosa_win32_7-0-14-3.pat( 13 bytes )
+Downloading patch uosa_win32_7-0-14-3.rtp( 872563 bytes, resuming )
+Downloading patch uosa_win32_7-0-14-3.pat( 13 bytes, resuming )
+Applying patch patch\uosa_win32_7-0-14-3.rtp
+
+-------------------------------------------------------------------------------
+   PATCH  Version 7.00 - RTPatch(R) Professional - Software Update System
+                    DOS/16-bit Windows/32-bit Windows Edition
+
+       (C) Copyright Pocket Soft, Inc., 1991-2002.  All Rights Reserved.
+-------------------------------------------------------------------------------
+
+
+
+----- Processing Patch File -----
+
+
+AnimationSequence.uop
+Applying MODIFY File Patch for 'AnimationSequence.uop'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+art.mul
+Applying MODIFY File Patch for 'art.mul'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+artidx.mul
+Applying MODIFY File Patch for 'artidx.mul'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+client.exe
+Applying MODIFY File Patch for 'client.exe'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+Cliloc.enu
+Applying MODIFY File Patch for 'Cliloc.enu'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+Cliloc.jpn
+Applying MODIFY File Patch for 'Cliloc.jpn'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+MainMisc.uop
+Applying MODIFY File Patch for 'MainMisc.uop'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+string_dictionary.uop
+Applying MODIFY File Patch for 'string_dictionary.uop'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+tileart.uop
+Applying MODIFY File Patch for 'tileart.uop'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+
+----- Patch File Processing Complete -----
+
+
+
+
+-----------------------------------------------------
+
+-        Results of Application of Patch File       -
+
+-----------------------------------------------------
+
+File Patches Applied ......................... (   9)
+
+
+   Files Modified .................. (   9)
+
+   Files Renamed. .................. (   0)
+
+   Files Added ..................... (   0)
+
+   Files Deleted ................... (   0)
+
+   Temporary Files Processed........ (   0)
+
+
+File Patches Skipped: New Files Up-To-Date.... (   0)
+
+
+File Patches Ignored: Old Files Missing....... (   0)
+
+                      Old Files Invalid....... (   0)
+
+-----------------------------------------------------
+
+Total File Patches Processed ................. (   9)
+
+-----------------------------------------------------
+
+
+
+
+
+Transferring patch information
+Downloading patch uosa_win32_7-0-14-4.rtp( 1974361 bytes )
+Downloading patch uosa_win32_7-0-14-4.pat( 13 bytes )
+Downloading patch uosa_win32_7-0-14-4.rtp( 1974361 bytes, resuming )
+Downloading patch uosa_win32_7-0-14-4.pat( 13 bytes, resuming )
+Applying patch patch\uosa_win32_7-0-14-4.rtp
+
+-------------------------------------------------------------------------------
+   PATCH  Version 7.00 - RTPatch(R) Professional - Software Update System
+                    DOS/16-bit Windows/32-bit Windows Edition
+
+       (C) Copyright Pocket Soft, Inc., 1991-2002.  All Rights Reserved.
+-------------------------------------------------------------------------------
+
+
+
+----- Processing Patch File -----
+
+
+AnimationSequence.uop
+Applying MODIFY File Patch for 'AnimationSequence.uop'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+artidx.mul
+Applying MODIFY File Patch for 'artidx.mul'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+client.exe
+Applying MODIFY File Patch for 'client.exe'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+Cliloc.cht
+Applying MODIFY File Patch for 'Cliloc.cht'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+Cliloc.enu
+Applying MODIFY File Patch for 'Cliloc.enu'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+Cliloc.jpn
+Applying MODIFY File Patch for 'Cliloc.jpn'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+Cliloc.kor
+Applying MODIFY File Patch for 'Cliloc.kor'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+facet01.mul
+Applying MODIFY File Patch for 'facet01.mul'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+facet05.mul
+Applying MODIFY File Patch for 'facet05.mul'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+MainMisc.uop
+Applying MODIFY File Patch for 'MainMisc.uop'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+map1.mul
+Applying MODIFY File Patch for 'map1.mul'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+map5.mul
+Applying MODIFY File Patch for 'map5.mul'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+staidx1.mul
+Applying MODIFY File Patch for 'staidx1.mul'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+staidx5.mul
+Applying MODIFY File Patch for 'staidx5.mul'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+statics1.mul
+Applying MODIFY File Patch for 'statics1.mul'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+statics5.mul
+Applying MODIFY File Patch for 'statics5.mul'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+string_dictionary.uop
+Applying MODIFY File Patch for 'string_dictionary.uop'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+tileart.uop
+Applying MODIFY File Patch for 'tileart.uop'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+
+----- Patch File Processing Complete -----
+
+
+
+
+-----------------------------------------------------
+
+-        Results of Application of Patch File       -
+
+-----------------------------------------------------
+
+File Patches Applied ......................... (  18)
+
+
+   Files Modified .................. (  18)
+
+   Files Renamed. .................. (   0)
+
+   Files Added ..................... (   0)
+
+   Files Deleted ................... (   0)
+
+   Temporary Files Processed........ (   0)
+
+
+File Patches Skipped: New Files Up-To-Date.... (   0)
+
+
+File Patches Ignored: Old Files Missing....... (   0)
+
+                      Old Files Invalid....... (   0)
+
+-----------------------------------------------------
+
+Total File Patches Processed ................. (  18)
+
+-----------------------------------------------------
+
+
+
+
+
+Transferring patch information
+Downloading patch uosa_win32_7-0-15-0.rtp( 285 bytes )
+Downloading patch uosa_win32_7-0-15-0.pat( 13 bytes )
+Downloading patch uosa_win32_7-0-15-0.rtp( 285 bytes, resuming )
+Downloading patch uosa_win32_7-0-15-0.pat( 13 bytes, resuming )
+Applying patch patch\uosa_win32_7-0-15-0.rtp
+
+-------------------------------------------------------------------------------
+   PATCH  Version 7.00 - RTPatch(R) Professional - Software Update System
+                    DOS/16-bit Windows/32-bit Windows Edition
+
+       (C) Copyright Pocket Soft, Inc., 1991-2002.  All Rights Reserved.
+-------------------------------------------------------------------------------
+
+
+
+----- Processing Patch File -----
+
+
+client.exe
+Applying MODIFY File Patch for 'client.exe'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+
+----- Patch File Processing Complete -----
+
+
+
+
+-----------------------------------------------------
+
+-        Results of Application of Patch File       -
+
+-----------------------------------------------------
+
+File Patches Applied ......................... (   1)
+
+
+   Files Modified .................. (   1)
+
+   Files Renamed. .................. (   0)
+
+   Files Added ..................... (   0)
+
+   Files Deleted ................... (   0)
+
+   Temporary Files Processed........ (   0)
+
+
+File Patches Skipped: New Files Up-To-Date.... (   0)
+
+
+File Patches Ignored: Old Files Missing....... (   0)
+
+                      Old Files Invalid....... (   0)
+
+-----------------------------------------------------
+
+Total File Patches Processed ................. (   1)
+
+-----------------------------------------------------
+
+
+
+
+
+Transferring patch information
+Downloading patch uosa_win32_7-0-15-1.rtp( 21342 bytes )
+Downloading patch uosa_win32_7-0-15-1.pat( 13 bytes )
+Downloading patch uosa_win32_7-0-15-1.rtp( 21342 bytes, resuming )
+Downloading patch uosa_win32_7-0-15-1.pat( 13 bytes, resuming )
+Applying patch patch\uosa_win32_7-0-15-1.rtp
+
+-------------------------------------------------------------------------------
+   PATCH  Version 7.00 - RTPatch(R) Professional - Software Update System
+                    DOS/16-bit Windows/32-bit Windows Edition
+
+       (C) Copyright Pocket Soft, Inc., 1991-2002.  All Rights Reserved.
+-------------------------------------------------------------------------------
+
+
+
+----- Processing Patch File -----
+
+
+client.exe
+Applying MODIFY File Patch for 'client.exe'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+Cliloc.enu
+Applying MODIFY File Patch for 'Cliloc.enu'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+Cliloc.jpn
+Applying MODIFY File Patch for 'Cliloc.jpn'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+
+----- Patch File Processing Complete -----
+
+
+
+
+-----------------------------------------------------
+
+-        Results of Application of Patch File       -
+
+-----------------------------------------------------
+
+File Patches Applied ......................... (   3)
+
+
+   Files Modified .................. (   3)
+
+   Files Renamed. .................. (   0)
+
+   Files Added ..................... (   0)
+
+   Files Deleted ................... (   0)
+
+   Temporary Files Processed........ (   0)
+
+
+File Patches Skipped: New Files Up-To-Date.... (   0)
+
+
+File Patches Ignored: Old Files Missing....... (   0)
+
+                      Old Files Invalid....... (   0)
+
+-----------------------------------------------------
+
+Total File Patches Processed ................. (   3)
+
+-----------------------------------------------------
+
+
+
+
+
+Transferring patch information
+Downloading patch uosa_win32_7-0-16-0.rtp( 51985560 bytes )
+Downloading patch uosa_win32_7-0-16-0.pat( 13 bytes )
+Downloading patch uosa_win32_7-0-16-0.rtp( 51985560 bytes, resuming )
+Downloading patch uosa_win32_7-0-16-0.pat( 13 bytes, resuming )
+Applying patch patch\uosa_win32_7-0-16-0.rtp
+
+-------------------------------------------------------------------------------
+   PATCH  Version 7.00 - RTPatch(R) Professional - Software Update System
+                    DOS/16-bit Windows/32-bit Windows Edition
+
+       (C) Copyright Pocket Soft, Inc., 1991-2002.  All Rights Reserved.
+-------------------------------------------------------------------------------
+
+
+
+----- Processing Patch File -----
+
+
+AnimationFrame2.uop
+Applying MODIFY File Patch for 'AnimationFrame2.uop'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+AnimationSequence.uop
+Applying MODIFY File Patch for 'AnimationSequence.uop'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+art.mul
+Applying MODIFY File Patch for 'art.mul'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+artidx.mul
+Applying MODIFY File Patch for 'artidx.mul'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+Bodyconv.def
+Applying MODIFY File Patch for 'Bodyconv.def'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+client.exe
+Applying MODIFY File Patch for 'client.exe'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+Cliloc.cht
+Applying MODIFY File Patch for 'Cliloc.cht'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+Cliloc.enu
+Applying MODIFY File Patch for 'Cliloc.enu'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+Cliloc.jpn
+Applying MODIFY File Patch for 'Cliloc.jpn'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+Cliloc.kor
+Applying MODIFY File Patch for 'Cliloc.kor'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+facet05.mul
+Applying MODIFY File Patch for 'facet05.mul'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+gumpart.mul
+Applying MODIFY File Patch for 'gumpart.mul'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+gumpidx.mul
+Applying MODIFY File Patch for 'gumpidx.mul'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+MainMisc.uop
+Applying MODIFY File Patch for 'MainMisc.uop'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+map0x.mul
+Applying MODIFY File Patch for 'map0x.mul'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+map5.mul
+Applying MODIFY File Patch for 'map5.mul'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+mobtypes.txt
+Applying MODIFY File Patch for 'mobtypes.txt'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+Prof.txt
+Applying MODIFY File Patch for 'Prof.txt'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+staidx0x.mul
+Applying MODIFY File Patch for 'staidx0x.mul'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+staidx5.mul
+Applying MODIFY File Patch for 'staidx5.mul'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+statics0x.mul
+Applying MODIFY File Patch for 'statics0x.mul'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+statics5.mul
+Applying MODIFY File Patch for 'statics5.mul'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+string_dictionary.uop
+Applying MODIFY File Patch for 'string_dictionary.uop'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+tileart.uop
+Applying MODIFY File Patch for 'tileart.uop'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+tiledata.mul
+Applying MODIFY File Patch for 'tiledata.mul'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+
+----- Patch File Processing Complete -----
+
+
+
+
+-----------------------------------------------------
+
+-        Results of Application of Patch File       -
+
+-----------------------------------------------------
+
+File Patches Applied ......................... (  25)
+
+
+   Files Modified .................. (  25)
+
+   Files Renamed. .................. (   0)
+
+   Files Added ..................... (   0)
+
+   Files Deleted ................... (   0)
+
+   Temporary Files Processed........ (   0)
+
+
+File Patches Skipped: New Files Up-To-Date.... (   0)
+
+
+File Patches Ignored: Old Files Missing....... (   0)
+
+                      Old Files Invalid....... (   0)
+
+-----------------------------------------------------
+
+Total File Patches Processed ................. (  25)
+
+-----------------------------------------------------
+
+
+
+
+
+Transferring patch information
+Downloading patch uosa_win32_7-0-16-1.rtp( 646812 bytes )
+Downloading patch uosa_win32_7-0-16-1.pat( 13 bytes )
+Downloading patch uosa_win32_7-0-16-1.rtp( 646812 bytes, resuming )
+Downloading patch uosa_win32_7-0-16-1.pat( 13 bytes, resuming )
+Applying patch patch\uosa_win32_7-0-16-1.rtp
+
+-------------------------------------------------------------------------------
+   PATCH  Version 7.00 - RTPatch(R) Professional - Software Update System
+                    DOS/16-bit Windows/32-bit Windows Edition
+
+       (C) Copyright Pocket Soft, Inc., 1991-2002.  All Rights Reserved.
+-------------------------------------------------------------------------------
+
+
+
+----- Processing Patch File -----
+
+
+AnimationSequence.uop
+Applying MODIFY File Patch for 'AnimationSequence.uop'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+artidx.mul
+Applying MODIFY File Patch for 'artidx.mul'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+client.exe
+Applying MODIFY File Patch for 'client.exe'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+Cliloc.enu
+Applying MODIFY File Patch for 'Cliloc.enu'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+Cliloc.jpn
+Applying MODIFY File Patch for 'Cliloc.jpn'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+MainMisc.uop
+Applying MODIFY File Patch for 'MainMisc.uop'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+string_dictionary.uop
+Applying MODIFY File Patch for 'string_dictionary.uop'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+tileart.uop
+Applying MODIFY File Patch for 'tileart.uop'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+tiledata.mul
+Applying MODIFY File Patch for 'tiledata.mul'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+
+----- Patch File Processing Complete -----
+
+
+
+
+-----------------------------------------------------
+
+-        Results of Application of Patch File       -
+
+-----------------------------------------------------
+
+File Patches Applied ......................... (   9)
+
+
+   Files Modified .................. (   9)
+
+   Files Renamed. .................. (   0)
+
+   Files Added ..................... (   0)
+
+   Files Deleted ................... (   0)
+
+   Temporary Files Processed........ (   0)
+
+
+File Patches Skipped: New Files Up-To-Date.... (   0)
+
+
+File Patches Ignored: Old Files Missing....... (   0)
+
+                      Old Files Invalid....... (   0)
+
+-----------------------------------------------------
+
+Total File Patches Processed ................. (   9)
+
+-----------------------------------------------------
+
+
+
+
+
+Transferring patch information
+Downloading patch uosa_win32_7-0-16-3.rtp( 482 bytes )
+Downloading patch uosa_win32_7-0-16-3.pat( 13 bytes )
+Downloading patch uosa_win32_7-0-16-3.rtp( 482 bytes, resuming )
+Downloading patch uosa_win32_7-0-16-3.pat( 13 bytes, resuming )
+Applying patch patch\uosa_win32_7-0-16-3.rtp
+
+-------------------------------------------------------------------------------
+   PATCH  Version 7.00 - RTPatch(R) Professional - Software Update System
+                    DOS/16-bit Windows/32-bit Windows Edition
+
+       (C) Copyright Pocket Soft, Inc., 1991-2002.  All Rights Reserved.
+-------------------------------------------------------------------------------
+
+
+
+----- Processing Patch File -----
+
+
+client.exe
+Applying MODIFY File Patch for 'client.exe'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+Login.cfg
+Applying MODIFY File Patch for 'Login.cfg'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+
+----- Patch File Processing Complete -----
+
+
+
+
+-----------------------------------------------------
+
+-        Results of Application of Patch File       -
+
+-----------------------------------------------------
+
+File Patches Applied ......................... (   2)
+
+
+   Files Modified .................. (   2)
+
+   Files Renamed. .................. (   0)
+
+   Files Added ..................... (   0)
+
+   Files Deleted ................... (   0)
+
+   Temporary Files Processed........ (   0)
+
+
+File Patches Skipped: New Files Up-To-Date.... (   0)
+
+
+File Patches Ignored: Old Files Missing....... (   0)
+
+                      Old Files Invalid....... (   0)
+
+-----------------------------------------------------
+
+Total File Patches Processed ................. (   2)
+
+-----------------------------------------------------
+
+
+
+
+
+Transferring patch information
+Downloading patch uosa_win32_7-0-17-0.rtp( 62809048 bytes )
+Downloading patch uosa_win32_7-0-17-0.pat( 13 bytes )
+Downloading patch uosa_win32_7-0-17-0.rtp( 62809048 bytes, resuming )
+Downloading patch uosa_win32_7-0-17-0.pat( 13 bytes, resuming )
+Applying patch patch\uosa_win32_7-0-17-0.rtp
+
+-------------------------------------------------------------------------------
+   PATCH  Version 7.00 - RTPatch(R) Professional - Software Update System
+                    DOS/16-bit Windows/32-bit Windows Edition
+
+       (C) Copyright Pocket Soft, Inc., 1991-2002.  All Rights Reserved.
+-------------------------------------------------------------------------------
+
+
+
+----- Processing Patch File -----
+
+
+AnimationFrame2.uop
+Applying MODIFY File Patch for 'AnimationFrame2.uop'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+AnimationSequence.uop
+Applying MODIFY File Patch for 'AnimationSequence.uop'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+art.mul
+Applying MODIFY File Patch for 'art.mul'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+artidx.mul
+Applying MODIFY File Patch for 'artidx.mul'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+Bodyconv.def
+Applying MODIFY File Patch for 'Bodyconv.def'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+client.exe
+Applying MODIFY File Patch for 'client.exe'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+Cliloc.enu
+Applying MODIFY File Patch for 'Cliloc.enu'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+Cliloc.jpn
+Applying MODIFY File Patch for 'Cliloc.jpn'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+facet00.mul
+Applying MODIFY File Patch for 'facet00.mul'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+facet01.mul
+Applying MODIFY File Patch for 'facet01.mul'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+hues.mul
+Applying MODIFY File Patch for 'hues.mul'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+MainMisc.uop
+Applying MODIFY File Patch for 'MainMisc.uop'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+map0.mul
+Applying MODIFY File Patch for 'map0.mul'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+map1.mul
+Applying MODIFY File Patch for 'map1.mul'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+mobtypes.txt
+Applying MODIFY File Patch for 'mobtypes.txt'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+staidx0.mul
+Applying MODIFY File Patch for 'staidx0.mul'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+staidx1.mul
+Applying MODIFY File Patch for 'staidx1.mul'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+statics0.mul
+Applying MODIFY File Patch for 'statics0.mul'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+statics1.mul
+Applying MODIFY File Patch for 'statics1.mul'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+string_dictionary.uop
+Applying MODIFY File Patch for 'string_dictionary.uop'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+tileart.uop
+Applying MODIFY File Patch for 'tileart.uop'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+tiledata.mul
+Applying MODIFY File Patch for 'tiledata.mul'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+
+----- Patch File Processing Complete -----
+
+
+
+
+-----------------------------------------------------
+
+-        Results of Application of Patch File       -
+
+-----------------------------------------------------
+
+File Patches Applied ......................... (  22)
+
+
+   Files Modified .................. (  22)
+
+   Files Renamed. .................. (   0)
+
+   Files Added ..................... (   0)
+
+   Files Deleted ................... (   0)
+
+   Temporary Files Processed........ (   0)
+
+
+File Patches Skipped: New Files Up-To-Date.... (   0)
+
+
+File Patches Ignored: Old Files Missing....... (   0)
+
+                      Old Files Invalid....... (   0)
+
+-----------------------------------------------------
+
+Total File Patches Processed ................. (  22)
+
+-----------------------------------------------------
+
+
+
+
+
+Transferring patch information
+Downloading patch uosa_win32_7-0-18-0.rtp( 921897 bytes )
+Downloading patch uosa_win32_7-0-18-0.pat( 13 bytes )
+Downloading patch uosa_win32_7-0-18-0.rtp( 921897 bytes, resuming )
+Downloading patch uosa_win32_7-0-18-0.pat( 13 bytes, resuming )
+Applying patch patch\uosa_win32_7-0-18-0.rtp
+
+-------------------------------------------------------------------------------
+   PATCH  Version 7.00 - RTPatch(R) Professional - Software Update System
+                    DOS/16-bit Windows/32-bit Windows Edition
+
+       (C) Copyright Pocket Soft, Inc., 1991-2002.  All Rights Reserved.
+-------------------------------------------------------------------------------
+
+
+
+----- Processing Patch File -----
+
+
+AnimationSequence.uop
+Applying MODIFY File Patch for 'AnimationSequence.uop'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+art.mul
+Applying MODIFY File Patch for 'art.mul'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+artidx.mul
+Applying MODIFY File Patch for 'artidx.mul'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+client.exe
+Applying MODIFY File Patch for 'client.exe'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+Cliloc.enu
+Applying MODIFY File Patch for 'Cliloc.enu'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+Cliloc.jpn
+Applying MODIFY File Patch for 'Cliloc.jpn'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+hues.mul
+Applying MODIFY File Patch for 'hues.mul'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+MainMisc.uop
+Applying MODIFY File Patch for 'MainMisc.uop'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+string_dictionary.uop
+Applying MODIFY File Patch for 'string_dictionary.uop'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+tileart.uop
+Applying MODIFY File Patch for 'tileart.uop'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+
+----- Patch File Processing Complete -----
+
+
+
+
+-----------------------------------------------------
+
+-        Results of Application of Patch File       -
+
+-----------------------------------------------------
+
+File Patches Applied ......................... (  10)
+
+
+   Files Modified .................. (  10)
+
+   Files Renamed. .................. (   0)
+
+   Files Added ..................... (   0)
+
+   Files Deleted ................... (   0)
+
+   Temporary Files Processed........ (   0)
+
+
+File Patches Skipped: New Files Up-To-Date.... (   0)
+
+
+File Patches Ignored: Old Files Missing....... (   0)
+
+                      Old Files Invalid....... (   0)
+
+-----------------------------------------------------
+
+Total File Patches Processed ................. (  10)
+
+-----------------------------------------------------
+
+
+
+
+
+Transferring patch information
+Downloading patch uosa_win32_7-0-19-0.rtp( 58110232 bytes )
+Downloading patch uosa_win32_7-0-19-0.pat( 13 bytes )
+Downloading patch uosa_win32_7-0-19-0.rtp( 58110232 bytes, resuming )
+Downloading patch uosa_win32_7-0-19-0.pat( 13 bytes, resuming )
+Applying patch patch\uosa_win32_7-0-19-0.rtp
+
+-------------------------------------------------------------------------------
+   PATCH  Version 7.00 - RTPatch(R) Professional - Software Update System
+                    DOS/16-bit Windows/32-bit Windows Edition
+
+       (C) Copyright Pocket Soft, Inc., 1991-2002.  All Rights Reserved.
+-------------------------------------------------------------------------------
+
+
+
+----- Processing Patch File -----
+
+
+AnimationFrame2.uop
+Applying MODIFY File Patch for 'AnimationFrame2.uop'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+AnimationSequence.uop
+Applying MODIFY File Patch for 'AnimationSequence.uop'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+art.mul
+Applying MODIFY File Patch for 'art.mul'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+artidx.mul
+Applying MODIFY File Patch for 'artidx.mul'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+Bodyconv.def
+Applying MODIFY File Patch for 'Bodyconv.def'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+client.exe
+Applying MODIFY File Patch for 'client.exe'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+Cliloc.enu
+Applying MODIFY File Patch for 'Cliloc.enu'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+Cliloc.jpn
+Applying MODIFY File Patch for 'Cliloc.jpn'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+facet00.mul
+Applying MODIFY File Patch for 'facet00.mul'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+facet01.mul
+Applying MODIFY File Patch for 'facet01.mul'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+facet05.mul
+Applying MODIFY File Patch for 'facet05.mul'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+gumpart.mul
+Applying MODIFY File Patch for 'gumpart.mul'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+gumpidx.mul
+Applying MODIFY File Patch for 'gumpidx.mul'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+MainMisc.uop
+Applying MODIFY File Patch for 'MainMisc.uop'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+map0.mul
+Applying MODIFY File Patch for 'map0.mul'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+map1.mul
+Applying MODIFY File Patch for 'map1.mul'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+map5.mul
+Applying MODIFY File Patch for 'map5.mul'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+mobtypes.txt
+Applying MODIFY File Patch for 'mobtypes.txt'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+options.cht
+Applying MODIFY File Patch for 'options.cht'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+options.deu
+Applying MODIFY File Patch for 'options.deu'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+options.enu
+Applying MODIFY File Patch for 'options.enu'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+options.esp
+Applying MODIFY File Patch for 'options.esp'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+options.fra
+Applying MODIFY File Patch for 'options.fra'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+options.JPN
+Applying MODIFY File Patch for 'options.JPN'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+options.kor
+Applying MODIFY File Patch for 'options.kor'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+sound.mul
+Applying MODIFY File Patch for 'sound.mul'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+soundidx.mul
+Applying MODIFY File Patch for 'soundidx.mul'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+staidx0.mul
+Applying MODIFY File Patch for 'staidx0.mul'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+staidx1.mul
+Applying MODIFY File Patch for 'staidx1.mul'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+staidx5.mul
+Applying MODIFY File Patch for 'staidx5.mul'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+statics0.mul
+Applying MODIFY File Patch for 'statics0.mul'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+statics1.mul
+Applying MODIFY File Patch for 'statics1.mul'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+statics5.mul
+Applying MODIFY File Patch for 'statics5.mul'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+string_dictionary.uop
+Applying MODIFY File Patch for 'string_dictionary.uop'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+tileart.uop
+Applying MODIFY File Patch for 'tileart.uop'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+tiledata.mul
+Applying MODIFY File Patch for 'tiledata.mul'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+
+----- Patch File Processing Complete -----
+
+
+
+
+-----------------------------------------------------
+
+-        Results of Application of Patch File       -
+
+-----------------------------------------------------
+
+File Patches Applied ......................... (  36)
+
+
+   Files Modified .................. (  36)
+
+   Files Renamed. .................. (   0)
+
+   Files Added ..................... (   0)
+
+   Files Deleted ................... (   0)
+
+   Temporary Files Processed........ (   0)
+
+
+File Patches Skipped: New Files Up-To-Date.... (   0)
+
+
+File Patches Ignored: Old Files Missing....... (   0)
+
+                      Old Files Invalid....... (   0)
+
+-----------------------------------------------------
+
+Total File Patches Processed ................. (  36)
+
+-----------------------------------------------------
+
+
+
+
+
+Transferring patch information
+Downloading patch uosa_win32_7-0-19-1.rtp( 611714 bytes )
+Downloading patch uosa_win32_7-0-19-1.pat( 13 bytes )
+Downloading patch uosa_win32_7-0-19-1.rtp( 611714 bytes, resuming )
+Downloading patch uosa_win32_7-0-19-1.pat( 13 bytes, resuming )
+Applying patch patch\uosa_win32_7-0-19-1.rtp
+
+-------------------------------------------------------------------------------
+   PATCH  Version 7.00 - RTPatch(R) Professional - Software Update System
+                    DOS/16-bit Windows/32-bit Windows Edition
+
+       (C) Copyright Pocket Soft, Inc., 1991-2002.  All Rights Reserved.
+-------------------------------------------------------------------------------
+
+
+
+----- Processing Patch File -----
+
+
+AnimationSequence.uop
+Applying MODIFY File Patch for 'AnimationSequence.uop'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+artidx.mul
+Applying MODIFY File Patch for 'artidx.mul'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+client.exe
+Applying MODIFY File Patch for 'client.exe'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+Cliloc.enu
+Applying MODIFY File Patch for 'Cliloc.enu'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+Cliloc.jpn
+Applying MODIFY File Patch for 'Cliloc.jpn'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+MainMisc.uop
+Applying MODIFY File Patch for 'MainMisc.uop'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+string_dictionary.uop
+Applying MODIFY File Patch for 'string_dictionary.uop'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+tileart.uop
+Applying MODIFY File Patch for 'tileart.uop'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+
+----- Patch File Processing Complete -----
+
+
+
+
+-----------------------------------------------------
+
+-        Results of Application of Patch File       -
+
+-----------------------------------------------------
+
+File Patches Applied ......................... (   8)
+
+
+   Files Modified .................. (   8)
+
+   Files Renamed. .................. (   0)
+
+   Files Added ..................... (   0)
+
+   Files Deleted ................... (   0)
+
+   Temporary Files Processed........ (   0)
+
+
+File Patches Skipped: New Files Up-To-Date.... (   0)
+
+
+File Patches Ignored: Old Files Missing....... (   0)
+
+                      Old Files Invalid....... (   0)
+
+-----------------------------------------------------
+
+Total File Patches Processed ................. (   8)
+
+-----------------------------------------------------
+
+
+
+
+
+Transferring patch information
+Downloading patch uosa_win32_7-0-20-0.rtp( 792364 bytes )
+Downloading patch uosa_win32_7-0-20-0.pat( 13 bytes )
+Downloading patch uosa_win32_7-0-20-0.rtp( 792364 bytes, resuming )
+Downloading patch uosa_win32_7-0-20-0.pat( 13 bytes, resuming )
+Applying patch patch\uosa_win32_7-0-20-0.rtp
+
+-------------------------------------------------------------------------------
+   PATCH  Version 7.00 - RTPatch(R) Professional - Software Update System
+                    DOS/16-bit Windows/32-bit Windows Edition
+
+       (C) Copyright Pocket Soft, Inc., 1991-2002.  All Rights Reserved.
+-------------------------------------------------------------------------------
+
+
+
+----- Processing Patch File -----
+
+
+AnimationSequence.uop
+Applying MODIFY File Patch for 'AnimationSequence.uop'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+client.exe
+Applying MODIFY File Patch for 'client.exe'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+Cliloc.enu
+Applying MODIFY File Patch for 'Cliloc.enu'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+Cliloc.jpn
+Applying MODIFY File Patch for 'Cliloc.jpn'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+MainMisc.uop
+Applying MODIFY File Patch for 'MainMisc.uop'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+string_dictionary.uop
+Applying MODIFY File Patch for 'string_dictionary.uop'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+tileart.uop
+Applying MODIFY File Patch for 'tileart.uop'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+
+----- Patch File Processing Complete -----
+
+
+
+
+-----------------------------------------------------
+
+-        Results of Application of Patch File       -
+
+-----------------------------------------------------
+
+File Patches Applied ......................... (   7)
+
+
+   Files Modified .................. (   7)
+
+   Files Renamed. .................. (   0)
+
+   Files Added ..................... (   0)
+
+   Files Deleted ................... (   0)
+
+   Temporary Files Processed........ (   0)
+
+
+File Patches Skipped: New Files Up-To-Date.... (   0)
+
+
+File Patches Ignored: Old Files Missing....... (   0)
+
+                      Old Files Invalid....... (   0)
+
+-----------------------------------------------------
+
+Total File Patches Processed ................. (   7)
+
+-----------------------------------------------------
+
+
+
+
+
+Transferring patch information
+Downloading patch uosa_win32_7-0-21-1.rtp( 779886 bytes )
+Downloading patch uosa_win32_7-0-21-1.pat( 13 bytes )
+Downloading patch uosa_win32_7-0-21-1.rtp( 779886 bytes, resuming )
+Downloading patch uosa_win32_7-0-21-1.pat( 13 bytes, resuming )
+Applying patch patch\uosa_win32_7-0-21-1.rtp
+
+-------------------------------------------------------------------------------
+   PATCH  Version 7.00 - RTPatch(R) Professional - Software Update System
+                    DOS/16-bit Windows/32-bit Windows Edition
+
+       (C) Copyright Pocket Soft, Inc., 1991-2002.  All Rights Reserved.
+-------------------------------------------------------------------------------
+
+
+
+----- Processing Patch File -----
+
+
+AnimationSequence.uop
+Applying MODIFY File Patch for 'AnimationSequence.uop'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+client.exe
+Applying MODIFY File Patch for 'client.exe'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+Cliloc.enu
+Applying MODIFY File Patch for 'Cliloc.enu'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+Cliloc.jpn
+Applying MODIFY File Patch for 'Cliloc.jpn'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+MainMisc.uop
+Applying MODIFY File Patch for 'MainMisc.uop'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+string_dictionary.uop
+Applying MODIFY File Patch for 'string_dictionary.uop'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+tileart.uop
+Applying MODIFY File Patch for 'tileart.uop'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+
+----- Patch File Processing Complete -----
+
+
+
+
+-----------------------------------------------------
+
+-        Results of Application of Patch File       -
+
+-----------------------------------------------------
+
+File Patches Applied ......................... (   7)
+
+
+   Files Modified .................. (   7)
+
+   Files Renamed. .................. (   0)
+
+   Files Added ..................... (   0)
+
+   Files Deleted ................... (   0)
+
+   Temporary Files Processed........ (   0)
+
+
+File Patches Skipped: New Files Up-To-Date.... (   0)
+
+
+File Patches Ignored: Old Files Missing....... (   0)
+
+                      Old Files Invalid....... (   0)
+
+-----------------------------------------------------
+
+Total File Patches Processed ................. (   7)
+
+-----------------------------------------------------
+
+
+
+
+
+Transferring patch information
+Downloading patch uosa_win32_7-0-21-2.rtp( 781611 bytes )
+Downloading patch uosa_win32_7-0-21-2.pat( 13 bytes )
+Downloading patch uosa_win32_7-0-21-2.rtp( 781611 bytes, resuming )
+Downloading patch uosa_win32_7-0-21-2.pat( 13 bytes, resuming )
+Applying patch patch\uosa_win32_7-0-21-2.rtp
+
+-------------------------------------------------------------------------------
+   PATCH  Version 7.00 - RTPatch(R) Professional - Software Update System
+                    DOS/16-bit Windows/32-bit Windows Edition
+
+       (C) Copyright Pocket Soft, Inc., 1991-2002.  All Rights Reserved.
+-------------------------------------------------------------------------------
+
+
+
+----- Processing Patch File -----
+
+
+AnimationSequence.uop
+Applying MODIFY File Patch for 'AnimationSequence.uop'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+client.exe
+Applying MODIFY File Patch for 'client.exe'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+MainMisc.uop
+Applying MODIFY File Patch for 'MainMisc.uop'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+radarcol.mul
+Applying MODIFY File Patch for 'radarcol.mul'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+string_dictionary.uop
+Applying MODIFY File Patch for 'string_dictionary.uop'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+tileart.uop
+Applying MODIFY File Patch for 'tileart.uop'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+
+----- Patch File Processing Complete -----
+
+
+
+
+-----------------------------------------------------
+
+-        Results of Application of Patch File       -
+
+-----------------------------------------------------
+
+File Patches Applied ......................... (   6)
+
+
+   Files Modified .................. (   6)
+
+   Files Renamed. .................. (   0)
+
+   Files Added ..................... (   0)
+
+   Files Deleted ................... (   0)
+
+   Temporary Files Processed........ (   0)
+
+
+File Patches Skipped: New Files Up-To-Date.... (   0)
+
+
+File Patches Ignored: Old Files Missing....... (   0)
+
+                      Old Files Invalid....... (   0)
+
+-----------------------------------------------------
+
+Total File Patches Processed ................. (   6)
+
+-----------------------------------------------------
+
+
+
+
+
+Transferring patch information
+Downloading patch uosa_win32_7-0-22-0.rtp( 2609634 bytes )
+Downloading patch uosa_win32_7-0-22-0.pat( 13 bytes )
+Downloading patch uosa_win32_7-0-22-0.rtp( 2609634 bytes, resuming )
+Downloading patch uosa_win32_7-0-22-0.pat( 13 bytes, resuming )
+Applying patch patch\uosa_win32_7-0-22-0.rtp
+
+-------------------------------------------------------------------------------
+   PATCH  Version 7.00 - RTPatch(R) Professional - Software Update System
+                    DOS/16-bit Windows/32-bit Windows Edition
+
+       (C) Copyright Pocket Soft, Inc., 1991-2002.  All Rights Reserved.
+-------------------------------------------------------------------------------
+
+
+
+----- Processing Patch File -----
+
+
+AnimationSequence.uop
+Applying MODIFY File Patch for 'AnimationSequence.uop'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+animdata.mul
+Applying MODIFY File Patch for 'animdata.mul'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+art.mul
+Applying MODIFY File Patch for 'art.mul'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+artidx.mul
+Applying MODIFY File Patch for 'artidx.mul'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+client.exe
+Applying MODIFY File Patch for 'client.exe'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+Cliloc.enu
+Applying MODIFY File Patch for 'Cliloc.enu'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+Cliloc.jpn
+Applying MODIFY File Patch for 'Cliloc.jpn'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+facet00.mul
+Applying MODIFY File Patch for 'facet00.mul'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+facet01.mul
+Applying MODIFY File Patch for 'facet01.mul'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+facet02.mul
+Applying MODIFY File Patch for 'facet02.mul'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+facet04.mul
+Applying MODIFY File Patch for 'facet04.mul'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+facet05.mul
+Applying MODIFY File Patch for 'facet05.mul'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+MainMisc.uop
+Applying MODIFY File Patch for 'MainMisc.uop'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+map0.mul
+Applying MODIFY File Patch for 'map0.mul'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+map1.mul
+Applying MODIFY File Patch for 'map1.mul'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+map2.mul
+Applying MODIFY File Patch for 'map2.mul'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+map5.mul
+Applying MODIFY File Patch for 'map5.mul'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+staidx0.mul
+Applying MODIFY File Patch for 'staidx0.mul'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+staidx1.mul
+Applying MODIFY File Patch for 'staidx1.mul'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+staidx2.mul
+Applying MODIFY File Patch for 'staidx2.mul'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+staidx4.mul
+Applying MODIFY File Patch for 'staidx4.mul'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+statics0.mul
+Applying MODIFY File Patch for 'statics0.mul'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+statics1.mul
+Applying MODIFY File Patch for 'statics1.mul'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+statics2.mul
+Applying MODIFY File Patch for 'statics2.mul'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+statics4.mul
+Applying MODIFY File Patch for 'statics4.mul'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+string_dictionary.uop
+Applying MODIFY File Patch for 'string_dictionary.uop'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+tileart.uop
+Applying MODIFY File Patch for 'tileart.uop'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+tiledata.mul
+Applying MODIFY File Patch for 'tiledata.mul'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+
+----- Patch File Processing Complete -----
+
+
+
+
+-----------------------------------------------------
+
+-        Results of Application of Patch File       -
+
+-----------------------------------------------------
+
+File Patches Applied ......................... (  28)
+
+
+   Files Modified .................. (  28)
+
+   Files Renamed. .................. (   0)
+
+   Files Added ..................... (   0)
+
+   Files Deleted ................... (   0)
+
+   Temporary Files Processed........ (   0)
+
+
+File Patches Skipped: New Files Up-To-Date.... (   0)
+
+
+File Patches Ignored: Old Files Missing....... (   0)
+
+                      Old Files Invalid....... (   0)
+
+-----------------------------------------------------
+
+Total File Patches Processed ................. (  28)
+
+-----------------------------------------------------
+
+
+
+
+
+Transferring patch information
+Downloading patch uosa_win32_7-0-22-8.rtp( 792791 bytes )
+Downloading patch uosa_win32_7-0-22-8.pat( 13 bytes )
+Downloading patch uosa_win32_7-0-22-8.rtp( 792791 bytes, resuming )
+Downloading patch uosa_win32_7-0-22-8.pat( 13 bytes, resuming )
+Applying patch patch\uosa_win32_7-0-22-8.rtp
+
+-------------------------------------------------------------------------------
+   PATCH  Version 7.00 - RTPatch(R) Professional - Software Update System
+                    DOS/16-bit Windows/32-bit Windows Edition
+
+       (C) Copyright Pocket Soft, Inc., 1991-2002.  All Rights Reserved.
+-------------------------------------------------------------------------------
+
+
+
+----- Processing Patch File -----
+
+
+AnimationSequence.uop
+Applying MODIFY File Patch for 'AnimationSequence.uop'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+client.exe
+Applying MODIFY File Patch for 'client.exe'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+Cliloc.enu
+Applying MODIFY File Patch for 'Cliloc.enu'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+Cliloc.jpn
+Applying MODIFY File Patch for 'Cliloc.jpn'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+MainMisc.uop
+Applying MODIFY File Patch for 'MainMisc.uop'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+string_dictionary.uop
+Applying MODIFY File Patch for 'string_dictionary.uop'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+tileart.uop
+Applying MODIFY File Patch for 'tileart.uop'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+
+----- Patch File Processing Complete -----
+
+
+
+
+-----------------------------------------------------
+
+-        Results of Application of Patch File       -
+
+-----------------------------------------------------
+
+File Patches Applied ......................... (   7)
+
+
+   Files Modified .................. (   7)
+
+   Files Renamed. .................. (   0)
+
+   Files Added ..................... (   0)
+
+   Files Deleted ................... (   0)
+
+   Temporary Files Processed........ (   0)
+
+
+File Patches Skipped: New Files Up-To-Date.... (   0)
+
+
+File Patches Ignored: Old Files Missing....... (   0)
+
+                      Old Files Invalid....... (   0)
+
+-----------------------------------------------------
+
+Total File Patches Processed ................. (   7)
+
+-----------------------------------------------------
+
+
+
+
+
+Transferring patch information
+Downloading patch uosa_win32_7-0-23-0.rtp( 1315 bytes )
+Downloading patch uosa_win32_7-0-23-0.pat( 13 bytes )
+Downloading patch uosa_win32_7-0-23-0.rtp( 1315 bytes, resuming )
+Downloading patch uosa_win32_7-0-23-0.pat( 13 bytes, resuming )
+Applying patch patch\uosa_win32_7-0-23-0.rtp
+
+-------------------------------------------------------------------------------
+   PATCH  Version 7.00 - RTPatch(R) Professional - Software Update System
+                    DOS/16-bit Windows/32-bit Windows Edition
+
+       (C) Copyright Pocket Soft, Inc., 1991-2002.  All Rights Reserved.
+-------------------------------------------------------------------------------
+
+
+
+----- Processing Patch File -----
+
+
+client.exe
+Applying MODIFY File Patch for 'client.exe'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+Cliloc.enu
+Applying MODIFY File Patch for 'Cliloc.enu'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+Cliloc.jpn
+Applying MODIFY File Patch for 'Cliloc.jpn'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+
+----- Patch File Processing Complete -----
+
+
+
+
+-----------------------------------------------------
+
+-        Results of Application of Patch File       -
+
+-----------------------------------------------------
+
+File Patches Applied ......................... (   3)
+
+
+   Files Modified .................. (   3)
+
+   Files Renamed. .................. (   0)
+
+   Files Added ..................... (   0)
+
+   Files Deleted ................... (   0)
+
+   Temporary Files Processed........ (   0)
+
+
+File Patches Skipped: New Files Up-To-Date.... (   0)
+
+
+File Patches Ignored: Old Files Missing....... (   0)
+
+                      Old Files Invalid....... (   0)
+
+-----------------------------------------------------
+
+Total File Patches Processed ................. (   3)
+
+-----------------------------------------------------
+
+
+
+
+
+Transferring patch information
+Downloading patch uosa_win32_7-0-23-1.rtp( 2436 bytes )
+Downloading patch uosa_win32_7-0-23-1.pat( 13 bytes )
+Downloading patch uosa_win32_7-0-23-1.rtp( 2436 bytes, resuming )
+Downloading patch uosa_win32_7-0-23-1.pat( 13 bytes, resuming )
+Applying patch patch\uosa_win32_7-0-23-1.rtp
+
+-------------------------------------------------------------------------------
+   PATCH  Version 7.00 - RTPatch(R) Professional - Software Update System
+                    DOS/16-bit Windows/32-bit Windows Edition
+
+       (C) Copyright Pocket Soft, Inc., 1991-2002.  All Rights Reserved.
+-------------------------------------------------------------------------------
+
+
+
+----- Processing Patch File -----
+
+
+client.exe
+Applying MODIFY File Patch for 'client.exe'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+Cliloc.enu
+Applying MODIFY File Patch for 'Cliloc.enu'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+Cliloc.jpn
+Applying MODIFY File Patch for 'Cliloc.jpn'
+
+
+    Writing New File
+    
+
+    Verifying - Passed!
+
+    Deleting Old File
+
+
+
+End patch
+
+----- Patch File Processing Complete -----
+
+
+
+
+-----------------------------------------------------
+
+-        Results of Application of Patch File       -
+
+-----------------------------------------------------
+
+File Patches Applied ......................... (   3)
+
+
+   Files Modified .................. (   3)
+
+   Files Renamed. .................. (   0)
+
+   Files Added ..................... (   0)
+
+   Files Deleted ................... (   0)
+
+   Temporary Files Processed........ (   0)
+
+
+File Patches Skipped: New Files Up-To-Date.... (   0)
+
+
+File Patches Ignored: Old Files Missing....... (   0)
+
+                      Old Files Invalid....... (   0)
+
+-----------------------------------------------------
+
+Total File Patches Processed ................. (   3)
+
+-----------------------------------------------------
+
+
+
+
+
+Transferring patch information
+Downloading patch uosa_win32_7-0-24-2.rtp( 554787 bytes )
+Downloading patch uosa_win32_7-0-24-2.pat( 13 bytes )
+Downloading patch uos

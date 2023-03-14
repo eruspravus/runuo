@@ -1,0 +1,131 @@
+##############################
+Log started on 2022-11-10 14:26:42
+
+2022-11-10 14:26:53: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'go '
+2022-11-10 14:27:07: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'add '
+2022-11-10 14:27:36: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'ADD ORDERSHIELD'
+2022-11-10 14:27:38: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') building at (1184, 2641, 0) in Felucca: "ORDERSHIELD"
+2022-11-10 14:27:38: 127.0.0.1: Serials: 0x4000000A; 
+2022-11-10 14:28:14: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'admin '
+2022-11-10 14:28:17: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') set property 'Blessed' of 0x1 "ErusAdminus" ('ErusAdmin') to 'False'
+2022-11-10 14:28:50: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') set property 'Blessed' of 0x1 "ErusAdminus" ('ErusAdmin') to 'False'
+2022-11-10 14:28:52: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') set property 'Squelched' of 0x1 "ErusAdminus" ('ErusAdmin') to 'True'
+2022-11-10 14:28:54: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') set property 'Squelched' of 0x1 "ErusAdminus" ('ErusAdmin') to 'False'
+2022-11-10 14:29:17: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') set property 'Blessed' of 0x1 "ErusAdminus" ('ErusAdmin') to 'True'
+2022-11-10 14:29:22: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') set property 'Blessed' of 0x1 "ErusAdminus" ('ErusAdmin') to 'True'
+2022-11-10 14:29:23: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') set property 'Blessed' of 0x1 "ErusAdminus" ('ErusAdmin') to 'True'
+2022-11-10 14:29:25: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') set property 'Blessed' of 0x1 "ErusAdminus" ('ErusAdmin') to 'False'
+2022-11-10 14:30:37: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'get '
+2022-11-10 14:30:42: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'admin '
+2022-11-10 14:32:23: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'add shield'
+2022-11-10 14:32:34: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') building at (1149, 2696, 5) in Felucca: "HeaterShield"
+2022-11-10 14:32:34: 127.0.0.1: Serials: 0x40000036; 
+2022-11-10 14:32:41: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'admin '
+2022-11-10 14:32:44: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') set property 'Blessed' of 0x2C "Test" ('ErusTestus') to 'False'
+##############################
+Log started on 2022-11-10 14:48:26
+
+2022-11-10 14:53:10: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'add '
+2022-11-10 14:53:17: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'admin '
+2022-11-10 14:54:41: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') set property '[Parrying: 100].Base' of 0x2C "Test" ('ErusTestus') to '100'
+2022-11-10 14:54:50: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') set property '[Mace Fighting: 100].Base' of 0x2C "Test" ('ErusTestus') to '100'
+2022-11-10 14:54:59: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') set property '[Resisting Spells: 100].Base' of 0x2C "Test" ('ErusTestus') to '100'
+2022-11-10 14:55:22: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'add shield'
+2022-11-10 14:55:27: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') building at (1148, 2696, 5) in Felucca: "HeaterShield"
+2022-11-10 14:55:27: 127.0.0.1: Serials: 0x4000000A; 
+2022-11-10 14:55:38: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'add regs'
+2022-11-10 14:56:02: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') building at (1147, 2695, 5) in Felucca: "BagOfReagents"
+2022-11-10 14:56:02: 127.0.0.1: Serials: 0x4000000B; 
+2022-11-10 14:56:21: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') set property 'Blessed' of 0x2C "Test" ('ErusTestus') to 'False'
+2022-11-10 14:58:48: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') set property '[Healing: 100].Base' of 0x2C "Test" ('ErusTestus') to '100'
+##############################
+Log started on 2022-11-10 15:04:09
+
+##############################
+Log started on 2022-11-10 15:05:51
+
+##############################
+Log started on 2022-11-10 15:20:15
+
+2022-11-10 15:20:56: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'add etheral'
+2022-11-10 15:21:04: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') building at (1148, 2690, 5) in Felucca: "EtherealLlama"
+2022-11-10 15:21:04: 127.0.0.1: Serials: 0x4000004C; 
+##############################
+Log started on 2022-11-10 15:50:03
+
+##############################
+Log started on 2022-11-10 16:45:38
+
+2022-11-10 16:45:51: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'go shame'
+2022-11-10 16:47:13: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'Multi Teleport'
+2022-11-10 16:47:35: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'add glyph'
+2022-11-10 16:47:57: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') building at (5516, 14, 0) in Felucca: "StoneAnkh"
+2022-11-10 16:47:57: 127.0.0.1: Serials: 0x40000051; 
+2022-11-10 16:48:02: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'delete '
+2022-11-10 16:48:03: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') deleting 0x40000053 (StoneAnkhComponent)
+2022-11-10 16:48:53: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') building at (5515, 14, 0) in Felucca: "SandstoneFloorN"
+2022-11-10 16:48:53: 127.0.0.1: Serials: 0x40000054; 
+2022-11-10 16:49:00: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'delete '
+2022-11-10 16:49:02: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') deleting 0x40000054 (SandstoneFloorN)
+2022-11-10 16:49:15: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'Multi Teleport'
+##############################
+Log started on 2022-11-10 17:30:17
+
+##############################
+Log started on 2022-11-10 17:32:29
+
+2022-11-10 17:32:50: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'go '
+2022-11-10 17:33:00: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'go '
+2022-11-10 17:34:08: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'admin '
+2022-11-10 17:35:30: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'props '
+2022-11-10 17:37:24: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') set property 'Stam' of 0x27 "a combat dummy" (no account) to '45'
+2022-11-10 17:37:44: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'save '
+##############################
+Log started on 2022-11-10 18:01:33
+
+##############################
+Log started on 2022-11-10 18:04:31
+
+##############################
+Log started on 2022-11-10 19:48:04
+
+##############################
+Log started on 2022-11-10 19:49:09
+
+##############################
+Log started on 2022-11-10 21:35:07
+
+##############################
+Log started on 2022-11-10 21:40:44
+
+2022-11-10 21:42:23: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'ADD KEG'
+2022-11-10 21:42:25: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') building at (6001, 824, 0) in Felucca: "KEG"
+2022-11-10 21:42:25: 127.0.0.1: Serials: 0x40000043; 
+2022-11-10 21:42:34: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'delete '
+2022-11-10 21:42:36: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') deleting 0x40000043 (Keg)
+2022-11-10 21:42:45: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'ADD POTIONKEG'
+2022-11-10 21:42:47: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') building at (6001, 823, 0) in Felucca: "POTIONKEG"
+2022-11-10 21:42:47: 127.0.0.1: Serials: 0x40000044; 
+2022-11-10 21:42:56: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'props '
+2022-11-10 21:43:16: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') set property 'Type' of 0x40000044 (PotionKeg) to 'ExplosionGreater'
+2022-11-10 21:43:24: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') set property 'Amount' of 0x40000044 (PotionKeg) to '100000'
+2022-11-10 21:43:52: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') set property 'Hue' of 0x40000044 (PotionKeg) to '14'
+2022-11-10 21:44:26: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') set property 'Amount' of 0x40000044 (PotionKeg) to '10000000'
+2022-11-10 21:44:41: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') set property 'Amount' of 0x40000044 (PotionKeg) to '10'
+2022-11-10 21:44:44: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') set property 'Amount' of 0x40000044 (PotionKeg) to '1'
+2022-11-10 21:44:58: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') set property 'Held' of 0x40000044 (PotionKeg) to '1000000'
+2022-11-10 21:45:15: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'ADD EMPTYBOTTLE'
+2022-11-10 21:45:34: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') building at (6001, 822, 0) in Felucca: "Bottle"
+2022-11-10 21:45:34: 127.0.0.1: Serials: 0x40000046; 
+2022-11-10 21:45:43: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'props '
+2022-11-10 21:45:52: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') set property 'Amount' of 0x40000046 (Bottle) to '60000'
+2022-11-10 21:52:56: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'admin '
+2022-11-10 21:53:15: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') set property '[Wrestling: 1,6].Base' of 0x2C "Test" ('ErusTestus') to '1,6'
+2022-11-10 21:53:22: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') set property '[Wrestling: 100].Base' of 0x2C "Test" ('ErusTestus') to '100'
+2022-11-10 21:54:33: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') set property '[Anatomy: 100].Base' of 0x2C "Test" ('ErusTestus') to '100'
+##############################
+Log started on 2022-11-10 22:14:40
+
+##############################
+Log started on 2022-11-10 22:15:55
+

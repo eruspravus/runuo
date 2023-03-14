@@ -1,0 +1,163 @@
+##############################
+Log started on 2022-07-11 16:24:01
+
+2022-07-11 16:26:35: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'add CombatDummy'
+2022-07-11 16:26:37: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') building at (5999, 827, 0) in Felucca: "CombatDummy"
+##############################
+Log started on 2022-07-11 16:28:47
+
+2022-07-11 16:29:23: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'admin '
+2022-07-11 16:29:29: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'Multi Tele'
+2022-07-11 16:29:43: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'teleport '
+2022-07-11 16:29:47: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'teleport 1'
+2022-07-11 16:29:51: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'teleport True'
+2022-07-11 16:30:00: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'help '
+2022-07-11 16:30:10: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'tele '
+2022-07-11 16:30:53: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'multi '
+2022-07-11 16:31:01: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'Multi Teleport'
+2022-07-11 16:31:13: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'Multi Teleport'
+2022-07-11 16:31:35: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'save '
+2022-07-11 16:31:40: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'add CombatDummy'
+2022-07-11 16:31:40: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') building at (5998, 826, 0) in Felucca: "CombatDummy"
+2022-07-11 16:31:40: 127.0.0.1: Serials: 0x27; 
+2022-07-11 16:31:52: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'add robe'
+2022-07-11 16:31:53: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') building at (5998, 826, 0) in Felucca: "robe"
+2022-07-11 16:31:53: 127.0.0.1: Serials: 0x40000155; 
+##############################
+Log started on 2022-07-11 16:40:26
+
+2022-07-11 16:41:22: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'add CombatDummy'
+2022-07-11 16:41:23: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') building at (5997, 826, 0) in Felucca: "CombatDummy"
+2022-07-11 16:41:23: 127.0.0.1: Serials: 0x27; 
+2022-07-11 16:41:48: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'admin '
+2022-07-11 16:42:57: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'add GreaterExplotionPotion'
+2022-07-11 16:43:21: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') building at (5998, 823, 0) in Felucca: "GreaterExplosionPotion"
+2022-07-11 16:43:21: 127.0.0.1: Serials: 0x40000155; 
+2022-07-11 16:43:31: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'props '
+2022-07-11 16:43:44: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') set property 'Amount' of 0x40000155 (GreaterExplosionPotion) to '60000'
+2022-07-11 16:45:48: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'Multi Teleport'
+2022-07-11 16:46:12: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'add ankh'
+2022-07-11 16:46:33: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'Multi Teleport'
+2022-07-11 16:46:50: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') resurrecting 0x2C "Test" ('ErusTestus')
+2022-07-11 16:46:52: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') resurrecting 0x2C "Test" ('ErusTestus')
+2022-07-11 16:46:56: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') resurrecting 0x2C "Test" ('ErusTestus')
+2022-07-11 16:48:40: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'save '
+##############################
+Log started on 2022-07-11 16:50:10
+
+##############################
+Log started on 2022-07-11 17:02:48
+
+##############################
+Log started on 2022-07-11 17:14:38
+
+2022-07-11 17:16:00: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'admin '
+2022-07-11 17:16:07: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') resurrecting 0x2C "Test" ('ErusTestus')
+2022-07-11 17:16:11: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'add ankh'
+2022-07-11 17:16:17: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') building at (5984, 821, 0) in Felucca: "AnkhNorth"
+2022-07-11 17:16:17: 127.0.0.1: Serials: 0x400001C3; 
+2022-07-11 17:16:26: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') building at (5982, 826, 0) in Felucca: "AnkhWest"
+2022-07-11 17:16:26: 127.0.0.1: Serials: 0x400001C6; 
+2022-07-11 17:17:00: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'Multi Teleport'
+##############################
+Log started on 2022-07-11 17:25:11
+
+##############################
+Log started on 2022-07-11 17:38:36
+
+##############################
+Log started on 2022-07-11 17:46:21
+
+##############################
+Log started on 2022-07-11 17:57:38
+
+##############################
+Log started on 2022-07-11 18:22:16
+
+##############################
+Log started on 2022-07-11 18:24:02
+
+##############################
+Log started on 2022-07-11 18:40:09
+
+2022-07-11 18:45:46: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'admin '
+2022-07-11 18:46:05: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'Set Hidden False'
+2022-07-11 18:46:05: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') set property 'Hidden' of 0x1 "ErusAdminus" ('ErusAdmin') to 'False'
+2022-07-11 18:46:08: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'Set Blessed False'
+2022-07-11 18:46:09: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') set property 'Blessed' of 0x1 "ErusAdminus" ('ErusAdmin') to 'False'
+2022-07-11 18:50:51: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'add bagof'
+2022-07-11 18:50:56: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') building at (5997, 819, 0) in Felucca: "BagOfReagents"
+2022-07-11 18:50:56: 127.0.0.1: Serials: 0x40000209; 
+##############################
+Log started on 2022-07-11 18:53:50
+
+2022-07-11 18:54:33: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'delete '
+2022-07-11 18:54:36: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') deleting 0x40000207 (GreaterExplosionPotion)
+2022-07-11 18:54:39: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'delete '
+2022-07-11 18:54:40: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') deleting 0x40000208 (GreaterExplosionPotion)
+2022-07-11 18:54:42: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'delete '
+2022-07-11 18:54:43: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') deleting 0x40000155 (GreaterExplosionPotion)
+2022-07-11 18:54:55: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'ADD Empty'
+2022-07-11 18:55:13: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'ADD Bottle'
+2022-07-11 18:55:15: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') building at (5999, 822, 0) in Felucca: "Bottle"
+2022-07-11 18:55:15: 127.0.0.1: Serials: 0x40000199; 
+2022-07-11 18:55:19: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'ADD Bottle 60000'
+2022-07-11 18:55:22: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') building at (5999, 823, 0) in Felucca: "Bottle" "60000"
+2022-07-11 18:55:22: 127.0.0.1: Serials: 0x4000019B; 
+2022-07-11 18:55:30: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'add keg'
+2022-07-11 18:55:32: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') building at (5998, 823, 0) in Felucca: "keg"
+2022-07-11 18:55:32: 127.0.0.1: Serials: 0x4000019C; 
+2022-07-11 18:55:37: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'delete '
+2022-07-11 18:55:38: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') deleting 0x4000019C (Keg)
+2022-07-11 18:55:42: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'add PotionKeg'
+2022-07-11 18:55:44: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') building at (5998, 824, 0) in Felucca: "PotionKeg"
+2022-07-11 18:55:44: 127.0.0.1: Serials: 0x400001A4; 
+2022-07-11 18:55:56: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'props '
+2022-07-11 18:56:11: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') set property 'Type' of 0x400001A4 (PotionKeg) to 'ExplosionGreater'
+2022-07-11 18:56:24: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') set property 'Held' of 0x400001A4 (PotionKeg) to '1000000'
+2022-07-11 18:57:16: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'ADD Reg'
+2022-07-11 18:57:28: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') building at (5994, 823, 0) in Felucca: "RegStone"
+2022-07-11 18:57:28: 127.0.0.1: Serials: 0x400001F8; 
+2022-07-11 18:57:35: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'save '
+2022-07-11 19:00:32: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'Multi Teleport'
+2022-07-11 19:01:34: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'add House'
+2022-07-11 19:01:52: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') building at (1523, 1442, 15) in Felucca: "BrickHouseDeed"
+2022-07-11 19:01:52: 127.0.0.1: Serials: 0x4000022A; 
+2022-07-11 19:02:25: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') building at (1525, 1443, 15) in Felucca: "TestHouseDeed"
+2022-07-11 19:02:25: 127.0.0.1: Serials: 0x4000022B; 
+2022-07-11 19:04:16: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'Multi Teleport'
+2022-07-11 19:06:34: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'admin '
+2022-07-11 19:07:07: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') building at (1436, 1610, 20) in Felucca: "HousePlacementTool"
+2022-07-11 19:07:07: 127.0.0.1: Serials: 0x40000252; 
+2022-07-11 19:08:57: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'add dragon'
+2022-07-11 19:08:58: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') building at (1440, 1605, 20) in Felucca: "dragon"
+2022-07-11 19:08:58: 127.0.0.1: Serials: 0x28; 
+2022-07-11 19:10:21: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'Multi Teleport'
+2022-07-11 19:10:40: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'add Runic'
+2022-07-11 19:10:44: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') building at (1426, 1556, 30) in Felucca: "RunicIngot"
+2022-07-11 19:10:44: 127.0.0.1: Serials: 0x400002C9; 
+2022-07-11 19:15:16: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'Multi Teleport'
+2022-07-11 19:18:03: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'go '
+2022-07-11 19:18:28: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'go '
+##############################
+Log started on 2022-07-11 23:19:05
+
+2022-07-11 23:21:12: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'go '
+##############################
+Log started on 2022-07-11 23:24:30
+
+2022-07-11 23:25:04: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'go minoc'
+##############################
+Log started on 2022-07-11 23:29:25
+
+2022-07-11 23:30:51: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'go minoc'
+2022-07-11 23:30:55: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'Multi Teleport'
+2022-07-11 23:32:18: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'Multi Teleport'
+2022-07-11 23:32:34: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'Multi Teleport'
+2022-07-11 23:35:07: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'go ice'
+2022-07-11 23:35:10: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'go '
+2022-07-11 23:35:19: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'go '
+2022-07-11 23:35:49: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'Multi Teleport'
+2022-07-11 23:37:17: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'Multi Teleport'
+2022-07-11 23:46:30: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'Multi Teleport'
+2022-07-11 23:48:04: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'Multi Teleport'

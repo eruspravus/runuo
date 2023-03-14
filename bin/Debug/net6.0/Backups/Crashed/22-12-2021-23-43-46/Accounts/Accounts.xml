@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<accounts count="4">
+	<account>
+		<username>ErusAdmin</username>
+		<email />
+		<newCryptPassword>1B-46-E5-18-9D-6B-94-A0-87-A2-4A-13-F0-8F-35-61-50-15-51-F7</newCryptPassword>
+		<accessLevel>Owner</accessLevel>
+		<flags>2</flags>
+		<created>2021-07-23T14:34:25.2960868Z</created>
+		<lastLogin>2021-12-22T23:38:57.9450557Z</lastLogin>
+		<totalGameTime>P2DT5H31M7.6984446S</totalGameTime>
+		<chars>
+			<char index="0">1</char>
+			<char index="1">36</char>
+		</chars>
+		<totalCurrency>0</totalCurrency>
+	</account>
+	<account>
+		<username>ErusTest</username>
+		<email />
+		<newCryptPassword>B5-C8-31-5F-5F-FE-2D-AC-37-8C-10-02-BF-34-0C-A7-29-15-5A-A1</newCryptPassword>
+		<created>2021-07-23T14:36:30.7922322Z</created>
+		<lastLogin>2021-07-23T14:36:53.5353428Z</lastLogin>
+		<totalGameTime>PT2M20.2096519S</totalGameTime>
+		<chars>
+			<char index="0">2</char>
+		</chars>
+		<totalCurrency>0</totalCurrency>
+	</account>
+	<account>
+		<username>ErusTestus</username>
+		<email />
+		<newCryptPassword>A1-4A-04-30-4B-D3-52-6F-EC-B9-D1-E0-07-69-39-12-0A-18-1D-81</newCryptPassword>
+		<created>2021-07-25T17:59:08.6681989Z</created>
+		<lastLogin>2021-10-29T20:03:35.1361799Z</lastLogin>
+		<totalGameTime>PT6H25M44.4327951S</totalGameTime>
+		<chars>
+			<char index="0">44</char>
+		</chars>
+		<totalCurrency>0</totalCurrency>
+	</account>
+	<account>
+		<username>ErusAdminus</username>
+		<email />
+		<newCryptPassword>6F-83-69-FF-1D-A4-6E-4C-81-B3-83-39-4D-65-36-98-16-BC-F8-D4</newCryptPassword>
+		<created>2021-10-06T12:28:14.0078067Z</created>
+		<lastLogin>2021-10-06T12:28:14.0078067Z</lastLogin>
+		<totalGameTime>PT0S</totalGameTime>
+		<chars />
+		<totalCurrency>0</totalCurrency>
+	</account>
+</accounts>

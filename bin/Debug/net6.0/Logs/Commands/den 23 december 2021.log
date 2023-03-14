@@ -1,0 +1,184 @@
+##############################
+Log started on 2021-12-23 00:01:45
+
+##############################
+Log started on 2021-12-23 00:02:22
+
+##############################
+Log started on 2021-12-23 00:10:54
+
+2021-12-23 00:11:58: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'set tinkering 120'
+2021-12-23 00:12:08: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'admin '
+2021-12-23 00:12:13: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'props '
+2021-12-23 00:12:17: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'skills '
+2021-12-23 00:12:29: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') set property '[Tinkering: 120].Base' of 0x1 "ErusAdminus" ('ErusAdmin') to '120'
+2021-12-23 00:12:44: 127.0.0.1: Crafting 0x4000014C (RunicHammer) with craft system DefTinkering
+2021-12-23 00:13:09: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'add forge'
+2021-12-23 00:13:10: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') building at (1424, 1557, 30) in Felucca: "forge"
+2021-12-23 00:13:10: 127.0.0.1: Serials: 0x4000014E; 
+2021-12-23 00:13:16: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'add anvil'
+2021-12-23 00:13:17: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') building at (1425, 1557, 30) in Felucca: "anvil"
+2021-12-23 00:13:17: 127.0.0.1: Serials: 0x40000167; 
+2021-12-23 00:13:30: 127.0.0.1: Crafting 0x4000017B (Katana) with craft system DefBlacksmithy
+2021-12-23 00:13:58: 127.0.0.1: Crafting 0x4000017C (Katana) with craft system DefBlacksmithy
+2021-12-23 00:14:31: 127.0.0.1: Crafting 0x4000017D (Katana) with craft system DefBlacksmithy
+2021-12-23 00:14:50: 127.0.0.1: Crafting 0x4000017E (Katana) with craft system DefBlacksmithy
+2021-12-23 00:15:31: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'save '
+2021-12-23 00:16:20: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'save '
+##############################
+Log started on 2021-12-23 00:29:01
+
+2021-12-23 00:29:23: 127.0.0.1: Crafting 0x40000148 (RunicHammer) with craft system DefTinkering
+2021-12-23 00:30:18: 127.0.0.1: Crafting 0x40000181 (Katana) with craft system DefBlacksmithy
+2021-12-23 00:31:12: 127.0.0.1: Crafting 0x40000182 (Katana) with craft system DefBlacksmithy
+2021-12-23 00:31:39: 127.0.0.1: Crafting 0x40000183 (RunicHammer) with craft system DefTinkering
+2021-12-23 00:31:47: 127.0.0.1: Crafting 0x40000184 (RunicHammer) with craft system DefTinkering
+2021-12-23 00:32:08: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'admin '
+2021-12-23 00:32:12: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'skills '
+2021-12-23 00:32:22: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') set property '[Tinkering: 110].Base' of 0x1 "ErusAdminus" ('ErusAdmin') to '110'
+2021-12-23 00:32:26: 127.0.0.1: Crafting 0x40000187 (RunicHammer) with craft system DefTinkering
+##############################
+Log started on 2021-12-23 00:33:18
+
+2021-12-23 00:33:49: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'skills '
+2021-12-23 00:34:00: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') set property '[Tinkering: 100].Base' of 0x1 "ErusAdminus" ('ErusAdmin') to '100'
+##############################
+Log started on 2021-12-23 00:35:04
+
+2021-12-23 00:35:44: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'skills '
+2021-12-23 00:35:56: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') set property '[Tinkering: 100].Base' of 0x1 "ErusAdminus" ('ErusAdmin') to '100'
+2021-12-23 00:35:59: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'save '
+##############################
+Log started on 2021-12-23 00:37:04
+
+##############################
+Log started on 2021-12-23 00:37:54
+
+2021-12-23 00:38:53: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'skills '
+##############################
+Log started on 2021-12-23 00:39:26
+
+##############################
+Log started on 2021-12-23 00:41:10
+
+##############################
+Log started on 2021-12-23 00:42:26
+
+##############################
+Log started on 2021-12-23 00:43:07
+
+##############################
+Log started on 2021-12-23 00:44:01
+
+2021-12-23 00:44:17: 127.0.0.1: Crafting 0x40000181 (RunicHammer) with craft system DefTinkering
+##############################
+Log started on 2021-12-23 00:48:11
+
+2021-12-23 00:49:04: 127.0.0.1: Crafting 0x40000181 (RunicHammer) with craft system DefTinkering
+2021-12-23 00:49:17: 127.0.0.1: Crafting 0x40000182 (Kryss) with craft system DefBlacksmithy
+##############################
+Log started on 2021-12-23 00:54:59
+
+2021-12-23 00:55:38: 127.0.0.1: Crafting 0x40000183 (RunicHammer) with craft system DefTinkering
+##############################
+Log started on 2021-12-23 01:05:47
+
+2021-12-23 01:06:04: 127.0.0.1: Crafting 0x40000148 (RunicHammer) with craft system DefTinkering
+2021-12-23 01:06:30: 127.0.0.1: Crafting 0x40000183 (Katana) with craft system DefBlacksmithy
+2021-12-23 01:06:42: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'add dullcopperingot'
+2021-12-23 01:06:43: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') building at (1426, 1556, 30) in Felucca: "dullcopperingot"
+2021-12-23 01:06:43: 127.0.0.1: Serials: 0x40000184; 
+2021-12-23 01:07:01: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'admin '
+2021-12-23 01:07:19: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'props '
+2021-12-23 01:07:27: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') set property 'Amount' of 0x40000184 (DullCopperIngot) to '100'
+2021-12-23 01:07:34: 127.0.0.1: Crafting 0x40000185 (Katana) with craft system DefBlacksmithy
+##############################
+Log started on 2021-12-23 02:12:47
+
+2021-12-23 02:13:37: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'add noxcrystal'
+2021-12-23 02:13:39: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') building at (1426, 1556, 30) in Felucca: "noxcrystal"
+2021-12-23 02:13:39: 127.0.0.1: Serials: 0x40000183; 
+2021-12-23 02:13:45: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'props '
+2021-12-23 02:13:51: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') set property 'Amount' of 0x40000183 (NoxCrystal) to '10'
+2021-12-23 02:13:59: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'add deadwood'
+2021-12-23 02:14:01: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') building at (1426, 1556, 30) in Felucca: "deadwood"
+2021-12-23 02:14:01: 127.0.0.1: Serials: 0x40000184; 
+2021-12-23 02:14:10: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'props '
+2021-12-23 02:14:16: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') set property 'Amount' of 0x40000184 (DeadWood) to '100'
+2021-12-23 02:14:28: 127.0.0.1: Crafting 0x40000185 (RunicIngot) with craft system DefBlacksmithy
+##############################
+Log started on 2021-12-23 02:21:59
+
+2021-12-23 02:22:36: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'props '
+2021-12-23 02:22:43: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') set property 'Amount' of 0x40000033 (ValoriteIngot) to '1000'
+2021-12-23 02:22:48: 127.0.0.1: Crafting 0x40000148 (RunicIngot) with craft system DefBlacksmithy
+##############################
+Log started on 2021-12-23 02:27:11
+
+2021-12-23 02:27:58: 127.0.0.1: Crafting 0x40000148 (RunicIngot) with craft system DefBlacksmithy
+##############################
+Log started on 2021-12-23 02:30:57
+
+2021-12-23 02:31:16: 127.0.0.1: Crafting 0x40000148 (RunicIngot) with craft system DefBlacksmithy
+##############################
+Log started on 2021-12-23 02:44:42
+
+2021-12-23 02:45:32: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'props '
+2021-12-23 02:45:37: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') set property 'Amount' of 0x40000033 (ValoriteIngot) to '420'
+2021-12-23 02:45:47: 127.0.0.1: Crafting 0x40000148 (RunicIngot) with craft system DefBlacksmithy
+2021-12-23 02:46:13: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'save '
+##############################
+Log started on 2021-12-23 02:48:57
+
+2021-12-23 02:49:25: 127.0.0.1: Crafting 0x40000189 (RunicIngot) with craft system DefBlacksmithy
+2021-12-23 02:50:02: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'add gravedust'
+2021-12-23 02:50:03: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') building at (1426, 1556, 30) in Felucca: "gravedust"
+2021-12-23 02:50:03: 127.0.0.1: Serials: 0x40000194; 
+2021-12-23 02:50:07: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'props '
+2021-12-23 02:50:15: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') set property 'Amount' of 0x40000194 (GraveDust) to '20'
+2021-12-23 02:50:22: 127.0.0.1: Crafting 0x40000195 (RunicHammer) with craft system DefTinkering
+2021-12-23 02:50:49: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'save '
+##############################
+Log started on 2021-12-23 15:58:27
+
+2021-12-23 15:59:13: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'add scribe'
+2021-12-23 15:59:14: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') building at (1426, 1556, 30) in Felucca: "scribe"
+2021-12-23 15:59:14: 127.0.0.1: Serials: 0x3; 
+2021-12-23 15:59:19: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'remove '
+2021-12-23 15:59:22: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') deleting 0x3 "Uriah" (no account)
+2021-12-23 15:59:30: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'add scribepen'
+2021-12-23 15:59:39: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') building at (1426, 1556, 30) in Felucca: "ScribesPen"
+2021-12-23 15:59:39: 127.0.0.1: Serials: 0x4000019A; 
+2021-12-23 16:00:26: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'add scrolls'
+2021-12-23 16:00:34: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') building at (1426, 1556, 30) in Felucca: "BlankScroll"
+2021-12-23 16:00:34: 127.0.0.1: Serials: 0x400001A5; 
+2021-12-23 16:00:45: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'props '
+2021-12-23 16:00:51: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') set property 'Amount' of 0x400001A5 (BlankScroll) to '100'
+2021-12-23 16:00:59: 127.0.0.1: Crafting 0x400001AF (FullSpellbook) with craft system DefInscription
+2021-12-23 16:01:38: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'add '
+2021-12-23 16:03:13: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') building at (1426, 1556, 30) in Felucca: "MortarPestle"
+2021-12-23 16:03:13: 127.0.0.1: Serials: 0x400001B2; 
+2021-12-23 16:04:06: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'add deamonblood'
+2021-12-23 16:04:24: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'add Daemonblood'
+2021-12-23 16:04:25: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') building at (1426, 1556, 30) in Felucca: "Daemonblood"
+2021-12-23 16:04:25: 127.0.0.1: Serials: 0x400001B4; 
+2021-12-23 16:04:35: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'props '
+2021-12-23 16:04:41: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') set property 'Amount' of 0x400001B4 (DaemonBlood) to '200'
+2021-12-23 16:04:45: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'props '
+2021-12-23 16:04:52: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') set property 'Amount' of 0x40000256 (DragonsBlood) to '200'
+2021-12-23 16:05:11: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'add emptybottle'
+2021-12-23 16:05:25: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') building at (1426, 1556, 30) in Felucca: "Bottle"
+2021-12-23 16:05:25: 127.0.0.1: Serials: 0x400001B5; 
+2021-12-23 16:05:35: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') building at (1425, 1556, 30) in Felucca: "Bottle"
+2021-12-23 16:05:35: 127.0.0.1: Serials: 0x400001B6; 
+2021-12-23 16:05:37: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') building at (1425, 1556, 30) in Felucca: "Bottle"
+2021-12-23 16:05:37: 127.0.0.1: Serials: 0x400001B7; 
+2021-12-23 16:05:38: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') building at (1425, 1556, 30) in Felucca: "Bottle"
+2021-12-23 16:05:38: 127.0.0.1: Serials: 0x400001B8; 
+2021-12-23 16:05:41: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') building at (1425, 1556, 30) in Felucca: "Bottle"
+2021-12-23 16:05:41: 127.0.0.1: Serials: 0x400001B9; 
+2021-12-23 16:05:44: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') building at (1425, 1556, 30) in Felucca: "Bottle"
+2021-12-23 16:05:44: 127.0.0.1: Serials: 0x400001BA; 
+2021-12-23 16:06:01: 127.0.0.1: Crafting 0x400001BC (MagicalEssencePotion) with craft system DefAlchemy
+2021-12-23 16:06:26: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'admin '
+2021-12-23 16:06:31: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') set property 'Blessed' of 0x1 "ErusAdminus" ('ErusAdmin') to 'True'

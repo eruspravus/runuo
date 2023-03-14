@@ -1,0 +1,48 @@
+##############################
+Log started on 2021-07-23 13:43:17
+
+##############################
+Log started on 2021-07-23 13:43:23
+
+##############################
+Log started on 2021-07-23 13:47:12
+
+2021-07-23 13:48:15: 127.0.0.1: Owner 0x4 "Test" ('ErusAdminus') used command 'add bola'
+2021-07-23 13:48:17: 127.0.0.1: Owner 0x4 "Test" ('ErusAdminus') building at (1418, 1711, 20) in Felucca: "bola"
+2021-07-23 13:48:17: 127.0.0.1: Serials: 0x40000173; 
+2021-07-23 13:48:26: 127.0.0.1: Owner 0x4 "Test" ('ErusAdminus') used command 'add bola 10'
+2021-07-23 13:48:26: 127.0.0.1: Owner 0x4 "Test" ('ErusAdminus') building at (1419, 1710, 19) in Felucca: "bola" "10"
+2021-07-23 13:48:26: 127.0.0.1: Serials: 0x40000178; 
+2021-07-23 13:49:26: 127.0.0.1: Owner 0x4 "Test" ('ErusAdminus') used command 'admin '
+2021-07-23 13:50:41: 127.0.0.1: Owner 0x4 "Test" ('ErusAdminus') set property 'Young' of 0x44 "Erus" ('ErusTest') to 'False'
+2021-07-23 13:53:41: 127.0.0.1: Owner 0x4 "Test" ('ErusAdminus') used command 'add '
+2021-07-23 13:54:20: 127.0.0.1: Owner 0x4 "Test" ('ErusAdminus') used command 'Add TotalRefreshPotion'
+2021-07-23 13:54:21: 127.0.0.1: Owner 0x4 "Test" ('ErusAdminus') building at (1419, 1673, 9) in Felucca: "TotalRefreshPotion"
+2021-07-23 13:54:21: 127.0.0.1: Serials: 0x4000017F; 
+2021-07-23 13:55:20: 127.0.0.1: Owner 0x4 "Test" ('ErusAdminus') used command 'add totalrefreshpotion'
+2021-07-23 14:08:59: 127.0.0.1: Owner 0x4 "Test" ('ErusAdminus') used command 'add totalrefreshpotion 10'
+2021-07-23 14:09:01: 127.0.0.1: Owner 0x4 "Test" ('ErusAdminus') building at (1419, 1673, 9) in Felucca: "totalrefreshpotion" "10"
+2021-07-23 14:09:14: 127.0.0.1: Owner 0x4 "Test" ('ErusAdminus') used command 'Add TotalRefreshPotion'
+2021-07-23 14:09:15: 127.0.0.1: Owner 0x4 "Test" ('ErusAdminus') building at (1420, 1673, 9) in Felucca: "TotalRefreshPotion"
+2021-07-23 14:09:15: 127.0.0.1: Serials: 0x40000183; 
+2021-07-23 14:09:16: 127.0.0.1: Owner 0x4 "Test" ('ErusAdminus') used command 'Add TotalRefreshPotion'
+2021-07-23 14:09:18: 127.0.0.1: Owner 0x4 "Test" ('ErusAdminus') building at (1420, 1673, 10) in Felucca: "TotalRefreshPotion"
+2021-07-23 14:09:18: 127.0.0.1: Serials: 0x40000184; 
+2021-07-23 14:09:19: 127.0.0.1: Owner 0x4 "Test" ('ErusAdminus') used command 'Add TotalRefreshPotion'
+2021-07-23 14:09:20: 127.0.0.1: Owner 0x4 "Test" ('ErusAdminus') building at (1420, 1673, 11) in Felucca: "TotalRefreshPotion"
+2021-07-23 14:09:20: 127.0.0.1: Serials: 0x40000185; 
+2021-07-23 14:13:13: 127.0.0.1: Owner 0x4 "Test" ('ErusAdminus') used command 'help '
+##############################
+Log started on 2021-07-23 14:31:57
+
+##############################
+Log started on 2021-07-23 14:34:25
+
+2021-07-23 14:37:51: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'admin '
+2021-07-23 14:38:11: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') set property 'Young' of 0x2 "ErusTestus" ('ErusTest') to 'False'
+2021-07-23 14:38:30: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'add bola 10'
+2021-07-23 14:38:31: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') building at (1433, 1625, 20) in Felucca: "bola" "10"
+2021-07-23 14:38:31: 127.0.0.1: Serials: 0x40000032; 
+2021-07-23 14:39:04: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'admin '
+2021-07-23 14:39:12: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') shutting down server (Restart: False) (Save: True)
+2021-07-23 14:39:12: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'save '

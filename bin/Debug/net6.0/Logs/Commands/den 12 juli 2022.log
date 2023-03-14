@@ -1,0 +1,233 @@
+##############################
+Log started on 2022-07-12 08:27:07
+
+##############################
+Log started on 2022-07-12 08:29:48
+
+2022-07-12 08:30:05: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'go '
+2022-07-12 08:30:15: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'go '
+2022-07-12 08:30:19: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'Multi Teleport'
+2022-07-12 08:30:38: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'add '
+2022-07-12 08:30:49: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'add playervendordeed'
+2022-07-12 08:31:05: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') building at (1448, 1621, 20) in Felucca: "ContractOfEmployment"
+2022-07-12 08:31:05: 127.0.0.1: Serials: 0x400001A6; 
+2022-07-12 08:32:46: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') building at (1448, 1621, 20) in Felucca: "VendorRentalContract"
+2022-07-12 08:32:46: 127.0.0.1: Serials: 0x400001EC; 
+2022-07-12 08:35:04: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') building at (1448, 1621, 20) in Felucca: "BarkeepContract"
+2022-07-12 08:35:04: 127.0.0.1: Serials: 0x400001F3; 
+2022-07-12 08:36:09: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'save '
+##############################
+Log started on 2022-07-12 08:43:17
+
+##############################
+Log started on 2022-07-12 10:10:06
+
+2022-07-12 10:10:15: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'add '
+2022-07-12 10:10:26: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'Add Alchemist'
+2022-07-12 10:10:27: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') building at (1448, 1624, 20) in Felucca: "Alchemist"
+2022-07-12 10:10:27: 127.0.0.1: Serials: 0x29; 
+2022-07-12 10:10:39: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'kill '
+2022-07-12 10:10:40: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') killing 0x29 "Silas" (no account)
+##############################
+Log started on 2022-07-12 11:10:17
+
+##############################
+Log started on 2022-07-12 11:10:31
+
+##############################
+Log started on 2022-07-12 11:12:07
+
+2022-07-12 11:12:30: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'add PlayerShopkeeper'
+2022-07-12 11:12:31: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') building at (1449, 1620, 24) in Felucca: "PlayerShopkeeper"
+2022-07-12 11:12:35: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'add PlayerShopkeeper'
+2022-07-12 11:12:36: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') building at (1450, 1620, 20) in Felucca: "PlayerShopkeeper"
+##############################
+Log started on 2022-07-12 11:16:59
+
+2022-07-12 11:17:08: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'add ContractOfShopkeeper'
+2022-07-12 11:17:09: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') building at (1449, 1622, 20) in Felucca: "ContractOfShopkeeper"
+2022-07-12 11:17:10: 127.0.0.1: Serials: 0x40000155; 
+##############################
+Log started on 2022-07-12 11:17:58
+
+##############################
+Log started on 2022-07-12 11:19:51
+
+2022-07-12 11:19:56: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'add ContractOfShopkeeper'
+2022-07-12 11:19:58: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') building at (1449, 1622, 20) in Felucca: "ContractOfShopkeeper"
+2022-07-12 11:19:58: 127.0.0.1: Serials: 0x40000155; 
+##############################
+Log started on 2022-07-12 11:20:11
+
+##############################
+Log started on 2022-07-12 11:29:29
+
+2022-07-12 11:29:38: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'add ContractOfShopkeeper'
+2022-07-12 11:29:39: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') building at (1449, 1621, 20) in Felucca: "ContractOfShopkeeper"
+2022-07-12 11:29:39: 127.0.0.1: Serials: 0x40000155; 
+##############################
+Log started on 2022-07-12 11:30:16
+
+##############################
+Log started on 2022-07-12 11:36:08
+
+2022-07-12 11:36:30: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'add ContractOfShopkeeper'
+2022-07-12 11:36:31: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') building at (1449, 1621, 20) in Felucca: "ContractOfShopkeeper"
+2022-07-12 11:36:31: 127.0.0.1: Serials: 0x4000016E; 
+##############################
+Log started on 2022-07-12 11:43:01
+
+2022-07-12 11:43:16: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'add ContractOfShopkeeper'
+2022-07-12 11:43:18: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') building at (1449, 1621, 20) in Felucca: "ContractOfShopkeeper"
+2022-07-12 11:43:18: 127.0.0.1: Serials: 0x40000155; 
+##############################
+Log started on 2022-07-12 11:43:22
+
+##############################
+Log started on 2022-07-12 11:47:23
+
+2022-07-12 11:47:39: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'add ContractOfShopkeeper'
+2022-07-12 11:47:40: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') building at (1449, 1621, 20) in Felucca: "ContractOfShopkeeper"
+2022-07-12 11:47:40: 127.0.0.1: Serials: 0x40000155; 
+##############################
+Log started on 2022-07-12 11:50:35
+
+2022-07-12 11:50:39: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'add ContractOfShopkeeper'
+2022-07-12 11:50:41: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') building at (1448, 1621, 20) in Felucca: "ContractOfShopkeeper"
+2022-07-12 11:50:41: 127.0.0.1: Serials: 0x40000155; 
+##############################
+Log started on 2022-07-12 11:55:27
+
+2022-07-12 11:55:38: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'add ContractOfShopkeeper'
+2022-07-12 11:55:40: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') building at (1449, 1621, 20) in Felucca: "ContractOfShopkeeper"
+2022-07-12 11:55:40: 127.0.0.1: Serials: 0x40000155; 
+2022-07-12 11:55:46: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'add ContractOfEm'
+2022-07-12 11:55:49: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') building at (1449, 1621, 20) in Felucca: "ContractOfEmployment"
+2022-07-12 11:55:49: 127.0.0.1: Serials: 0x40000157; 
+##############################
+Log started on 2022-07-12 11:58:50
+
+2022-07-12 11:59:19: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'add ContractOfShopkeeper'
+2022-07-12 11:59:20: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') building at (1448, 1621, 20) in Felucca: "ContractOfShopkeeper"
+2022-07-12 11:59:20: 127.0.0.1: Serials: 0x40000155; 
+##############################
+Log started on 2022-07-12 12:03:38
+
+2022-07-12 12:03:53: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'add ContractOfShopkeeper'
+2022-07-12 12:03:54: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') building at (1449, 1621, 20) in Felucca: "ContractOfShopkeeper"
+2022-07-12 12:03:55: 127.0.0.1: Serials: 0x40000155; 
+##############################
+Log started on 2022-07-12 12:04:01
+
+##############################
+Log started on 2022-07-12 12:05:03
+
+2022-07-12 12:05:14: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'add ContractOfShopkeeper'
+2022-07-12 12:05:15: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') building at (1449, 1621, 20) in Felucca: "ContractOfShopkeeper"
+2022-07-12 12:05:15: 127.0.0.1: Serials: 0x40000155; 
+2022-07-12 12:08:42: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'add gold 60000'
+2022-07-12 12:08:43: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') building at (1448, 1623, 20) in Felucca: "gold" "60000"
+2022-07-12 12:08:43: 127.0.0.1: Serials: 0x400001FC; 
+2022-07-12 12:09:15: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'save '
+##############################
+Log started on 2022-07-12 12:32:09
+
+##############################
+Log started on 2022-07-12 12:37:10
+
+##############################
+Log started on 2022-07-12 12:42:35
+
+##############################
+Log started on 2022-07-12 12:51:44
+
+##############################
+Log started on 2022-07-12 12:55:44
+
+##############################
+Log started on 2022-07-12 12:58:56
+
+2022-07-12 13:02:42: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'delete '
+2022-07-12 13:02:43: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') deleting 0x40000213 (Backpack)
+2022-07-12 13:07:10: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'add ContractOfShopkeep'
+2022-07-12 13:07:13: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') building at (1437, 1610, 27) in Felucca: "ContractOfShopkeeper"
+2022-07-12 13:07:13: 127.0.0.1: Serials: 0x4000022E; 
+2022-07-12 13:08:38: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'add BlackPerl 60000'
+2022-07-12 13:08:50: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'add BlackPearl 60000'
+2022-07-12 13:08:52: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') building at (1437, 1609, 27) in Felucca: "BlackPearl" "60000"
+2022-07-12 13:08:52: 127.0.0.1: Serials: 0x4000023A; 
+2022-07-12 13:10:17: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'add Bloodmoss 60000'
+2022-07-12 13:10:18: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') building at (1437, 1608, 27) in Felucca: "Bloodmoss" "60000"
+2022-07-12 13:10:18: 127.0.0.1: Serials: 0x4000023C; 
+2022-07-12 13:11:59: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'save '
+##############################
+Log started on 2022-07-12 13:57:56
+
+##############################
+Log started on 2022-07-12 14:10:19
+
+2022-07-12 14:12:52: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'props '
+2022-07-12 14:13:12: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') set property 'HoldGold' of 0x28 "Zita" (no account) to '400'
+##############################
+Log started on 2022-07-12 21:46:45
+
+2022-07-12 21:48:12: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'add ContractOfShopkeep'
+2022-07-12 21:48:16: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') building at (1437, 1610, 27) in Felucca: "ContractOfShopkeeper"
+2022-07-12 21:48:16: 127.0.0.1: Serials: 0x40000173; 
+2022-07-12 21:48:34: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'add gold 5000'
+2022-07-12 21:48:35: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') building at (1438, 1609, 27) in Felucca: "gold" "5000"
+2022-07-12 21:48:35: 127.0.0.1: Serials: 0x400001F9; 
+##############################
+Log started on 2022-07-12 22:08:31
+
+2022-07-12 22:10:59: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'add gold 6000'
+2022-07-12 22:11:00: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') building at (1439, 1607, 27) in Felucca: "gold" "6000"
+2022-07-12 22:11:00: 127.0.0.1: Serials: 0x400001A7; 
+2022-07-12 22:12:34: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'save '
+##############################
+Log started on 2022-07-12 22:36:45
+
+2022-07-12 22:42:44: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'add ContractOfShopkeep'
+2022-07-12 22:42:49: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') building at (1451, 1623, 20) in Felucca: "ContractOfShopkeeper"
+2022-07-12 22:42:49: 127.0.0.1: Serials: 0x40000221; 
+2022-07-12 22:43:06: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'add gold 6000'
+2022-07-12 22:43:08: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') building at (1452, 1620, 25) in Felucca: "gold" "6000"
+2022-07-12 22:43:08: 127.0.0.1: Serials: 0x4000023C; 
+2022-07-12 22:43:13: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'add gold 60000'
+2022-07-12 22:43:15: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') building at (1453, 1620, 25) in Felucca: "gold" "60000"
+2022-07-12 22:43:15: 127.0.0.1: Serials: 0x4000023D; 
+2022-07-12 22:43:35: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'add Regent'
+2022-07-12 22:43:57: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') building at (1452, 1620, 25) in Felucca: "BagOfAllReagents"
+2022-07-12 22:43:57: 127.0.0.1: Serials: 0x4000023E; 
+2022-07-12 22:44:13: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'set Amount 60000'
+2022-07-12 22:44:15: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') set property 'Amount' of 0x40000245 (Nightshade) to '60000'
+2022-07-12 22:44:18: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'set Amount 60000'
+2022-07-12 22:44:19: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') set property 'Amount' of 0x40000241 (Bloodmoss) to '60000'
+2022-07-12 22:44:22: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'set Amount 60000'
+2022-07-12 22:44:22: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') set property 'Amount' of 0x40000242 (Garlic) to '60000'
+2022-07-12 22:44:24: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'set Amount 60000'
+2022-07-12 22:44:25: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') set property 'Amount' of 0x40000248 (SpidersSilk) to '60000'
+2022-07-12 22:44:27: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'set Amount 60000'
+2022-07-12 22:44:33: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') set property 'Amount' of 0x40000243 (Ginseng) to '60000'
+2022-07-12 22:44:34: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'set Amount 60000'
+2022-07-12 22:44:36: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') set property 'Amount' of 0x40000246 (SulfurousAsh) to '60000'
+2022-07-12 22:44:38: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'set Amount 60000'
+2022-07-12 22:44:39: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') set property 'Amount' of 0x40000244 (MandrakeRoot) to '60000'
+2022-07-12 22:44:41: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'set Amount 60000'
+2022-07-12 22:44:50: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'set Amount 60000'
+2022-07-12 22:44:51: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') set property 'Amount' of 0x40000241 (Bloodmoss) to '60000'
+2022-07-12 22:44:53: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'set Amount 60000'
+2022-07-12 22:44:54: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') set property 'Amount' of 0x4000024E (Bloodmoss) to '60000'
+2022-07-12 22:46:01: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'set Amount 60000'
+2022-07-12 22:46:02: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') set property 'Amount' of 0x40000240 (BlackPearl) to '60000'
+2022-07-12 22:49:45: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'add comod'
+2022-07-12 22:49:55: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') building at (1452, 1620, 25) in Felucca: "CommodityDeed"
+2022-07-12 22:49:55: 127.0.0.1: Serials: 0x4000025F; 
+2022-07-12 22:50:47: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'set Amount 60000'
+2022-07-12 22:50:49: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') set property 'Amount' of 0x400000F2 (BlackPearl) to '60000'
+2022-07-12 22:50:56: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'bank '
+2022-07-12 22:51:00: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') opening bank box of 0x1 "ErusAdminus" ('ErusAdmin')
+2022-07-12 22:52:27: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'save '
+##############################
+Log started on 2022-07-12 22:52:47
+

@@ -21,26 +21,24 @@ namespace Server
 
 			m_AppDomain = AppDomain.CurrentDomain;
 
-			m_AssemblyBuilder = m_AppDomain.DefineDynamicAssembly(
+			m_AssemblyBuilder = AssemblyBuilder.DefineDynamicAssembly(
 				new AssemblyName( assemblyName ),
-				canSave ? AssemblyBuilderAccess.RunAndSave : AssemblyBuilderAccess.Run
+				AssemblyBuilderAccess.Run
 			);
 
-			if ( canSave )
-			{
+			//if ( canSave )
+			//{
+			//	m_ModuleBuilder = m_AssemblyBuilder.DefineDynamicModule(
+			//		assemblyName,
+			//		String.Format( "{0}.dll", assemblyName.ToLower() )
+			//	);
+			//}
+			//else
+			//{
 				m_ModuleBuilder = m_AssemblyBuilder.DefineDynamicModule(
-					assemblyName,
-					String.Format( "{0}.dll", assemblyName.ToLower() ),
-					false
+					assemblyName
 				);
-			}
-			else
-			{
-				m_ModuleBuilder = m_AssemblyBuilder.DefineDynamicModule(
-					assemblyName,
-					false
-				);
-			}
+			//}
 		}
 
 		public TypeBuilder DefineType( string typeName, TypeAttributes attrs, Type parentType )
@@ -48,12 +46,12 @@ namespace Server
 			return m_ModuleBuilder.DefineType( typeName, attrs, parentType );
 		}
 
-		public void Save()
-		{
-			m_AssemblyBuilder.Save(
-				String.Format( "{0}.dll", m_AssemblyName.ToLower() )
-			);
-		}
+		//public void Save()
+		//{
+		//	m_AssemblyBuilder.Save(
+		//		String.Format( "{0}.dll", m_AssemblyName.ToLower() )
+		//	);
+		//}
 	}
 
 	public class MethodEmitter

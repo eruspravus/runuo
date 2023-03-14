@@ -1,0 +1,91 @@
+##############################
+Log started on 2022-09-18 01:43:19
+
+##############################
+Log started on 2022-09-18 01:52:27
+
+2022-09-18 01:52:53: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'grow '
+2022-09-18 01:53:02: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'grow '
+2022-09-18 01:53:14: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'grow '
+2022-09-18 01:53:30: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'grow '
+##############################
+Log started on 2022-09-18 01:59:21
+
+2022-09-18 01:59:47: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'grow '
+2022-09-18 01:59:53: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'grow '
+2022-09-18 02:00:47: 127.0.0.1: Crafting 0x40000192 (GreaterHealPotion) with craft system DefAlchemy
+2022-09-18 02:00:57: 127.0.0.1: Crafting 0x40000199 (GreaterCurePotion) with craft system DefAlchemy
+2022-09-18 02:01:10: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'grow '
+2022-09-18 02:01:25: 127.0.0.1: Crafting 0x400001B9 (GreaterPoisonPotion) with craft system DefAlchemy
+2022-09-18 02:01:31: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'grow '
+2022-09-18 02:01:48: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'grow '
+2022-09-18 02:01:58: 127.0.0.1: Crafting 0x400001BD (GreaterPoisonPotion) with craft system DefAlchemy
+2022-09-18 02:02:03: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'grow '
+2022-09-18 02:02:22: 127.0.0.1: Crafting 0x400001BF (GreaterHealPotion) with craft system DefAlchemy
+2022-09-18 02:02:24: 127.0.0.1: Crafting 0x40000202 (GreaterHealPotion) with craft system DefAlchemy
+2022-09-18 02:02:34: 127.0.0.1: Crafting 0x40000217 (GreaterPoisonPotion) with craft system DefAlchemy
+2022-09-18 02:02:45: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'grow '
+2022-09-18 02:03:24: 127.0.0.1: Crafting 0x40000219 (GreaterPoisonPotion) with craft system DefAlchemy
+2022-09-18 02:03:39: 127.0.0.1: Crafting 0x4000021C (GreaterHealPotion) with craft system DefAlchemy
+2022-09-18 02:03:59: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'set amount 60000'
+2022-09-18 02:04:01: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') set property 'amount' of 0x4000011D (Ginseng) to '60000'
+2022-09-18 02:04:04: 127.0.0.1: Crafting 0x4000021D (GreaterHealPotion) with craft system DefAlchemy
+2022-09-18 02:04:11: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'grow '
+2022-09-18 02:04:59: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'grow '
+2022-09-18 02:05:46: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'grow '
+2022-09-18 02:06:07: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'grow '
+2022-09-18 02:06:16: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'grow '
+2022-09-18 02:06:54: 127.0.0.1: Crafting 0x40000229 (GreaterPoisonPotion) with craft system DefAlchemy
+2022-09-18 02:07:10: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'grow '
+2022-09-18 02:07:19: 127.0.0.1: Crafting 0x4000022B (GreaterHealPotion) with craft system DefAlchemy
+2022-09-18 02:07:21: 127.0.0.1: Crafting 0x4000022C (GreaterHealPotion) with craft system DefAlchemy
+2022-09-18 02:07:23: 127.0.0.1: Crafting 0x4000022D (GreaterHealPotion) with craft system DefAlchemy
+2022-09-18 02:07:25: 127.0.0.1: Crafting 0x4000022E (GreaterHealPotion) with craft system DefAlchemy
+2022-09-18 02:07:34: 127.0.0.1: Crafting 0x40000231 (GreaterPoisonPotion) with craft system DefAlchemy
+2022-09-18 02:07:38: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'grow '
+2022-09-18 02:07:55: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'grow '
+2022-09-18 02:08:10: 127.0.0.1: Crafting 0x40000233 (GreaterPoisonPotion) with craft system DefAlchemy
+2022-09-18 02:08:23: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'grow '
+2022-09-18 02:08:35: 127.0.0.1: Crafting 0x40000235 (GreaterHealPotion) with craft system DefAlchemy
+2022-09-18 02:08:40: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'grow '
+2022-09-18 02:08:49: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'grow '
+2022-09-18 02:09:33: 127.0.0.1: Crafting 0x4000023B (GreaterHealPotion) with craft system DefAlchemy
+2022-09-18 02:09:35: 127.0.0.1: Crafting 0x4000023C (GreaterHealPotion) with craft system DefAlchemy
+2022-09-18 02:09:40: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'grow '
+2022-09-18 02:09:50: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'grow '
+2022-09-18 02:10:12: 127.0.0.1: Crafting 0x40000242 (GreaterHealPotion) with craft system DefAlchemy
+2022-09-18 02:10:14: 127.0.0.1: Crafting 0x40000243 (GreaterHealPotion) with craft system DefAlchemy
+2022-09-18 02:10:19: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'grow '
+2022-09-18 02:10:27: 127.0.0.1: Crafting 0x40000246 (GreaterHealPotion) with craft system DefAlchemy
+2022-09-18 02:10:30: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'grow '
+2022-09-18 02:10:39: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'grow '
+2022-09-18 02:10:47: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'grow '
+2022-09-18 02:11:00: 127.0.0.1: Crafting 0x4000024A (GreaterPoisonPotion) with craft system DefAlchemy
+2022-09-18 02:11:11: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'grow '
+2022-09-18 02:11:36: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'grow '
+2022-09-18 02:11:43: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'grow '
+2022-09-18 02:11:51: 127.0.0.1: Crafting 0x4000024C (GreaterPoisonPotion) with craft system DefAlchemy
+2022-09-18 02:11:57: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'grow '
+2022-09-18 02:12:15: 127.0.0.1: Crafting 0x40000250 (GreaterCurePotion) with craft system DefAlchemy
+2022-09-18 02:12:20: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'grow '
+2022-09-18 02:12:30: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'grow '
+2022-09-18 02:12:47: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'grow '
+##############################
+Log started on 2022-09-18 10:37:46
+
+2022-09-18 10:54:29: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'go '
+2022-09-18 10:54:50: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'Multi Teleport'
+##############################
+Log started on 2022-09-18 21:51:57
+
+2022-09-18 21:55:56: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'go '
+2022-09-18 21:56:04: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'Multi Teleport'
+2022-09-18 21:57:17: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'help '
+2022-09-18 21:57:40: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'respawnallregions '
+2022-09-18 22:00:50: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'Multi Teleport'
+2022-09-18 22:01:52: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'Multi Teleport'
+2022-09-18 22:02:06: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'go '
+2022-09-18 22:02:16: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'go '
+2022-09-18 22:03:06: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'go '
+2022-09-18 22:03:11: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'Multi Teleport'
+2022-09-18 22:04:01: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'save '

@@ -63,13 +63,13 @@ namespace Server
 
 		public static Type[] SEWeaponTypes{ get{ return m_SEWeaponTypes; } }
 
-		private static Type[] m_AosWeaponTypes = new Type[]
-			{
-				typeof( Scythe ),				typeof( Scepter ),
-				typeof( BladedStaff ),			typeof( Pike ),					typeof( DoubleBladedStaff ),
-			};
+		//private static Type[] m_AosWeaponTypes = new Type[]
+		//	{
+		//		typeof( Scythe ),				typeof( Scepter ),
+		//		typeof( BladedStaff ),			typeof( Pike ),					typeof( DoubleBladedStaff ),
+		//	};
 
-		public static Type[] AosWeaponTypes{ get{ return m_AosWeaponTypes; } }
+		//public static Type[] AosWeaponTypes{ get{ return m_AosWeaponTypes; } }
 
 		private static Type[] m_WeaponTypes = new Type[]
 			{
@@ -468,14 +468,14 @@ namespace Server
 		{
 			#region Mondain's Legacy
 			if ( Core.ML && isMondain )
-				return Construct( m_MLWeaponTypes, m_AosWeaponTypes, m_WeaponTypes ) as BaseWeapon;
+				return Construct( m_MLWeaponTypes, m_WeaponTypes ) as BaseWeapon;
 			#endregion
 
 			if ( Core.SE && inTokuno )
-				return Construct( m_SEWeaponTypes, m_AosWeaponTypes, m_WeaponTypes ) as BaseWeapon;
+				return Construct( m_SEWeaponTypes, m_WeaponTypes ) as BaseWeapon;
 
 			if ( Core.AOS )
-				return Construct( m_AosWeaponTypes, m_WeaponTypes ) as BaseWeapon;
+				return Construct( m_WeaponTypes ) as BaseWeapon;
 
 			return Construct( m_WeaponTypes ) as BaseWeapon;
 		}
@@ -489,14 +489,14 @@ namespace Server
 		{
 			#region Mondain's Legacy
 			if ( Core.ML && isMondain )
-				return Construct( m_MLWeaponTypes, m_AosWeaponTypes, m_WeaponTypes, m_JewelryTypes );
+				return Construct( m_MLWeaponTypes, m_WeaponTypes, m_JewelryTypes );
 			#endregion
 
 			if ( Core.SE && inTokuno )
-				return Construct( m_SEWeaponTypes, m_AosWeaponTypes, m_WeaponTypes, m_JewelryTypes );
+				return Construct( m_SEWeaponTypes, m_WeaponTypes, m_JewelryTypes );
 
 			if ( Core.AOS )
-				return Construct( m_AosWeaponTypes, m_WeaponTypes, m_JewelryTypes );
+				return Construct( m_WeaponTypes, m_JewelryTypes );
 
 			return Construct( m_WeaponTypes, m_JewelryTypes );
 		}
@@ -618,16 +618,16 @@ namespace Server
 
 		public static Item RandomArmorOrShieldOrWeapon( bool inTokuno, bool isMondain )
 		{
-			#region Mondain's Legacy
-			if ( Core.ML && isMondain )
-				return Construct( m_MLWeaponTypes, m_AosWeaponTypes, m_WeaponTypes, m_MLRangedWeaponTypes, m_AosRangedWeaponTypes, m_RangedWeaponTypes, m_MLArmorTypes, m_ArmorTypes, m_AosHatTypes, m_HatTypes, m_AosShieldTypes, m_ShieldTypes );
-			#endregion
+			//#region Mondain's Legacy
+			//if ( Core.ML && isMondain )
+			//	return Construct( m_MLWeaponTypes, m_AosWeaponTypes, m_WeaponTypes, m_MLRangedWeaponTypes, m_AosRangedWeaponTypes, m_RangedWeaponTypes, m_MLArmorTypes, m_ArmorTypes, m_AosHatTypes, m_HatTypes, m_AosShieldTypes, m_ShieldTypes );
+			//#endregion
 
-			if ( Core.SE && inTokuno )
-				return Construct( m_SEWeaponTypes, m_AosWeaponTypes, m_WeaponTypes, m_SERangedWeaponTypes, m_AosRangedWeaponTypes, m_RangedWeaponTypes, m_SEArmorTypes, m_ArmorTypes, m_SEHatTypes, m_AosHatTypes, m_HatTypes, m_AosShieldTypes, m_ShieldTypes );
+			//if ( Core.SE && inTokuno )
+			//	return Construct( m_SEWeaponTypes, m_AosWeaponTypes, m_WeaponTypes, m_SERangedWeaponTypes, m_AosRangedWeaponTypes, m_RangedWeaponTypes, m_SEArmorTypes, m_ArmorTypes, m_SEHatTypes, m_AosHatTypes, m_HatTypes, m_AosShieldTypes, m_ShieldTypes );
 
-			if ( Core.AOS )
-				return Construct( m_AosWeaponTypes, m_WeaponTypes, m_AosRangedWeaponTypes, m_RangedWeaponTypes, m_ArmorTypes, m_AosHatTypes, m_HatTypes, m_AosShieldTypes, m_ShieldTypes );
+			//if ( Core.AOS )
+			//	return Construct( m_AosWeaponTypes, m_WeaponTypes, m_AosRangedWeaponTypes, m_RangedWeaponTypes, m_ArmorTypes, m_AosHatTypes, m_HatTypes, m_AosShieldTypes, m_ShieldTypes );
 
 			return Construct( m_WeaponTypes, m_RangedWeaponTypes, m_ArmorTypes, m_HatTypes, m_ShieldTypes );
 		}
@@ -639,16 +639,16 @@ namespace Server
 
 		public static Item RandomArmorOrShieldOrWeaponOrJewelry( bool inTokuno, bool isMondain )
 		{
-			#region Mondain's Legacy
-			if ( Core.ML && isMondain )
-				return Construct( m_MLWeaponTypes, m_AosWeaponTypes, m_WeaponTypes, m_MLRangedWeaponTypes, m_AosRangedWeaponTypes, m_RangedWeaponTypes, m_MLArmorTypes, m_ArmorTypes, m_AosHatTypes, m_HatTypes, m_AosShieldTypes, m_ShieldTypes, m_JewelryTypes );
-			#endregion
+			//#region Mondain's Legacy
+			//if ( Core.ML && isMondain )
+			//	return Construct( m_MLWeaponTypes, m_WeaponTypes, m_MLRangedWeaponTypes, m_AosRangedWeaponTypes, m_RangedWeaponTypes, m_MLArmorTypes, m_ArmorTypes, m_AosHatTypes, m_HatTypes, m_AosShieldTypes, m_ShieldTypes, m_JewelryTypes );
+			//#endregion
 
-			if ( Core.SE && inTokuno )
-				return Construct( m_SEWeaponTypes, m_AosWeaponTypes, m_WeaponTypes, m_SERangedWeaponTypes, m_AosRangedWeaponTypes, m_RangedWeaponTypes, m_SEArmorTypes, m_ArmorTypes, m_SEHatTypes, m_AosHatTypes, m_HatTypes, m_AosShieldTypes, m_ShieldTypes, m_JewelryTypes );
+			//if ( Core.SE && inTokuno )
+			//	return Construct( m_SEWeaponTypes, m_WeaponTypes, m_SERangedWeaponTypes, m_AosRangedWeaponTypes, m_RangedWeaponTypes, m_SEArmorTypes, m_ArmorTypes, m_SEHatTypes, m_AosHatTypes, m_HatTypes, m_AosShieldTypes, m_ShieldTypes, m_JewelryTypes );
 
-			if ( Core.AOS )
-				return Construct( m_AosWeaponTypes, m_WeaponTypes, m_AosRangedWeaponTypes, m_RangedWeaponTypes, m_ArmorTypes, m_AosHatTypes, m_HatTypes, m_AosShieldTypes, m_ShieldTypes, m_JewelryTypes );
+			//if ( Core.AOS )
+			//	return Construct( m_WeaponTypes, m_AosRangedWeaponTypes, m_RangedWeaponTypes, m_ArmorTypes, m_AosHatTypes, m_HatTypes, m_AosShieldTypes, m_ShieldTypes, m_JewelryTypes );
 
 			return Construct( m_WeaponTypes, m_RangedWeaponTypes, m_ArmorTypes, m_HatTypes, m_ShieldTypes, m_JewelryTypes );
 		}

@@ -73,12 +73,12 @@ namespace Server
 			get { return m_Profiling; }
 			set
 			{
-				if( m_Profiling == value )
+				if (m_Profiling == value)
 					return;
 
 				m_Profiling = value;
 
-				if( m_ProfileStart > DateTime.MinValue )
+				if (m_ProfileStart > DateTime.MinValue)
 					m_ProfileTime += DateTime.UtcNow - m_ProfileStart;
 
 				m_ProfileStart = (m_Profiling ? DateTime.UtcNow : DateTime.MinValue);
@@ -89,7 +89,7 @@ namespace Server
 		{
 			get
 			{
-				if( m_ProfileStart > DateTime.MinValue )
+				if (m_ProfileStart > DateTime.MinValue)
 					return m_ProfileTime + (DateTime.UtcNow - m_ProfileStart);
 
 				return m_ProfileTime;
@@ -151,21 +151,21 @@ namespace Server
 		public static int ProcessorCount { get { return m_ProcessorCount; } }
 
 		private static bool m_Unix;
-		
+
 		public static bool Unix { get { return m_Unix; } }
 
-		public static string FindDataFile( string path )
+		public static string FindDataFile(string path)
 		{
-			if( m_DataDirectories.Count == 0 )
-				throw new InvalidOperationException( "Attempted to FindDataFile before DataDirectories list has been filled." );
+			if (m_DataDirectories.Count == 0)
+				throw new InvalidOperationException("Attempted to FindDataFile before DataDirectories list has been filled.");
 
 			string fullPath = null;
 
 			foreach (string p in m_DataDirectories)
 			{
-				fullPath = Path.Combine( p, path );
+				fullPath = Path.Combine(p, path);
 
-				if( File.Exists( fullPath ) )
+				if (File.Exists(fullPath))
 					break;
 
 				fullPath = null;
@@ -174,9 +174,9 @@ namespace Server
 			return fullPath;
 		}
 
-		public static string FindDataFile( string format, params object[] args )
+		public static string FindDataFile(string format, params object[] args)
 		{
-			return FindDataFile( String.Format( format, args ) );
+			return FindDataFile(String.Format(format, args));
 		}
 
 		#region Expansions
@@ -249,14 +249,14 @@ namespace Server
 		{
 			get
 			{
-				if( m_BaseDirectory == null )
+				if (m_BaseDirectory == null)
 				{
 					try
 					{
 						m_BaseDirectory = ExePath;
 
-						if( m_BaseDirectory.Length > 0 )
-							m_BaseDirectory = Path.GetDirectoryName( m_BaseDirectory );
+						if (m_BaseDirectory.Length > 0)
+							m_BaseDirectory = Path.GetDirectoryName(m_BaseDirectory);
 					}
 					catch
 					{
@@ -268,12 +268,12 @@ namespace Server
 			}
 		}
 
-		private static void CurrentDomain_UnhandledException( object sender, UnhandledExceptionEventArgs e )
+		private static void CurrentDomain_UnhandledException(object sender, UnhandledExceptionEventArgs e)
 		{
-			Console.WriteLine( e.IsTerminating ? "Error:" : "Warning:" );
-			Console.WriteLine( e.ExceptionObject );
+			Console.WriteLine(e.IsTerminating ? "Error:" : "Warning:");
+			Console.WriteLine(e.ExceptionObject);
 
-			if( e.IsTerminating )
+			if (e.IsTerminating)
 			{
 				m_Crashed = true;
 
@@ -281,9 +281,9 @@ namespace Server
 
 				try
 				{
-					CrashedEventArgs args = new CrashedEventArgs( e.ExceptionObject as Exception );
+					CrashedEventArgs args = new CrashedEventArgs(e.ExceptionObject as Exception);
 
-					EventSink.InvokeCrashed( args );
+					EventSink.InvokeCrashed(args);
 
 					close = args.Close;
 				}
@@ -291,7 +291,7 @@ namespace Server
 				{
 				}
 
-				if( !close && !m_Service )
+				if (!close && !m_Service)
 				{
 					try
 					{
@@ -304,7 +304,7 @@ namespace Server
 					{
 					}
 
-					Console.WriteLine( "This exception is fatal, press return to exit" );
+					Console.WriteLine("This exception is fatal, press return to exit");
 					Console.ReadLine();
 				}
 
@@ -317,29 +317,30 @@ namespace Server
 			CTRL_C_EVENT,
 			CTRL_BREAK_EVENT,
 			CTRL_CLOSE_EVENT,
-			CTRL_LOGOFF_EVENT=5,
+			CTRL_LOGOFF_EVENT = 5,
 			CTRL_SHUTDOWN_EVENT
 		}
 
-		internal delegate bool ConsoleEventHandler( ConsoleEventType type );
+		internal delegate bool ConsoleEventHandler(ConsoleEventType type);
 		internal static ConsoleEventHandler m_ConsoleEventHandler;
 
-		internal class UnsafeNativeMethods {
+		internal class UnsafeNativeMethods
+		{
 			[DllImport("Kernel32")]
 			internal static extern bool SetConsoleCtrlHandler(ConsoleEventHandler callback, bool add);
 		}
 
-		private static bool OnConsoleEvent( ConsoleEventType type )
+		private static bool OnConsoleEvent(ConsoleEventType type)
 		{
-			if( World.Saving || ( m_Service && type == ConsoleEventType.CTRL_LOGOFF_EVENT ) )
+			if (World.Saving || (m_Service && type == ConsoleEventType.CTRL_LOGOFF_EVENT))
 				return true;
-			
-			Kill();	//Kill -> HandleClosed will handle waiting for the completion of flushing to disk
+
+			Kill(); //Kill -> HandleClosed will handle waiting for the completion of flushing to disk
 
 			return true;
 		}
 
-		private static void CurrentDomain_ProcessExit( object sender, EventArgs e )
+		private static void CurrentDomain_ProcessExit(object sender, EventArgs e)
 		{
 			HandleClosed();
 		}
@@ -356,77 +357,77 @@ namespace Server
 
 		public static void Kill()
 		{
-			Kill( false );
+			Kill(false);
 		}
 
-		public static void Kill( bool restart )
+		public static void Kill(bool restart)
 		{
 			HandleClosed();
 
-			if ( restart )
-				Process.Start( ExePath, Arguments );
+			if (restart)
+				Process.Start(ExePath, Arguments);
 
 			m_Process.Kill();
 		}
 
 		private static void HandleClosed()
 		{
-			if( m_Closing )
+			if (m_Closing)
 				return;
 
 			m_Closing = true;
 
-			Console.Write( "Exiting..." );
+			Console.Write("Exiting...");
 
 			World.WaitForWriteCompletion();
 
-			if( !m_Crashed )
-				EventSink.InvokeShutdown( new ShutdownEventArgs() );
+			if (!m_Crashed)
+				EventSink.InvokeShutdown(new ShutdownEventArgs());
 
 			Timer.TimerThread.Set();
 
-			Console.WriteLine( "done" );
+			Console.WriteLine("done");
 		}
 
-		private static readonly AutoResetEvent m_Signal = new AutoResetEvent( true );
+		private static readonly AutoResetEvent m_Signal = new AutoResetEvent(true);
 
 		public static void Set() { m_Signal.Set(); }
 
-		public static void Main( string[] args )
+		public static void Main(string[] args)
 		{
 			AppDomain.CurrentDomain.UnhandledException += CurrentDomain_UnhandledException;
 			AppDomain.CurrentDomain.ProcessExit += CurrentDomain_ProcessExit;
 
 			foreach (string a in args)
 			{
-				if ( Insensitive.Equals( a, "-debug" ) )
+				if (Insensitive.Equals(a, "-debug"))
 					m_Debug = true;
-				else if ( Insensitive.Equals( a, "-service" ) )
+				else if (Insensitive.Equals(a, "-service"))
 					m_Service = true;
-				else if ( Insensitive.Equals( a, "-profile" ) )
+				else if (Insensitive.Equals(a, "-profile"))
 					Profiling = true;
-				else if ( Insensitive.Equals( a, "-nocache" ) )
+				else if (Insensitive.Equals(a, "-nocache"))
 					m_Cache = false;
-				else if ( Insensitive.Equals( a, "-haltonwarning" ) )
+				else if (Insensitive.Equals(a, "-haltonwarning"))
 					m_HaltOnWarning = true;
-				else if ( Insensitive.Equals( a, "-vb" ) )
+				else if (Insensitive.Equals(a, "-vb"))
 					m_VBdotNET = true;
-				else if ( Insensitive.Equals( a, "-usehrt" ) )
+				else if (Insensitive.Equals(a, "-usehrt"))
 					_UseHRT = true;
 			}
 
 			try
 			{
-				if( m_Service )
+				if (m_Service)
 				{
-					if( !Directory.Exists( "Logs" ) )
-						Directory.CreateDirectory( "Logs" );
+					if (!Directory.Exists("Logs"))
+						Directory.CreateDirectory("Logs");
 
-					Console.SetOut( m_MultiConOut = new MultiTextWriter( new FileLogger( "Logs/Console.log" ) ) );
+					Console.SetOut(m_MultiConOut = new MultiTextWriter(new FileLogger("Logs/Console.log")));
 				}
 				else
 				{
-					Console.SetOut( m_MultiConOut = new MultiTextWriter( Console.Out ) );
+					Console.SetOut(m_MultiConOut = new MultiTextWriter(Console.Out));
 				}
 			}
 			catch
@@ -437,11 +438,11 @@ namespace Server
 			m_Process = Process.GetCurrentProcess();
 			m_Assembly = Assembly.GetEntryAssembly();
 
-			if( m_Thread != null )
+			if (m_Thread != null)
 				m_Thread.Name = "Core Thread";
 
-			if( BaseDirectory.Length > 0 )
-				Directory.SetCurrentDirectory( BaseDirectory );
+			if (BaseDirectory.Length > 0)
+				Directory.SetCurrentDirectory(BaseDirectory);
 
 			Timer.TimerThread ttObj = new Timer.TimerThread();
 			timerThread = new Thread(ttObj.TimerMain)
@@ -457,28 +458,30 @@ namespace Server
 
 			string s = Arguments;
 
-			if( s.Length > 0 )
-				Console.WriteLine( "Core: Running with arguments: {0}", s );
+			if (s.Length > 0)
+				Console.WriteLine("Core: Running with arguments: {0}", s);
 
 			m_ProcessorCount = Environment.ProcessorCount;
 
-			if( m_ProcessorCount > 1 )
+			if (m_ProcessorCount > 1)
 				m_MultiProcessor = true;
 
-			if( m_MultiProcessor || Is64Bit )
-				Console.WriteLine( "Core: Optimizing for {0} {2}processor{1}", m_ProcessorCount, m_ProcessorCount == 1 ? "" : "s", Is64Bit ? "64-bit " : "" );
+			if (m_MultiProcessor || Is64Bit)
+				Console.WriteLine("Core: Optimizing for {0} {2}processor{1}", m_ProcessorCount, m_ProcessorCount == 1 ? "" : "s", Is64Bit ? "64-bit " : "");
 
 			int platform = (int)Environment.OSVersion.Platform;
-			if( platform == 4 || platform == 128 ) { // MS 4, MONO 128
+			if (platform == 4 || platform == 128)
+			{ // MS 4, MONO 128
 				m_Unix = true;
-				Console.WriteLine( "Core: Unix environment detected" );
+				Console.WriteLine("Core: Unix environment detected");
 			}
-			else {
+			else
+			{
 				m_ConsoleEventHandler = OnConsoleEvent;
-				UnsafeNativeMethods.SetConsoleCtrlHandler( m_ConsoleEventHandler, true );
+				UnsafeNativeMethods.SetConsoleCtrlHandler(m_ConsoleEventHandler, true);
 			}
 
-			if ( GCSettings.IsServerGC )
+			if (GCSettings.IsServerGC)
 				Console.WriteLine("Core: Server garbage collection mode enabled");
 
 			if (_UseHRT)
@@ -486,25 +489,28 @@ namespace Server
 
 			Console.WriteLine("RandomImpl: {0} ({1})", RandomImpl.Type.Name, RandomImpl.IsHardwareRNG ? "Hardware" : "Software");
 
-			while( !ScriptCompiler.Compile( m_Debug, m_Cache ) )
-			{
-				Console.WriteLine( "Scripts: One or more scripts failed to compile or no script files were found." );
-				
-				if( m_Service )
-					return;
+			//while( !ScriptCompiler.Compile( m_Debug, m_Cache ) )
+			//{
+			//	Console.WriteLine( "Scripts: One or more scripts failed to compile or no script files were found." );
 
-				Console.WriteLine( " - Press return to exit, or R to try again." );
-				
-				if( Console.ReadKey( true ).Key != ConsoleKey.R )
-					return;
-			}
+			//	if( m_Service )
+			//		return;
 
-			ScriptCompiler.Invoke( "Configure" );
-			
+			//	Console.WriteLine( " - Press return to exit, or R to try again." );
+
+			//	if( Console.ReadKey( true ).Key != ConsoleKey.R )
+			//		return;
+			//}
+
+			if (!ScriptCompiler.Compile(m_Debug, m_Cache))
+				return;
+
+			ScriptCompiler.Invoke("Configure");
+
 			Region.Load();
 			World.Load();
 
-			ScriptCompiler.Invoke( "Initialize" );
+			ScriptCompiler.Invoke("Initialize");
 
 			MessagePump messagePump = m_MessagePump = new MessagePump();
 
@@ -526,7 +532,7 @@ namespace Server
 
 				long sample = 0;
 
-				while( !m_Closing )
+				while (!m_Closing)
 				{
 					m_Signal.WaitOne();
 
@@ -539,7 +545,7 @@ namespace Server
 					NetState.FlushAll();
 					NetState.ProcessDisposedQueue();
 
-					if( Slice != null )
+					if (Slice != null)
 						Slice();
 
 					if (sample++ % sampleInterval != 0)
@@ -552,9 +558,9 @@ namespace Server
 					last = now;
 				}
 			}
-			catch( Exception e )
+			catch (Exception e)
 			{
-				CurrentDomain_UnhandledException( null, new UnhandledExceptionEventArgs( e, true ) );
+				CurrentDomain_UnhandledException(null, new UnhandledExceptionEventArgs(e, true));
 			}
 		}
 
@@ -564,26 +570,26 @@ namespace Server
 			{
 				StringBuilder sb = new StringBuilder();
 
-				if( m_Debug )
-					Utility.Separate( sb, "-debug", " " );
+				if (m_Debug)
+					Utility.Separate(sb, "-debug", " ");
 
-				if( m_Service )
-					Utility.Separate( sb, "-service", " " );
+				if (m_Service)
+					Utility.Separate(sb, "-service", " ");
 
-				if( m_Profiling )
-					Utility.Separate( sb, "-profile", " " );
+				if (m_Profiling)
+					Utility.Separate(sb, "-profile", " ");
 
-				if( !m_Cache )
-					Utility.Separate( sb, "-nocache", " " );
+				if (!m_Cache)
+					Utility.Separate(sb, "-nocache", " ");
 
-				if( m_HaltOnWarning )
-					Utility.Separate( sb, "-haltonwarning", " " );
+				if (m_HaltOnWarning)
+					Utility.Separate(sb, "-haltonwarning", " ");
 
-				if ( m_VBdotNET )
-					Utility.Separate( sb, "-vb", " " );
+				if (m_VBdotNET)
+					Utility.Separate(sb, "-vb", " ");
 
-				if ( _UseHRT )
-					Utility.Separate( sb, "-usehrt", " " );
+				if (_UseHRT)
+					Utility.Separate(sb, "-usehrt", " ");
 
 				return sb.ToString();
 			}
@@ -626,7 +632,7 @@ namespace Server
 		}
 
 		private static readonly Type[] m_SerialTypeArray = { typeof(Serial) };
-	
+
 		private static void VerifyType(Type t)
 		{
 			var isItem = t.IsSubclassOf(typeof(Item));

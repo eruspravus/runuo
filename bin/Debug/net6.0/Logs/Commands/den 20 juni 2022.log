@@ -1,0 +1,49 @@
+##############################
+Log started on 2022-06-20 14:29:10
+
+2022-06-20 14:29:38: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'go '
+2022-06-20 14:31:55: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'admin '
+2022-06-20 14:32:19: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'add check'
+2022-06-20 14:32:34: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'go '
+2022-06-20 14:33:46: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'add bank'
+2022-06-20 14:34:04: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') building at (1446, 1627, 20) in Felucca: "Banker"
+2022-06-20 14:34:04: 127.0.0.1: Serials: 0x26; 
+2022-06-20 14:34:29: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') building at (1448, 1624, 20) in Felucca: "Gold"
+2022-06-20 14:34:29: 127.0.0.1: Serials: 0x400001C1; 
+2022-06-20 14:35:08: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'props '
+2022-06-20 14:35:25: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') set property 'Amount' of 0x40000155 (Gold) to '60000'
+2022-06-20 14:35:29: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'dupeinbag '
+2022-06-20 14:35:30: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') duping 0x40000155 (Gold) (inBag=True; amount=1)
+2022-06-20 14:35:30: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') duped 0x40000155 (Gold) creating 0x400001C2 (Gold)
+2022-06-20 14:35:32: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'dupeinbag '
+2022-06-20 14:35:33: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') duping 0x40000155 (Gold) (inBag=True; amount=1)
+2022-06-20 14:35:33: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') duped 0x40000155 (Gold) creating 0x400001C3 (Gold)
+2022-06-20 14:35:53: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'props '
+2022-06-20 14:36:00: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') set property 'Worth' of 0x400001C5 (BankCheck) to '1000000'
+2022-06-20 14:36:08: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'dupeinbag '
+2022-06-20 14:36:12: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'dupe '
+2022-06-20 14:36:13: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') duping 0x400001C5 (BankCheck) (inBag=False; amount=1)
+2022-06-20 14:36:14: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'dupe '
+2022-06-20 14:36:16: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') duping 0x400001C5 (BankCheck) (inBag=False; amount=1)
+2022-06-20 14:36:20: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'dupe '
+2022-06-20 14:36:21: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') duping 0x400001C5 (BankCheck) (inBag=False; amount=1)
+2022-06-20 14:36:23: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'dupeinbag '
+2022-06-20 14:36:24: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') duping 0x400001C5 (BankCheck) (inBag=True; amount=1)
+2022-06-20 14:38:29: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') set property 'Blessed' of 0x1 "ErusAdminus" ('ErusAdmin') to 'False'
+2022-06-20 14:38:39: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'Set Hidden False'
+2022-06-20 14:38:41: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') set property 'Hidden' of 0x1 "ErusAdminus" ('ErusAdmin') to 'False'
+2022-06-20 14:39:06: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'Set Blessed True'
+2022-06-20 14:39:07: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') set property 'Blessed' of 0x1 "ErusAdminus" ('ErusAdmin') to 'True'
+2022-06-20 14:39:14: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'Set Hidden True'
+2022-06-20 14:39:15: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') set property 'Hidden' of 0x1 "ErusAdminus" ('ErusAdmin') to 'True'
+2022-06-20 14:39:24: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'Multi Tele'
+2022-06-20 14:39:57: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'add '
+2022-06-20 14:40:11: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'Add Orc'
+2022-06-20 14:40:12: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'Add Orc'
+2022-06-20 14:40:13: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') building at (1453, 1604, 27) in Felucca: "Orc"
+2022-06-20 14:40:13: 127.0.0.1: Serials: 0x27; 
+2022-06-20 14:40:52: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'kill '
+2022-06-20 14:40:53: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') killing 0x28 "Elijah" (no account)
+2022-06-20 14:40:58: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'resurrect '
+2022-06-20 14:40:59: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') resurrecting 0x2C "Test" ('ErusTestus')
+2022-06-20 14:41:42: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'save '

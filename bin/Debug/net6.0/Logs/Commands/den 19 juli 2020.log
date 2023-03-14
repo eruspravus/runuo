@@ -1,0 +1,88 @@
+##############################
+Log started on 2020-07-19 08:18:30
+
+##############################
+Log started on 2020-07-19 08:19:38
+
+##############################
+Log started on 2020-07-19 08:21:15
+
+##############################
+Log started on 2020-07-19 08:34:23
+
+2020-07-19 08:34:59: 127.0.0.1: Owner 0xF1 "ErusPravus" ('erusadmin') used command 'admin '
+2020-07-19 08:35:05: 127.0.0.1: Owner 0xF1 "ErusPravus" ('erusadmin') used command 'props '
+2020-07-19 08:35:32: 127.0.0.1: Owner 0xF1 "ErusPravus" ('erusadmin') set property 'FightMode' of 0xF5 "an ancient wyrm" (no account) to 'Weakest'
+2020-07-19 08:37:02: 127.0.0.1: Owner 0xF1 "ErusPravus" ('erusadmin') set property 'Karma' of 0xF5 "an ancient wyrm" (no account) to '22500'
+2020-07-19 08:37:50: 127.0.0.1: Owner 0xF1 "ErusPravus" ('erusadmin') set property '[Magery: 120].Base' of 0xF5 "an ancient wyrm" (no account) to '120'
+2020-07-19 08:38:03: 127.0.0.1: Owner 0xF1 "ErusPravus" ('erusadmin') set property '[Evaluating Intelligence: 120].Base' of 0xF5 "an ancient wyrm" (no account) to '120'
+2020-07-19 08:38:21: 127.0.0.1: Owner 0xF1 "ErusPravus" ('erusadmin') set property '[Wrestling: 120].Base' of 0xF5 "an ancient wyrm" (no account) to '120'
+2020-07-19 08:38:31: 127.0.0.1: Owner 0xF1 "ErusPravus" ('erusadmin') set property '[Tactics: 97,6].Base' of 0xF5 "an ancient wyrm" (no account) to '97,6'
+2020-07-19 08:38:37: 127.0.0.1: Owner 0xF1 "ErusPravus" ('erusadmin') set property '[Tactics: 120].Base' of 0xF5 "an ancient wyrm" (no account) to '120'
+2020-07-19 08:38:46: 127.0.0.1: Owner 0xF1 "ErusPravus" ('erusadmin') set property '[Stealth: 120].Base' of 0xF5 "an ancient wyrm" (no account) to '120'
+2020-07-19 08:38:55: 127.0.0.1: Owner 0xF1 "ErusPravus" ('erusadmin') set property '[Hiding: 120].Base' of 0xF5 "an ancient wyrm" (no account) to '120'
+2020-07-19 08:39:07: 127.0.0.1: Owner 0xF1 "ErusPravus" ('erusadmin') set property '[Detecting Hidden: 100].Base' of 0xF5 "an ancient wyrm" (no account) to '100'
+2020-07-19 08:39:18: 127.0.0.1: Owner 0xF1 "ErusPravus" ('erusadmin') set property '[Anatomy: 120].Base' of 0xF5 "an ancient wyrm" (no account) to '120'
+2020-07-19 08:39:36: 127.0.0.1: Owner 0xF1 "ErusPravus" ('erusadmin') set property '[Meditation: 120].Base' of 0xF5 "an ancient wyrm" (no account) to '120'
+2020-07-19 08:40:52: 127.0.0.1: Owner 0xF1 "ErusPravus" ('erusadmin') set property 'Hidden' of 0xF5 "an ancient wyrm" (no account) to 'True'
+2020-07-19 08:41:03: 127.0.0.1: Owner 0xF1 "ErusPravus" ('erusadmin') used command 'resurrect '
+2020-07-19 08:41:03: 127.0.0.1: Owner 0xF1 "ErusPravus" ('erusadmin') resurrecting 0xFB "ErusTestus" ('ErusPravus')
+2020-07-19 08:41:05: 127.0.0.1: Owner 0xF1 "ErusPravus" ('erusadmin') used command 'add '
+2020-07-19 08:41:14: 127.0.0.1: Owner 0xF1 "ErusPravus" ('erusadmin') used command 'Add Putrefier'
+2020-07-19 08:41:15: 127.0.0.1: Owner 0xF1 "ErusPravus" ('erusadmin') building at (1453, 1604, 30) in Felucca: "Putrefier"
+2020-07-19 08:41:15: 127.0.0.1: Serials: 0xF6; 
+2020-07-19 08:41:27: 127.0.0.1: Owner 0xF1 "ErusPravus" ('erusadmin') used command 'set hits 100'
+2020-07-19 08:41:28: 127.0.0.1: Owner 0xF1 "ErusPravus" ('erusadmin') set property 'hits' of 0xFB "ErusTestus" ('ErusPravus') to '100'
+2020-07-19 09:35:19: 127.0.0.1: Owner 0xF1 "ErusPravus" ('erusadmin') used command 'Add Spellbook'
+2020-07-19 09:35:21: 127.0.0.1: Owner 0xF1 "ErusPravus" ('erusadmin') building at (1464, 1594, 30) in Felucca: "Spellbook"
+2020-07-19 09:35:21: 127.0.0.1: Serials: 0x40000F43; 
+2020-07-19 09:35:26: 127.0.0.1: Owner 0xF1 "ErusPravus" ('erusadmin') used command 'props '
+2020-07-19 09:36:05: 127.0.0.1: Owner 0xF1 "ErusPravus" ('erusadmin') set property 'Hue' of 0x40000F43 (Spellbook) to '996'
+2020-07-19 09:37:05: 127.0.0.1: Owner 0xF1 "ErusPravus" ('erusadmin') set property 'Content' of 0x40000F43 (Spellbook) to '26'
+2020-07-19 09:37:22: 127.0.0.1: Owner 0xF1 "ErusPravus" ('erusadmin') set property 'Content' of 0x40000F43 (Spellbook) to '9999'
+2020-07-19 09:37:48: 127.0.0.1: Owner 0xF1 "ErusPravus" ('erusadmin') set property 'Content' of 0x40000F43 (Spellbook) to '99999999999'
+2020-07-19 09:37:53: 127.0.0.1: Owner 0xF1 "ErusPravus" ('erusadmin') set property 'Content' of 0x40000F43 (Spellbook) to '9999999999999999'
+2020-07-19 09:38:03: 127.0.0.1: Owner 0xF1 "ErusPravus" ('erusadmin') set property 'Content' of 0x40000F43 (Spellbook) to '999999999999999999'
+2020-07-19 09:38:30: 127.0.0.1: Owner 0xF1 "ErusPravus" ('erusadmin') set property 'Content' of 0x40000F43 (Spellbook) to '0'
+2020-07-19 09:38:46: 127.0.0.1: Owner 0xF1 "ErusPravus" ('erusadmin') used command 'Add ClumsyScroll'
+2020-07-19 09:38:47: 127.0.0.1: Owner 0xF1 "ErusPravus" ('erusadmin') building at (1462, 1596, 30) in Felucca: "ClumsyScroll"
+2020-07-19 09:38:47: 127.0.0.1: Serials: 0x40000F44; 
+2020-07-19 09:38:48: 127.0.0.1: Owner 0xF1 "ErusPravus" ('erusadmin') used command 'Add CreateFoodScroll'
+2020-07-19 09:38:49: 127.0.0.1: Owner 0xF1 "ErusPravus" ('erusadmin') building at (1464, 1594, 31) in Felucca: "CreateFoodScroll"
+2020-07-19 09:38:49: 127.0.0.1: Serials: 0x40000F45; 
+2020-07-19 09:38:54: 127.0.0.1: Owner 0xF1 "ErusPravus" ('erusadmin') used command 'Add FeeblemindScroll'
+2020-07-19 09:38:54: 127.0.0.1: Owner 0xF1 "ErusPravus" ('erusadmin') building at (1464, 1593, 30) in Felucca: "FeeblemindScroll"
+2020-07-19 09:38:54: 127.0.0.1: Serials: 0x40000F46; 
+2020-07-19 09:38:58: 127.0.0.1: Owner 0xF1 "ErusPravus" ('erusadmin') used command 'Add HealScroll'
+2020-07-19 09:38:59: 127.0.0.1: Owner 0xF1 "ErusPravus" ('erusadmin') building at (1464, 1594, 31) in Felucca: "HealScroll"
+2020-07-19 09:38:59: 127.0.0.1: Serials: 0x40000F47; 
+2020-07-19 09:39:02: 127.0.0.1: Owner 0xF1 "ErusPravus" ('erusadmin') used command 'Add MagicArrowScroll'
+2020-07-19 09:39:03: 127.0.0.1: Owner 0xF1 "ErusPravus" ('erusadmin') building at (1464, 1594, 31) in Felucca: "MagicArrowScroll"
+2020-07-19 09:39:03: 127.0.0.1: Serials: 0x40000F48; 
+2020-07-19 09:39:19: 127.0.0.1: Owner 0xF1 "ErusPravus" ('erusadmin') used command 'Add NightSightScroll'
+2020-07-19 09:39:20: 127.0.0.1: Owner 0xF1 "ErusPravus" ('erusadmin') building at (1464, 1593, 30) in Felucca: "NightSightScroll"
+2020-07-19 09:39:20: 127.0.0.1: Serials: 0x40000F49; 
+2020-07-19 09:39:24: 127.0.0.1: Owner 0xF1 "ErusPravus" ('erusadmin') used command 'Add ReactiveArmorScroll'
+2020-07-19 09:39:25: 127.0.0.1: Owner 0xF1 "ErusPravus" ('erusadmin') building at (1464, 1592, 30) in Felucca: "ReactiveArmorScroll"
+2020-07-19 09:39:25: 127.0.0.1: Serials: 0x40000F4A; 
+2020-07-19 09:39:28: 127.0.0.1: Owner 0xF1 "ErusPravus" ('erusadmin') used command 'Add WeakenScroll'
+2020-07-19 09:39:29: 127.0.0.1: Owner 0xF1 "ErusPravus" ('erusadmin') building at (1464, 1593, 30) in Felucca: "WeakenScroll"
+2020-07-19 09:39:29: 127.0.0.1: Serials: 0x40000F4B; 
+2020-07-19 09:39:52: 127.0.0.1: Owner 0xF1 "ErusPravus" ('erusadmin') set property 'Content' of 0x40000F43 (Spellbook) to '1016'
+2020-07-19 09:40:16: 127.0.0.1: Owner 0xF1 "ErusPravus" ('erusadmin') set property 'Content' of 0x40000F43 (Spellbook) to '126'
+2020-07-19 09:40:34: 127.0.0.1: Owner 0xF1 "ErusPravus" ('erusadmin') used command 'Add WeakenScroll'
+2020-07-19 09:40:34: 127.0.0.1: Owner 0xF1 "ErusPravus" ('erusadmin') building at (1465, 1594, 30) in Felucca: "WeakenScroll"
+2020-07-19 09:40:34: 127.0.0.1: Serials: 0x40000F4C; 
+2020-07-19 09:40:44: 127.0.0.1: Owner 0xF1 "ErusPravus" ('erusadmin') used command 'props '
+2020-07-19 09:41:02: 127.0.0.1: Owner 0xF1 "ErusPravus" ('erusadmin') used command 'Add ClumsyScroll'
+2020-07-19 09:41:02: 127.0.0.1: Owner 0xF1 "ErusPravus" ('erusadmin') building at (1467, 1595, 30) in Felucca: "ClumsyScroll"
+2020-07-19 09:41:02: 127.0.0.1: Serials: 0x40000F4D; 
+2020-07-19 09:41:28: 127.0.0.1: Owner 0xF1 "ErusPravus" ('erusadmin') set property 'Content' of 0x40000F43 (Spellbook) to '500'
+2020-07-19 09:41:38: 127.0.0.1: Owner 0xF1 "ErusPravus" ('erusadmin') set property 'Content' of 0x40000F43 (Spellbook) to '255'
+2020-07-19 09:41:58: 127.0.0.1: Owner 0xF1 "ErusPravus" ('erusadmin') set property 'Content' of 0x40000F43 (Spellbook) to '510'
+2020-07-19 09:42:07: 127.0.0.1: Owner 0xF1 "ErusPravus" ('erusadmin') set property 'Content' of 0x40000F43 (Spellbook) to '255'
+2020-07-19 09:42:11: 127.0.0.1: Owner 0xF1 "ErusPravus" ('erusadmin') set property 'Content' of 0x40000F43 (Spellbook) to '255255'
+2020-07-19 09:42:31: 127.0.0.1: Owner 0xF1 "ErusPravus" ('erusadmin') set property 'Content' of 0x40000F43 (Spellbook) to '65535'
+2020-07-19 09:42:54: 127.0.0.1: Owner 0xF1 "ErusPravus" ('erusadmin') set property 'Content' of 0x40000F43 (Spellbook) to '18446744073709551615'
+2020-07-19 09:43:05: 127.0.0.1: Owner 0xF1 "ErusPravus" ('erusadmin') used command 'props '
+2020-07-19 09:43:22: 127.0.0.1: Owner 0xF1 "ErusPravus" ('erusadmin') set property 'Content' of 0x4000063E (Spellbook) to '18446744073709551615'

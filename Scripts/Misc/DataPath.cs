@@ -13,7 +13,7 @@ namespace Server.Misc
 		 * Example:
 		 *  private static string CustomPath = @"C:\Program Files\Ultima Online";
 		 */
-		private static string CustomPath = @"D:\Ultima Online Anarchy"; //@"D:\Ultima Online - SE";
+		private static string CustomPath = @"./mul"; //@"D:\Ultima Online - SE";
 
 		/* The following is a list of files which a required for proper execution:
 		 * 

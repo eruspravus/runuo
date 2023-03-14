@@ -1,0 +1,10 @@
+##############################
+Log started on 2022-09-13 16:57:34
+
+2022-09-13 16:59:01: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'add pot'
+2022-09-13 17:00:20: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') building at (1432, 1614, 27) in Felucca: "PlantBowl"
+2022-09-13 17:00:20: 127.0.0.1: Serials: 0x40000157; 
+2022-09-13 17:00:31: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'dupe '
+2022-09-13 17:00:32: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') duping 0x40000157 (PlantBowl) (inBag=False; amount=1)
+2022-09-13 17:00:32: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') duped 0x40000157 (PlantBowl) creating 0x4000016E (PlantBowl)
+2022-09-13 17:04:13: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'save '

@@ -1,0 +1,36 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net6.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <BaseOutputPath>../bin/</BaseOutputPath>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|AnyCPU'">
+    <DefineConstants>$(DefineConstants)TRACE;NEWPARENT</DefineConstants>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|AnyCPU'">
+    <DefineConstants>$(DefineConstants)TRACE;NEWPARENT</DefineConstants>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Remove="Engines\MyRunUO\**" />
+    <Compile Remove="Engines\Reports\**" />
+    <EmbeddedResource Remove="Engines\MyRunUO\**" />
+    <EmbeddedResource Remove="Engines\Reports\**" />
+    <None Remove="Engines\MyRunUO\**" />
+    <None Remove="Engines\Reports\**" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="HtmlTextWriter" Version="2.1.1" />
+    <PackageReference Include="System.Reflection.Emit" Version="4.7.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Server\CoreServer.csproj" />
+  </ItemGroup>
+
+</Project>

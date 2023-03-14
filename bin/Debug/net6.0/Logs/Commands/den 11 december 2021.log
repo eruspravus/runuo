@@ -1,0 +1,19 @@
+##############################
+Log started on 2021-12-11 00:26:03
+
+##############################
+Log started on 2021-12-11 00:27:57
+
+2021-12-11 00:28:15: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'admin '
+2021-12-11 00:28:22: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'props '
+2021-12-11 00:29:46: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'props '
+2021-12-11 00:31:33: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'wipe '
+2021-12-11 00:31:52: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') wiping from (1509, 1410, -5) to (1539, 1440, 0) in Felucca (Items, Mobiles)
+2021-12-11 00:32:26: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'remove '
+2021-12-11 00:32:31: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') deleting 0x40000187 (HouseSign)
+2021-12-11 00:33:03: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'generatecastles '
+2021-12-11 00:33:46: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'save '
+2021-12-11 00:34:05: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'add House'
+2021-12-11 00:34:14: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') building at (1523, 1441, 15) in Felucca: "HousePlacementTool"
+2021-12-11 00:34:14: 127.0.0.1: Serials: 0x40000144; 
+2021-12-11 00:36:29: 127.0.0.1: Owner 0x1 "ErusAdminus" ('ErusAdmin') used command 'save '

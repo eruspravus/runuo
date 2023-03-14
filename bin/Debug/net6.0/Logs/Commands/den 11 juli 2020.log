@@ -1,0 +1,116 @@
+##############################
+Log started on 2020-07-11 22:25:59
+
+2020-07-11 22:27:10: 127.0.0.1: Owner 0xF1 "ErusPravus" ('erusadmin') used command 'admin '
+2020-07-11 22:27:23: 127.0.0.1: Owner 0xF1 "ErusPravus" ('erusadmin') used command 'add '
+2020-07-11 22:27:52: 127.0.0.1: Owner 0xF1 "ErusPravus" ('erusadmin') used command 'Add BrickHouseDeed'
+2020-07-11 22:27:55: 127.0.0.1: Owner 0xF1 "ErusPravus" ('erusadmin') building at (1427, 1619, 30) in Felucca: "BrickHouseDeed"
+2020-07-11 22:27:55: 127.0.0.1: Serials: 0x40000572; 
+2020-07-11 22:27:59: 127.0.0.1: Owner 0xF1 "ErusPravus" ('erusadmin') used command 'Add HousePlacementTool'
+2020-07-11 22:28:00: 127.0.0.1: Owner 0xF1 "ErusPravus" ('erusadmin') building at (1427, 1619, 30) in Felucca: "HousePlacementTool"
+2020-07-11 22:28:00: 127.0.0.1: Serials: 0x40000573; 
+2020-07-11 22:28:16: 127.0.0.1: Owner 0xF1 "ErusPravus" ('erusadmin') used command 'go '
+2020-07-11 22:30:29: 127.0.0.1: Owner 0xF1 "ErusPravus" ('erusadmin') used command 'go '
+2020-07-11 22:31:14: 127.0.0.1: Owner 0xF1 "ErusPravus" ('erusadmin') used command 'admin '
+2020-07-11 22:31:28: 127.0.0.1: Owner 0xF1 "ErusPravus" ('erusadmin') used command 'tele '
+##############################
+Log started on 2020-07-11 22:55:10
+
+2020-07-11 22:55:31: 127.0.0.1: Owner 0xF1 "ErusPravus" ('erusadmin') used command 'go '
+2020-07-11 22:56:10: 127.0.0.1: Owner 0xF1 "ErusPravus" ('erusadmin') used command 'admin '
+2020-07-11 22:56:26: 127.0.0.1: Owner 0xF1 "ErusPravus" ('erusadmin') used command 'add '
+2020-07-11 22:56:36: 127.0.0.1: Owner 0xF1 "ErusPravus" ('erusadmin') used command 'Add WarriorGuard'
+2020-07-11 22:56:38: 127.0.0.1: Owner 0xF1 "ErusPravus" ('erusadmin') building at (1423, 1625, 20) in Felucca: "WarriorGuard"
+2020-07-11 22:56:38: 127.0.0.1: Serials: 0xF5; 
+2020-07-11 22:56:40: 127.0.0.1: Owner 0xF1 "ErusPravus" ('erusadmin') used command 'Add WarriorGuard'
+2020-07-11 22:56:40: 127.0.0.1: Owner 0xF1 "ErusPravus" ('erusadmin') building at (1421, 1627, 20) in Felucca: "WarriorGuard"
+2020-07-11 22:56:40: 127.0.0.1: Serials: 0xF6; 
+2020-07-11 22:56:56: 127.0.0.1: Owner 0xF1 "ErusPravus" ('erusadmin') used command 'Add Balron'
+2020-07-11 22:56:56: 127.0.0.1: Owner 0xF1 "ErusPravus" ('erusadmin') building at (1429, 1626, 20) in Felucca: "Balron"
+2020-07-11 22:56:57: 127.0.0.1: Serials: 0xF7; 
+2020-07-11 22:57:38: 127.0.0.1: Owner 0xF1 "ErusPravus" ('erusadmin') used command 'Add Merchant'
+2020-07-11 22:57:40: 127.0.0.1: Owner 0xF1 "ErusPravus" ('erusadmin') building at (1425, 1620, 30) in Felucca: "Merchant"
+2020-07-11 22:57:40: 127.0.0.1: Serials: 0xF8; 
+2020-07-11 22:57:51: 127.0.0.1: Owner 0xF1 "ErusPravus" ('erusadmin') used command 'Add Armorer'
+2020-07-11 22:57:51: 127.0.0.1: Owner 0xF1 "ErusPravus" ('erusadmin') building at (1423, 1626, 20) in Felucca: "Armorer"
+2020-07-11 22:57:51: 127.0.0.1: Serials: 0xF9; 
+2020-07-11 22:57:53: 127.0.0.1: Owner 0xF1 "ErusPravus" ('erusadmin') used command 'Add Architect'
+2020-07-11 22:57:54: 127.0.0.1: Owner 0xF1 "ErusPravus" ('erusadmin') building at (1425, 1627, 20) in Felucca: "Architect"
+2020-07-11 22:57:54: 127.0.0.1: Serials: 0xFA; 
+2020-07-11 22:59:13: 127.0.0.1: Owner 0xF1 "ErusPravus" ('erusadmin') used command 'Add WarriorGuard'
+2020-07-11 22:59:14: 127.0.0.1: Owner 0xF1 "ErusPravus" ('erusadmin') building at (1422, 1624, 20) in Felucca: "WarriorGuard"
+2020-07-11 22:59:14: 127.0.0.1: Serials: 0xFB; 
+2020-07-11 22:59:30: 127.0.0.1: Owner 0xF1 "ErusPravus" ('erusadmin') used command 'Add EvilMage'
+2020-07-11 22:59:31: 127.0.0.1: Owner 0xF1 "ErusPravus" ('erusadmin') building at (1420, 1625, 20) in Felucca: "EvilMage"
+2020-07-11 22:59:31: 127.0.0.1: Serials: 0xFC; 
+2020-07-11 22:59:47: 127.0.0.1: Owner 0xF1 "ErusPravus" ('erusadmin') used command 'Set Hidden False'
+2020-07-11 22:59:49: 127.0.0.1: Owner 0xF1 "ErusPravus" ('erusadmin') set property 'Hidden' of 0xF1 "ErusPravus" ('erusadmin') to 'False'
+2020-07-11 22:59:53: 127.0.0.1: Owner 0xF1 "ErusPravus" ('erusadmin') used command 'Set Blessed True'
+2020-07-11 22:59:54: 127.0.0.1: Owner 0xF1 "ErusPravus" ('erusadmin') set property 'Blessed' of 0xF1 "ErusPravus" ('erusadmin') to 'True'
+2020-07-11 23:01:18: 127.0.0.1: Owner 0xF1 "ErusPravus" ('erusadmin') used command 'add '
+2020-07-11 23:01:31: 127.0.0.1: Owner 0xF1 "ErusPravus" ('erusadmin') used command 'Add Spellbook'
+2020-07-11 23:01:37: 127.0.0.1: Owner 0xF1 "ErusPravus" ('erusadmin') building at (1452, 1624, 20) in Felucca: "Spellbook"
+2020-07-11 23:01:37: 127.0.0.1: Serials: 0x4000063E; 
+2020-07-11 23:01:52: 127.0.0.1: Owner 0xF1 "ErusPravus" ('erusadmin') used command 'Add EnergyBoltScroll'
+2020-07-11 23:01:53: 127.0.0.1: Owner 0xF1 "ErusPravus" ('erusadmin') building at (1452, 1624, 20) in Felucca: "EnergyBoltScroll"
+2020-07-11 23:01:53: 127.0.0.1: Serials: 0x40000652; 
+2020-07-11 23:01:58: 127.0.0.1: Owner 0xF1 "ErusPravus" ('erusadmin') used command 'Add EnergyBoltScroll'
+2020-07-11 23:01:59: 127.0.0.1: Owner 0xF1 "ErusPravus" ('erusadmin') building at (1451, 1623, 20) in Felucca: "EnergyBoltScroll"
+2020-07-11 23:01:59: 127.0.0.1: Serials: 0x4000065A; 
+2020-07-11 23:02:16: 127.0.0.1: Owner 0xF1 "ErusPravus" ('erusadmin') used command 'Set Blessed False'
+2020-07-11 23:02:18: 127.0.0.1: Owner 0xF1 "ErusPravus" ('erusadmin') set property 'Blessed' of 0xF1 "ErusPravus" ('erusadmin') to 'False'
+2020-07-11 23:02:29: 127.0.0.1: Owner 0xF1 "ErusPravus" ('erusadmin') used command 'resurrect '
+2020-07-11 23:02:30: 127.0.0.1: Owner 0xF1 "ErusPravus" ('erusadmin') resurrecting 0xF1 "ErusPravus" ('erusadmin')
+2020-07-11 23:02:54: 127.0.0.1: Owner 0xF1 "ErusPravus" ('erusadmin') used command 'Add WarriorGuard'
+2020-07-11 23:02:55: 127.0.0.1: Owner 0xF1 "ErusPravus" ('erusadmin') building at (1438, 1627, 20) in Felucca: "WarriorGuard"
+2020-07-11 23:02:55: 127.0.0.1: Serials: 0xFD; 
+2020-07-11 23:03:01: 127.0.0.1: Owner 0xF1 "ErusPravus" ('erusadmin') used command 'Add WarriorGuard'
+2020-07-11 23:03:02: 127.0.0.1: Owner 0xF1 "ErusPravus" ('erusadmin') building at (1441, 1626, 20) in Felucca: "WarriorGuard"
+2020-07-11 23:03:02: 127.0.0.1: Serials: 0xFE; 
+2020-07-11 23:03:04: 127.0.0.1: Owner 0xF1 "ErusPravus" ('erusadmin') used command 'resurrect '
+2020-07-11 23:03:06: 127.0.0.1: Owner 0xF1 "ErusPravus" ('erusadmin') resurrecting 0xF1 "ErusPravus" ('erusadmin')
+2020-07-11 23:03:23: 127.0.0.1: Owner 0xF1 "ErusPravus" ('erusadmin') used command 'Add ArcherGuard'
+2020-07-11 23:03:24: 127.0.0.1: Owner 0xF1 "ErusPravus" ('erusadmin') building at (1427, 1627, 20) in Felucca: "ArcherGuard"
+2020-07-11 23:03:24: 127.0.0.1: Serials: 0xFF; 
+2020-07-11 23:03:31: 127.0.0.1: Owner 0xF1 "ErusPravus" ('erusadmin') used command 'Add ArcherGuard'
+2020-07-11 23:03:32: 127.0.0.1: Owner 0xF1 "ErusPravus" ('erusadmin') building at (1440, 1630, 20) in Felucca: "ArcherGuard"
+2020-07-11 23:03:32: 127.0.0.1: Serials: 0x101; 
+2020-07-11 23:03:49: 127.0.0.1: Owner 0xF1 "ErusPravus" ('erusadmin') used command 'Add TownCrier'
+2020-07-11 23:03:50: 127.0.0.1: Owner 0xF1 "ErusPravus" ('erusadmin') building at (1435, 1626, 20) in Felucca: "TownCrier"
+2020-07-11 23:03:50: 127.0.0.1: Serials: 0x103; 
+2020-07-11 23:05:40: 127.0.0.1: Owner 0xF1 "ErusPravus" ('erusadmin') adding new account: ErusPravus
+2020-07-11 23:05:51: 127.0.0.1: Owner 0xF1 "ErusPravus" ('erusadmin') changing access level of account ErusPravus to Player
+##############################
+Log started on 2020-07-11 23:24:30
+
+##############################
+Log started on 2020-07-11 23:27:13
+
+2020-07-11 23:32:35: 127.0.0.1: Owner 0xF1 "ErusPravus" ('erusadmin') used command 'admin '
+2020-07-11 23:33:55: 127.0.0.1: Owner 0xF1 "ErusPravus" ('erusadmin') used command 'restart '
+##############################
+Log started on 2020-07-11 23:34:18
+
+##############################
+Log started on 2020-07-11 23:37:03
+
+##############################
+Log started on 2020-07-11 23:40:11
+
+2020-07-11 23:44:04: 127.0.0.1: Owner 0xF1 "ErusPravus" ('erusadmin') used command 'admin '
+2020-07-11 23:44:12: 127.0.0.1: Owner 0xF1 "ErusPravus" ('erusadmin') used command 'tele '
+2020-07-11 23:44:14: 127.0.0.1: Owner 0xF1 "ErusPravus" ('erusadmin') used command 'tele '
+2020-07-11 23:44:16: 127.0.0.1: Owner 0xF1 "ErusPravus" ('erusadmin') used command 'tele '
+2020-07-11 23:44:24: 127.0.0.1: Owner 0xF1 "ErusPravus" ('erusadmin') used command 'tele '
+2020-07-11 23:44:27: 127.0.0.1: Owner 0xF1 "ErusPravus" ('erusadmin') used command 'tele '
+2020-07-11 23:44:36: 127.0.0.1: Owner 0xF1 "ErusPravus" ('erusadmin') used command 'tele '
+2020-07-11 23:45:25: 127.0.0.1: Owner 0xF1 "ErusPravus" ('erusadmin') used command 'Set Squelched False'
+2020-07-11 23:45:26: 127.0.0.1: Owner 0xF1 "ErusPravus" ('erusadmin') set property 'Squelched' of 0xF7 "the Lord of the Abyss" (no account) to 'False'
+##############################
+Log started on 2020-07-11 23:50:12
+
+2020-07-11 23:53:58: 127.0.0.1: Owner 0xF1 "ErusPravus" ('erusadmin') used command 'admin '
+2020-07-11 23:56:21: 127.0.0.1: Owner 0xF1 "ErusPravus" ('erusadmin') used command 'admin '
+##############################
+Log started on 2020-07-11 23:58:08
+
