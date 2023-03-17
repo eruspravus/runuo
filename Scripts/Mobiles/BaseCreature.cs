@@ -2422,6 +2422,9 @@ namespace Server.Mobiles
 				case AIType.AI_Thief:
 					m_AI = new ThiefAI(this);
 					break;
+				case AIType.AI_NPC_Animated:
+					m_AI = new AnimatedNPCAI(this);
+					break;
 			}
 		}
 

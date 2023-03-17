@@ -30,7 +30,8 @@ namespace Server.Mobiles
 		AI_Mage,
 		AI_Berserk,
 		AI_Predator,
-		AI_Thief
+		AI_Thief,
+		AI_NPC_Animated
 	}
 
 	public enum ActionType

@@ -8,12 +8,16 @@ namespace Server.Mobiles
 	public class Miner : BaseCreature
 	{
 		[Constructable]
-		public Miner() : base(AIType.AI_Animal, FightMode.None, 10, 1, 0.2, 0.4 )
+		public Miner() : base(AIType.AI_NPC_Animated, FightMode.None, 10, 1, 0.2, 0.4 )
 		{
 			SetSkill(SkillName.Mining, 65.0, 88.0);
 			this.Title = "the miner";
 			this.Karma = Utility.Random(500, 5000);
 			this.Fame = 0;
+			AnimatedNPCAI ai = ((AnimatedNPCAI)this.AIObject);
+			ai.AnimationAction = 11;
+			ai.AnimationDelayMin = 6000;
+			ai.AnimationDelayMax = 20000;
 
 			InitStats(Utility.Random(80, 100), Utility.Random(20, 60), Utility.Random(10, 40));
 
