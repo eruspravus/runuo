@@ -2518,8 +2518,8 @@ namespace Server.Mobiles
 					if (!m_Mobile.CanSee(m))
 						continue;
 
-					if (Core.AOS && m is BaseCreature && (m as BaseCreature).Summoned && !(m as BaseCreature).Controlled)
-						continue;
+					// if (Core.AOS && m is BaseCreature && (m as BaseCreature).Summoned && !(m as BaseCreature).Controlled)
+					// 	continue;
 
 					if (m_Mobile.Summoned && m_Mobile.SummonMaster != null)
 					{

@@ -17,6 +17,7 @@ namespace Server.Mobiles
 			Name = "an earth elemental";
 			Body = 14;
 			BaseSoundID = 268;
+			
 
 			SetStr( 126, 155 );
 			SetDex( 66, 85 );

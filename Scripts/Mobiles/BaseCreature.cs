@@ -986,7 +986,7 @@ namespace Server.Mobiles
 			if (!(m is BaseCreature)) // || m is Server.Engines.Quests.Haven.MilitiaFighter )
 				return true;
 
-			if ((this.Karma > 0 && m.Karma <= Titles.RedKarma) || (this.Karma <= Titles.RedKarma && m.Karma > 0))
+			if ((this.Karma > 0 && m.Karma <= Titles.RedKarma) || (this.Karma < 0 && m.Karma > 0))
 				return true;
 			//if ( TransformationSpellHelper.UnderTransformation( m, typeof( EtherealVoyageSpell ) ) )
 			//	return false;

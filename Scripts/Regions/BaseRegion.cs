@@ -521,9 +521,9 @@ namespace Server.Regions
 						if ( def == null )
 							continue;
 
-						int id = 0;
-						if ( !ReadInt32( el, "id", ref id, true ) )
-							continue;
+						//int id = 0;
+						//if ( !ReadInt32( el, "id", ref id, true ) )
+						//	continue;
 
 						int amount = 0;
 						if ( !ReadInt32( el, "amount", ref amount, true ) )
@@ -545,7 +545,10 @@ namespace Server.Regions
 						Direction dir = SpawnEntry.InvalidDirection;
 						ReadEnum( el["direction"], "value" , ref dir, false );
 
-						SpawnEntry entry = new SpawnEntry( id, this, home, range, dir, def, amount, minSpawnTime, maxSpawnTime );
+						int team = 0;
+						ReadInt32(el, "team", ref team, false);
+
+						SpawnEntry entry = new SpawnEntry( this, home, range, dir, def, amount, minSpawnTime, maxSpawnTime );
 						list.Add( entry );
 					}
 				}

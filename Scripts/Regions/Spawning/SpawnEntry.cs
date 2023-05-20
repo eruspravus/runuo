@@ -29,7 +29,7 @@ namespace Server.Regions
 
 		public static readonly Direction InvalidDirection = Direction.Running;
 
-		private int m_ID;
+		private int m_ID, m_Team;
 		private BaseRegion m_Region;
 		private Point3D m_Home;
 		private int m_Range;
@@ -48,6 +48,7 @@ namespace Server.Regions
 		public BaseRegion Region{ get{ return m_Region; } }
 		public Point3D HomeLocation{ get{ return m_Home; } }
 		public int HomeRange{ get{ return m_Range; } }
+		public int Team{ get{ return m_Team; } }
 		public Direction Direction{ get{ return m_Direction; } }
 		public SpawnDefinition Definition{ get{ return m_Definition; } }
 		public List<ISpawnable> SpawnedObjects{ get{ return m_SpawnedObjects; } }
@@ -59,8 +60,9 @@ namespace Server.Regions
 		public bool Complete{ get{ return m_SpawnedObjects.Count >= m_Max; } }
 		public bool Spawning{ get{ return m_Running && !this.Complete; } }
 
-		public SpawnEntry( int id, BaseRegion region, Point3D home, int range, Direction direction, SpawnDefinition definition, int max, TimeSpan minSpawnTime, TimeSpan maxSpawnTime )
+		public SpawnEntry( BaseRegion region, Point3D home, int range, Direction direction, SpawnDefinition definition, int max, TimeSpan minSpawnTime, TimeSpan maxSpawnTime, int team = 0 )
 		{
+			int id = m_Table.Count;
 			m_ID = id;
 			m_Region = region;
 			m_Home = home;
@@ -72,11 +74,13 @@ namespace Server.Regions
 			m_MinSpawnTime = minSpawnTime;
 			m_MaxSpawnTime = maxSpawnTime;
 			m_Running = false;
+			m_Team = team;
 
-			if ( m_Table.Contains( id ) )
-				Console.WriteLine( "Warning: double SpawnEntry ID '{0}'", id );
-			else
-				m_Table[id] = this;
+			//if ( m_Table.Contains( id ) )
+			//	Console.WriteLine( "Warning: double SpawnEntry ID '{0}'", id );
+			//else
+			//	m_Table[id] = this;
+			m_Table.Add(id, this);
 		}
 
 		public Point3D RandomSpawnLocation( int spawnHeight, bool land, bool water )

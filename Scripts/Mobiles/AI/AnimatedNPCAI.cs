@@ -3,24 +3,10 @@ using System.Collections;
 using Server.Targeting;
 using Server.Network;
 
-// Ideas
-// When you run on animals the panic
-// When if ( distance < 8 && Utility.RandomDouble() * Math.Sqrt( (8 - distance) / 6 ) >= incoming.Skills[SkillName.AnimalTaming].Value )
-// More your close, the more it can panic
-/*
- * AnimalHunterAI, AnimalHidingAI, AnimalDomesticAI...
- * 
- */ 
-
 namespace Server.Mobiles
 {
 	public class AnimatedNPCAI : BaseAI
 	{
-		public int AnimationAction { get; internal set; }
-		public int AnimationDelayMin { get; internal set; }
-		public int AnimationDelayMax { get; internal set; }
-
-		private DateTime nextAnimation = DateTime.Now;
 
 		public AnimatedNPCAI(BaseCreature m) : base (m)
 		{
@@ -47,19 +33,23 @@ namespace Server.Mobiles
 			}
 			else
 			{
-				if (nextAnimation <= DateTime.Now)
+				IAnimatedNPC animatedMob = m_Mobile as IAnimatedNPC;
+				if (animatedMob != null)
 				{
-					this.DoActionAnimation();
+					if (animatedMob.NextAnimation <= DateTime.Now)
+					{
+						this.DoActionAnimation(animatedMob);
+					}
 				}
 			}
 
 			return true;
 		}
 
-		private void DoActionAnimation()
+		private void DoActionAnimation(IAnimatedNPC animatedMob)
 		{
 			m_Mobile.Animate( 11, 5, 1, true, false, 0 );
-			nextAnimation = DateTime.Now.AddMilliseconds(Utility.RandomMinMax(AnimationDelayMin, AnimationDelayMax));
+			animatedMob.NextAnimation = DateTime.Now.AddMilliseconds(Utility.RandomMinMax(animatedMob.AnimationDelayMin, animatedMob.AnimationDelayMax));
 		}
 
 		public override bool DoActionCombat()

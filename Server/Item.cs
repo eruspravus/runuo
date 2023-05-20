@@ -3759,6 +3759,8 @@ namespace Server
 			}
 		}
 
+
+
 		[CommandProperty( AccessLevel.GameMaster )]
 		public Direction Direction
 		{

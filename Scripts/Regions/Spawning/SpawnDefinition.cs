@@ -185,6 +185,7 @@ namespace Server.Regions
 			{
 				creature.Home = entry.HomeLocation;
 				creature.RangeHome = entry.HomeRange;
+				creature.Team = entry.Team;
 			}
 
 			if ( entry.Direction != SpawnEntry.InvalidDirection )

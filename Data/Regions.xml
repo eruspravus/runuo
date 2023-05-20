@@ -536,6 +536,69 @@
       <go x="5395" y="126" z="0" />
       <entrance x="512" y="1559" />
       <music name="Dungeon9" />
+      <region type="GuardedRegion" name="Shame Level 1">
+        <rune name="Shame Level 1" />
+        <rect x="5377" y="3" width="125" height="126" />
+        <region type="DungeonRegion" name="Miners Spawn">
+          <rect x="5401" y="96" width="1" height="10" />
+          <rect x="5406" y="106" width="1" height="5" />
+          <rect x="5401" y="76" width="1" height="5" />
+          <rect x="5404" y="72" width="6" height="2" />
+          <rect x="5413" y="72" width="8" height="2" />
+          <rect x="5411" y="88" width="12" height="2" />
+          <rect x="5432" y="88" width="5" height="2" />
+          <rect x="5437" y="97" width="3" height="5" />
+          <rect x="5432" y="101" width="6" height="3" />
+          <rect x="5388" y="93" width="12" height="3" />
+          <rect x="5384" y="85" width="2" height="7" />
+          <rect x="5384" y="70" width="2" height="7" />
+          <rect x="5384" y="61" width="2" height="5" />
+          <rect x="5384" y="41" width="2" height="16" />
+          <rect x="5392" y="40" width="13" height="2" />
+          <rect x="5393" y="46" width="13" height="2" />
+          <rect x="5406" y="41" width="2" height="5" />
+          <rect x="5384" y="29" width="2" height="8" />
+          <rect x="5388" y="24" width="6" height="2" />
+          <spawning>
+            <object id="401" type="Miner" minSpawnTime="PT20S" maxSpawnTime="PT0S" amount="12" />
+          </spawning>
+        </region>
+        <region type="DungeonRegion" name="Foreman Spawn">
+          <rect x="5394" y="116" width="3" height="2" />
+          <spawning>
+            <object id="0" type="MineForeman" minSpawnTime="PT60S" maxSpawnTime="PT120S" amount="1" />
+          </spawning>
+        </region>
+        <region type="DungeonRegion" name="EarthEles ConflictSpawn">
+          <rect x="5388" y="26" width="25" height="4" />
+          <rect x="5425" y="63" width="4" height="15" />
+          <rect x="5443" y="90" width="9" height="8" />
+          <rect x="5451" y="102" width="4" height="15" />
+          <rect x="5424" y="57" width="5" height="14" />
+          <rect x="5386" y="52" width="4" height="20" />
+          <rect x="5448" y="28" width="6" height="33" />
+          <spawning>
+            <object id="0" type="EarthElemental" minSpawnTime="PT5S" maxSpawnTime="PT30S" amount="1" />
+          </spawning>
+        </region>
+        <region name="EathEle Spawn">
+          <rect x="5378" y="4" width="37" height="15" />
+          <spawning>
+            <object id="0" type="EarthElemental" minSpawnTime="PT60S" maxSpawnTime="PT120S" amount="3" />
+          </spawning>
+        </region>
+        <region type="DungeonRegion" name="EarthEle02 Spawn">
+          <rect x="5459" y="69" width="44" height="55" />
+          <spawning>
+            <object id="0" type="EarthElemental" minSpawnTime="PT60S" maxSpawnTime="PT120S" amount="4" />
+          </spawning>
+        </region>
+        <region type="DungeonRegion" name="Brigand Miners">
+          <rect x="5398" y="54" width="24" height="11" />
+          <rect x="5415" y="37" width="21" height="17" />
+          <rect x="5433" y="54" width="24" height="19" />
+        </region>
+      </region>
     </region>
     <region type="DungeonRegion" priority="50" name="Wrong">
       <rect x="5633" y="511" width="253" height="510" />

@@ -9,16 +9,22 @@
             "type": "coreclr",
             "request": "launch",
             "preLaunchTask": "build",
-            "program": "${workspaceFolder}/bin/Debug/net6.0/CoreServer.dll",
+            "program": "${workspaceFolder}/bin/Debug/net7.0/CoreServer.dll",
             "args": [],
             "cwd": "${workspaceFolder}",
             "console": "internalConsole",
-            "stopAtEntry": false
-        },
-        {
-            "name": ".NET Core Attach",
-            "type": "coreclr",
-            "request": "attach"
+            "stopAtEntry": false,
+            "justMyCode": false,
+            "symbolOptions": {
+                "searchPaths": [
+                    "${workspaceFolder}/bin/Debug/net7.0/",
+                    "${workspaceFolder}/bin/Debug/",
+                    "./bin/Debug/net7.0/",
+                    "/usr/share/dotnet/shared/Microsoft.NETCore.App/"
+                ],
+                "searchMicrosoftSymbolServer": true,
+                "cachePath": "/symcache",
+            }
         }
     ]
 }
