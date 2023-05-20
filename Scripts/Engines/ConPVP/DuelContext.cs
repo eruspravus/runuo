@@ -62,7 +62,7 @@ namespace Server.Engines.ConPVP
 		{
 			PlayerMobile pm = mob as PlayerMobile;
 
-			if (pm == null || pm.DuelContext == null) 
+			if (pm == null || pm.DuelContext == null)
 				return false;
 
 			if (pm.DuelContext.m_EventGame != null)
@@ -439,8 +439,35 @@ namespace Server.Engines.ConPVP
 			Refresh(mob, corpse);
 			Debuff(mob);
 			CancelSpell(mob);
+			RemoveSkillTemplate(mob);
 			mob.Frozen = false;
 		}
+
+
+		private static void RemoveSkillTemplate(Mobile mob)
+		{
+			if (mob is PlayerMobile pm)
+				RemoveSkillTemplate(pm);
+		}
+		private static void RemoveSkillTemplate(PlayerMobile pm)
+		{
+			var dp = pm.DuelPlayer;
+			var skillMods = pm.SkillMods.ToArray();
+			foreach (var sm in skillMods)
+			{
+				if (sm is DefaultSkillMod && sm.Value == 100.0)
+					pm.RemoveSkillMod(sm);
+			}
+
+			pm.RemoveStatMod("DuelStr");
+			pm.RemoveStatMod("DuelDex");
+			pm.RemoveStatMod("DuelInt");
+
+			pm.Hits = dp.StartHits;
+			pm.Stam = dp.StartStam;
+			pm.Mana = dp.StartMana;
+		}
+
 		private void DelaySpectate_Callback(object state)
 		{
 			object[] states = (object[])state;
@@ -476,7 +503,7 @@ namespace Server.Engines.ConPVP
 			}
 		}
 
-        public void OnMapChanged(Mobile mob)
+		public void OnMapChanged(Mobile mob)
 		{
 			OnLocationChanged(mob);
 		}
@@ -1138,6 +1165,7 @@ namespace Server.Engines.ConPVP
 			m_SDActivateTimer = null;
 		}
 
+		public static readonly double AutoTieMinutes = 90.0;
 		public void BeginAutoTie()
 		{
 			if (m_AutoTieTimer != null)
@@ -1145,7 +1173,7 @@ namespace Server.Engines.ConPVP
 
 			TimeSpan ts = (m_Tournament == null || m_Tournament.TournyType == TournyType.Standard)
 				? AutoTieDelay
-				: TimeSpan.FromMinutes(90.0);
+				: TimeSpan.FromMinutes(AutoTieMinutes);
 
 			m_AutoTieTimer = Timer.DelayCall(ts, new TimerCallback(InvokeAutoTie));
 		}
@@ -1677,6 +1705,7 @@ namespace Server.Engines.ConPVP
 								pm.DuelContext.Refresh(pm, null);
 								Debuff(pm);
 								CancelSpell(pm);
+								RemoveSkillTemplate(pm);
 								pm.Frozen = false;
 
 								Participant winner = pm.DuelContext.CheckCompletion();
@@ -2523,7 +2552,7 @@ namespace Server.Engines.ConPVP
 				{
 					fromMobile.SendMessage("They ignore your offer.");
 				}
-				else if(fromMobile.DuelContext != null)
+				else if (fromMobile.DuelContext != null)
 				{
 					if (fromMobile.DuelContext.Initiator == fromMobile)
 						fromMobile.SendMessage(0x22, "You have already started a duel.");
@@ -2687,9 +2716,9 @@ namespace Server.Engines.ConPVP
 		public Tournament m_Tournament;
 		public TournyMatch m_Match;
 		public EventGame m_EventGame;
-        private DuelSettings duelSettings = new DuelSettings();
+		private DuelSettings duelSettings = new DuelSettings();
 
-        public Tournament Tournament { get { return m_Tournament; } }
+		public Tournament Tournament { get { return m_Tournament; } }
 
 		private void CheckAndStart(Action<int> callbackAction)
 		{
@@ -2799,6 +2828,7 @@ namespace Server.Engines.ConPVP
 						pl.Mobile.Frozen = false; // reset timer just in case
 						pl.Mobile.Frozen = true;
 
+						pl.SetSkillTemplate();
 						Debuff(pl.Mobile);
 						CancelSpell(pl.Mobile);
 

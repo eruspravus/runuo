@@ -261,7 +261,7 @@ namespace Server.Gumps
 			//AddLabel(325, 334, 37, @"Disabled");
 			//AddButton(259, 336, 9706, 9707, 0, GumpButtonType.Reply, 0);
 			//AddButton(423, 336, 9702, 9703, 0, GumpButtonType.Reply, 0);
-	
+
 			AddItem(91, 306, 5115);
 			AddItem(103, 306, 5118);
 			AddItem(86, 285, 3847);
@@ -293,15 +293,6 @@ namespace Server.Gumps
 			this.Disposable = true;
 			this.Dragable = true;
 			this.Resizable = false;
-		}
-
-		private int GetButtonID(int first, int secound = 0, int third = 0, int fourth = 0)
-		{
-			return this.GetButtonID(new byte[] { (byte)first, (byte)secound, (byte)third, (byte)fourth });
-		}
-		private int GetButtonID(byte[] bytes)
-		{
-			return BitConverter.ToInt32(bytes, 0);
 		}
 
 		public override void OnResponse(NetState sender, RelayInfo info)

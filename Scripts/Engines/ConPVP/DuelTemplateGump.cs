@@ -11,6 +11,8 @@ namespace Server.Gumps
 {
 	public class DuelTemplateGump : Gump
 	{
+		private const int mainFunc = 1, skillFunc = 2, statFunc = 3;
+
 		private Mobile caller;
 		private DuelContext context;
 
@@ -19,76 +21,109 @@ namespace Server.Gumps
 
 		public DuelTemplateGump(Mobile from, DuelContext duelContext) : this()
 		{
+			if (from == null)
+				return;
+
+			from.CloseGump(typeof(DuelTemplateGump));
+
+			if (duelContext == null)
+				return;
+
 			caller = from;
 			context = duelContext;
+
 			PlayerMobile fromPlayer = caller as PlayerMobile;
 			DuelPlayer duelPlayer = fromPlayer.DuelPlayer;
 			int skillCap = context.DuelSettings.SkillSet.Index == 0 ? 700 : 500;
+			DuelTemplate template = fromPlayer.GetCurrentTemplate();
+
+			int skillHeight = (25 * template.Skills.Count) + 60;
+			int addHeight = (22 * (DuelTemplate.AllowedSkills.Length + 1 - template.Skills.Count));
+
+			AddBackground(410, 40, 180, addHeight + 30, 5054);
+			AddLabel(430, 45, 0, @"Add Skill");
+			AddBackground(430, 60, 150, addHeight, 9350);
 
 			//Shell
-			AddBackground(34, 33, 390, 497, 5054);
+			AddBackground(30, 30, 390, 100 + skillHeight + 110, 5054);
 			AddLabel(57, 45, 0, @"Template Setup");
 			AddImage(160, 40, 10420);
 			AddImageTiled(217, 52, 139, 15, 10100);
 			AddImage(356, 40, 10430);
-            AddButton(338, 499, 247, 248, 0, GumpButtonType.Reply, 0);
 
 			//AddButton(55, 500, 208, 209, 0, GumpButtonType.Reply, 0);
 			//AddLabel(80, 500, 0, @"Copy Character Skills");
 
 			//Skills
-			AddBackground(50, 69, 356, 307, 9350);
-			AddLabel(57, 70, 1900, @"Skills");
+			AddBackground(50, 70, 350, skillHeight + 20, 9350);
+			AddLabel(60, 70, 1900, @"Skills");
 
 			int ySkillLoc = 100;
-			foreach (Skill skill in fromPlayer.Skills)
-            {
-				if (skill.Base > 0D)
-				{
-					AddButton(60, ySkillLoc, 3, 4, 0, GumpButtonType.Reply, 0);  //Remove
-					AddLabel(80, ySkillLoc - 4, 0, skill.Name);
-					AddLabel(330, ySkillLoc - 4, 1900, skill.Base.ToString());
-					AddButton(285, ySkillLoc, 2223, 2223, 0, GumpButtonType.Reply, 0);
-					AddButton(305, ySkillLoc, 9706, 9707, 0, GumpButtonType.Reply, 0);
-					AddButton(360, ySkillLoc, 9702, 9703, 0, GumpButtonType.Reply, 0);
-					AddButton(380, ySkillLoc, 2224, 2224, 0, GumpButtonType.Reply, 0);
-					ySkillLoc += 30;
-				}
+			var skillAddList = DuelTemplate.AllowedSkills.ToList();
+			foreach (var skillPair in template.Skills)
+			{
+				skillAddList.Remove(skillPair.Key);
+				AddButton(60, ySkillLoc + 2, 3, 4, GetButtonID(mainFunc, 3, (int)skillPair.Key), GumpButtonType.Reply, 0);  //Remove
+				AddLabel(80, ySkillLoc, 0, skillPair.Key.ToString());
+				AddButton(280, ySkillLoc, 2223, 2223, GetButtonID(skillFunc, (int)skillPair.Key, true, false), GumpButtonType.Reply, 0);
+				AddButton(300, ySkillLoc, 9706, 9707, GetButtonID(skillFunc, (int)skillPair.Key, false, false), GumpButtonType.Reply, 0);
+				AddLabel(325, ySkillLoc, 1900, skillPair.Value.ToString());
+				AddButton(350, ySkillLoc, 9702, 9703, GetButtonID(skillFunc, (int)skillPair.Key, false, true), GumpButtonType.Reply, 0);
+				AddButton(370, ySkillLoc, 2224, 2224, GetButtonID(skillFunc, (int)skillPair.Key, true, true), GumpButtonType.Reply, 0);
+				ySkillLoc += 25;
 			}
 
-			if (fromPlayer.Skills.Total < skillCap)
-				AddButton(62, 146, 55, 248, 0, GumpButtonType.Reply, 0); //Add
+			AddLabel(360, ySkillLoc, 1900, (skillCap - template.SkillTotal).ToString());
+			AddLabel(285, ySkillLoc, 0, @"Remaining");
+			AddLabel(360, ySkillLoc + 20, 1900, skillCap.ToString());
+			AddLabel(285, ySkillLoc + 20, 0, @"Max Skills");
 
-			AddLabel(360, 343, 1900, skillCap.ToString());
-			AddLabel(285, 343, 0, @"Max Skills");
-			AddLabel(360, 318, 1900, (skillCap - fromPlayer.Skills.Total/10).ToString());
-			AddLabel(285, 318, 0, @"Remaining");
+			ySkillLoc += 30 + 30;
 
 			//Stats
-			AddBackground(52, 389, 356, 103, 9350);
-			AddLabel(66, 411, 0, @"Strength");
-			AddButton(175, 413, 9706, 9707, 0, GumpButtonType.Reply, 0);
-			AddButton(230, 413, 9702, 9703, 0, GumpButtonType.Reply, 0);
-			AddLabel(200, 411, 1900, fromPlayer.RawStr.ToString());
-			AddLabel(65, 436, 0, @"Dexterety");
-			AddButton(175, 436, 9706, 9707, 0, GumpButtonType.Reply, 0);
-			AddButton(230, 438, 9702, 9703, 0, GumpButtonType.Reply, 0);
-			AddLabel(200, 436, 1900, fromPlayer.RawDex.ToString());
-			AddLabel(65, 461, 0, @"Intelligence");
-			AddButton(175, 462, 9706, 9707, 0, GumpButtonType.Reply, 0);
-			AddButton(230, 463, 9702, 9703, 0, GumpButtonType.Reply, 0);
-			AddLabel(200, 461, 1900, fromPlayer.RawInt.ToString());
-			AddLabel(365, 461, 1900, fromPlayer.StatCap.ToString());
-			AddLabel(290, 461, 0, @"Max Stat");
-			AddLabel(365, 436, 1900, (fromPlayer.StatCap - fromPlayer.RawStatTotal).ToString());
-			AddLabel(290, 436, 0, @"Remaining");
-			AddLabel(59, 390, 1900, @"Stats");
-			AddButton(153, 414, 2223, 2223, 0, GumpButtonType.Reply, 0);
-			AddButton(153, 437, 2223, 2223, 0, GumpButtonType.Reply, 0);
-			AddButton(153, 463, 2223, 2223, 0, GumpButtonType.Reply, 0);
-			AddButton(250, 414, 2224, 2224, 0, GumpButtonType.Reply, 0);
-			AddButton(250, 439, 2224, 2224, 0, GumpButtonType.Reply, 0);
-			AddButton(250, 464, 2224, 2224, 0, GumpButtonType.Reply, 0);
+			AddBackground(50, ySkillLoc, 350, (25 * 3) + 30, 9350);
+			AddLabel(60, ySkillLoc, 1900, @"Stats");
+
+			ySkillLoc += 25;
+			AddLabel(65, ySkillLoc, 0, @"Strength");
+			AddButton(175, ySkillLoc, 9706, 9707, GetButtonID(statFunc, (int)StatType.Str, false, false), GumpButtonType.Reply, 0);
+			AddButton(230, ySkillLoc, 9702, 9703, GetButtonID(statFunc, (int)StatType.Str, false, true), GumpButtonType.Reply, 0);
+			AddButton(153, ySkillLoc, 2223, 2223, GetButtonID(statFunc, (int)StatType.Str, true, false), GumpButtonType.Reply, 0);
+			AddButton(250, ySkillLoc, 2224, 2224, GetButtonID(statFunc, (int)StatType.Str, true, true), GumpButtonType.Reply, 0);
+			AddLabel(200, ySkillLoc, 1900, template.Str.ToString());
+
+			ySkillLoc += 25;
+			AddLabel(65, ySkillLoc, 0, @"Dexterety");
+			AddButton(175, ySkillLoc, 9706, 9707, GetButtonID(statFunc, (int)StatType.Dex, false, false), GumpButtonType.Reply, 0);
+			AddButton(230, ySkillLoc, 9702, 9703, GetButtonID(statFunc, (int)StatType.Dex, false, true), GumpButtonType.Reply, 0);
+			AddButton(153, ySkillLoc, 2223, 2223, GetButtonID(statFunc, (int)StatType.Dex, true, false), GumpButtonType.Reply, 0);
+			AddButton(250, ySkillLoc, 2224, 2224, GetButtonID(statFunc, (int)StatType.Dex, true, true), GumpButtonType.Reply, 0);
+			AddLabel(200, ySkillLoc, 1900, template.Dex.ToString());
+
+			AddLabel(290, ySkillLoc, 0, @"Remaining");
+			AddLabel(365, ySkillLoc, 1900, (fromPlayer.StatCap - template.StatTotal).ToString());
+
+			ySkillLoc += 25;
+			AddLabel(65, ySkillLoc, 0, @"Intelligence");
+			AddButton(175, ySkillLoc, 9706, 9707, GetButtonID(statFunc, (int)StatType.Int, false, false), GumpButtonType.Reply, 0);
+			AddButton(230, ySkillLoc, 9702, 9703, GetButtonID(statFunc, (int)StatType.Int, false, true), GumpButtonType.Reply, 0);
+			AddButton(153, ySkillLoc, 2223, 2223, GetButtonID(statFunc, (int)StatType.Int, true, false), GumpButtonType.Reply, 0);
+			AddButton(250, ySkillLoc, 2224, 2224, GetButtonID(statFunc, (int)StatType.Int, true, true), GumpButtonType.Reply, 0);
+			AddLabel(200, ySkillLoc, 1900, template.Int.ToString());
+
+			AddLabel(365, ySkillLoc, 1900, fromPlayer.StatCap.ToString());
+			AddLabel(290, ySkillLoc, 0, @"Max Stat");
+
+			AddButton(335, ySkillLoc + 30, 247, 248, 0, GumpButtonType.Reply, 0); // Okey / Close
+
+			//Add Skills
+			ySkillLoc = 70;
+			foreach (var addSkill in skillAddList)
+			{
+				AddButton(440, ySkillLoc, 2223, 2223, GetButtonID(mainFunc, 2, (int)addSkill), GumpButtonType.Reply, 0);
+				AddLabel(465, ySkillLoc - 2, 0, addSkill.ToString());
+				ySkillLoc += 22;
+			}
 		}
 
 		public DuelTemplateGump() : base(0, 0)
@@ -99,15 +134,6 @@ namespace Server.Gumps
 			this.Resizable = false;
 		}
 
-		private int GetButtonID(int first, int secound = 0, int third = 0, int fourth = 0)
-		{
-			return this.GetButtonID(new byte[] { (byte)first, (byte)secound, (byte)third, (byte)fourth });
-		}
-		private int GetButtonID(byte[] bytes)
-		{
-			return BitConverter.ToInt32(bytes, 0);
-		}
-
 		public override void OnResponse(NetState sender, RelayInfo info)
 		{
 			if (Context == null)
@@ -115,8 +141,8 @@ namespace Server.Gumps
 			if (!Context.Registered)
 				return;
 
-            Mobile from = sender.Mobile;
-            PlayerMobile pm = from as PlayerMobile;
+			Mobile from = sender.Mobile;
+			PlayerMobile pm = from as PlayerMobile;
 			if (info.ButtonID == 0) // CloseGump
 			{
 				from.CloseGump(typeof(DuelGump));
@@ -124,207 +150,135 @@ namespace Server.Gumps
 				return;
 			}
 
-                //byte[] buttonBytes = BitConverter.GetBytes(info.ButtonID);
-                //from.SendMessage(buttonBytes[0] + ";" + buttonBytes[1] + ";" + buttonBytes[2] + ";" + buttonBytes[3]);
+			DuelTemplate template = pm.GetCurrentTemplate();
+			byte[] buttonBytes = BitConverter.GetBytes(info.ButtonID);
+			bool[] flags = ConvertByteToBoolArray(buttonBytes[2]);
 
-                //switch (buttonBytes[0])
-                //{
-                //	case 1: //Main Functions
-                //		{
-                //			switch (buttonBytes[1]) //Ready
-                //			{
-                //				case 0:
-                //					{
-                //						bool ready = !pm.DuelPlayer.Ready; //buttonBytes[2] == 0;
-                //						if (pm != null)
-                //						{
-                //							pm.DuelPlayer.Ready = ready;
+			switch (buttonBytes[0])
+			{
+				case mainFunc:
+					{
+						switch (buttonBytes[1])
+						{
+							case 0:
+							default: //Next Template
+								{
+									pm.DuelTemplateIndex++;
 
-                //							foreach (Participant p in context.Participants)
-                //							{
-                //								if (p == null)
-                //									continue;
+									break;
+								}
+							case 1: //Prev Template
+								{
+									pm.DuelTemplateIndex--;
 
-                //								foreach (DuelPlayer dp in p.Players)
-                //								{
-                //									if (dp == null)
-                //										continue;
-                //									if (dp.Mobile == null)
-                //										continue;
+									break;
+								}
+							case 2: //Add Skill
+								{
+									SkillName skillToAdd = (SkillName)buttonBytes[2];
+									double skillCap = pm.SkillsCap / 10D;
+									double remainingSkill = skillCap - template.SkillTotal;
+									if (remainingSkill > 100D)
+										remainingSkill = 100D;
 
-                //									dp.Mobile.SendMessage(pm.Name + " is ready.");
-                //									dp.Mobile.CloseGump(typeof(DuelGump));
-                //									dp.Mobile.SendGump(new DuelGump(dp.Mobile, context));
-                //								}
-                //							}
-                //						}
-                //						break;
-                //					}
-                //				case 1:
-                //					{
-                //						//Show Skills
-                //						break;
-                //					}
-                //			}
-                //			break;
-                //		}
-                //	case 2: //Kick Player
-                //		{
-                //			int participantIndex = buttonBytes[1];
-                //			Participant participant = (Participant)context.Participants[participantIndex];
-                //			if (participant == null)
-                //			{
-                //				from.SendMessage("participant failed " + participantIndex);
-                //				return;
-                //			}
+									template.Skills.Add(skillToAdd, remainingSkill);
 
-                //			int playerIndex = buttonBytes[2];
-                //			DuelPlayer duelPalyer = participant.Players[playerIndex];
-                //			if (duelPalyer == null)
-                //			{
-                //				from.SendMessage("duelPalyer failed " + playerIndex);
-                //				return;
-                //			}
+									break;
+								}
+							case 3: //Remove Skill
+								{
+									SkillName skillToRemove = (SkillName)buttonBytes[2];
+									template.Skills.Remove(skillToRemove);
 
-                //			Mobile mobile = duelPalyer.Mobile;
-                //			if (mobile == null)
-                //			{
-                //				from.SendMessage("mobile failed ");
-                //				return;
-                //			}
+									break;
+								}
+							case 4: //Add Template
+								{
+									pm.DuelTemplates.Add(new DuelTemplate() { Name = "Template " + pm.DuelTemplates.Count });
+									pm.DuelTemplateIndex = pm.DuelTemplates.Count - 1;
 
-                //			PlayerMobile playerMobile = (PlayerMobile)mobile;
-                //			if (playerMobile == null)
-                //			{
-                //				from.SendMessage("playerMobile failed ");
-                //				return;
-                //			}
+									break;
+								}
+							case 5: //Remove Template
+								{
+									if (pm.DuelTemplates.Count <= 1)
+									{
+										pm.SendMessage("Can not remove last template.");
+										break;
+									}
 
-                //			participant.Players[playerIndex] = null;
-                //			playerMobile.DuelPlayer = null;
+									pm.DuelTemplates.RemoveAt(pm.DuelTemplateIndex);
+									if (pm.DuelTemplateIndex >= pm.DuelTemplates.Count)
+										pm.DuelTemplateIndex--;
 
-                //			mobile.SendMessage("You have been removed from the duel.");
-                //			mobile.CloseGump(typeof(DuelGump));
+									break;
+								}
+							case 6: //Copy Template
+								{
+									//ToDo
+									break;
+								}
+							case 7: //Rename Template
+								{
+									//ToDo
+									break;
+								}
+						}
 
-                //			foreach (Participant p in context.Participants)
-                //			{
-                //				if (p == null)
-                //					continue;
+						break;
+					}
+				case skillFunc: //Skills
+					{
+						SkillName skill = (SkillName)buttonBytes[1];
+						double change = 0.1D;
+						if (flags[0])
+							change = 5D;
 
-                //				foreach (DuelPlayer dp in p.Players)
-                //				{
-                //					if (dp == null)
-                //						continue;
-                //					if (dp.Mobile == null)
-                //						continue;
+						if (flags[1])
+							template.Skills[skill] += change;
+						else
+							template.Skills[skill] -= change;
 
-                //					dp.Mobile.SendMessage(mobile.Name + " have been removed from the duel.");
-                //					dp.Mobile.CloseGump(typeof(DuelGump));
-                //					dp.Mobile.SendGump(new DuelGump(dp.Mobile, context));
-                //				}
-                //			}
+						if (template.Skills[skill] > 100.0D)
+							template.Skills[skill] = 100.0D;
+						else if (template.Skills[skill] < 0.0D)
+							template.Skills.Remove(skill);
 
-                //			break;
-                //		}
-                //	case 3: //Add Player
-                //		{
-                //			int participantIndex = buttonBytes[1];
-                //			Participant participant = (Participant)context.Participants[participantIndex];
-                //			if (participant == null)
-                //			{
-                //				from.SendMessage("participant failed " + participantIndex);
-                //				return;
-                //			}
+						double skillCap = pm.SkillsCap / 10D;
+						if (template.SkillTotal > skillCap)
+						{
+							template.Skills[skill] = (template.Skills[skill] - (template.SkillTotal - skillCap));
+						}
 
-                //			from.Target = new ParticipantTarget(context, participant);
-                //			from.SendMessage("Target a player.");
+						break;
+					}
+				case statFunc: //Stats
+					{
+						StatType stat = (StatType)buttonBytes[1];
+						int change = 1;
+						if (flags[0])
+							change = 10;
 
-                //			break;
-                //		}
-                //	case 4: //Potions
-                //		{
-                //			int potionType = buttonBytes[1];
-                //			if (potionType < 0 || potionType > 6)
-                //				return;
+						if (flags[1])
+							template.Stats[stat] += change;
+						else
+							template.Stats[stat] -= change;
 
-                //			int potionAction = buttonBytes[2];
-                //			switch (potionAction)
-                //			{
-                //				case 0: //Remove
-                //					{
-                //						context.Ruleset.PotionCount[potionType] -= 5;
-                //						if (context.Ruleset.PotionCount[potionType] < 0)
-                //							context.Ruleset.PotionCount[potionType] = 0;
-                //						break;
-                //					}
-                //				case 1: //Add
-                //					{
-                //						context.Ruleset.PotionCount[potionType] += 5;
-                //						if (context.Ruleset.PotionCount[potionType] > 99)
-                //							context.Ruleset.PotionCount[potionType] = 99;
-                //						break;
-                //					}
+						if (template.Stats[stat] > 100)
+							template.Stats[stat] = 100;
+						else if (template.Stats[stat] < 25)
+							template.Stats[stat] = 25;
 
-                //				default:
-                //					break;
-                //			}
+						if (template.StatTotal > pm.StatCap)
+						{
+							template.Stats[stat] = template.Stats[stat] - (template.StatTotal - pm.StatCap);
+						}
 
-                //			foreach (Participant p in context.Participants)
-                //			{
-                //				if (p == null)
-                //					continue;
+						break;
+					}
+			}
 
-                //				foreach (DuelPlayer dp in p.Players)
-                //				{
-                //					if (dp == null)
-                //						continue;
-                //					if (dp.Mobile == null)
-                //						continue;
-
-                //					dp.Mobile.CloseGump(typeof(DuelGump));
-                //					dp.Mobile.SendGump(new DuelGump(dp.Mobile, context));
-                //				}
-                //			}
-
-                //			break;
-                //		}
-                //	case 5: //Duel Settings
-                //		{
-                //			int settingIndex = buttonBytes[1];
-                //			bool isNext = buttonBytes[2] == 1;
-
-                //			from.SendMessage(settingIndex + ";" + isNext + ";" + context.DuelSettings.Size.Index);
-                //			switch (settingIndex)
-                //			{
-                //				case 0:
-                //					{
-                //						if (isNext) { context.DuelSettings.Size.Next(); } else { context.DuelSettings.Size.Prev(); }
-                //						from.SendMessage(context.DuelSettings.Size.Index.ToString());
-                //						break;
-                //					}
-                //				case 1:
-                //					{
-                //						if (isNext) { context.DuelSettings.Wins.Next(); } else { context.DuelSettings.Wins.Prev(); }
-                //						break;
-                //					}
-                //				case 2:
-                //					{
-                //						if (isNext) { context.DuelSettings.SkillSet.Next(); } else { context.DuelSettings.SkillSet.Prev(); }
-                //						break;
-                //					}
-                //				case 3:
-                //					{
-                //						if (isNext) { context.DuelSettings.EndOn.Next(); } else { context.DuelSettings.EndOn.Prev(); }
-                //						break;
-                //					}
-
-                //				default:
-                //					break;
-                //			}
-                //			context.RefreshGumps();
-                //			break;
-                //		}
-                //}
-            }
+			from.SendGump(new DuelTemplateGump(from, context));
+		}
 	}
 }

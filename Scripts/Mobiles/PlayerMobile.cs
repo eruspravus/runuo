@@ -141,6 +141,9 @@ namespace Server.Mobiles
 		private List<Mobile> m_AllFollowers;
 		private List<Mobile> m_RecentlyReported;
 
+		private int m_duelTemplateIndex;
+		private List<DuelTemplate> m_duelTemplates;
+
 		#region Getters & Setters
 
 		public List<Mobile> RecentlyReported
@@ -2556,9 +2559,9 @@ namespace Server.Mobiles
 
 			//if (amount > disruptThreshold)
 			//{
-				BandageContext c = BandageContext.GetContext(this);
-				if (c != null)
-					c.Slip();
+			BandageContext c = BandageContext.GetContext(this);
+			if (c != null)
+				c.Slip();
 			//}
 
 			//if (Confidence.IsRegenerating(this))
@@ -3056,6 +3059,9 @@ namespace Server.Mobiles
 			//m_AntiMacroTable = new Hashtable();
 			m_RecentlyReported = new List<Mobile>();
 
+			m_duelTemplates = new List<DuelTemplate>();
+			m_duelTemplates.Add(DuelTemplate.Default);
+
 			m_BOBFilter = new Engines.BulkOrders.BOBFilter();
 
 			m_GameTime = TimeSpan.Zero;
@@ -3296,8 +3302,23 @@ namespace Server.Mobiles
 
 			switch (version)
 			{
+				case 31:
+					{
+						m_duelTemplateIndex = reader.ReadInt();
+						int templateCount = reader.ReadInt();
+						m_duelTemplates = new List<DuelTemplate>(templateCount);
+						for (int i = 0; i < templateCount; i++)
+						{
+							m_duelTemplates.Add(DuelTemplate.Read(reader));
+						}
+
+						goto case 30;
+					}
 				case 30:
 					{
+						if (version < 31)
+							m_duelTemplates = new List<DuelTemplate>() { DuelTemplate.Default };
+
 						m_Bounty = reader.ReadItem<PlayerBounty>();
 						if (m_Bounty != null)
 						{
@@ -3604,7 +3625,14 @@ namespace Server.Mobiles
 
 			base.Serialize(writer);
 
-			writer.Write((int)30); // version
+			writer.Write((int)31); // version
+
+			writer.Write(m_duelTemplateIndex);
+			writer.Write(m_duelTemplates.Count);
+			foreach (var template in m_duelTemplates)
+			{
+				template.Write(writer);
+			}
 
 			writer.Write(this.Bounty);
 
@@ -5269,6 +5297,34 @@ namespace Server.Mobiles
 			{
 				m_Bounty = value;
 			}
+		}
+
+		public List<DuelTemplate> DuelTemplates { get => m_duelTemplates; set => m_duelTemplates = value; }
+		public int DuelTemplateIndex
+		{
+			get => m_duelTemplateIndex;
+			set
+			{
+				if (value >= m_duelTemplates.Count)
+					m_duelTemplateIndex = m_duelTemplates.Count - 1;
+				else if (value < 0)
+					m_duelTemplateIndex = 0;
+				else
+					m_duelTemplateIndex = value;
+			}
+		}
+		public DuelTemplate GetCurrentTemplate()
+		{
+			try
+			{
+				return m_duelTemplates[m_duelTemplateIndex] ?? DuelTemplate.Default;
+			}
+			catch
+			{
+				m_duelTemplateIndex = 0;
+			}
+
+			return DuelTemplate.Default;
 		}
 	}
 

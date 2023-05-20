@@ -6443,6 +6443,7 @@ namespace Server
 			}
 			set
 			{
+				m_Skills = value;
 			}
 		}
 
