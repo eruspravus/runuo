@@ -46,7 +46,7 @@ namespace Server.Mobiles
 		UseOwnFilter = 0x00000080,
 		PublicMyRunUO = 0x00000100,
 		PagingSquelched = 0x00000200,
-		Young = 0x00000400,
+		//Young = 0x00000400,
 		AcceptGuildInvites = 0x00000800,
 		DisplayChampionTitle = 0x00001000,
 		HasStatReward = 0x00002000,
@@ -2760,8 +2760,8 @@ namespace Server.Mobiles
 
 			DeathMoveResult res = base.GetParentMoveResultFor(item);
 
-			if (res == DeathMoveResult.MoveToCorpse && item.Movable && this.Young)
-				res = DeathMoveResult.MoveToBackpack;
+			//if (res == DeathMoveResult.MoveToCorpse && item.Movable && this.Young)
+			//	res = DeathMoveResult.MoveToBackpack;
 
 			return res;
 		}
@@ -2777,8 +2777,8 @@ namespace Server.Mobiles
 
 			DeathMoveResult res = base.GetInventoryMoveResultFor(item);
 
-			if (res == DeathMoveResult.MoveToCorpse && item.Movable && this.Young)
-				res = DeathMoveResult.MoveToBackpack;
+			//if (res == DeathMoveResult.MoveToCorpse && item.Movable && this.Young)
+			//	res = DeathMoveResult.MoveToBackpack;
 
 			return res;
 		}
@@ -2879,12 +2879,6 @@ namespace Server.Mobiles
 				Mobile master = bc.GetMaster();
 				if (master != null)
 					killer = master;
-			}
-
-			if (this.Young && m_DuelContext == null)
-			{
-				if (YoungDeathTeleport())
-					Timer.DelayCall(TimeSpan.FromSeconds(2.5), new TimerCallback(SendYoungDeathNotice));
 			}
 
 			if (m_DuelContext == null || !m_DuelContext.Registered || !m_DuelContext.Started || m_DuelPlayer == null || m_DuelPlayer.Eliminated)
@@ -3227,18 +3221,18 @@ namespace Server.Mobiles
 
 		public override bool CheckPoisonImmunity(Mobile from, Poison poison)
 		{
-			if (this.Young && (DuelContext == null || !DuelContext.Started || DuelContext.Finished))
-				return true;
+			//if (this.Young && (DuelContext == null || !DuelContext.Started || DuelContext.Finished))
+			//	return true;
 
 			return base.CheckPoisonImmunity(from, poison);
 		}
 
 		public override void OnPoisonImmunity(Mobile from, Poison poison)
 		{
-			if (this.Young && (DuelContext == null || !DuelContext.Started || DuelContext.Finished))
-				SendLocalizedMessage(502808); // You would have been poisoned, were you not new to the land of Britannia. Be careful in the future.
-			else
-				base.OnPoisonImmunity(from, poison);
+			//if (this.Young && (DuelContext == null || !DuelContext.Started || DuelContext.Finished))
+			//	SendLocalizedMessage(502808); // You would have been poisoned, were you not new to the land of Britannia. Be careful in the future.
+			//else
+			base.OnPoisonImmunity(from, poison);
 		}
 
 		#endregion
@@ -4160,17 +4154,6 @@ namespace Server.Mobiles
 
 		public override void OnSkillChange(SkillName skill, double oldBase)
 		{
-			if (this.Young && this.SkillsTotal >= 4500)
-			{
-				Account acc = this.Account as Account;
-
-				if (acc != null)
-					acc.RemoveYoungStatus(1019036); // You have successfully obtained a respectable skill level, and have outgrown your status as a young player!
-			}
-
-			//if (MLQuestSystem.Enabled)
-			//	MLQuestSystem.HandleSkillGain(this, skill);
-
 			InvalidateMyRunUO();
 		}
 
@@ -4422,24 +4405,8 @@ namespace Server.Mobiles
 		public HonorContext SentHonorContext { get { return m_SentHonorContext; } set { m_SentHonorContext = value; } }
 		#endregion
 
-		#region Young system
-		[CommandProperty(AccessLevel.GameMaster)]
-		public bool Young
-		{
-			get { return GetFlag(PlayerFlag.Young); }
-			set { SetFlag(PlayerFlag.Young, value); InvalidateProperties(); }
-		}
-
 		public override string ApplyNameSuffix(string suffix)
 		{
-			if (Young)
-			{
-				if (suffix.Length == 0)
-					suffix = "(Young)";
-				else
-					suffix = String.Concat(suffix, " (Young)");
-			}
-
 			#region Ethics
 			if (m_EthicPlayer != null)
 			{
@@ -4469,159 +4436,11 @@ namespace Server.Mobiles
 
 		public override TimeSpan GetLogoutDelay()
 		{
-			if (Young || BedrollLogout || TestCenter.Enabled)
+			if (BedrollLogout || TestCenter.Enabled)
 				return TimeSpan.Zero;
 
 			return base.GetLogoutDelay();
 		}
-
-		private DateTime m_LastYoungMessage = DateTime.MinValue;
-
-		public bool CheckYoungProtection(Mobile from)
-		{
-			if (!this.Young)
-				return false;
-
-			if (Region is BaseRegion && !((BaseRegion)Region).YoungProtected)
-				return false;
-
-			if (from is BaseCreature && ((BaseCreature)from).IgnoreYoungProtection)
-				return false;
-
-			if (this.Quest != null && this.Quest.IgnoreYoungProtection(from))
-				return false;
-
-			if (DateTime.UtcNow - m_LastYoungMessage > TimeSpan.FromMinutes(1.0))
-			{
-				m_LastYoungMessage = DateTime.UtcNow;
-				SendLocalizedMessage(1019067); // A monster looks at you menacingly but does not attack.  You would be under attack now if not for your status as a new citizen of Britannia.
-			}
-
-			return true;
-		}
-
-		private DateTime m_LastYoungHeal = DateTime.MinValue;
-
-		public bool CheckYoungHealTime()
-		{
-			if (DateTime.UtcNow - m_LastYoungHeal > TimeSpan.FromMinutes(5.0))
-			{
-				m_LastYoungHeal = DateTime.UtcNow;
-				return true;
-			}
-
-			return false;
-		}
-
-		private static Point3D[] m_TrammelDeathDestinations = new Point3D[]
-			{
-				new Point3D( 1481, 1612, 20 ),
-				new Point3D( 2708, 2153,  0 ),
-				new Point3D( 2249, 1230,  0 ),
-				new Point3D( 5197, 3994, 37 ),
-				new Point3D( 1412, 3793,  0 ),
-				new Point3D( 3688, 2232, 20 ),
-				new Point3D( 2578,  604,  0 ),
-				new Point3D( 4397, 1089,  0 ),
-				new Point3D( 5741, 3218, -2 ),
-				new Point3D( 2996, 3441, 15 ),
-				new Point3D(  624, 2225,  0 ),
-				new Point3D( 1916, 2814,  0 ),
-				new Point3D( 2929,  854,  0 ),
-				new Point3D(  545,  967,  0 ),
-				new Point3D( 3665, 2587,  0 )
-			};
-
-		private static Point3D[] m_IlshenarDeathDestinations = new Point3D[]
-			{
-				new Point3D( 1216,  468, -13 ),
-				new Point3D(  723, 1367, -60 ),
-				new Point3D(  745,  725, -28 ),
-				new Point3D(  281, 1017,   0 ),
-				new Point3D(  986, 1011, -32 ),
-				new Point3D( 1175, 1287, -30 ),
-				new Point3D( 1533, 1341,  -3 ),
-				new Point3D(  529,  217, -44 ),
-				new Point3D( 1722,  219,  96 )
-			};
-
-		private static Point3D[] m_MalasDeathDestinations = new Point3D[]
-			{
-				new Point3D( 2079, 1376, -70 ),
-				new Point3D(  944,  519, -71 )
-			};
-
-		private static Point3D[] m_TokunoDeathDestinations = new Point3D[]
-			{
-				new Point3D( 1166,  801, 27 ),
-				new Point3D(  782, 1228, 25 ),
-				new Point3D(  268,  624, 15 )
-			};
-
-		public bool YoungDeathTeleport()
-		{
-			if (this.Region.IsPartOf(typeof(Jail)))
-				return false;
-			//|| this.Region.IsPartOf( "Samurai start location" )
-			//|| this.Region.IsPartOf( "Ninja start location" )
-			//|| this.Region.IsPartOf( "Ninja cave" ) )
-
-			Point3D loc;
-			Map map;
-
-			DungeonRegion dungeon = (DungeonRegion)this.Region.GetRegion(typeof(DungeonRegion));
-			if (dungeon != null && dungeon.EntranceLocation != Point3D.Zero)
-			{
-				loc = dungeon.EntranceLocation;
-				map = dungeon.EntranceMap;
-			}
-			else
-			{
-				loc = this.Location;
-				map = this.Map;
-			}
-
-			Point3D[] list = m_TrammelDeathDestinations;
-
-			//if ( map == Map.Trammel )
-			//	list = m_TrammelDeathDestinations;
-			//else if ( map == Map.Ilshenar )
-			//	list = m_IlshenarDeathDestinations;
-			//else if ( map == Map.Malas )
-			//	list = m_MalasDeathDestinations;
-			//else if ( map == Map.Tokuno )
-			//	list = m_TokunoDeathDestinations;
-			//else
-			//return false;
-
-			Point3D dest = Point3D.Zero;
-			int sqDistance = int.MaxValue;
-
-			for (int i = 0; i < list.Length; i++)
-			{
-				Point3D curDest = list[i];
-
-				int width = loc.X - curDest.X;
-				int height = loc.Y - curDest.Y;
-				int curSqDistance = width * width + height * height;
-
-				if (curSqDistance < sqDistance)
-				{
-					dest = curDest;
-					sqDistance = curSqDistance;
-				}
-			}
-
-			this.MoveToWorld(dest, map);
-			return true;
-		}
-
-		private void SendYoungDeathNotice()
-		{
-			this.SendGump(new YoungDeathNotice());
-		}
-
-		#endregion
 
 		#region Speech log
 		private SpeechLog m_SpeechLog;

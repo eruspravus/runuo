@@ -19,9 +19,9 @@ namespace Server.Accounting
 {
 	public class Account : IAccount, IComparable, IComparable<Account>
 	{
-		public static readonly TimeSpan YoungDuration = TimeSpan.FromHours( 40.0 );
+		public static readonly TimeSpan YoungDuration = TimeSpan.FromHours(40.0);
 
-		public static readonly TimeSpan InactiveDuration = TimeSpan.FromDays( 180.0 );
+		public static readonly TimeSpan InactiveDuration = TimeSpan.FromDays(180.0);
 
 		public static readonly TimeSpan EmptyInactiveDuration = TimeSpan.FromDays(30.0);
 
@@ -172,16 +172,16 @@ namespace Server.Accounting
 		/// </summary>
 		public void Delete()
 		{
-			for ( int i = 0; i < this.Length; ++i )
+			for (int i = 0; i < this.Length; ++i)
 			{
 				Mobile m = this[i];
 
-				if ( m == null )
+				if (m == null)
 					continue;
 
-				List<BaseHouse> list = BaseHouse.GetHouses( m );
+				List<BaseHouse> list = BaseHouse.GetHouses(m);
 
-				for ( int j = 0; j < list.Count; ++j )
+				for (int j = 0; j < list.Count; ++j)
 					list[j].Delete();
 
 				m.Delete();
@@ -190,10 +190,10 @@ namespace Server.Accounting
 				m_Mobiles[i] = null;
 			}
 
-			if ( m_LoginIPs.Length != 0 && AccountHandler.IPTable.ContainsKey( m_LoginIPs[0] ) )
+			if (m_LoginIPs.Length != 0 && AccountHandler.IPTable.ContainsKey(m_LoginIPs[0]))
 				--AccountHandler.IPTable[m_LoginIPs[0]];
 
-			Accounts.Remove( m_Username );
+			Accounts.Remove(m_Username);
 		}
 
 		/// <summary>
@@ -228,7 +228,7 @@ namespace Server.Accounting
 		/// </summary>
 		public List<AccountComment> Comments
 		{
-			get { if ( m_Comments == null ) m_Comments = new List<AccountComment>(); return m_Comments; }
+			get { if (m_Comments == null) m_Comments = new List<AccountComment>(); return m_Comments; }
 		}
 
 		/// <summary>
@@ -236,7 +236,7 @@ namespace Server.Accounting
 		/// </summary>
 		public List<AccountTag> Tags
 		{
-			get { if ( m_Tags == null ) m_Tags = new List<AccountTag>(); return m_Tags; }
+			get { if (m_Tags == null) m_Tags = new List<AccountTag>(); return m_Tags; }
 		}
 
 		/// <summary>
@@ -309,19 +309,19 @@ namespace Server.Accounting
 		{
 			get
 			{
-				bool isBanned = GetFlag( 0 );
+				bool isBanned = GetFlag(0);
 
-				if ( !isBanned )
+				if (!isBanned)
 					return false;
 
 				DateTime banTime;
 				TimeSpan banDuration;
 
-				if ( GetBanTags( out banTime, out banDuration ) )
+				if (GetBanTags(out banTime, out banDuration))
 				{
-					if ( banDuration != TimeSpan.MaxValue && DateTime.UtcNow >= ( banTime + banDuration ) )
+					if (banDuration != TimeSpan.MaxValue && DateTime.UtcNow >= (banTime + banDuration))
 					{
-						SetUnspecifiedBan( null ); // clear
+						SetUnspecifiedBan(null); // clear
 						Banned = false;
 						return false;
 					}
@@ -329,25 +329,7 @@ namespace Server.Accounting
 
 				return true;
 			}
-			set { SetFlag( 0, value ); }
-		}
-
-		/// <summary>
-		/// Gets or sets a flag indicating if the characters created on this account will have the young status.
-		/// </summary>
-		public bool Young
-		{
-			get { return !GetFlag( 1 ); }
-			set
-			{
-				SetFlag( 1, !value );
-
-				if ( m_YoungTimer != null )
-				{
-					m_YoungTimer.Stop();
-					m_YoungTimer = null;
-				}
-			}
+			set { SetFlag(0, value); }
 		}
 
 		/// <summary>
@@ -372,9 +354,9 @@ namespace Server.Accounting
 		/// </summary>
 		public bool Inactive
 		{
-			get 
+			get
 			{
-				if( this.AccessLevel != AccessLevel.Player )
+				if (this.AccessLevel != AccessLevel.Player)
 					return false;
 
 				TimeSpan inactiveLength = DateTime.UtcNow - m_LastLogin;
@@ -391,12 +373,12 @@ namespace Server.Accounting
 		{
 			get
 			{
-				for ( int i = 0; i < m_Mobiles.Length; i++ )
+				for (int i = 0; i < m_Mobiles.Length; i++)
 				{
 					PlayerMobile m = m_Mobiles[i] as PlayerMobile;
 
-					if ( m != null && m.NetState != null )
-						return m_TotalGameTime + ( DateTime.UtcNow - m.SessionStart );
+					if (m != null && m.NetState != null)
+						return m_TotalGameTime + (DateTime.UtcNow - m.SessionStart);
 				}
 
 				return m_TotalGameTime;
@@ -407,9 +389,9 @@ namespace Server.Accounting
 		/// Gets the value of a specific flag in the Flags bitfield.
 		/// </summary>
 		/// <param name="index">The zero-based flag index.</param>
-		public bool GetFlag( int index )
+		public bool GetFlag(int index)
 		{
-			return ( m_Flags & ( 1 << index ) ) != 0;
+			return (m_Flags & (1 << index)) != 0;
 		}
 
 		/// <summary>
@@ -417,12 +399,12 @@ namespace Server.Accounting
 		/// </summary>
 		/// <param name="index">The zero-based flag index.</param>
 		/// <param name="value">The value to set.</param>
-		public void SetFlag( int index, bool value )
+		public void SetFlag(int index, bool value)
 		{
-			if ( value )
-				m_Flags |= ( 1 << index );
+			if (value)
+				m_Flags |= (1 << index);
 			else
-				m_Flags &= ~( 1 << index );
+				m_Flags &= ~(1 << index);
 		}
 
 		/// <summary>
@@ -430,26 +412,26 @@ namespace Server.Accounting
 		/// </summary>
 		/// <param name="name">New tag name.</param>
 		/// <param name="value">New tag value.</param>
-		public void AddTag( string name, string value )
+		public void AddTag(string name, string value)
 		{
-			Tags.Add( new AccountTag( name, value ) );
+			Tags.Add(new AccountTag(name, value));
 		}
 
 		/// <summary>
 		/// Removes all tags with the specified name from this account.
 		/// </summary>
 		/// <param name="name">Tag name to remove.</param>
-		public void RemoveTag( string name )
+		public void RemoveTag(string name)
 		{
-			for ( int i = Tags.Count - 1; i >= 0; --i )
+			for (int i = Tags.Count - 1; i >= 0; --i)
 			{
-				if ( i >= Tags.Count )
+				if (i >= Tags.Count)
 					continue;
 
 				AccountTag tag = Tags[i];
 
-				if ( tag.Name == name )
-					Tags.RemoveAt( i );
+				if (tag.Name == name)
+					Tags.RemoveAt(i);
 			}
 		}
 
@@ -458,123 +440,123 @@ namespace Server.Accounting
 		/// </summary>
 		/// <param name="name">Tag name.</param>
 		/// <param name="value">Tag value.</param>
-		public void SetTag( string name, string value )
+		public void SetTag(string name, string value)
 		{
-			for ( int i = 0; i < Tags.Count; ++i )
+			for (int i = 0; i < Tags.Count; ++i)
 			{
 				AccountTag tag = Tags[i];
 
-				if ( tag.Name == name )
+				if (tag.Name == name)
 				{
 					tag.Value = value;
 					return;
 				}
 			}
 
-			AddTag( name, value );
+			AddTag(name, value);
 		}
 
 		/// <summary>
 		/// Gets the value of a tag -or- null if there are no tags with the specified name.
 		/// </summary>
 		/// <param name="name">Name of the desired tag value.</param>
-		public string GetTag( string name )
+		public string GetTag(string name)
 		{
-			for ( int i = 0; i < Tags.Count; ++i )
+			for (int i = 0; i < Tags.Count; ++i)
 			{
 				AccountTag tag = Tags[i];
 
-				if ( tag.Name == name )
+				if (tag.Name == name)
 					return tag.Value;
 			}
 
 			return null;
 		}
 
-		public void SetUnspecifiedBan( Mobile from )
+		public void SetUnspecifiedBan(Mobile from)
 		{
-			SetBanTags( from, DateTime.MinValue, TimeSpan.Zero );
+			SetBanTags(from, DateTime.MinValue, TimeSpan.Zero);
 		}
 
-		public void SetBanTags( Mobile from, DateTime banTime, TimeSpan banDuration )
+		public void SetBanTags(Mobile from, DateTime banTime, TimeSpan banDuration)
 		{
-			if ( from == null )
-				RemoveTag( "BanDealer" );
+			if (from == null)
+				RemoveTag("BanDealer");
 			else
-				SetTag( "BanDealer", from.ToString() );
+				SetTag("BanDealer", from.ToString());
 
-			if ( banTime == DateTime.MinValue )
-				RemoveTag( "BanTime" );
+			if (banTime == DateTime.MinValue)
+				RemoveTag("BanTime");
 			else
-				SetTag( "BanTime", XmlConvert.ToString( banTime, XmlDateTimeSerializationMode.Utc ) );
+				SetTag("BanTime", XmlConvert.ToString(banTime, XmlDateTimeSerializationMode.Utc));
 
-			if ( banDuration == TimeSpan.Zero )
-				RemoveTag( "BanDuration" );
+			if (banDuration == TimeSpan.Zero)
+				RemoveTag("BanDuration");
 			else
-				SetTag( "BanDuration", banDuration.ToString() );
+				SetTag("BanDuration", banDuration.ToString());
 		}
 
-		public bool GetBanTags( out DateTime banTime, out TimeSpan banDuration )
+		public bool GetBanTags(out DateTime banTime, out TimeSpan banDuration)
 		{
-			string tagTime = GetTag( "BanTime" );
-			string tagDuration = GetTag( "BanDuration" );
+			string tagTime = GetTag("BanTime");
+			string tagDuration = GetTag("BanDuration");
 
-			if ( tagTime != null )
-				banTime = Utility.GetXMLDateTime( tagTime, DateTime.MinValue );
+			if (tagTime != null)
+				banTime = Utility.GetXMLDateTime(tagTime, DateTime.MinValue);
 			else
 				banTime = DateTime.MinValue;
 
-			if ( tagDuration == "Infinite" )
+			if (tagDuration == "Infinite")
 			{
 				banDuration = TimeSpan.MaxValue;
 			}
-			else if ( tagDuration != null )
+			else if (tagDuration != null)
 			{
-				banDuration = Utility.ToTimeSpan( tagDuration );
+				banDuration = Utility.ToTimeSpan(tagDuration);
 			}
 			else
 			{
 				banDuration = TimeSpan.Zero;
 			}
 
-			return ( banTime != DateTime.MinValue && banDuration != TimeSpan.Zero );
+			return (banTime != DateTime.MinValue && banDuration != TimeSpan.Zero);
 		}
 
 		private static MD5CryptoServiceProvider m_MD5HashProvider;
 		private static SHA1CryptoServiceProvider m_SHA1HashProvider;
 		private static byte[] m_HashBuffer;
 
-		public static string HashMD5( string phrase )
+		public static string HashMD5(string phrase)
 		{
-			if ( m_MD5HashProvider == null )
+			if (m_MD5HashProvider == null)
 				m_MD5HashProvider = new MD5CryptoServiceProvider();
 
-			if ( m_HashBuffer == null )
+			if (m_HashBuffer == null)
 				m_HashBuffer = new byte[256];
 
-			int length = Encoding.ASCII.GetBytes( phrase, 0, phrase.Length > 256 ? 256 : phrase.Length, m_HashBuffer, 0 );
-			byte[] hashed = m_MD5HashProvider.ComputeHash( m_HashBuffer, 0, length );
+			int length = Encoding.ASCII.GetBytes(phrase, 0, phrase.Length > 256 ? 256 : phrase.Length, m_HashBuffer, 0);
+			byte[] hashed = m_MD5HashProvider.ComputeHash(m_HashBuffer, 0, length);
 
-			return BitConverter.ToString( hashed );
+			return BitConverter.ToString(hashed);
 		}
 
-		public static string HashSHA1( string phrase )
+		public static string HashSHA1(string phrase)
 		{
-			if ( m_SHA1HashProvider == null )
+			if (m_SHA1HashProvider == null)
 				m_SHA1HashProvider = new SHA1CryptoServiceProvider();
 
-			if ( m_HashBuffer == null )
+			if (m_HashBuffer == null)
 				m_HashBuffer = new byte[256];
 
-			int length = Encoding.ASCII.GetBytes( phrase, 0, phrase.Length > 256 ? 256 : phrase.Length, m_HashBuffer, 0 );
-			byte[] hashed = m_SHA1HashProvider.ComputeHash( m_HashBuffer, 0, length );
+			int length = Encoding.ASCII.GetBytes(phrase, 0, phrase.Length > 256 ? 256 : phrase.Length, m_HashBuffer, 0);
+			byte[] hashed = m_SHA1HashProvider.ComputeHash(m_HashBuffer, 0, length);
 
-			return BitConverter.ToString( hashed );
+			return BitConverter.ToString(hashed);
 		}
 
-		public void SetPassword( string plainPassword )
+		public void SetPassword(string plainPassword)
 		{
-			switch ( AccountHandler.ProtectPasswords )
+			switch (AccountHandler.ProtectPasswords)
 			{
 				case PasswordProtection.None:
 					{
@@ -587,7 +569,7 @@ namespace Server.Accounting
 				case PasswordProtection.Crypt:
 					{
 						m_PlainPassword = null;
-						m_CryptPassword = HashMD5( plainPassword );
+						m_CryptPassword = HashMD5(plainPassword);
 						m_NewCryptPassword = null;
 
 						break;
@@ -596,156 +578,87 @@ namespace Server.Accounting
 					{
 						m_PlainPassword = null;
 						m_CryptPassword = null;
-						m_NewCryptPassword = HashSHA1( m_Username + plainPassword );
+						m_NewCryptPassword = HashSHA1(m_Username + plainPassword);
 
 						break;
 					}
 			}
 		}
 
-		public bool CheckPassword( string plainPassword )
+		public bool CheckPassword(string plainPassword)
 		{
 			bool ok;
 			PasswordProtection curProt;
 
-			if ( m_PlainPassword != null )
+			if (m_PlainPassword != null)
 			{
-				ok = ( m_PlainPassword == plainPassword );
+				ok = (m_PlainPassword == plainPassword);
 				curProt = PasswordProtection.None;
 			}
-			else if ( m_CryptPassword != null )
+			else if (m_CryptPassword != null)
 			{
-				ok = ( m_CryptPassword == HashMD5( plainPassword ) );
+				ok = (m_CryptPassword == HashMD5(plainPassword));
 				curProt = PasswordProtection.Crypt;
 			}
 			else
 			{
-				ok = ( m_NewCryptPassword == HashSHA1( m_Username + plainPassword ) );
+				ok = (m_NewCryptPassword == HashSHA1(m_Username + plainPassword));
 				curProt = PasswordProtection.NewCrypt;
 			}
 
-			if ( ok && curProt != AccountHandler.ProtectPasswords )
-				SetPassword( plainPassword );
+			if (ok && curProt != AccountHandler.ProtectPasswords)
+				SetPassword(plainPassword);
 
 			return ok;
 		}
 
-		private Timer m_YoungTimer;
-
 		public static void Initialize()
 		{
-			EventSink.Connected += new ConnectedEventHandler( EventSink_Connected );
-			EventSink.Disconnected += new DisconnectedEventHandler( EventSink_Disconnected );
-			EventSink.Login += new LoginEventHandler( EventSink_Login );
+			EventSink.Connected += new ConnectedEventHandler(EventSink_Connected);
+			EventSink.Disconnected += new DisconnectedEventHandler(EventSink_Disconnected);
+			EventSink.Login += new LoginEventHandler(EventSink_Login);
 		}
 
-		private static void EventSink_Connected( ConnectedEventArgs e )
+		private static void EventSink_Connected(ConnectedEventArgs e)
 		{
 			Account acc = e.Mobile.Account as Account;
 
-			if ( acc == null )
+			if (acc == null)
 				return;
-
-			if ( acc.Young && acc.m_YoungTimer == null )
-			{
-				acc.m_YoungTimer = new YoungTimer( acc );
-				acc.m_YoungTimer.Start();
-			}
 		}
 
-		private static void EventSink_Disconnected( DisconnectedEventArgs e )
+		private static void EventSink_Disconnected(DisconnectedEventArgs e)
 		{
 			Account acc = e.Mobile.Account as Account;
 
-			if ( acc == null )
+			if (acc == null)
 				return;
-
-			if ( acc.m_YoungTimer != null )
-			{
-				acc.m_YoungTimer.Stop();
-				acc.m_YoungTimer = null;
-			}
 
 			PlayerMobile m = e.Mobile as PlayerMobile;
-			if ( m == null )
+			if (m == null)
 				return;
 
 			acc.m_TotalGameTime += DateTime.UtcNow - m.SessionStart;
 		}
 
-		private static void EventSink_Login( LoginEventArgs e )
+		private static void EventSink_Login(LoginEventArgs e)
 		{
 			PlayerMobile m = e.Mobile as PlayerMobile;
 
-			if ( m == null )
+			if (m == null)
 				return;
 
 			Account acc = m.Account as Account;
 
-			if ( acc == null )
+			if (acc == null)
 				return;
-
-			if ( m.Young && acc.Young )
-			{
-				TimeSpan ts = YoungDuration - acc.TotalGameTime;
-				int hours = Math.Max( (int) ts.TotalHours, 0 );
-
-				m.SendAsciiMessage( "You will enjoy the benefits and relatively safe status of a young player for {0} more hour{1}.", hours, hours != 1 ? "s" : "" );
-			}
 		}
 
-		public void RemoveYoungStatus( int message )
-		{
-			this.Young = false;
-
-			for ( int i = 0; i < m_Mobiles.Length; i++ )
-			{
-				PlayerMobile m = m_Mobiles[i] as PlayerMobile;
-
-				if ( m != null && m.Young )
-				{
-					m.Young = false;
-
-					if ( m.NetState != null )
-					{
-						if ( message > 0 )
-							m.SendLocalizedMessage( message );
-
-						m.SendLocalizedMessage( 1019039 ); // You are no longer considered a young player of Ultima Online, and are no longer subject to the limitations and benefits of being in that caste.
-					}
-				}
-			}
-		}
-
-		public void CheckYoung()
-		{
-			if ( TotalGameTime >= YoungDuration )
-				RemoveYoungStatus( 1019038 ); // You are old enough to be considered an adult, and have outgrown your status as a young player!
-		}
-
-		private class YoungTimer : Timer
-		{
-			private Account m_Account;
-
-			public YoungTimer( Account account )
-				: base( TimeSpan.FromMinutes( 1.0 ), TimeSpan.FromMinutes( 1.0 ) )
-			{
-				m_Account = account;
-
-				Priority = TimerPriority.FiveSeconds;
-			}
-
-			protected override void OnTick()
-			{
-				m_Account.CheckYoung();
-			}
-		}
-
-		public Account( string username, string password )
+		public Account(string username, string password)
 		{
 			m_Username = username;
-			
-			SetPassword( password );
+
+			SetPassword(password);
 
 			m_AccessLevel = AccessLevel.Player;
 
@@ -757,97 +670,94 @@ namespace Server.Accounting
 			m_IPRestrictions = new string[0];
 			m_LoginIPs = new IPAddress[0];
 
-			Accounts.Add( this );
+			Accounts.Add(this);
 		}
 
-		public Account( XmlElement node )
+		public Account(XmlElement node)
 		{
-			m_Username = Utility.GetText( node["username"], "empty" );
-			m_Email = Utility.GetText( node["email"], "none" );
+			m_Username = Utility.GetText(node["username"], "empty");
+			m_Email = Utility.GetText(node["email"], "none");
 
-			string plainPassword = Utility.GetText( node["password"], null );
-			string cryptPassword = Utility.GetText( node["cryptPassword"], null );
-			string newCryptPassword = Utility.GetText( node["newCryptPassword"], null );
+			string plainPassword = Utility.GetText(node["password"], null);
+			string cryptPassword = Utility.GetText(node["cryptPassword"], null);
+			string newCryptPassword = Utility.GetText(node["newCryptPassword"], null);
 
-			switch ( AccountHandler.ProtectPasswords )
+			switch (AccountHandler.ProtectPasswords)
 			{
 				case PasswordProtection.None:
 					{
-						if ( plainPassword != null )
-							SetPassword( plainPassword );
-						else if ( newCryptPassword != null )
+						if (plainPassword != null)
+							SetPassword(plainPassword);
+						else if (newCryptPassword != null)
 							m_NewCryptPassword = newCryptPassword;
-						else if ( cryptPassword != null )
+						else if (cryptPassword != null)
 							m_CryptPassword = cryptPassword;
 						else
-							SetPassword( "empty" );
+							SetPassword("empty");
 
 						break;
 					}
 				case PasswordProtection.Crypt:
 					{
-						if ( cryptPassword != null )
+						if (cryptPassword != null)
 							m_CryptPassword = cryptPassword;
-						else if ( plainPassword != null )
-							SetPassword( plainPassword );
-						else if ( newCryptPassword != null )
+						else if (plainPassword != null)
+							SetPassword(plainPassword);
+						else if (newCryptPassword != null)
 							m_NewCryptPassword = newCryptPassword;
 						else
-							SetPassword( "empty" );
+							SetPassword("empty");
 
 						break;
 					}
 				default: // PasswordProtection.NewCrypt
 					{
-						if ( newCryptPassword != null )
+						if (newCryptPassword != null)
 							m_NewCryptPassword = newCryptPassword;
-						else if ( plainPassword != null )
-							SetPassword( plainPassword );
-						else if ( cryptPassword != null )
+						else if (plainPassword != null)
+							SetPassword(plainPassword);
+						else if (cryptPassword != null)
 							m_CryptPassword = cryptPassword;
 						else
-							SetPassword( "empty" );
+							SetPassword("empty");
 
 						break;
 					}
 			}
 
-			Enum.TryParse( Utility.GetText( node["accessLevel"], "Player" ), true, out m_AccessLevel );
-			m_Flags = Utility.GetXMLInt32( Utility.GetText( node["flags"], "0" ), 0 );
-			m_Created = Utility.GetXMLDateTime( Utility.GetText( node["created"], null ), DateTime.UtcNow );
-			m_LastLogin = Utility.GetXMLDateTime( Utility.GetText( node["lastLogin"], null ), DateTime.UtcNow );
-			
-			TotalCurrency = Utility.GetXMLDouble( Utility.GetText(node["totalCurrency"], "0" ), 0 );
+			Enum.TryParse(Utility.GetText(node["accessLevel"], "Player"), true, out m_AccessLevel);
+			m_Flags = Utility.GetXMLInt32(Utility.GetText(node["flags"], "0"), 0);
+			m_Created = Utility.GetXMLDateTime(Utility.GetText(node["created"], null), DateTime.UtcNow);
+			m_LastLogin = Utility.GetXMLDateTime(Utility.GetText(node["lastLogin"], null), DateTime.UtcNow);
 
-			m_Mobiles = LoadMobiles( node );
-			m_Comments = LoadComments( node );
-			m_Tags = LoadTags( node );
-			m_LoginIPs = LoadAddressList( node );
-			m_IPRestrictions = LoadAccessCheck( node );
+			TotalCurrency = Utility.GetXMLDouble(Utility.GetText(node["totalCurrency"], "0"), 0);
 
-			for ( int i = 0; i < m_Mobiles.Length; ++i )
+			m_Mobiles = LoadMobiles(node);
+			m_Comments = LoadComments(node);
+			m_Tags = LoadTags(node);
+			m_LoginIPs = LoadAddressList(node);
+			m_IPRestrictions = LoadAccessCheck(node);
+
+			for (int i = 0; i < m_Mobiles.Length; ++i)
 			{
-				if ( m_Mobiles[i] != null )
+				if (m_Mobiles[i] != null)
 					m_Mobiles[i].Account = this;
 			}
 
-			TimeSpan totalGameTime = Utility.GetXMLTimeSpan( Utility.GetText( node["totalGameTime"], null ), TimeSpan.Zero );
-			if ( totalGameTime == TimeSpan.Zero )
+			TimeSpan totalGameTime = Utility.GetXMLTimeSpan(Utility.GetText(node["totalGameTime"], null), TimeSpan.Zero);
+			if (totalGameTime == TimeSpan.Zero)
 			{
-				for ( int i = 0; i < m_Mobiles.Length; i++ )
+				for (int i = 0; i < m_Mobiles.Length; i++)
 				{
 					PlayerMobile m = m_Mobiles[i] as PlayerMobile;
 
-					if ( m != null )
+					if (m != null)
 						totalGameTime += m.GameTime;
 				}
 			}
 			m_TotalGameTime = totalGameTime;
 
-			if ( this.Young )
-				CheckYoung();
-
-			Accounts.Add( this );
+			Accounts.Add(this);
 		}
 
 		/// <summary>
@@ -855,21 +765,21 @@ namespace Server.Accounting
 		/// </summary>
 		/// <param name="node">The XmlElement from which to deserialize.</param>
 		/// <returns>String list. Value will never be null.</returns>
-		public static string[] LoadAccessCheck( XmlElement node )
+		public static string[] LoadAccessCheck(XmlElement node)
 		{
 			string[] stringList;
 			XmlElement accessCheck = node["accessCheck"];
 
-			if ( accessCheck != null )
+			if (accessCheck != null)
 			{
 				List<string> list = new List<string>();
 
-				foreach ( XmlElement ip in accessCheck.GetElementsByTagName( "ip" ) )
+				foreach (XmlElement ip in accessCheck.GetElementsByTagName("ip"))
 				{
-					string text = Utility.GetText( ip, null );
+					string text = Utility.GetText(ip, null);
 
-					if ( text != null )
-						list.Add( text );
+					if (text != null)
+						list.Add(text);
 				}
 
 				stringList = list.ToArray();
@@ -887,39 +797,39 @@ namespace Server.Accounting
 		/// </summary>
 		/// <param name="node">The XmlElement from which to deserialize.</param>
 		/// <returns>Address list. Value will never be null.</returns>
-		public static IPAddress[] LoadAddressList( XmlElement node )
+		public static IPAddress[] LoadAddressList(XmlElement node)
 		{
 			IPAddress[] list;
 			XmlElement addressList = node["addressList"];
 
-			if ( addressList != null )
+			if (addressList != null)
 			{
-				int count = Utility.GetXMLInt32( Utility.GetAttribute( addressList, "count", "0" ), 0 );
+				int count = Utility.GetXMLInt32(Utility.GetAttribute(addressList, "count", "0"), 0);
 
 				list = new IPAddress[count];
 
 				count = 0;
 
-				foreach ( XmlElement ip in addressList.GetElementsByTagName( "ip" ) )
+				foreach (XmlElement ip in addressList.GetElementsByTagName("ip"))
 				{
-					if ( count < list.Length )
+					if (count < list.Length)
 					{
 						IPAddress address;
 
-						if( IPAddress.TryParse( Utility.GetText( ip, null ), out address ) )
+						if (IPAddress.TryParse(Utility.GetText(ip, null), out address))
 						{
-							list[count] = Utility.Intern( address );
+							list[count] = Utility.Intern(address);
 							count++;
 						}
 					}
 				}
 
-				if ( count != list.Length )
+				if (count != list.Length)
 				{
 					IPAddress[] old = list;
 					list = new IPAddress[count];
 
-					for ( int i = 0; i < count && i < old.Length; ++i )
+					for (int i = 0; i < count && i < old.Length; ++i)
 						list[i] = old[i];
 				}
 			}
@@ -936,7 +846,7 @@ namespace Server.Accounting
 		/// </summary>
 		/// <param name="node">The XmlElement instance from which to deserialize.</param>
 		/// <returns>Mobile list. Value will never be null.</returns>
-		public static Mobile[] LoadMobiles( XmlElement node )
+		public static Mobile[] LoadMobiles(XmlElement node)
 		{
 			Mobile[] list = new Mobile[7];
 			XmlElement chars = node["chars"];
@@ -945,17 +855,17 @@ namespace Server.Accounting
 			//list = new Mobile[length];
 			//Above is legacy, no longer used
 
-			if ( chars != null )
+			if (chars != null)
 			{
-				foreach ( XmlElement ele in chars.GetElementsByTagName( "char" ) )
+				foreach (XmlElement ele in chars.GetElementsByTagName("char"))
 				{
 					try
 					{
-						int index = Utility.GetXMLInt32( Utility.GetAttribute( ele, "index", "0" ), 0 );
-						int serial = Utility.GetXMLInt32( Utility.GetText( ele, "0" ), 0 );
+						int index = Utility.GetXMLInt32(Utility.GetAttribute(ele, "index", "0"), 0);
+						int serial = Utility.GetXMLInt32(Utility.GetText(ele, "0"), 0);
 
-						if ( index >= 0 && index < list.Length )
-							list[index] = World.FindMobile( serial );
+						if (index >= 0 && index < list.Length)
+							list[index] = World.FindMobile(serial);
 					}
 					catch
 					{
@@ -971,18 +881,18 @@ namespace Server.Accounting
 		/// </summary>
 		/// <param name="node">The XmlElement from which to deserialize.</param>
 		/// <returns>Comment list. Value will never be null.</returns>
-		public static List<AccountComment> LoadComments( XmlElement node )
+		public static List<AccountComment> LoadComments(XmlElement node)
 		{
 			List<AccountComment> list = null;
 			XmlElement comments = node["comments"];
 
-			if ( comments != null )
+			if (comments != null)
 			{
 				list = new List<AccountComment>();
 
-				foreach ( XmlElement comment in comments.GetElementsByTagName( "comment" ) )
+				foreach (XmlElement comment in comments.GetElementsByTagName("comment"))
 				{
-					try { list.Add( new AccountComment( comment ) ); }
+					try { list.Add(new AccountComment(comment)); }
 					catch { }
 				}
 			}
@@ -995,18 +905,18 @@ namespace Server.Accounting
 		/// </summary>
 		/// <param name="node">The XmlElement from which to deserialize.</param>
 		/// <returns>Tag list. Value will never be null.</returns>
-		public static List<AccountTag> LoadTags( XmlElement node )
+		public static List<AccountTag> LoadTags(XmlElement node)
 		{
 			List<AccountTag> list = null;
 			XmlElement tags = node["tags"];
 
-			if ( tags != null )
+			if (tags != null)
 			{
 				list = new List<AccountTag>();
 
-				foreach ( XmlElement tag in tags.GetElementsByTagName( "tag" ) )
+				foreach (XmlElement tag in tags.GetElementsByTagName("tag"))
 				{
-					try { list.Add( new AccountTag( tag ) ); }
+					try { list.Add(new AccountTag(tag)); }
 					catch { }
 				}
 			}
@@ -1019,41 +929,42 @@ namespace Server.Accounting
 		/// </summary>
 		/// <param name="ns">NetState instance to check.</param>
 		/// <returns>True if allowed, false if not.</returns>
-		public bool HasAccess( NetState ns )
+		public bool HasAccess(NetState ns)
 		{
-			return ( ns != null && HasAccess( ns.Address ) );
+			return (ns != null && HasAccess(ns.Address));
 		}
 
-		public bool HasAccess( IPAddress ipAddress ) {
+		public bool HasAccess(IPAddress ipAddress)
+		{
 			AccessLevel level = Misc.AccountHandler.LockdownLevel;
 
-			if ( level > AccessLevel.Player )
+			if (level > AccessLevel.Player)
 			{
 				bool hasAccess = false;
 
-				if ( m_AccessLevel >= level )
+				if (m_AccessLevel >= level)
 				{
 					hasAccess = true;
 				}
 				else
 				{
-					for ( int i = 0; !hasAccess && i < this.Length; ++i )
+					for (int i = 0; !hasAccess && i < this.Length; ++i)
 					{
 						Mobile m = this[i];
 
-						if ( m != null && m.AccessLevel >= level )
+						if (m != null && m.AccessLevel >= level)
 							hasAccess = true;
 					}
 				}
 
-				if ( !hasAccess )
+				if (!hasAccess)
 					return false;
 			}
 
-			bool accessAllowed = ( m_IPRestrictions.Length == 0 || IPLimiter.IsExempt( ipAddress ) );
+			bool accessAllowed = (m_IPRestrictions.Length == 0 || IPLimiter.IsExempt(ipAddress));
 
-			for ( int i = 0; !accessAllowed && i < m_IPRestrictions.Length; ++i )
-				accessAllowed = Utility.IPMatch( m_IPRestrictions[i], ipAddress );
+			for (int i = 0; !accessAllowed && i < m_IPRestrictions.Length; ++i)
+				accessAllowed = Utility.IPMatch(m_IPRestrictions[i], ipAddress);
 
 			return accessAllowed;
 		}
@@ -1062,19 +973,22 @@ namespace Server.Accounting
 		/// Records the IP address of 'ns' in its 'LoginIPs' list.
 		/// </summary>
 		/// <param name="ns">NetState instance to record.</param>
-		public void LogAccess( NetState ns )
+		public void LogAccess(NetState ns)
 		{
-			if ( ns != null ) {
-				LogAccess( ns.Address );
+			if (ns != null)
+			{
+				LogAccess(ns.Address);
 			}
 		}
 
-		public void LogAccess( IPAddress ipAddress ) {
-			if ( IPLimiter.IsExempt( ipAddress ) )
+		public void LogAccess(IPAddress ipAddress)
+		{
+			if (IPLimiter.IsExempt(ipAddress))
 				return;
 
-			if ( m_LoginIPs.Length == 0 ) {
-				if ( AccountHandler.IPTable.ContainsKey( ipAddress ) )
+			if (m_LoginIPs.Length == 0)
+			{
+				if (AccountHandler.IPTable.ContainsKey(ipAddress))
 					AccountHandler.IPTable[ipAddress]++;
 				else
 					AccountHandler.IPTable[ipAddress] = 1;
@@ -1082,16 +996,16 @@ namespace Server.Accounting
 
 			bool contains = false;
 
-			for ( int i = 0; !contains && i < m_LoginIPs.Length; ++i )
-				contains = m_LoginIPs[i].Equals( ipAddress );
+			for (int i = 0; !contains && i < m_LoginIPs.Length; ++i)
+				contains = m_LoginIPs[i].Equals(ipAddress);
 
-			if ( contains )
+			if (contains)
 				return;
 
 			IPAddress[] old = m_LoginIPs;
 			m_LoginIPs = new IPAddress[old.Length + 1];
 
-			for ( int i = 0; i < old.Length; ++i )
+			for (int i = 0; i < old.Length; ++i)
 				m_LoginIPs[i] = old[i];
 
 			m_LoginIPs[old.Length] = ipAddress;
@@ -1102,16 +1016,18 @@ namespace Server.Accounting
 		/// </summary>
 		/// <param name="ns">NetState instance to check.</param>
 		/// <returns>True if allowed, false if not.</returns>
-		public bool CheckAccess( NetState ns )
+		public bool CheckAccess(NetState ns)
 		{
-			return ( ns != null && CheckAccess( ns.Address ) );
+			return (ns != null && CheckAccess(ns.Address));
 		}
 
-		public bool CheckAccess( IPAddress ipAddress ) {
-			bool hasAccess = this.HasAccess( ipAddress );
+		public bool CheckAccess(IPAddress ipAddress)
+		{
+			bool hasAccess = this.HasAccess(ipAddress);
 
-			if ( hasAccess ) {
-				LogAccess( ipAddress );
+			if (hasAccess)
+			{
+				LogAccess(ipAddress);
 			}
 
 			return hasAccess;
@@ -1121,128 +1037,128 @@ namespace Server.Accounting
 		/// Serializes this Account instance to an XmlTextWriter.
 		/// </summary>
 		/// <param name="xml">The XmlTextWriter instance from which to serialize.</param>
-		public void Save( XmlTextWriter xml )
+		public void Save(XmlTextWriter xml)
 		{
-			xml.WriteStartElement( "account" );
+			xml.WriteStartElement("account");
 
-			xml.WriteStartElement( "username" );
-			xml.WriteString( m_Username );
+			xml.WriteStartElement("username");
+			xml.WriteString(m_Username);
 			xml.WriteEndElement();
 
-			xml.WriteStartElement( "email" );
-			xml.WriteString( m_Email );
-            xml.WriteEndElement();
-
-			if ( m_PlainPassword != null )
-			{
-				xml.WriteStartElement( "password" );
-				xml.WriteString( m_PlainPassword );
-				xml.WriteEndElement();
-			}
-
-			if ( m_CryptPassword != null )
-			{
-				xml.WriteStartElement( "cryptPassword" );
-				xml.WriteString( m_CryptPassword );
-				xml.WriteEndElement();
-			}
-
-			if ( m_NewCryptPassword != null )
-			{
-				xml.WriteStartElement( "newCryptPassword" );
-				xml.WriteString( m_NewCryptPassword );
-				xml.WriteEndElement();
-			}
-
-			if ( m_AccessLevel != AccessLevel.Player )
-			{
-				xml.WriteStartElement( "accessLevel" );
-				xml.WriteString( m_AccessLevel.ToString() );
-				xml.WriteEndElement();
-			}
-
-			if ( m_Flags != 0 )
-			{
-				xml.WriteStartElement( "flags" );
-				xml.WriteString( XmlConvert.ToString( m_Flags ) );
-				xml.WriteEndElement();
-			}
-
-			xml.WriteStartElement( "created" );
-			xml.WriteString( XmlConvert.ToString( m_Created, XmlDateTimeSerializationMode.Utc ) );
+			xml.WriteStartElement("email");
+			xml.WriteString(m_Email);
 			xml.WriteEndElement();
 
-			xml.WriteStartElement( "lastLogin" );
-			xml.WriteString( XmlConvert.ToString( m_LastLogin, XmlDateTimeSerializationMode.Utc ) );
+			if (m_PlainPassword != null)
+			{
+				xml.WriteStartElement("password");
+				xml.WriteString(m_PlainPassword);
+				xml.WriteEndElement();
+			}
+
+			if (m_CryptPassword != null)
+			{
+				xml.WriteStartElement("cryptPassword");
+				xml.WriteString(m_CryptPassword);
+				xml.WriteEndElement();
+			}
+
+			if (m_NewCryptPassword != null)
+			{
+				xml.WriteStartElement("newCryptPassword");
+				xml.WriteString(m_NewCryptPassword);
+				xml.WriteEndElement();
+			}
+
+			if (m_AccessLevel != AccessLevel.Player)
+			{
+				xml.WriteStartElement("accessLevel");
+				xml.WriteString(m_AccessLevel.ToString());
+				xml.WriteEndElement();
+			}
+
+			if (m_Flags != 0)
+			{
+				xml.WriteStartElement("flags");
+				xml.WriteString(XmlConvert.ToString(m_Flags));
+				xml.WriteEndElement();
+			}
+
+			xml.WriteStartElement("created");
+			xml.WriteString(XmlConvert.ToString(m_Created, XmlDateTimeSerializationMode.Utc));
 			xml.WriteEndElement();
 
-			xml.WriteStartElement( "totalGameTime" );
-			xml.WriteString( XmlConvert.ToString( TotalGameTime ) );
+			xml.WriteStartElement("lastLogin");
+			xml.WriteString(XmlConvert.ToString(m_LastLogin, XmlDateTimeSerializationMode.Utc));
 			xml.WriteEndElement();
 
-			xml.WriteStartElement( "chars" );
+			xml.WriteStartElement("totalGameTime");
+			xml.WriteString(XmlConvert.ToString(TotalGameTime));
+			xml.WriteEndElement();
+
+			xml.WriteStartElement("chars");
 
 			//xml.WriteAttributeString( "length", m_Mobiles.Length.ToString() );	//Legacy, Not used anymore
 
-			for ( int i = 0; i < m_Mobiles.Length; ++i )
+			for (int i = 0; i < m_Mobiles.Length; ++i)
 			{
 				Mobile m = m_Mobiles[i];
 
-				if ( m != null && !m.Deleted )
+				if (m != null && !m.Deleted)
 				{
-					xml.WriteStartElement( "char" );
-					xml.WriteAttributeString( "index", i.ToString() );
-					xml.WriteString( m.Serial.Value.ToString() );
+					xml.WriteStartElement("char");
+					xml.WriteAttributeString("index", i.ToString());
+					xml.WriteString(m.Serial.Value.ToString());
 					xml.WriteEndElement();
 				}
 			}
 
 			xml.WriteEndElement();
 
-			if ( m_Comments != null && m_Comments.Count > 0 )
+			if (m_Comments != null && m_Comments.Count > 0)
 			{
-				xml.WriteStartElement( "comments" );
+				xml.WriteStartElement("comments");
 
-				for ( int i = 0; i < m_Comments.Count; ++i )
-					m_Comments[i].Save( xml );
+				for (int i = 0; i < m_Comments.Count; ++i)
+					m_Comments[i].Save(xml);
 
 				xml.WriteEndElement();
 			}
 
-			if ( m_Tags != null && m_Tags.Count > 0 )
+			if (m_Tags != null && m_Tags.Count > 0)
 			{
-				xml.WriteStartElement( "tags" );
+				xml.WriteStartElement("tags");
 
-				for ( int i = 0; i < m_Tags.Count; ++i )
-					m_Tags[i].Save( xml );
+				for (int i = 0; i < m_Tags.Count; ++i)
+					m_Tags[i].Save(xml);
 
 				xml.WriteEndElement();
 			}
 
-			if ( m_LoginIPs.Length > 0 )
+			if (m_LoginIPs.Length > 0)
 			{
-				xml.WriteStartElement( "addressList" );
+				xml.WriteStartElement("addressList");
 
-				xml.WriteAttributeString( "count", m_LoginIPs.Length.ToString() );
+				xml.WriteAttributeString("count", m_LoginIPs.Length.ToString());
 
-				for ( int i = 0; i < m_LoginIPs.Length; ++i )
+				for (int i = 0; i < m_LoginIPs.Length; ++i)
 				{
-					xml.WriteStartElement( "ip" );
-					xml.WriteString( m_LoginIPs[i].ToString() );
+					xml.WriteStartElement("ip");
+					xml.WriteString(m_LoginIPs[i].ToString());
 					xml.WriteEndElement();
 				}
 
 				xml.WriteEndElement();
 			}
 
-			if ( m_IPRestrictions.Length > 0 )
+			if (m_IPRestrictions.Length > 0)
 			{
-				xml.WriteStartElement( "accessCheck" );
+				xml.WriteStartElement("accessCheck");
 
-				for ( int i = 0; i < m_IPRestrictions.Length; ++i )
+				for (int i = 0; i < m_IPRestrictions.Length; ++i)
 				{
-					xml.WriteStartElement( "ip" );
-					xml.WriteString( m_IPRestrictions[i] );
+					xml.WriteStartElement("ip");
+					xml.WriteString(m_IPRestrictions[i]);
 					xml.WriteEndElement();
 				}
 
@@ -1265,9 +1181,9 @@ namespace Server.Accounting
 			{
 				int count = 0;
 
-				for ( int i = 0; i < this.Length; ++i )
+				for (int i = 0; i < this.Length; ++i)
 				{
-					if ( this[i] != null )
+					if (this[i] != null)
 						++count;
 				}
 
@@ -1298,11 +1214,11 @@ namespace Server.Accounting
 		{
 			get
 			{
-				if ( index >= 0 && index < m_Mobiles.Length )
+				if (index >= 0 && index < m_Mobiles.Length)
 				{
 					Mobile m = m_Mobiles[index];
 
-					if ( m != null && m.Deleted )
+					if (m != null && m.Deleted)
 					{
 						m.Account = null;
 						m_Mobiles[index] = m = null;
@@ -1315,14 +1231,14 @@ namespace Server.Accounting
 			}
 			set
 			{
-				if ( index >= 0 && index < m_Mobiles.Length )
+				if (index >= 0 && index < m_Mobiles.Length)
 				{
-					if ( m_Mobiles[index] != null )
+					if (m_Mobiles[index] != null)
 						m_Mobiles[index].Account = null;
 
 					m_Mobiles[index] = value;
 
-					if ( m_Mobiles[index] != null )
+					if (m_Mobiles[index] != null)
 						m_Mobiles[index].Account = this;
 				}
 			}
@@ -1333,26 +1249,26 @@ namespace Server.Accounting
 			return m_Username;
 		}
 
-		public int CompareTo( Account other )
+		public int CompareTo(Account other)
 		{
-			if ( other == null )
+			if (other == null)
 				return 1;
 
-			return m_Username.CompareTo( other.m_Username );
+			return m_Username.CompareTo(other.m_Username);
 		}
 
-		public int CompareTo( IAccount other )
+		public int CompareTo(IAccount other)
 		{
-			if ( other == null )
+			if (other == null)
 				return 1;
 
-			return m_Username.CompareTo( other.Username );
+			return m_Username.CompareTo(other.Username);
 		}
 
-		public int CompareTo( object obj )
+		public int CompareTo(object obj)
 		{
-			if ( obj is Account )
-				return this.CompareTo( (Account) obj );
+			if (obj is Account)
+				return this.CompareTo((Account)obj);
 
 			throw new ArgumentException();
 		}

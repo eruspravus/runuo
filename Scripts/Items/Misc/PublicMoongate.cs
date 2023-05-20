@@ -11,141 +11,141 @@ namespace Server.Items
 {
 	public class PublicMoongate : Item
 	{
-		public override bool ForceShowProperties{ get{ return ObjectPropertyList.Enabled; } }
+		public override bool ForceShowProperties { get { return ObjectPropertyList.Enabled; } }
 
 		[Constructable]
-		public PublicMoongate() : base( 0xF6C )
+		public PublicMoongate() : base(0xF6C)
 		{
 			Movable = false;
 			Light = LightType.Circle300;
 		}
 
-		public PublicMoongate( Serial serial ) : base( serial )
+		public PublicMoongate(Serial serial) : base(serial)
 		{
 		}
 
-		public override void OnDoubleClick( Mobile from )
+		public override void OnDoubleClick(Mobile from)
 		{
-			if ( !from.Player )
+			if (!from.Player)
 				return;
 
-			if ( from.InRange( GetWorldLocation(), 1 ) )
-				UseGate( from );
+			if (from.InRange(GetWorldLocation(), 1))
+				UseGate(from);
 			else
-				from.SendLocalizedMessage( 500446 ); // That is too far away.
+				from.SendLocalizedMessage(500446); // That is too far away.
 		}
 
-		public override bool OnMoveOver( Mobile m )
+		public override bool OnMoveOver(Mobile m)
 		{
 			// Changed so criminals are not blocked by it.
-			if ( m.Player )
-				UseGate( m );
+			if (m.Player)
+				UseGate(m);
 
 			return true;
 		}
 
-		public override bool HandlesOnMovement{ get{ return true; } }
+		public override bool HandlesOnMovement { get { return true; } }
 
-		public override void OnMovement( Mobile m, Point3D oldLocation )
+		public override void OnMovement(Mobile m, Point3D oldLocation)
 		{
-			if ( m is PlayerMobile )
+			if (m is PlayerMobile)
 			{
-				if ( !Utility.InRange( m.Location, this.Location, 1 ) && Utility.InRange( oldLocation, this.Location, 1 ) )
-					m.CloseGump( typeof( MoongateGump ) );
+				if (!Utility.InRange(m.Location, this.Location, 1) && Utility.InRange(oldLocation, this.Location, 1))
+					m.CloseGump(typeof(MoongateGump));
 			}
 		}
 
-		public bool UseGate( Mobile m )
+		public bool UseGate(Mobile m)
 		{
-			if ( m.Criminal )
+			if (m.Criminal)
 			{
-				m.SendLocalizedMessage( 1005561, "", 0x22 ); // Thou'rt a criminal and cannot escape so easily.
+				m.SendLocalizedMessage(1005561, "", 0x22); // Thou'rt a criminal and cannot escape so easily.
 				return false;
 			}
-			else if ( SpellHelper.CheckCombat( m ) )
+			else if (SpellHelper.CheckCombat(m))
 			{
-				m.SendLocalizedMessage( 1005564, "", 0x22 ); // Wouldst thou flee during the heat of battle??
+				m.SendLocalizedMessage(1005564, "", 0x22); // Wouldst thou flee during the heat of battle??
 				return false;
 			}
-			else if ( m.Spell != null )
+			else if (m.Spell != null)
 			{
-				m.SendLocalizedMessage( 1049616 ); // You are too busy to do that at the moment.
+				m.SendLocalizedMessage(1049616); // You are too busy to do that at the moment.
 				return false;
 			}
 			else
 			{
-				m.CloseGump( typeof( MoongateGump ) );
-				m.SendGump( new MoongateGump( m, this ) );
+				m.CloseGump(typeof(MoongateGump));
+				m.SendGump(new MoongateGump(m, this));
 
-				if ( !m.Hidden || m.AccessLevel == AccessLevel.Player )
-					Effects.PlaySound( m.Location, m.Map, 0x20E );
+				if (!m.Hidden || m.AccessLevel == AccessLevel.Player)
+					Effects.PlaySound(m.Location, m.Map, 0x20E);
 
 				return true;
 			}
 		}
 
-		public override void Serialize( GenericWriter writer )
+		public override void Serialize(GenericWriter writer)
 		{
-			base.Serialize( writer );
+			base.Serialize(writer);
 
-			writer.Write( (int) 0 ); // version
+			writer.Write((int)0); // version
 		}
 
-		public override void Deserialize( GenericReader reader )
+		public override void Deserialize(GenericReader reader)
 		{
-			base.Deserialize( reader );
+			base.Deserialize(reader);
 
 			int version = reader.ReadInt();
 		}
 
 		public static void Initialize()
 		{
-			CommandSystem.Register( "MoonGen", AccessLevel.Administrator, new CommandEventHandler( MoonGen_OnCommand ) );
+			CommandSystem.Register("MoonGen", AccessLevel.Administrator, new CommandEventHandler(MoonGen_OnCommand));
 		}
 
-		[Usage( "MoonGen" )]
-		[Description( "Generates public moongates. Removes all old moongates." )]
-		public static void MoonGen_OnCommand( CommandEventArgs e )
+		[Usage("MoonGen")]
+		[Description("Generates public moongates. Removes all old moongates.")]
+		public static void MoonGen_OnCommand(CommandEventArgs e)
 		{
 			DeleteAll();
 
 			int count = 0;
 
 			//count += MoonGen( PMList.Trammel );
-			count += MoonGen( PMList.Felucca );
+			count += MoonGen(PMList.Felucca);
 			//count += MoonGen( PMList.Ilshenar );
 			//count += MoonGen( PMList.Malas );
 			//count += MoonGen( PMList.Tokuno );
 
-			World.Broadcast( 0x35, true, "{0} moongates generated.", count );
+			World.Broadcast(0x35, true, "{0} moongates generated.", count);
 		}
 
 		private static void DeleteAll()
 		{
 			List<Item> list = new List<Item>();
 
-			foreach ( Item item in World.Items.Values )
+			foreach (Item item in World.Items.Values)
 			{
-				if ( item is PublicMoongate )
-					list.Add( item );
+				if (item is PublicMoongate)
+					list.Add(item);
 			}
 
-			foreach ( Item item in list )
+			foreach (Item item in list)
 				item.Delete();
 
-			if ( list.Count > 0 )
-				World.Broadcast( 0x35, true, "{0} moongates removed.", list.Count );
+			if (list.Count > 0)
+				World.Broadcast(0x35, true, "{0} moongates removed.", list.Count);
 		}
 
-		private static int MoonGen( PMList list )
+		private static int MoonGen(PMList list)
 		{
-			foreach ( PMEntry entry in list.Entries )
+			foreach (PMEntry entry in list.Entries)
 			{
 				Item item = new PublicMoongate();
 
-				item.MoveToWorld( entry.Location, list.Map );
+				item.MoveToWorld(entry.Location, list.Map);
 
-				if ( entry.Number == 1060642 ) // Umbra
+				if (entry.Number == 1060642) // Umbra
 					item.Hue = 0x497;
 			}
 
@@ -174,7 +174,7 @@ namespace Server.Items
 			}
 		}
 
-		public PMEntry( Point3D loc, int number )
+		public PMEntry(Point3D loc, int number)
 		{
 			m_Location = loc;
 			m_Number = number;
@@ -219,7 +219,7 @@ namespace Server.Items
 			}
 		}
 
-		public PMList( int number, int selNumber, Map map, PMEntry[] entries )
+		public PMList(int number, int selNumber, Map map, PMEntry[] entries)
 		{
 			m_Number = number;
 			m_SelNumber = selNumber;
@@ -243,7 +243,7 @@ namespace Server.Items
 		//		} );
 
 		public static readonly PMList Felucca =
-			new PMList( 1012001, 1012013, Map.Felucca, new PMEntry[]
+			new PMList(1012001, 1012013, Map.Felucca, new PMEntry[]
 				{
 					new PMEntry( new Point3D( 4467, 1283, 5 ), 1012003 ), // Moonglow
 					new PMEntry( new Point3D( 1336, 1997, 5 ), 1012004 ), // Britain
@@ -255,7 +255,7 @@ namespace Server.Items
 					/* Dynamic Z for Magincia to support both old and new maps. */
 					new PMEntry( new Point3D( 3563, 2139, Map.Felucca.GetAverageZ( 3563, 2139 ) ), 1012010 ), // (New) Magincia
 					new PMEntry( new Point3D( 2711, 2234, 0 ), 1019001 )  // Buccaneer's Den
-				} );
+				});
 
 		//public static readonly PMList Ilshenar =
 		//	new PMList( 1012002, 1012014, Map.Ilshenar, new PMEntry[]
@@ -286,16 +286,16 @@ namespace Server.Items
 		//			new PMEntry( new Point3D(  270,  628, 15 ), 1063414 )  // Homare-Jima
 		//		} );
 
-		public static readonly PMList[] UORLists		= new PMList[] { Felucca };//{ Trammel, Felucca };
-		public static readonly PMList[] UORListsYoung	= new PMList[] { Felucca };//{ Trammel };
-		public static readonly PMList[] LBRLists		= new PMList[] { Felucca };//{ Trammel, Felucca, Ilshenar };
-		public static readonly PMList[] LBRListsYoung	= new PMList[] { Felucca };//{ Trammel, Ilshenar };
-		public static readonly PMList[] AOSLists		= new PMList[] { Felucca };//{ Trammel, Felucca, Ilshenar, Malas };
-		public static readonly PMList[] AOSListsYoung	= new PMList[] { Felucca };//{ Trammel, Ilshenar, Malas };
-		public static readonly PMList[] SELists			= new PMList[] { Felucca };//{ Trammel, Felucca, Ilshenar, Malas, Tokuno };
-		public static readonly PMList[] SEListsYoung	= new PMList[] { Felucca };//{ Trammel, Ilshenar, Malas, Tokuno };
-		public static readonly PMList[] RedLists		= new PMList[] { Felucca };
-		public static readonly PMList[] SigilLists		= new PMList[] { Felucca };
+		public static readonly PMList[] UORLists = new PMList[] { Felucca };//{ Trammel, Felucca };
+		public static readonly PMList[] UORListsYoung = new PMList[] { Felucca };//{ Trammel };
+		public static readonly PMList[] LBRLists = new PMList[] { Felucca };//{ Trammel, Felucca, Ilshenar };
+		public static readonly PMList[] LBRListsYoung = new PMList[] { Felucca };//{ Trammel, Ilshenar };
+		public static readonly PMList[] AOSLists = new PMList[] { Felucca };//{ Trammel, Felucca, Ilshenar, Malas };
+		public static readonly PMList[] AOSListsYoung = new PMList[] { Felucca };//{ Trammel, Ilshenar, Malas };
+		public static readonly PMList[] SELists = new PMList[] { Felucca };//{ Trammel, Felucca, Ilshenar, Malas, Tokuno };
+		public static readonly PMList[] SEListsYoung = new PMList[] { Felucca };//{ Trammel, Ilshenar, Malas, Tokuno };
+		public static readonly PMList[] RedLists = new PMList[] { Felucca };
+		public static readonly PMList[] SigilLists = new PMList[] { Felucca };
 	}
 
 	public class MoongateGump : Gump
@@ -304,36 +304,26 @@ namespace Server.Items
 		private Item m_Moongate;
 		private PMList[] m_Lists;
 
-		public MoongateGump( Mobile mobile, Item moongate ) : base( 100, 100 )
+		public MoongateGump(Mobile mobile, Item moongate) : base(100, 100)
 		{
 			m_Mobile = mobile;
 			m_Moongate = moongate;
 
 			PMList[] checkLists;
 
-			if ( mobile.Player )
+			if (mobile.Player)
 			{
-				if ( Factions.Sigil.ExistsOn( mobile ) )
+				if (Factions.Sigil.ExistsOn(mobile))
 				{
 					checkLists = PMList.SigilLists;
 				}
-				else if ( mobile.Karma > Misc.Titles.RedKarma )
+				else if (mobile.Karma > Misc.Titles.RedKarma)
 				{
 					checkLists = PMList.RedLists;
 				}
 				else
 				{
-					ClientFlags flags = mobile.NetState == null ? ClientFlags.None : mobile.NetState.Flags;
-					bool young = mobile is PlayerMobile ? ((PlayerMobile)mobile).Young : false;
-
-					if ( Core.SE && (flags & ClientFlags.Tokuno) != 0 )
-						checkLists = young ? PMList.SEListsYoung : PMList.SELists;
-					else if ( Core.AOS && (flags & ClientFlags.Malas) != 0 )
-						checkLists = young ? PMList.AOSListsYoung : PMList.AOSLists;
-					else if ( (flags & ClientFlags.Ilshenar) != 0 )
-						checkLists = young ? PMList.LBRListsYoung : PMList.LBRLists;
-					else
-						checkLists = young ? PMList.UORListsYoung : PMList.UORLists;
+					checkLists = PMList.UORLists;
 				}
 			}
 			else
@@ -343,12 +333,12 @@ namespace Server.Items
 
 			m_Lists = new PMList[checkLists.Length];
 
-			for ( int i = 0; i < m_Lists.Length; ++i )
+			for (int i = 0; i < m_Lists.Length; ++i)
 				m_Lists[i] = checkLists[i];
 
-			for ( int i = 0; i < m_Lists.Length; ++i )
+			for (int i = 0; i < m_Lists.Length; ++i)
 			{
-				if ( m_Lists[i].Map == mobile.Map )
+				if (m_Lists[i].Map == mobile.Map)
 				{
 					PMList temp = m_Lists[i];
 
@@ -359,111 +349,111 @@ namespace Server.Items
 				}
 			}
 
-			AddPage( 0 );
+			AddPage(0);
 
-			AddBackground( 0, 0, 380, 280, 5054 );
+			AddBackground(0, 0, 380, 280, 5054);
 
-			AddButton( 10, 210, 4005, 4007, 1, GumpButtonType.Reply, 0 );
-			AddHtmlLocalized( 45, 210, 140, 25, 1011036, false, false ); // OKAY
+			AddButton(10, 210, 4005, 4007, 1, GumpButtonType.Reply, 0);
+			AddHtmlLocalized(45, 210, 140, 25, 1011036, false, false); // OKAY
 
-			AddButton( 10, 235, 4005, 4007, 0, GumpButtonType.Reply, 0 );
-			AddHtmlLocalized( 45, 235, 140, 25, 1011012, false, false ); // CANCEL
+			AddButton(10, 235, 4005, 4007, 0, GumpButtonType.Reply, 0);
+			AddHtmlLocalized(45, 235, 140, 25, 1011012, false, false); // CANCEL
 
-			AddHtmlLocalized( 5, 5, 200, 20, 1012011, false, false ); // Pick your destination:
+			AddHtmlLocalized(5, 5, 200, 20, 1012011, false, false); // Pick your destination:
 
-			for ( int i = 0; i < checkLists.Length; ++i )
+			for (int i = 0; i < checkLists.Length; ++i)
 			{
-				AddButton( 10, 35 + (i * 25), 2117, 2118, 0, GumpButtonType.Page, Array.IndexOf( m_Lists, checkLists[i] ) + 1 );
-				AddHtmlLocalized( 30, 35 + (i * 25), 150, 20, checkLists[i].Number, false, false );
+				AddButton(10, 35 + (i * 25), 2117, 2118, 0, GumpButtonType.Page, Array.IndexOf(m_Lists, checkLists[i]) + 1);
+				AddHtmlLocalized(30, 35 + (i * 25), 150, 20, checkLists[i].Number, false, false);
 			}
 
-			for ( int i = 0; i < m_Lists.Length; ++i )
-				RenderPage( i, Array.IndexOf( checkLists, m_Lists[i] ) );
+			for (int i = 0; i < m_Lists.Length; ++i)
+				RenderPage(i, Array.IndexOf(checkLists, m_Lists[i]));
 		}
 
-		private void RenderPage( int index, int offset )
+		private void RenderPage(int index, int offset)
 		{
 			PMList list = m_Lists[index];
 
-			AddPage( index + 1 );
+			AddPage(index + 1);
 
-			AddButton( 10, 35 + (offset * 25), 2117, 2118, 0, GumpButtonType.Page, index + 1 );
-			AddHtmlLocalized( 30, 35 + (offset * 25), 150, 20, list.SelNumber, false, false );
+			AddButton(10, 35 + (offset * 25), 2117, 2118, 0, GumpButtonType.Page, index + 1);
+			AddHtmlLocalized(30, 35 + (offset * 25), 150, 20, list.SelNumber, false, false);
 
 			PMEntry[] entries = list.Entries;
 
-			for ( int i = 0; i < entries.Length; ++i )
+			for (int i = 0; i < entries.Length; ++i)
 			{
-				AddRadio( 200, 35 + (i * 25), 210, 211, false, (index * 100) + i );
-				AddHtmlLocalized( 225, 35 + (i * 25), 150, 20, entries[i].Number, false, false );
+				AddRadio(200, 35 + (i * 25), 210, 211, false, (index * 100) + i);
+				AddHtmlLocalized(225, 35 + (i * 25), 150, 20, entries[i].Number, false, false);
 			}
 		}
 
-		public override void OnResponse( NetState state, RelayInfo info )
+		public override void OnResponse(NetState state, RelayInfo info)
 		{
-			if ( info.ButtonID == 0 ) // Cancel
+			if (info.ButtonID == 0) // Cancel
 				return;
-			else if ( m_Mobile.Deleted || m_Moongate.Deleted || m_Mobile.Map == null )
+			else if (m_Mobile.Deleted || m_Moongate.Deleted || m_Mobile.Map == null)
 				return;
 
 			int[] switches = info.Switches;
 
-			if ( switches.Length == 0 )
+			if (switches.Length == 0)
 				return;
 
 			int switchID = switches[0];
 			int listIndex = switchID / 100;
 			int listEntry = switchID % 100;
 
-			if ( listIndex < 0 || listIndex >= m_Lists.Length )
+			if (listIndex < 0 || listIndex >= m_Lists.Length)
 				return;
 
 			PMList list = m_Lists[listIndex];
 
-			if ( listEntry < 0 || listEntry >= list.Entries.Length )
+			if (listEntry < 0 || listEntry >= list.Entries.Length)
 				return;
 
 			PMEntry entry = list.Entries[listEntry];
 
-			if ( !m_Mobile.InRange( m_Moongate.GetWorldLocation(), 1 ) || m_Mobile.Map != m_Moongate.Map )
+			if (!m_Mobile.InRange(m_Moongate.GetWorldLocation(), 1) || m_Mobile.Map != m_Moongate.Map)
 			{
-				m_Mobile.SendLocalizedMessage( 1019002 ); // You are too far away to use the gate.
+				m_Mobile.SendLocalizedMessage(1019002); // You are too far away to use the gate.
 			}
-			else if ( m_Mobile.Player && m_Mobile.Karma > Misc.Titles.RedKarma && list.Map != Map.Felucca )
+			else if (m_Mobile.Player && m_Mobile.Karma > Misc.Titles.RedKarma && list.Map != Map.Felucca)
 			{
-				m_Mobile.SendLocalizedMessage( 1019004 ); // You are not allowed to travel there.
+				m_Mobile.SendLocalizedMessage(1019004); // You are not allowed to travel there.
 			}
-			else if ( Factions.Sigil.ExistsOn( m_Mobile ) && list.Map != Factions.Faction.Facet )
+			else if (Factions.Sigil.ExistsOn(m_Mobile) && list.Map != Factions.Faction.Facet)
 			{
-				m_Mobile.SendLocalizedMessage( 1019004 ); // You are not allowed to travel there.
+				m_Mobile.SendLocalizedMessage(1019004); // You are not allowed to travel there.
 			}
-			else if ( m_Mobile.Criminal )
+			else if (m_Mobile.Criminal)
 			{
-				m_Mobile.SendLocalizedMessage( 1005561, "", 0x22 ); // Thou'rt a criminal and cannot escape so easily.
+				m_Mobile.SendLocalizedMessage(1005561, "", 0x22); // Thou'rt a criminal and cannot escape so easily.
 			}
-			else if ( SpellHelper.CheckCombat( m_Mobile ) )
+			else if (SpellHelper.CheckCombat(m_Mobile))
 			{
-				m_Mobile.SendLocalizedMessage( 1005564, "", 0x22 ); // Wouldst thou flee during the heat of battle??
+				m_Mobile.SendLocalizedMessage(1005564, "", 0x22); // Wouldst thou flee during the heat of battle??
 			}
-			else if ( m_Mobile.Spell != null )
+			else if (m_Mobile.Spell != null)
 			{
-				m_Mobile.SendLocalizedMessage( 1049616 ); // You are too busy to do that at the moment.
+				m_Mobile.SendLocalizedMessage(1049616); // You are too busy to do that at the moment.
 			}
-			else if ( m_Mobile.Map == list.Map && m_Mobile.InRange( entry.Location, 1 ) )
+			else if (m_Mobile.Map == list.Map && m_Mobile.InRange(entry.Location, 1))
 			{
-				m_Mobile.SendLocalizedMessage( 1019003 ); // You are already there.
+				m_Mobile.SendLocalizedMessage(1019003); // You are already there.
 			}
 			else
 			{
-				BaseCreature.TeleportPets( m_Mobile, entry.Location, list.Map );
+				BaseCreature.TeleportPets(m_Mobile, entry.Location, list.Map);
 
 				m_Mobile.Combatant = null;
 				m_Mobile.Warmode = false;
 				m_Mobile.Hidden = true;
 
-				m_Mobile.MoveToWorld( entry.Location, list.Map );
+				m_Mobile.MoveToWorld(entry.Location, list.Map);
 
-				Effects.PlaySound( entry.Location, list.Map, 0x1FE );
+				Effects.PlaySound(entry.Location, list.Map, 0x1FE);
 			}
 		}
 	}

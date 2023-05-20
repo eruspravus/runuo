@@ -646,16 +646,11 @@ namespace Server.Misc
 
 			newChar.Hunger = 20;
 
-			bool young = false;
-
 			if (newChar is PlayerMobile)
 			{
 				PlayerMobile pm = (PlayerMobile)newChar;
 
 				pm.Profession = args.Profession;
-
-				if (pm.AccessLevel == AccessLevel.Player && ((Account)pm.Account).Young)
-					young = pm.Young = true;
 			}
 
 			SetName(newChar, args.Name);
@@ -689,14 +684,8 @@ namespace Server.Misc
 			if (TestCenter.Enabled)
 				FillBankbox(newChar);
 
-			if (young)
-			{
-				NewPlayerTicket ticket = new NewPlayerTicket();
-				ticket.Owner = newChar;
-				newChar.BankBox.DropItem(ticket);
-			}
 
-			CityInfo city = GetStartLocation(args, young);
+			CityInfo city = GetStartLocation(args);
 
 			newChar.MoveToWorld(city.Location, city.Map);
 
@@ -741,7 +730,7 @@ namespace Server.Misc
 		private static readonly CityInfo m_NewHavenInfo = new CityInfo("New Haven", "The Bountiful Harvest Inn", 3503, 2574, 14, Map.Felucca);
 		private static readonly CityInfo britainClassicInn = new CityInfo("New Haven", "The Bountiful Harvest Inn", 1495, 1630, 10, Map.Felucca);
 
-		private static CityInfo GetStartLocation(CharacterCreatedEventArgs args, bool isYoung)
+		private static CityInfo GetStartLocation(CharacterCreatedEventArgs args)
 		{
 			return britainClassicInn;
 			//ToDo: Proper YOUNG Trammel area.
