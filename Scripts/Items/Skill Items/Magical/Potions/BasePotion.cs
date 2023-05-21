@@ -29,8 +29,8 @@ namespace Server.Items
 		ExplosionGreater,
 		Conflagration,
 		ConflagrationGreater,
-		MaskOfDeath,		// Mask of Death is not available in OSI but does exist in cliloc files
-		MaskOfDeathGreater,	// included in enumeration for compatability if later enabled by OSI
+		MaskOfDeath,        // Mask of Death is not available in OSI but does exist in cliloc files
+		MaskOfDeathGreater, // included in enumeration for compatability if later enabled by OSI
 		ConfusionBlast,
 		ConfusionBlastGreater,
 		Invisibility,
@@ -58,9 +58,9 @@ namespace Server.Items
 		int ICommodity.DescriptionNumber { get { return LabelNumber; } }
 		bool ICommodity.IsDeedable { get { return true; } }
 
-		public override int LabelNumber{ get{ return 1041314 + (int)m_PotionEffect; } }
+		public override int LabelNumber { get { return 1041314 + (int)m_PotionEffect; } }
 
-		public BasePotion( int itemID, PotionEffect effect ) : base( itemID )
+		public BasePotion(int itemID, PotionEffect effect) : base(itemID)
 		{
 			m_PotionEffect = effect;
 
@@ -68,36 +68,36 @@ namespace Server.Items
 			Weight = 1.0;
 		}
 
-		public BasePotion( Serial serial ) : base( serial )
+		public BasePotion(Serial serial) : base(serial)
 		{
 		}
 
-		public virtual bool RequireFreeHand{ get{ return true; } }
+		public virtual bool RequireFreeHand { get { return true; } }
 
-		public static bool HasFreeHand( Mobile m )
+		public static bool HasFreeHand(Mobile m)
 		{
-			Item handOne = m.FindItemOnLayer( Layer.OneHanded );
-			Item handTwo = m.FindItemOnLayer( Layer.TwoHanded );
+			Item handOne = m.FindItemOnLayer(Layer.OneHanded);
+			Item handTwo = m.FindItemOnLayer(Layer.TwoHanded);
 
-			if ( handTwo is BaseWeapon )
+			if (handTwo is BaseWeapon)
 				handOne = handTwo;
-			if ( handTwo is BaseRanged )
+			if (handTwo is BaseRanged)
 			{
-				BaseRanged ranged = (BaseRanged) handTwo;
-				
-				if ( ranged.Balanced )
+				BaseRanged ranged = (BaseRanged)handTwo;
+
+				if (ranged.Balanced)
 					return true;
 			}
 
-			return ( handOne == null || handTwo == null );
+			return (handOne == null || handTwo == null);
 		}
 
-		public override void OnDoubleClick( Mobile from )
+		public override void OnDoubleClick(Mobile from)
 		{
-			if ( !Movable )
+			if (!Movable)
 				return;
 
-			if ( from.InRange( this.GetWorldLocation(), 1 ) )
+			if (from.InRange(this.GetWorldLocation(), 1))
 			{
 				if (!RequireFreeHand || HasFreeHand(from))
 				{
@@ -107,7 +107,8 @@ namespace Server.Items
 
 						if (pot != null)
 						{
-							Amount--;
+							if (!Engines.ConPVP.DuelContext.IsFreeConsume(from))
+								Amount--;
 
 							if (from.Backpack != null && !from.Backpack.Deleted)
 							{
@@ -117,12 +118,12 @@ namespace Server.Items
 							{
 								pot.MoveToWorld(from.Location, from.Map);
 							}
-							pot.Drink( from );
+							pot.Drink(from);
 						}
 					}
 					else
 					{
-						this.Drink( from );
+						this.Drink(from);
 					}
 				}
 				else
@@ -132,96 +133,96 @@ namespace Server.Items
 			}
 			else
 			{
-				from.SendLocalizedMessage( 502138 ); // That is too far away for you to use
+				from.SendLocalizedMessage(502138); // That is too far away for you to use
 			}
 		}
 
-		public override void Serialize( GenericWriter writer )
+		public override void Serialize(GenericWriter writer)
 		{
-			base.Serialize( writer );
+			base.Serialize(writer);
 
-			writer.Write( (int) 1 ); // version
+			writer.Write((int)1); // version
 
-			writer.Write( (int) m_PotionEffect );
+			writer.Write((int)m_PotionEffect);
 		}
 
-		public override void Deserialize( GenericReader reader )
+		public override void Deserialize(GenericReader reader)
 		{
-			base.Deserialize( reader );
+			base.Deserialize(reader);
 
 			int version = reader.ReadInt();
 
-			switch ( version )
+			switch (version)
 			{
 				case 1:
 				case 0:
-				{
-					m_PotionEffect = (PotionEffect)reader.ReadInt();
-					break;
-				}
+					{
+						m_PotionEffect = (PotionEffect)reader.ReadInt();
+						break;
+					}
 			}
 
-			if( version ==  0 )
+			if (version == 0)
 				Stackable = Core.ML;
 		}
 
-		public abstract void Drink( Mobile from );
+		public abstract void Drink(Mobile from);
 
-		public static void PlayDrinkEffect( Mobile m )
+		public static void PlayDrinkEffect(Mobile m)
 		{
 			m.RevealingAction();
 
-			m.PlaySound( 0x2D6 );
+			m.PlaySound(0x2D6);
 
 			#region Dueling
-			if ( !Engines.ConPVP.DuelContext.IsFreeConsume( m ) )
-				m.AddToBackpack( new Bottle() );
+			if (!Engines.ConPVP.DuelContext.IsFreeConsume(m))
+				m.AddToBackpack(new Bottle());
 			#endregion
 
-			if ( m.Body.IsHuman && !m.Mounted )
-				m.Animate( 34, 5, 1, true, false, 0 );
+			if (m.Body.IsHuman && !m.Mounted)
+				m.Animate(34, 5, 1, true, false, 0);
 		}
 
-		public override bool StackWith( Mobile from, Item dropped, bool playSound )
+		public override bool StackWith(Mobile from, Item dropped, bool playSound)
 		{
-			if( dropped is BasePotion && ((BasePotion)dropped).m_PotionEffect == m_PotionEffect )
-				return base.StackWith( from, dropped, playSound );
+			if (dropped is BasePotion && ((BasePotion)dropped).m_PotionEffect == m_PotionEffect)
+				return base.StackWith(from, dropped, playSound);
 
 			return false;
 		}
 
 		#region ICraftable Members
 
-		public int OnCraft( int quality, bool makersMark, Mobile from, CraftSystem craftSystem, Type typeRes, BaseTool tool, CraftItem craftItem, int resHue )
+		public int OnCraft(int quality, bool makersMark, Mobile from, CraftSystem craftSystem, Type typeRes, BaseTool tool, CraftItem craftItem, int resHue)
 		{
-			if ( craftSystem is DefAlchemy )
+			if (craftSystem is DefAlchemy)
 			{
 				Container pack = from.Backpack;
 
-				if ( pack != null )
+				if (pack != null)
 				{
-					if ( (int) PotionEffect >= (int) PotionEffect.Invisibility )
+					if ((int)PotionEffect >= (int)PotionEffect.Invisibility)
 						return 1;
 
 					List<PotionKeg> kegs = pack.FindItemsByType<PotionKeg>();
 
-					for ( int i = 0; i < kegs.Count; ++i )
+					for (int i = 0; i < kegs.Count; ++i)
 					{
 						PotionKeg keg = kegs[i];
 
-						if ( keg == null )
+						if (keg == null)
 							continue;
 
-						if ( keg.Held <= 0 || keg.Held >= 100 )
+						if (keg.Held <= 0 || keg.Held >= 100)
 							continue;
 
-						if ( keg.Type != PotionEffect )
+						if (keg.Type != PotionEffect)
 							continue;
 
 						++keg.Held;
 
 						Consume();
-						from.AddToBackpack( new Bottle() );
+						from.AddToBackpack(new Bottle());
 
 						return -1; // signal placed in keg
 					}
