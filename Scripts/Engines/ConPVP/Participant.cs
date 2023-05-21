@@ -280,9 +280,9 @@ namespace Server.Engines.ConPVP
 			orgStam = pm.Stam;
 			orgMana = pm.Mana;
 
-			pm.AddStatMod(new StatMod(StatType.Str, "DuelStr", template.Str - pm.RawStr, TimeSpan.FromMinutes(2)));
-			pm.AddStatMod(new StatMod(StatType.Dex, "DuelDex", template.Dex - pm.RawDex, TimeSpan.FromMinutes(2)));
-			pm.AddStatMod(new StatMod(StatType.Int, "DuelInt", template.Int - pm.RawInt, TimeSpan.FromMinutes(2)));
+			pm.AddStatMod(new StatMod(StatType.Str, "DuelStr", template.Str - pm.RawStr, TimeSpan.FromMinutes(DuelContext.AutoTieMinutes)));
+			pm.AddStatMod(new StatMod(StatType.Dex, "DuelDex", template.Dex - pm.RawDex, TimeSpan.FromMinutes(DuelContext.AutoTieMinutes)));
+			pm.AddStatMod(new StatMod(StatType.Int, "DuelInt", template.Int - pm.RawInt, TimeSpan.FromMinutes(DuelContext.AutoTieMinutes)));
 
 
 			pm.Hits = pm.HitsMax;
