@@ -2831,6 +2831,7 @@ namespace Server.Engines.ConPVP
 						pl.SetSkillTemplate();
 						Debuff(pl.Mobile);
 						CancelSpell(pl.Mobile);
+						AddEquipment(pl.Mobile);
 
 						pl.Mobile.Delta(MobileDelta.Noto);
 					}
@@ -2861,6 +2862,31 @@ namespace Server.Engines.ConPVP
 				}
 
 				StartCountdown(10, new CountdownCallback(callbackAction));
+			}
+		}
+
+		private void AddEquipment(Mobile mobile)
+		{
+			PlayerMobile pm = mobile as PlayerMobile;
+
+			var regBag = new DuelBag();
+			regBag.Hue = 11;
+			pm.DuelPlayer.Items.Add(regBag);
+			pm.Backpack.DropItem(regBag);
+
+			var fullSpellbook = new FullSpellbook();
+			fullSpellbook.Hue = 11;
+			pm.DuelPlayer.Items.Add(fullSpellbook);
+			pm.Backpack.DropItem(fullSpellbook);
+		}
+		private void CleanEquipment(Mobile mobile)
+		{
+			PlayerMobile pm = mobile as PlayerMobile;
+			var items = pm.DuelPlayer.Items.ToArray();
+			foreach (var item in items)
+			{
+				pm.DuelPlayer.Items.Remove(item);
+				item.Delete();
 			}
 		}
 

@@ -241,10 +241,14 @@ namespace Server.Engines.ConPVP
 			get { return orgMana; }
 		}
 
+		public List<Item> Items { get; internal set; }
+
 		public DuelPlayer(Mobile mob, Participant p)
 		{
 			m_Mobile = mob;
 			m_Participant = p;
+
+			Items = new List<Item>();
 
 			if (mob is PlayerMobile)
 				((PlayerMobile)mob).DuelPlayer = this;
