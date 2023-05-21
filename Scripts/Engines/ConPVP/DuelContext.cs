@@ -812,6 +812,7 @@ namespace Server.Engines.ConPVP
 						RemoveAggressions(loser.Players[j].Mobile);
 						loser.Players[j].Mobile.Delta(MobileDelta.Noto);
 						loser.Players[j].Mobile.CloseGump(typeof(BeginGump));
+						CleanEquipment(loser.Players[j].Mobile);
 
 						if (m_Tournament != null)
 							loser.Players[j].Mobile.SendEverything();

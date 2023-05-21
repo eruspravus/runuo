@@ -26,12 +26,12 @@ namespace Server.Items
 			DropItem(new Arrow(amount));
 			DropItem(new Bolt(amount));
 			DropItem(new Bandage(amount));
-			DropItem(new GreaterExplosionPotion(amount));
-			DropItem(new GreaterHealPotion(amount));
-			DropItem(new GreaterCurePotion(amount));
-			DropItem(new GreaterStrengthPotion(amount));
-			DropItem(new GreaterAgilityPotion(amount));
-			DropItem(new TotalRefreshPotion(amount));
+			DropItem(new GreaterExplosionPotion() { Amount = amount });
+			DropItem(new GreaterHealPotion() { Amount = amount });
+			DropItem(new GreaterCurePotion() { Amount = amount });
+			DropItem(new GreaterStrengthPotion() { Amount = amount });
+			DropItem(new GreaterAgilityPotion() { Amount = amount });
+			DropItem(new TotalRefreshPotion() { Amount = amount });
 		}
 
 		public DuelBag(Serial serial) : base(serial)
@@ -40,7 +40,7 @@ namespace Server.Items
 
 		public override void Open(Mobile from)
 		{
-			//base.Open(from);
+			base.Open(from);
 		}
 		public override bool OnDragLift(Mobile from)
 		{
