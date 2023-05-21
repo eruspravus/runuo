@@ -249,13 +249,19 @@ namespace Server.Gumps
 			AddLabel(97, 261, 1900, @"Item Settings");
 			AddLabel(137, 284, 0, @"Item Consumtion");
 			AddLabel(325, 284, 67, context.DuelSettings.ItemConsumtion.Text);
-			AddButton(259, 286, 9706, 9707, GetButtonID(itemSettingID, 0, 0), GumpButtonType.Reply, 0);
-			AddButton(423, 286, 9702, 9703, GetButtonID(itemSettingID, 0, 1), GumpButtonType.Reply, 0);
+			if (isInitiator)
+			{
+				AddButton(259, 286, 9706, 9707, GetButtonID(itemSettingID, 0, 0), GumpButtonType.Reply, 0);
+				AddButton(423, 286, 9702, 9703, GetButtonID(itemSettingID, 0, 1), GumpButtonType.Reply, 0);
+			}
 
 			AddLabel(137, 309, 0, @"Equipment Quality");
 			AddLabel(317, 309, 0, context.DuelSettings.EquipmentQuality.Text);
-			AddButton(259, 310, 9706, 9707, GetButtonID(itemSettingID, 1, 0), GumpButtonType.Reply, 0);
-			AddButton(423, 310, 9702, 9703, GetButtonID(itemSettingID, 1, 1), GumpButtonType.Reply, 0);
+			if (isInitiator)
+			{
+				AddButton(259, 310, 9706, 9707, GetButtonID(itemSettingID, 1, 0), GumpButtonType.Reply, 0);
+				AddButton(423, 310, 9702, 9703, GetButtonID(itemSettingID, 1, 1), GumpButtonType.Reply, 0);
+			}
 
 			//AddLabel(137, 335, 0, @"Something");
 			//AddLabel(325, 334, 37, @"Disabled");
@@ -304,9 +310,10 @@ namespace Server.Gumps
 
 			Mobile from = sender.Mobile;
 			PlayerMobile pm = from as PlayerMobile;
+			bool isInitiator = from == context.Initiator;
 			if (info.ButtonID == 0) // CloseGump
 			{
-				if (!context.StartedReadyCountdown && !context.Started && !context.StartedBeginCountdown && from == context.Initiator)
+				if (!context.StartedReadyCountdown && !context.Started && !context.StartedBeginCountdown && isInitiator)
 				{
 					context.Unregister();
 				}
@@ -354,13 +361,19 @@ namespace Server.Gumps
 			byte[] buttonBytes = BitConverter.GetBytes(info.ButtonID);
 			//from.SendMessage(buttonBytes[0] + ";" + buttonBytes[1] + ";" + buttonBytes[2] + ";" + buttonBytes[3]);
 
+			if (buttonBytes[0] > 1 && !isInitiator)
+			{
+				from.SendGump(new DuelGump(from, context));
+				return;
+			}
+
 			switch (buttonBytes[0])
 			{
 				case 1: //Main Functions
 					{
-						switch (buttonBytes[1]) //Ready
+						switch (buttonBytes[1])
 						{
-							case 0:
+							case 0: //Ready
 								{
 									bool ready = !pm.DuelPlayer.Ready; //buttonBytes[2] == 0;
 									if (pm != null)
@@ -389,7 +402,7 @@ namespace Server.Gumps
 									}
 									break;
 								}
-							case 1:
+							case 1: //Template Setup
 								{
 									from.SendGump(new DuelGump(from, context));
 									from.SendGump(new DuelTemplateGump(from, context));
