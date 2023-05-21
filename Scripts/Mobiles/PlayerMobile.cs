@@ -3963,7 +3963,7 @@ namespace Server.Mobiles
 
 			bool running = (d & Direction.Running) != 0;
 
-			if (running)
+			if (running && Mounted)
 			{
 				BandageContext c = BandageContext.GetContext(this);
 				if (c != null)

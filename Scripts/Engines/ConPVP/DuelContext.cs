@@ -440,6 +440,7 @@ namespace Server.Engines.ConPVP
 			Debuff(mob);
 			CancelSpell(mob);
 			RemoveSkillTemplate(mob);
+			CleanEquipment(mob);
 			mob.Frozen = false;
 		}
 
@@ -480,6 +481,8 @@ namespace Server.Engines.ConPVP
 			Refresh(mob, corpse);
 			Debuff(mob);
 			CancelSpell(mob);
+			RemoveSkillTemplate(mob);
+			CleanEquipment(mob);
 			mob.Frozen = false;
 		}
 

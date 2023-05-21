@@ -13,7 +13,7 @@ namespace Server.Items
 		public abstract int MinDamage { get; }
 		public abstract int MaxDamage { get; }
 
-		public override bool RequireFreeHand{ get{ return false; } }		
+		public override bool RequireFreeHand { get { return false; } }
 
 		private static bool LeveledExplosion = false; // Should explosion potions explode other nearby potions?
 		private static bool InstantExplosion = false; // Should explosion potions explode on impact?
@@ -22,43 +22,43 @@ namespace Server.Items
 
 		public bool IsCooking { get { return m_Timer != null; } }
 
-		public BaseExplosionPotion( PotionEffect effect ) : base( 0xF0D, effect )
+		public BaseExplosionPotion(PotionEffect effect) : base(0xF0D, effect)
 		{
 			this.Stackable = false;
 		}
 
-		public BaseExplosionPotion( Serial serial ) : base( serial )
+		public BaseExplosionPotion(Serial serial) : base(serial)
 		{
 			this.Stackable = false;
 		}
 
-		public override void Serialize( GenericWriter writer )
+		public override void Serialize(GenericWriter writer)
 		{
-			base.Serialize( writer );
+			base.Serialize(writer);
 
-			writer.Write( (int) 0 ); // version
+			writer.Write((int)0); // version
 		}
 
-		public override void Deserialize( GenericReader reader )
+		public override void Deserialize(GenericReader reader)
 		{
-			base.Deserialize( reader );
+			base.Deserialize(reader);
 
 			int version = reader.ReadInt();
 		}
 
-		public virtual object FindParent( Mobile from )
+		public virtual object FindParent(Mobile from)
 		{
 			Mobile m = this.HeldBy;
 
-			if ( m != null && m.Holding == this )
+			if (m != null && m.Holding == this)
 				return m;
 
 			object obj = this.RootParent;
 
-			if ( obj != null )
+			if (obj != null)
 				return obj;
 
-			if ( Map == Map.Internal )
+			if (Map == Map.Internal)
 				return from;
 
 			return this;
@@ -70,7 +70,7 @@ namespace Server.Items
 
 		private List<Mobile> m_Users;
 
-		public override void Drink( Mobile from )
+		public override void Drink(Mobile from)
 		{
 			//if ( Core.AOS && (from.Paralyzed || from.Frozen || (from.Spell != null && from.Spell.IsCasting)) )
 			//{
@@ -78,30 +78,36 @@ namespace Server.Items
 			//	return;
 			//}
 
+			if (Engines.ConPVP.DuelContext.IsFreeConsume(from))
+			{
+				Container cont = (Container)this.Parent;
+				cont.DropItem((BasePotion)Activator.CreateInstance(this.GetType()));
+			}
+
 			ThrowTarget targ = from.Target as ThrowTarget;
 			this.Stackable = false; // Scavenged explosion potions won't stack with those ones in backpack, and still will explode.
 
-			if ( targ != null && targ.Potion == this )
+			if (targ != null && targ.Potion == this)
 				return;
 
 			from.RevealingAction();
 
-			if ( m_Users == null )
+			if (m_Users == null)
 				m_Users = new List<Mobile>();
 
-			if ( !m_Users.Contains( from ) )
-				m_Users.Add( from );
+			if (!m_Users.Contains(from))
+				m_Users.Add(from);
 
-			from.Target = new ThrowTarget( this );
+			from.Target = new ThrowTarget(this);
 
-			if ( m_Timer == null )
+			if (m_Timer == null)
 			{
-				from.SendLocalizedMessage( 500236 ); // You should throw it now!
+				from.SendLocalizedMessage(500236); // You should throw it now!
 
 				//if( Core.ML )
-					//m_Timer = Timer.DelayCall( TimeSpan.FromSeconds( 1.0 ), TimeSpan.FromSeconds( 1.25 ), 5, new TimerStateCallback( Detonate_OnTick ), new object[]{ from, 3 } ); // 3.6 seconds explosion delay
+				//m_Timer = Timer.DelayCall( TimeSpan.FromSeconds( 1.0 ), TimeSpan.FromSeconds( 1.25 ), 5, new TimerStateCallback( Detonate_OnTick ), new object[]{ from, 3 } ); // 3.6 seconds explosion delay
 				//else
-					m_Timer = Timer.DelayCall( TimeSpan.FromSeconds( 0.75 ), TimeSpan.FromSeconds( 1.0 ), 4, new TimerStateCallback( Detonate_OnTick ), new object[]{ from, 3 } ); // 2.6 seconds explosion delay
+				m_Timer = Timer.DelayCall(TimeSpan.FromSeconds(0.75), TimeSpan.FromSeconds(1.0), 4, new TimerStateCallback(Detonate_OnTick), new object[] { from, 3 }); // 2.6 seconds explosion delay
 			}
 		}
 
@@ -112,30 +118,30 @@ namespace Server.Items
 			m_Timer = null;
 		}
 
-		private void Detonate_OnTick( object state )
+		private void Detonate_OnTick(object state)
 		{
-			if ( Deleted )
+			if (Deleted)
 				return;
 
 			object[] states = (object[])state;
 			Mobile from = (Mobile)states[0];
 			int timer = (int)states[1];
 
-			object parent = FindParent( from );
+			object parent = FindParent(from);
 
-			if ( timer == 0 )
+			if (timer == 0)
 			{
 				Point3D loc;
 				Map map;
 
-				if ( parent is Item )
+				if (parent is Item)
 				{
 					Item item = (Item)parent;
 
 					loc = item.GetWorldLocation();
 					map = item.Map;
 				}
-				else if ( parent is Mobile )
+				else if (parent is Mobile)
 				{
 					Mobile m = (Mobile)parent;
 
@@ -147,23 +153,23 @@ namespace Server.Items
 					return;
 				}
 
-				Explode( from, true, loc, map );
+				Explode(from, true, loc, map);
 				m_Timer = null;
 			}
 			else
 			{
-				if ( parent is Item )
-					((Item)parent).PublicOverheadMessage( MessageType.Regular, 0x22, false, timer.ToString() );
-				else if ( parent is Mobile )
-					((Mobile)parent).PublicOverheadMessage( MessageType.Regular, 0x22, false, timer.ToString() );
+				if (parent is Item)
+					((Item)parent).PublicOverheadMessage(MessageType.Regular, 0x22, false, timer.ToString());
+				else if (parent is Mobile)
+					((Mobile)parent).LocalOverheadMessage(MessageType.Regular, 0x22, false, timer.ToString());
 
 				states[1] = timer - 1;
 			}
 		}
 
-		private void Reposition_OnTick( object state )
+		private void Reposition_OnTick(object state)
 		{
-			if ( Deleted )
+			if (Deleted)
 				return;
 
 			object[] states = (object[])state;
@@ -171,12 +177,12 @@ namespace Server.Items
 			IPoint3D p = (IPoint3D)states[1];
 			Map map = (Map)states[2];
 
-			Point3D loc = new Point3D( p );
+			Point3D loc = new Point3D(p);
 
-			if ( InstantExplosion )
-				Explode( from, true, loc, map );
+			if (InstantExplosion)
+				Explode(from, true, loc, map);
 			else
-				MoveToWorld( loc, map );
+				MoveToWorld(loc, map);
 		}
 
 		private class ThrowTarget : Target
@@ -185,123 +191,123 @@ namespace Server.Items
 
 			public BaseExplosionPotion Potion
 			{
-				get{ return m_Potion; }
+				get { return m_Potion; }
 			}
 
-			public ThrowTarget( BaseExplosionPotion potion ) : base( 12, true, TargetFlags.None )
+			public ThrowTarget(BaseExplosionPotion potion) : base(12, true, TargetFlags.None)
 			{
 				m_Potion = potion;
 			}
 
-			protected override void OnTarget( Mobile from, object targeted )
+			protected override void OnTarget(Mobile from, object targeted)
 			{
-				if ( m_Potion.Deleted || m_Potion.Map == Map.Internal )
+				if (m_Potion.Deleted || m_Potion.Map == Map.Internal)
 					return;
 
 				IPoint3D p = targeted as IPoint3D;
 
-				if ( p == null )
+				if (p == null)
 					return;
 
 				Map map = from.Map;
 
-				if ( map == null )
+				if (map == null)
 					return;
 
-				SpellHelper.GetSurfaceTop( ref p );
+				SpellHelper.GetSurfaceTop(ref p);
 
 				from.RevealingAction();
 
 				IEntity to;
 
-				to = new Entity( Serial.Zero, new Point3D( p ), map );
+				to = new Entity(Serial.Zero, new Point3D(p), map);
 
-				if( p is Mobile )
+				if (p is Mobile)
 				{
-					if( !RelativeLocation ) // explosion location = current mob location. 
+					if (!RelativeLocation) // explosion location = current mob location. 
 						p = ((Mobile)p).Location;
 					else
 						to = (Mobile)p;
 				}
 
-				Effects.SendMovingEffect( from, to, m_Potion.ItemID, 7, 0, false, false, m_Potion.Hue, 0 );
+				Effects.SendMovingEffect(from, to, m_Potion.ItemID, 7, 0, false, false, m_Potion.Hue, 0);
 
-				if( m_Potion.Amount > 1 )
+				if (m_Potion.Amount > 1)
 				{
-					Mobile.LiftItemDupe( m_Potion, 1 );
+					Mobile.LiftItemDupe(m_Potion, 1);
 				}
 
 				m_Potion.Internalize();
-				Timer.DelayCall( TimeSpan.FromMilliseconds( 100 ), new TimerStateCallback( m_Potion.Reposition_OnTick ), new object[]{ from, p, map } );
+				Timer.DelayCall(TimeSpan.FromMilliseconds(100), new TimerStateCallback(m_Potion.Reposition_OnTick), new object[] { from, p, map });
 			}
 		}
 
-		public void Explode( Mobile from, bool direct, Point3D loc, Map map )
+		public void Explode(Mobile from, bool direct, Point3D loc, Map map)
 		{
-			if ( Deleted )
+			if (Deleted)
 				return;
 
 			Consume();
 
-			for ( int i = 0; m_Users != null && i < m_Users.Count; ++i )
+			for (int i = 0; m_Users != null && i < m_Users.Count; ++i)
 			{
 				Mobile m = m_Users[i];
 				ThrowTarget targ = m.Target as ThrowTarget;
 
-				if ( targ != null && targ.Potion == this )
-					Target.Cancel( m );
+				if (targ != null && targ.Potion == this)
+					Target.Cancel(m);
 			}
 
-			if ( map == null )
+			if (map == null)
 				return;
 
 			Effects.PlaySound(loc, map, 0x307);
 
 			Effects.SendLocationEffect(loc, map, 0x36B0, 9, 10, 0, 0);
-			//int alchemyBonus = 0;
+			//int alchemyBonusMin = 0;
 
 			//if ( direct )
 			//	alchemyBonus = (int)(from.Skills.Alchemy.Value / (Core.AOS ? 5 : 10));
 
-			IPooledEnumerable eable = LeveledExplosion ? (IPooledEnumerable)map.GetObjectsInRange( loc, ExplosionRange ) : (IPooledEnumerable)map.GetMobilesInRange( loc, ExplosionRange );
+			IPooledEnumerable eable = LeveledExplosion ? (IPooledEnumerable)map.GetObjectsInRange(loc, ExplosionRange) : (IPooledEnumerable)map.GetMobilesInRange(loc, ExplosionRange);
 			ArrayList toExplode = new ArrayList();
 
 			int toDamage = 0;
 
-			foreach ( object o in eable )
+			foreach (object o in eable)
 			{
-				if ( o is Mobile && (from == null || (SpellHelper.ValidIndirectTarget( from, (Mobile)o ) && from.CanBeHarmful( (Mobile)o, false ))))
+				if (o is Mobile && (from == null || (SpellHelper.ValidIndirectTarget(from, (Mobile)o) && from.CanBeHarmful((Mobile)o, false))))
 				{
-					toExplode.Add( o );
+					toExplode.Add(o);
 					++toDamage;
 				}
-				else if ( o is BaseExplosionPotion && o != this )
+				else if (o is BaseExplosionPotion && o != this)
 				{
-					toExplode.Add( o );
+					toExplode.Add(o);
 				}
 			}
 
 			eable.Free();
 
-			int min = MinDamage; //Scale( from, MinDamage );
-			int max = MaxDamage; //Scale( from, MaxDamage );
+			int min = MinDamage + AOS.Scale(MaxDamage - MinDamage, (int)from.Skills.Alchemy.Value); //Scale( from, MinDamage );
+			int max = MaxDamage + AOS.Scale((int)(MaxDamage * .1f), (int)from.Skills.Alchemy.Value);
 
-			for ( int i = 0; i < toExplode.Count; ++i )
+			for (int i = 0; i < toExplode.Count; ++i)
 			{
 				object o = toExplode[i];
 
-				if ( o is Mobile )
+				if (o is Mobile)
 				{
 					Mobile m = (Mobile)o;
 
-					if ( from != null )
-						from.DoHarmful( m );
+					if (from != null)
+						from.DoHarmful(m);
 
-					int damage = Utility.RandomMinMax( min, max );
-					
+					int damage = Utility.RandomMinMax(min, max);
+
 					//damage += alchemyBonus;
 
-					AOS.Damage( m, from, damage, 0, 100, 0, 0, 0 );
+					AOS.Damage(m, from, damage, 0, 100, 0, 0, 0);
 				}
 				//else if ( o is BaseExplosionPotion )
 				//{
