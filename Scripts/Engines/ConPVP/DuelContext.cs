@@ -48,6 +48,7 @@ namespace Server.Engines.ConPVP
 		public Ruleset Ruleset { get { return m_Ruleset; } }
 		public Arena Arena { get { return m_Arena; } }
 
+		private DuelSettings duelSettings = new DuelSettings();
 		public DuelSettings DuelSettings { get { return duelSettings; } }
 
 		private bool CantDoAnything(Mobile mob)
@@ -2720,7 +2721,6 @@ namespace Server.Engines.ConPVP
 		public Tournament m_Tournament;
 		public TournyMatch m_Match;
 		public EventGame m_EventGame;
-		private DuelSettings duelSettings = new DuelSettings();
 
 		public Tournament Tournament { get { return m_Tournament; } }
 

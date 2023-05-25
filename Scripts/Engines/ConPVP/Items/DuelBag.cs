@@ -29,6 +29,7 @@ namespace Server.Items
 			DropItem(new Bandage(amount));
 			DropItem(new GreaterExplosionPotion());
 			DropItem(new GreaterExplosionPotion());
+			DropItem(new GreaterExplosionPotion());
 			DropItem(new GreaterHealPotion() { Amount = amount });
 			DropItem(new GreaterCurePotion() { Amount = amount });
 			DropItem(new GreaterStrengthPotion() { Amount = amount });
