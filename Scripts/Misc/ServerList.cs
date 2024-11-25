@@ -38,33 +38,38 @@ namespace Server.Misc
 		 * firewalls) or specific IP adddresses you can do so by modifying the file SocketOptions.cs found in this directory.
 		 */
 
-		public static readonly string Address = null;
 		public static readonly string ServerName = "Facet of Felucca";
+		public static readonly ServerListInfo[] ServerListInfos = new ServerListInfo[] {
+			new ServerListInfo() { Name = "Facet of Felucca", Address = "192.168.25.100:2593"},
+			new ServerListInfo() { Name = "Test Server", Address = "192.168.25.100:2594"}
+		};
 
-		public static readonly bool AutoDetect = true;
+		public class ServerListInfo
+		{
+			public string Name { get; set; }
+			public string Address { get; set; }
+			public IPEndPoint EndPoint
+			{
+				get
+				{
+					return IPEndPoint.Parse(Address);
+				}
+			}
+		}
+
 
 		public static void Initialize()
 		{
-			if (Address == null)
-			{
-				if (AutoDetect)
-					AutoDetection();
-			}
-			else
-			{
-				Resolve(Address, out m_PublicAddress);
-			}
-
 			EventSink.ServerList += new ServerListEventHandler(EventSink_ServerList);
 		}
 
-		private static IPAddress m_PublicAddress;
+		//private static IPAddress m_PublicAddress;
 
 		private static void EventSink_ServerList(ServerListEventArgs e)
 		{
 			try
 			{
-				NetState ns = e.State;
+				/*NetState ns = e.State;
 				Socket s = ns.Socket;
 
 				IPEndPoint ipep = (IPEndPoint)s.LocalEndPoint;
@@ -77,82 +82,18 @@ namespace Server.Misc
 					ipep = (IPEndPoint)s.RemoteEndPoint;
 					if (!IsPrivateNetwork(ipep.Address) && m_PublicAddress != null)
 						localAddress = m_PublicAddress;
-				}
+				}*/
 
-				e.AddServer(ServerName, new IPEndPoint(localAddress, localPort));
+				for (int i = 0; i < ServerListInfos.Length; i++)
+				{
+					e.AddServer(ServerListInfos[i].Name, ServerListInfos[i].EndPoint);
+				}
 			}
 			catch
 			{
 				e.Rejected = true;
 			}
 		}
-
-		private static void AutoDetection()
-		{
-			if (!HasPublicIPAddress())
-			{
-				Console.Write("ServerList: Auto-detecting public IP address...");
-				m_PublicAddress = FindPublicAddress();
-
-				if (m_PublicAddress != null)
-					Console.WriteLine("done ({0})", m_PublicAddress.ToString());
-				else
-					Console.WriteLine("failed");
-			}
-		}
-
-		private static void Resolve(string addr, out IPAddress outValue)
-		{
-			if (IPAddress.TryParse(addr, out outValue))
-				return;
-
-			try
-			{
-				IPHostEntry iphe = Dns.GetHostEntry(addr);
-
-				if (iphe.AddressList.Length > 0)
-					outValue = iphe.AddressList[iphe.AddressList.Length - 1];
-			}
-			catch
-			{
-			}
-		}
-
-		private static bool HasPublicIPAddress()
-		{
-			NetworkInterface[] adapters = NetworkInterface.GetAllNetworkInterfaces();
-
-			foreach (NetworkInterface adapter in adapters)
-			{
-				IPInterfaceProperties properties = adapter.GetIPProperties();
-
-				foreach (IPAddressInformation unicast in properties.UnicastAddresses)
-				{
-					IPAddress ip = unicast.Address;
-
-					if (!IPAddress.IsLoopback(ip) && ip.AddressFamily != AddressFamily.InterNetworkV6 && !IsPrivateNetwork(ip))
-						return true;
-				}
-			}
-
-			return false;
-
-
-			/*
-			IPHostEntry iphe = Dns.GetHostEntry( Dns.GetHostName() );
-
-			IPAddress[] ips = iphe.AddressList;
-
-			for ( int i = 0; i < ips.Length; ++i )
-			{
-				if ( ips[i].AddressFamily != AddressFamily.InterNetworkV6 && !IsPrivateNetwork( ips[i] ) )
-					return true;
-			}
-
-			return false;
-			*/
-		}
-
 		private static bool IsPrivateNetwork(IPAddress ip)
 		{
 			// 10.0.0.0/8
@@ -176,34 +117,6 @@ namespace Server.Misc
 				return true;
 			else
 				return false;
-		}
-
-		private static IPAddress FindPublicAddress()
-		{
-			try
-			{
-				WebRequest req = HttpWebRequest.Create("https://api.ipify.org");
-
-				req.Timeout = 15000;
-
-				WebResponse res = req.GetResponse();
-
-				Stream s = res.GetResponseStream();
-
-				StreamReader sr = new StreamReader(s);
-
-				IPAddress ip = IPAddress.Parse(sr.ReadLine());
-
-				sr.Close();
-				s.Close();
-				res.Close();
-
-				return ip;
-			}
-			catch
-			{
-				return null;
-			}
 		}
 	}
 }
