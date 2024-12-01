@@ -748,7 +748,7 @@ namespace Server {
 		internal static int m_Saves;
 
 		public static void Save() {
-			Save( true, false );
+			Save( true, true );
 		}
 
 		public static void Save( bool message, bool permitBackgroundWrite ) {

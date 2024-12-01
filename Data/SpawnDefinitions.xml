@@ -19,4 +19,16 @@
 		<object type="SulfurousAsh" />
 		<object type="SpidersSilk" />
 	</spawnGroup>
+	<spawnGroup name="EasySpeacialElemental">
+		<object type="DullCopperElemental" />
+		<object type="CopperElemental" />
+		<object type="CopperElemental" />
+		<object type="GoldenElemental" />
+	</spawnGroup>
+	<spawnGroup name="HardSpeacialElemental">
+		<object type="VeriteElemental" />
+		<object type="AgapiteElemental" />
+		<object type="ValoriteElemental" />
+		<object type="ShadowIronElemental" />
+	</spawnGroup>
 </spawnDefinitions>

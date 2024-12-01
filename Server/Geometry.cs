@@ -613,6 +613,15 @@ namespace Server
 			{
 				return m_End.Z - m_Start.Z;
 			}
+		}		
+		
+		[CommandProperty( AccessLevel.Counselor )]
+		public Point3D Center
+		{
+			get
+			{
+				return new Point3D((int)((m_End.X - m_Start.X) * .5f), (int)((m_End.Y - m_Start.Y) * .5f), (int)((m_End.Z - m_Start.Z) * .5f));
+			}
 		}
 
 		public bool Contains( Point3D p )

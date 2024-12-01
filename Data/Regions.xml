@@ -54,77 +54,77 @@
         <rect x="1120" y="1776" width="32" height="32" />
         <go x="1135" y="1791" z="0" />
         <spawning>
-          <object id="413" type="FarmableWheat" minSpawnTime="PT10S" maxSpawnTime="PT30S" amount="8" />
+          <object type="FarmableWheat" minSpawnTime="PT10S" maxSpawnTime="PT30S" amount="8" />
         </spawning>
       </region>
       <region name="A Wheatfield in Britain 2">
         <rect x="1184" y="1808" width="32" height="32" />
         <go x="1199" y="1823" z="0" />
         <spawning>
-          <object id="414" type="FarmableWheat" minSpawnTime="PT10S" maxSpawnTime="PT30S" amount="8" />
+          <object type="FarmableWheat" minSpawnTime="PT10S" maxSpawnTime="PT30S" amount="8" />
         </spawning>
       </region>
       <region name="A Wheatfield in Britain 3">
         <rect x="1216" y="1872" width="32" height="32" />
         <go x="1231" y="1887" z="0" />
         <spawning>
-          <object id="415" type="FarmableWheat" minSpawnTime="PT10S" maxSpawnTime="PT30S" amount="8" />
+          <object type="FarmableWheat" minSpawnTime="PT10S" maxSpawnTime="PT30S" amount="8" />
         </spawning>
       </region>
       <region name="A Carrot Field in Britain 1">
         <rect x="1208" y="1712" width="16" height="24" />
         <go x="1215" y="1723" z="0" />
         <spawning>
-          <object id="416" type="FarmableCarrot" minSpawnTime="PT10S" maxSpawnTime="PT30S" amount="8" />
+          <object type="FarmableCarrot" minSpawnTime="PT10S" maxSpawnTime="PT30S" amount="8" />
         </spawning>
       </region>
       <region name="An Onion Field in Britain 1">
         <rect x="1224" y="1712" width="16" height="24" />
         <go x="1231" y="1723" z="0" />
         <spawning>
-          <object id="417" type="FarmableOnion" minSpawnTime="PT10S" maxSpawnTime="PT30S" amount="8" />
+          <object type="FarmableOnion" minSpawnTime="PT10S" maxSpawnTime="PT30S" amount="8" />
         </spawning>
       </region>
       <region name="A Cabbage Field in Britain 1">
         <rect x="1176" y="1672" width="16" height="23" />
         <go x="1183" y="1683" z="0" />
         <spawning>
-          <object id="418" type="FarmableCabbage" minSpawnTime="PT10S" maxSpawnTime="PT30S" amount="8" />
+          <object type="FarmableCabbage" minSpawnTime="PT10S" maxSpawnTime="PT30S" amount="8" />
         </spawning>
       </region>
       <region name="A Turnip Field in Britain 1">
         <rect x="1192" y="1672" width="16" height="24" />
         <go x="1199" y="1683" z="0" />
         <spawning>
-          <object id="419" type="FarmableTurnip" minSpawnTime="PT10S" maxSpawnTime="PT30S" amount="8" />
+          <object type="FarmableTurnip" minSpawnTime="PT10S" maxSpawnTime="PT30S" amount="8" />
         </spawning>
       </region>
       <region name="A Wheatfield in Britain 4">
         <rect x="1104" y="1608" width="32" height="32" />
         <go x="1120" y="1624" z="0" />
         <spawning>
-          <object id="420" type="FarmableWheat" minSpawnTime="PT10S" maxSpawnTime="PT30S" amount="8" />
+          <object type="FarmableWheat" minSpawnTime="PT10S" maxSpawnTime="PT30S" amount="8" />
         </spawning>
       </region>
       <region name="A Wheatfield in Britain 5">
         <rect x="1136" y="1560" width="32" height="32" />
         <go x="1152" y="1576" z="0" />
         <spawning>
-          <object id="421" type="FarmableWheat" minSpawnTime="PT10S" maxSpawnTime="PT30S" amount="8" />
+          <object type="FarmableWheat" minSpawnTime="PT10S" maxSpawnTime="PT30S" amount="8" />
         </spawning>
       </region>
       <region name="A Turnip Field in Britain 2">
         <rect x="1208" y="1592" width="16" height="24" />
         <go x="1216" y="1604" z="0" />
         <spawning>
-          <object id="422" type="FarmableTurnip" minSpawnTime="PT10S" maxSpawnTime="PT30S" amount="6" />
+          <object type="FarmableTurnip" minSpawnTime="PT10S" maxSpawnTime="PT30S" amount="6" />
         </spawning>
       </region>
       <region name="A Carrot Field in Britain 2">
         <rect x="1224" y="1592" width="16" height="24" />
         <go x="1232" y="1604" z="0" />
         <spawning>
-          <object id="423" type="FarmableCarrot" minSpawnTime="PT10S" maxSpawnTime="PT30S" amount="6" />
+          <object type="FarmableCarrot" minSpawnTime="PT10S" maxSpawnTime="PT30S" amount="6" />
         </spawning>
       </region>
       <region type="AllowedHousingRegion" priority="50" name="HouseTest">
@@ -240,7 +240,7 @@
         <rect x="664" y="928" width="22" height="22" />
         <go x="675" y="939" z="0" />
         <spawning>
-          <object id="301" type="Sheep" minSpawnTime="PT10S" maxSpawnTime="PT30S" amount="10" />
+          <object type="Sheep" minSpawnTime="PT10S" maxSpawnTime="PT30S" amount="10" />
         </spawning>
       </region>
       <region name="A Field of Sheep in Yew 2">
@@ -248,7 +248,7 @@
         <rect x="664" y="1168" width="22" height="22" />
         <go x="675" y="1179" z="0" />
         <spawning>
-          <object id="302" type="Sheep" minSpawnTime="PT10S" maxSpawnTime="PT30S" amount="10" />
+          <object type="Sheep" minSpawnTime="PT10S" maxSpawnTime="PT30S" amount="10" />
         </spawning>
       </region>
       <region name="A Farm in Yew">
@@ -256,7 +256,7 @@
         <rect x="560" y="1088" width="22" height="22" />
         <go x="571" y="1099" z="0" />
         <spawning>
-          <object id="303" type="Sheep" minSpawnTime="PT10S" maxSpawnTime="PT30S" amount="10" />
+          <object type="Sheep" minSpawnTime="PT10S" maxSpawnTime="PT30S" amount="10" />
         </spawning>
       </region>
       <region name="A Wheatfield in Yew 1">
@@ -264,7 +264,7 @@
         <rect x="560" y="1232" width="16" height="16" />
         <go x="567" y="1239" z="0" />
         <spawning>
-          <object id="304" type="FarmableWheat" minSpawnTime="PT10S" maxSpawnTime="PT30S" amount="5" />
+          <object type="FarmableWheat" minSpawnTime="PT10S" maxSpawnTime="PT30S" amount="5" />
         </spawning>
       </region>
       <region name="A Wheatfield in Yew 2">
@@ -272,7 +272,7 @@
         <rect x="368" y="1176" width="14" height="32" />
         <go x="375" y="1191" z="0" />
         <spawning>
-          <object id="305" type="FarmableWheat" minSpawnTime="PT10S" maxSpawnTime="PT30S" amount="6" />
+          <object type="FarmableWheat" minSpawnTime="PT10S" maxSpawnTime="PT30S" amount="6" />
         </spawning>
       </region>
     </region>
@@ -449,7 +449,7 @@
           <rune name="Ancient Wyrm" />
           <rect x="5177" y="1002" width="15" height="12" />
           <spawning>
-            <object id="131" type="AncientWyrm" minSpawnTime="PT15S" maxSpawnTime="PT30S" amount="1" />
+            <object type="AncientWyrm" minSpawnTime="PT15S" maxSpawnTime="PT30S" amount="1" />
           </spawning>
         </region>
       </region>
@@ -458,7 +458,7 @@
         <region type="DungeonRegion" name="Shadow Wyrm">
           <rect x="5147" y="862" width="11" height="19" />
           <spawning>
-            <object id="121" type="ShadowWyrm" minSpawnTime="PT15S" maxSpawnTime="PT30S" amount="3" />
+            <object type="ShadowWyrm" minSpawnTime="PT15S" maxSpawnTime="PT30S" amount="3" />
           </spawning>
         </region>
       </region>
@@ -477,13 +477,13 @@
         <region type="DungeonRegion" name="Center Lake">
           <rect x="5223" y="910" width="11" height="4" />
           <spawning>
-            <object id="101" type="WaterElemental" minSpawnTime="PT15S" maxSpawnTime="PT0S" amount="2" />
+            <object type="WaterElemental" minSpawnTime="PT15S" maxSpawnTime="PT0S" amount="2" />
           </spawning>
         </region>
         <region type="DungeonRegion" name="East Lake">
           <rect x="5345" y="924" width="17" height="22" />
           <spawning>
-            <object id="102" type="WaterElemental" minSpawnTime="PT15S" maxSpawnTime="PT30S" amount="5" />
+            <object type="WaterElemental" minSpawnTime="PT15S" maxSpawnTime="PT30S" amount="5" />
           </spawning>
         </region>
         <region type="DungeonRegion" name="Dragon Spawn">
@@ -491,13 +491,13 @@
           <rect x="5266" y="915" width="13" height="13" />
           <rect x="5206" y="929" width="21" height="15" />
           <spawning>
-            <object id="103" type="Dragon" minSpawnTime="PT15S" maxSpawnTime="PT0S" amount="3" />
+            <object type="Dragon" minSpawnTime="PT15S" maxSpawnTime="PT0S" amount="3" />
           </spawning>
         </region>
         <region type="DungeonRegion" name="Drake Spawn">
           <rect x="5201" y="904" width="84" height="72" />
           <spawning>
-            <object id="104" type="Drake" minSpawnTime="PT0S" maxSpawnTime="PT30S" amount="5" />
+            <object type="Drake" minSpawnTime="PT0S" maxSpawnTime="PT30S" amount="5" />
           </spawning>
         </region>
         <region type="DungeonRegion" name="Wyvern Spawn">
@@ -505,7 +505,7 @@
           <rect x="5145" y="902" width="12" height="13" />
           <rect x="5312" y="955" width="17" height="30" />
           <spawning>
-            <object id="105" type="Wyvern" minSpawnTime="PT20S" maxSpawnTime="PT40S" amount="3" />
+            <object type="Wyvern" minSpawnTime="PT20S" maxSpawnTime="PT40S" amount="3" />
           </spawning>
         </region>
       </region>
@@ -536,7 +536,7 @@
       <go x="5395" y="126" z="0" />
       <entrance x="512" y="1559" />
       <music name="Dungeon9" />
-      <region type="GuardedRegion" name="Shame Level 1">
+      <region type="DungeonRegion" name="Shame Level 1">
         <rune name="Shame Level 1" />
         <rect x="5377" y="3" width="125" height="126" />
         <region type="DungeonRegion" name="Miners Spawn">
@@ -560,13 +560,13 @@
           <rect x="5384" y="29" width="2" height="8" />
           <rect x="5388" y="24" width="6" height="2" />
           <spawning>
-            <object id="401" type="Miner" minSpawnTime="PT20S" maxSpawnTime="PT0S" amount="12" />
+            <object type="Miner" minSpawnTime="PT20S" maxSpawnTime="PT0S" amount="4" />
           </spawning>
         </region>
         <region type="DungeonRegion" name="Foreman Spawn">
           <rect x="5394" y="116" width="3" height="2" />
           <spawning>
-            <object id="0" type="MineForeman" minSpawnTime="PT60S" maxSpawnTime="PT120S" amount="1" />
+            <object type="MineForeman" minSpawnTime="PT60S" maxSpawnTime="PT120S" amount="1" />
           </spawning>
         </region>
         <region type="DungeonRegion" name="EarthEles ConflictSpawn">
@@ -578,25 +578,163 @@
           <rect x="5386" y="52" width="4" height="20" />
           <rect x="5448" y="28" width="6" height="33" />
           <spawning>
-            <object id="0" type="EarthElemental" minSpawnTime="PT5S" maxSpawnTime="PT30S" amount="1" />
+            <object type="EarthElemental" minSpawnTime="PT5S" maxSpawnTime="PT30S" amount="1" />
           </spawning>
         </region>
         <region name="EathEle Spawn">
           <rect x="5378" y="4" width="37" height="15" />
           <spawning>
-            <object id="0" type="EarthElemental" minSpawnTime="PT60S" maxSpawnTime="PT120S" amount="3" />
+            <object type="EarthElemental" minSpawnTime="PT60S" maxSpawnTime="PT120S" amount="3" />
           </spawning>
         </region>
         <region type="DungeonRegion" name="EarthEle02 Spawn">
           <rect x="5459" y="69" width="44" height="55" />
           <spawning>
-            <object id="0" type="EarthElemental" minSpawnTime="PT60S" maxSpawnTime="PT120S" amount="4" />
+            <object type="EarthElemental" minSpawnTime="PT60S" maxSpawnTime="PT120S" amount="4" />
           </spawning>
         </region>
         <region type="DungeonRegion" name="Brigand Miners">
           <rect x="5398" y="54" width="24" height="11" />
           <rect x="5415" y="37" width="21" height="17" />
           <rect x="5433" y="54" width="24" height="19" />
+        </region>
+      </region>
+      <region type="DungeonRegion" name="Shame Level 2">
+        <rune name="Shame Level 2" />
+        <rect x="5500" y="0" width="125" height="125" />
+        <region name="EarthEle with Random Spawn">
+          <rect x1="5504" y1="184" x2="5510" y2="190" />
+          <spawning>
+            <object type="EarthElemental" minSpawnTime="PT30S" maxSpawnTime="PT60S" amount="4" />
+            <group name="EasySpeacialElemental" minSpawnTime="PT300S" maxSpawnTime="PT600S" amount="1" />
+          </spawning>
+        </region>
+        <region name="EarthEle Camp Spawn">
+          <rect x1="5518" y1="50" x2="5530" y2="62" />
+          <spawning>
+            <object type="EarthElemental" minSpawnTime="PT30S" maxSpawnTime="PT60S" amount="2" />
+          </spawning>
+        </region>
+        <region name="EarthEle Beach Spawn">
+          <rect x1="5534" y1="50" x2="5575" y2="68" />
+          <spawning>
+            <object type="EarthElemental" minSpawnTime="PT30S" maxSpawnTime="PT60S" amount="4" />
+          </spawning>
+        </region>
+        <region name="Scorpion Spawn">
+          <rect x1="5520" y1="88" x2="5575" y2="120" />
+          <spawning>
+            <object type="Scorpion" minSpawnTime="PT30S" maxSpawnTime="PT60S" amount="15" />
+            <object type="EarthElemental" minSpawnTime="PT30S" maxSpawnTime="PT60S" amount="4" />
+          </spawning>
+        </region>
+      </region>
+      <region type="DungeonRegion" name="Shame Level 3">
+        <rune name="Shame Level 3" />
+        <rect x="5380" y="130" width="135" height="250" />
+        <region name="South ElderGazer Spawn">
+          <rect x1="5504" y1="184" x2="5510" y2="190" />
+          <spawning>
+            <object type="ElderGazer" minSpawnTime="PT10S" maxSpawnTime="PT30S" amount="2" />
+          </spawning>
+        </region>
+        <region name="West ElderGazer Spawn">
+          <rect x1="5496" y1="176" x2="5503" y2="182" />
+          <spawning>
+            <object type="ElderGazer" minSpawnTime="PT10S" maxSpawnTime="PT30S" amount="2" />
+          </spawning>
+        </region>
+        <region name="ShadowEle Spawn">
+          <rect x1="5370" y1="140" x2="5420" y2="250" />
+          <rect x1="5410" y1="210" x2="5455" y2="250" />
+          <rect x1="5430" y1="225" x2="5495" y2="250" />
+          <spawning>
+            <object type="ShadowIronElemental" minSpawnTime="PT60S" maxSpawnTime="PT120S" amount="1" />
+            <object type="DullCopperElemental" minSpawnTime="PT30S" maxSpawnTime="PT60S" amount="6" />
+            <object type="BronzeElemental" minSpawnTime="PT30S" maxSpawnTime="PT60S" amount="2" />
+          </spawning>
+        </region>
+        <region name="West AirEle Tower Spawn">
+          <rect x1="5434" y1="178" x2="5452" y2="196" />
+          <spawning>
+            <object type="AirElemental" minSpawnTime="PT10S" maxSpawnTime="PT30S" amount="3" />
+            <object type="Gazer" minSpawnTime="PT10S" maxSpawnTime="PT30S" amount="3" />
+          </spawning>
+        </region>
+        <region name="East AirEle Tower Spawn">
+          <rect x1="5570" y1="171" x2="5588" y2="204" />
+          <spawning>
+            <object type="AirElemental" minSpawnTime="PT10S" maxSpawnTime="PT30S" amount="3" />
+            <object type="Gazer" minSpawnTime="PT10S" maxSpawnTime="PT30S" amount="3" />
+          </spawning>
+        </region>
+      </region>
+      <region type="DungeonRegion" name="Shame Level 4">
+        <rune name="Shame Level 4" />
+        <rect x="5635" y="0" width="125" height="255" />
+        <region name="WaterEle Tower Spawn">
+          <rect x1="5808" y1="41" x2="5830" y2="60" />
+          <spawning>
+            <object type="WaterElemental" minSpawnTime="PT10S" maxSpawnTime="PT120S" amount="3" />
+          </spawning>
+        </region>
+        <region name="VaeriteEle Spawn">
+          <rect x1="5816" y1="48" x2="5822" y2="5485" />
+          <spawning>
+            <object type="VeriteElemental" minSpawnTime="PT10S" maxSpawnTime="PT120S" amount="1" />
+            <object type="WaterElemental" minSpawnTime="PT10S" maxSpawnTime="PT120S" amount="1" />
+          </spawning>
+        </region>
+        <region name="North BloodEle Spawn">
+          <rect x1="5759" y1="17" x2="5789" y2="65" />
+          <spawning>
+            <object type="BloodElemental" minSpawnTime="PT60S" maxSpawnTime="PT120S" amount="5" />
+          </spawning>
+        </region>
+        <region name="South BloodEle Spawn">
+          <rect x1="5750" y1="87" x2="5757" y2="107" />
+          <spawning>
+            <object type="BloodElemental" minSpawnTime="PT60S" maxSpawnTime="PT120S" amount="2" />
+          </spawning>
+        </region>
+        <region name="FireEle Spawn">
+          <rect x1="5643" y1="99" x2="5663" y2="119" />
+          <spawning>
+            <object type="FireElemental" minSpawnTime="PT10S" maxSpawnTime="PT20S" amount="1" />
+            <object type="FireElemental" minSpawnTime="PT60S" maxSpawnTime="PT120S" amount="3" />
+          </spawning>
+        </region>
+        <region name="AcidEle Spawn">
+          <rect x1="5672" y1="9" x2="5678" y2="15" />
+          <spawning>
+            <object type="AcidElemental" minSpawnTime="PT10S" maxSpawnTime="PT20S" amount="1" />
+            <object type="PoisonElemental" minSpawnTime="PT60S" maxSpawnTime="PT120S" amount="1" />
+          </spawning>
+        </region>
+        <region name="Acid PoisonEle Spawn">
+          <rect x1="5657" y1="10" x2="5665" y2="33" />
+          <spawning>
+            <object type="PoisonElemental" minSpawnTime="PT60S" maxSpawnTime="PT120S" amount="1" />
+          </spawning>
+        </region>
+        <region name="PoisonEle Spawn">
+          <rect x1="5694" y1="2" x2="5706" y2="21" />
+          <spawning>
+            <object type="PoisonElemental" minSpawnTime="PT60S" maxSpawnTime="PT120S" amount="2" />
+          </spawning>
+        </region>
+        <region name="ValEle Spawn">
+          <rect x1="5815" y1="78" x2="5823" y2="85" />
+          <spawning>
+            <object type="ValoriteElemental" minSpawnTime="PT10S" maxSpawnTime="PT120S" amount="1" />
+          </spawning>
+        </region>
+        <region name="HardEle Spawn">
+          <rect x1="5815" y1="78" x2="5823" y2="85" />
+          <spawning>
+            <object type="ValoriteElemental" minSpawnTime="PT10S" maxSpawnTime="PT60S" amount="1" />
+            <group name="HardSpeacialElemental" minSpawnTime="PT30S" maxSpawnTime="PT120S" amount="1" />
+          </spawning>
         </region>
       </region>
     </region>
@@ -727,7 +865,7 @@
       <rect x="4557" y="1471" width="20" height="10" />
       <go x="4567" y="1475" z="0" />
       <spawning>
-        <object id="300" type="FarmableCotton" minSpawnTime="PT10S" maxSpawnTime="PT30S" amount="8" />
+        <object type="FarmableCotton" minSpawnTime="PT10S" maxSpawnTime="PT30S" amount="8" />
       </spawning>
     </region>
     <region priority="50" name="A Wheatfield in Skara Brae 1">
@@ -735,49 +873,49 @@
       <rect x="796" y="2152" width="36" height="24" />
       <go x="813" y="2163" z="0" />
       <spawning>
-        <object id="306" type="FarmableWheat" minSpawnTime="PT10S" maxSpawnTime="PT30S" amount="6" />
+        <object type="FarmableWheat" minSpawnTime="PT10S" maxSpawnTime="PT30S" amount="6" />
       </spawning>
     </region>
     <region priority="50" name="A Carrot Field in Skara Brae">
       <rect x="816" y="2251" width="16" height="8" />
       <go x="823" y="2254" z="0" />
       <spawning>
-        <object id="307" type="FarmableCarrot" minSpawnTime="PT10S" maxSpawnTime="PT30S" amount="6" />
+        <object type="FarmableCarrot" minSpawnTime="PT10S" maxSpawnTime="PT30S" amount="6" />
       </spawning>
     </region>
     <region priority="50" name="An Onion Field in Skara Brae">
       <rect x="816" y="2261" width="16" height="8" />
       <go x="823" y="2264" z="0" />
       <spawning>
-        <object id="308" type="FarmableOnion" minSpawnTime="PT10S" maxSpawnTime="PT30S" amount="6" />
+        <object type="FarmableOnion" minSpawnTime="PT10S" maxSpawnTime="PT30S" amount="6" />
       </spawning>
     </region>
     <region priority="50" name="A Cabbage Field in Skara Brae 1">
       <rect x="816" y="2271" width="16" height="8" />
       <go x="823" y="2264" z="0" />
       <spawning>
-        <object id="309" type="FarmableCabbage" minSpawnTime="PT10S" maxSpawnTime="PT30S" amount="6" />
+        <object type="FarmableCabbage" minSpawnTime="PT10S" maxSpawnTime="PT30S" amount="6" />
       </spawning>
     </region>
     <region priority="50" name="A Cabbage Field in Skara Brae 2">
       <rect x="816" y="2281" width="16" height="8" />
       <go x="823" y="2274" z="0" />
       <spawning>
-        <object id="310" type="FarmableCabbage" minSpawnTime="PT10S" maxSpawnTime="PT30S" amount="6" />
+        <object type="FarmableCabbage" minSpawnTime="PT10S" maxSpawnTime="PT30S" amount="6" />
       </spawning>
     </region>
     <region priority="50" name="A Wheatfield in Skara Brae 2">
       <rect x="835" y="2344" width="16" height="16" />
       <go x="843" y="2352" z="0" />
       <spawning>
-        <object id="311" type="FarmableWheat" minSpawnTime="PT10S" maxSpawnTime="PT30S" amount="6" />
+        <object type="FarmableWheat" minSpawnTime="PT10S" maxSpawnTime="PT30S" amount="6" />
       </spawning>
     </region>
     <region priority="50" name="A Cotton Field in Skara Brae">
       <rect x="816" y="2344" width="16" height="24" />
       <go x="823" y="2355" z="0" />
       <spawning>
-        <object id="312" type="FarmableCotton" minSpawnTime="PT10S" maxSpawnTime="PT30S" amount="6" />
+        <object type="FarmableCotton" minSpawnTime="PT10S" maxSpawnTime="PT30S" amount="6" />
       </spawning>
     </region>
     <region priority="50" name="Bog of Desolation">
@@ -791,14 +929,14 @@
       <rect x="1967" y="1010" width="11" height="32" />
       <go x="2030" y="1005" z="0" />
       <spawning>
-        <object id="315" type="FarmableMandrakeRoot" minSpawnTime="PT10S" maxSpawnTime="PT30S" amount="14" />
+        <object type="FarmableMandrakeRoot" minSpawnTime="PT10S" maxSpawnTime="PT30S" amount="14" />
       </spawning>
     </region>
     <region priority="50" name="Fens of the Dead">
       <rect x="1800" y="2300" width="64" height="180" />
       <go x="1950" y="2320" z="0" />
       <spawning>
-        <object id="316" type="FarmableMandrakeRoot" minSpawnTime="PT10S" maxSpawnTime="PT30S" amount="28" />
+        <object type="FarmableMandrakeRoot" minSpawnTime="PT10S" maxSpawnTime="PT30S" amount="28" />
       </spawning>
     </region>
     <region priority="50" name="Spiritwoods">
@@ -816,9 +954,9 @@
         <rect x="1297" y="2127" width="16" height="22" />
         <go x="1200" y="2400" z="0" />
         <spawning>
-          <object id="320" type="FarmableNightshade" minSpawnTime="PT10S" maxSpawnTime="PT0S" amount="64" />
-          <object id="321" type="Wisp" minSpawnTime="PT0S" maxSpawnTime="PT0S" amount="20" />
-          <object id="322" type="Reaper" minSpawnTime="PT0S" maxSpawnTime="PT20S" amount="5" />
+          <object type="FarmableNightshade" minSpawnTime="PT10S" maxSpawnTime="PT0S" amount="64" />
+          <object type="Wisp" minSpawnTime="PT0S" maxSpawnTime="PT0S" amount="20" />
+          <object type="Reaper" minSpawnTime="PT0S" maxSpawnTime="PT20S" amount="5" />
         </spawning>
       </region>
       <region priority="50" name="Suthern">
@@ -837,11 +975,11 @@
         <rect x="1194" y="2785" width="21" height="12" />
         <go x="1130" y="2750" z="0" />
         <spawning>
-          <object id="330" type="FarmableNightshade" minSpawnTime="PT10S" maxSpawnTime="PT0S" amount="32" />
-          <object id="331" type="Wisp" minSpawnTime="PT0S" maxSpawnTime="PT0S" amount="2" />
-          <object id="332" type="DarkWisp" minSpawnTime="PT0S" maxSpawnTime="PT20S" amount="5" />
-          <object id="333" type="ShadowWisp" minSpawnTime="PT0S" maxSpawnTime="PT20S" amount="5" />
-          <object id="334" type="Reaper" minSpawnTime="PT0S" maxSpawnTime="PT0S" amount="5" />
+          <object type="FarmableNightshade" minSpawnTime="PT10S" maxSpawnTime="PT0S" amount="32" />
+          <object type="Wisp" minSpawnTime="PT0S" maxSpawnTime="PT0S" amount="2" />
+          <object type="DarkWisp" minSpawnTime="PT0S" maxSpawnTime="PT20S" amount="5" />
+          <object type="ShadowWisp" minSpawnTime="PT0S" maxSpawnTime="PT20S" amount="5" />
+          <object type="Reaper" minSpawnTime="PT0S" maxSpawnTime="PT0S" amount="5" />
         </spawning>
       </region>
     </region>
@@ -855,14 +993,9 @@
         <rect x="3366" y="271" width="7" height="27" />
         <rect x="3337" y="270" width="29" height="8" />
         <spawning>
-          <object id="350" type="FarmableNightshade" minSpawnTime="PT0S" maxSpawnTime="PT0S" amount="50" />
+          <object type="FarmableNightshade" minSpawnTime="PT0S" maxSpawnTime="PT0S" amount="50" />
         </spawning>
       </region>
     </region>
   </Facet>
-  <Facet name="Trammel" />
-  <Facet name="Ilshenar" />
-  <Facet name="Malas" />
-  <Facet name="Tokuno" />
-  <Facet name="TerMur" />
 </ServerRegions>

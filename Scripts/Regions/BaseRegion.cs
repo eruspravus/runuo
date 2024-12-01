@@ -6,6 +6,7 @@ using Server;
 using Server.Items;
 using Server.Mobiles;
 using Server.Gumps;
+using Server.Commands;
 
 namespace Server.Regions
 {
@@ -24,6 +25,32 @@ namespace Server.Regions
 		public virtual bool DeadMayEnter { get { return true; } }
 		public virtual bool ResurrectionAllowed { get { return true; } }
 		public virtual bool LogoutAllowed { get { return true; } }
+
+
+
+		[Usage("ReloadRegions")]
+		[Description("Clears regions and reloads Regions.xml file.")]
+		public static void ReloadRegions_OnCommand(CommandEventArgs e)
+		{
+			World.Broadcast(0, false, "Reloading regions!");
+			try
+			{
+				Region.ReLoad();
+			}
+			catch (Exception ex)
+			{
+				World.Broadcast(0, false, "Failed to load regions!");
+				e.Mobile.SendMessage("Failed with message: " + ex.Message);
+			}
+			finally
+			{
+				World.Broadcast(0, false, "Finished loading regions!");
+			}
+		}
+		public static void Initialize()
+		{
+			CommandSystem.Register("ReloadRegions", AccessLevel.Administrator, new CommandEventHandler(ReloadRegions_OnCommand));
+		}
 
 		public static void Configure()
 		{
