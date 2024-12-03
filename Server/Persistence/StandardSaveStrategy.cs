@@ -53,15 +53,14 @@ namespace Server {
 
 		protected bool UseSequentialWriters { get { return (StandardSaveStrategy.SaveType == SaveOption.Normal || !_permitBackgroundWrite); } }
 
-		public override void Save(SaveMetrics metrics, bool permitBackgroundWrite)
+		public override void Save()
 		{
-			_permitBackgroundWrite = permitBackgroundWrite;
 
-			SaveMobiles(metrics);
-			SaveItems(metrics);
-			SaveGuilds(metrics);
+			SaveMobiles(null);
+			SaveItems(null);
+			SaveGuilds(null);
 
-			if (permitBackgroundWrite && UseSequentialWriters)	//If we're permitted to write in the background, but we don't anyways, then notify.
+			if (UseSequentialWriters)	//If we're permitted to write in the background, but we don't anyways, then notify.
 				World.NotifyDiskWriteComplete();
 		}
 

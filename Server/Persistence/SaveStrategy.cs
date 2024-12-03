@@ -27,6 +27,8 @@ namespace Server
 	{
 		public static SaveStrategy Acquire()
 		{
+			return new MultipleFilesSaveStrategy();
+
 			if (Core.MultiProcessor)
 			{
 				int processorCount = Core.ProcessorCount;
@@ -47,7 +49,7 @@ namespace Server
 		}
 
 		public abstract string Name { get; }
-		public abstract void Save(SaveMetrics metrics, bool permitBackgroundWrite);
+		public abstract void Save();
 
 		public abstract void ProcessDecay();
 	}

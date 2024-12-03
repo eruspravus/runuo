@@ -191,6 +191,7 @@ namespace Server
 		public abstract void WriteGuildSet<T>( HashSet<T> set ) where T : BaseGuild;
 		public abstract void WriteGuildSet<T>( HashSet<T> set, bool tidy ) where T : BaseGuild;
 
+		public abstract void Flush();
 		// Compiler won't notice their 'where' to differentiate the generic methods.
 	}
 
@@ -229,7 +230,7 @@ namespace Server
 			m_Encoding = Utility.UTF8WithEncoding;
 		}
 
-		public void Flush()
+		public override void Flush()
 		{
 			if( m_Index > 0 )
 			{
@@ -2123,6 +2124,10 @@ namespace Server
 			{
 				Write( guild );
 			}
+		}
+
+		public override void Flush()
+		{
 		}
 	}
 

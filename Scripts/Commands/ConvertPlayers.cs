@@ -51,7 +51,7 @@ namespace Server.Commands
 			if ( count > 0 )
 			{
 				NetState.ProcessDisposedQueue();
-				World.Save();
+				//World.Save();
 			
 				Console.WriteLine( "{0} players have been converted to PlayerMobile. {1}.", count, Core.Service ? "The server is now restarting" : "Press any key to restart the server" );
 				

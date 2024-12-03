@@ -60,10 +60,8 @@ namespace Server {
 
 		private bool finished;
 
-		public override void Save(SaveMetrics metrics, bool permitBackgroundWrite)
+		public override void Save()
 		{
-			this.metrics = metrics;
-
 			OpenFiles();
 
 			consumers = new Consumer[GetThreadCount()];

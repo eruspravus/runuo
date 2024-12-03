@@ -58,10 +58,8 @@ namespace Server
 			_guildThreadWriters = new BlockingCollection<QueuedMemoryWriter>();
 		}
 
-		public override void Save(SaveMetrics metrics, bool permitBackgroundWrite)
+		public override void Save()
 		{
-			this._metrics = metrics;
-
 			OpenFiles();
 
 			Task[] saveTasks = new Task[3];
@@ -72,8 +70,8 @@ namespace Server
 
 			SaveTypeDatabases();
 
-			if (permitBackgroundWrite)
-			{
+			//if (permitBackgroundWrite)
+			//{
 				//This option makes it finish the writing to disk in the background, continuing even after Save() returns.
 				Task.Factory.ContinueWhenAll(saveTasks, _ =>
 					{
@@ -81,12 +79,12 @@ namespace Server
 
 						World.NotifyDiskWriteComplete();
 					});
-			}
-			else
-			{
-				Task.WaitAll(saveTasks);	//Waits for the completion of all of the tasks(committing to disk)
-				CloseFiles();
-			}
+			//}
+			//else
+			//{
+			//	Task.WaitAll(saveTasks);	//Waits for the completion of all of the tasks(committing to disk)
+			//	CloseFiles();
+			//}
 		}
 
 		private Task StartCommitTask(BlockingCollection<QueuedMemoryWriter> threadWriter, SequentialFileWriter data, SequentialFileWriter index)

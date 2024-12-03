@@ -647,7 +647,7 @@ namespace Server.Commands
 		[Description("Saves the world, writing to the disk in the background")]
 		private static void BackgroundSave_OnCommand(CommandEventArgs e)
 		{
-			Misc.AutoSave.Save( true );
+			Misc.AutoSave.Save();
 		}
 
 		private static bool FixMap( ref Map map, ref Point3D loc, Item item )
