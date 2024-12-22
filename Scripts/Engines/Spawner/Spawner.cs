@@ -52,8 +52,8 @@ namespace Server.Mobiles
 		private bool m_IgnoreHousing;
 		private bool m_MobilesSeekHome;
 
-		public bool IsFull{ get{ return ( m_Spawned.Count >= m_Count ); } }
-		public bool IsEmpty{ get{ return ( m_Spawned.Count == 0 ); } }
+		public bool IsFull { get { return (m_Spawned.Count >= m_Count); } }
+		public bool IsEmpty { get { return (m_Spawned.Count == 0); } }
 
 		public List<string> SpawnNames
 		{
@@ -61,7 +61,7 @@ namespace Server.Mobiles
 			set
 			{
 				m_SpawnNames = value;
-				if ( m_SpawnNames.Count < 1 )
+				if (m_SpawnNames.Count < 1)
 					Stop();
 
 				InvalidateProperties();
@@ -75,18 +75,18 @@ namespace Server.Mobiles
 
 		public virtual int SpawnNamesCount { get { return m_SpawnNames.Count; } }
 
-		public override void OnAfterDuped( Item newItem )
+		public override void OnAfterDuped(Item newItem)
 		{
 			Spawner s = newItem as Spawner;
 
-			if ( s == null )
+			if (s == null)
 				return;
 
-			s.m_SpawnNames = new List<string>( m_SpawnNames );
+			s.m_SpawnNames = new List<string>(m_SpawnNames);
 			s.m_Spawned = new List<ISpawnable>();
 		}
 
-		[CommandProperty( AccessLevel.GameMaster )]
+		[CommandProperty(AccessLevel.GameMaster)]
 		public bool IgnoreHousing
 		{
 			get
@@ -99,7 +99,7 @@ namespace Server.Mobiles
 			}
 		}
 
-		[CommandProperty( AccessLevel.GameMaster )]
+		[CommandProperty(AccessLevel.GameMaster)]
 		public bool MobilesSeekHome
 		{
 			get
@@ -112,7 +112,7 @@ namespace Server.Mobiles
 			}
 		}
 
-		[CommandProperty( AccessLevel.GameMaster )]
+		[CommandProperty(AccessLevel.GameMaster)]
 		public Rectangle2D SpawnArea
 		{
 			get
@@ -125,14 +125,14 @@ namespace Server.Mobiles
 			}
 		}
 
-		[CommandProperty( AccessLevel.GameMaster )]
+		[CommandProperty(AccessLevel.GameMaster)]
 		public int Count
 		{
 			get { return m_Count; }
 			set { m_Count = value; InvalidateProperties(); }
 		}
 
-		[CommandProperty( AccessLevel.GameMaster )]
+		[CommandProperty(AccessLevel.GameMaster)]
 		public WayPoint WayPoint
 		{
 			get
@@ -145,13 +145,13 @@ namespace Server.Mobiles
 			}
 		}
 
-		[CommandProperty( AccessLevel.GameMaster )]
+		[CommandProperty(AccessLevel.GameMaster)]
 		public bool Running
 		{
 			get { return m_Running; }
 			set
 			{
-				if ( value )
+				if (value)
 					Start();
 				else
 					Stop();
@@ -160,7 +160,7 @@ namespace Server.Mobiles
 			}
 		}
 
-		[CommandProperty( AccessLevel.GameMaster )]
+		[CommandProperty(AccessLevel.GameMaster)]
 		public bool UsesSpawnerHome
 		{
 			get
@@ -173,35 +173,35 @@ namespace Server.Mobiles
 			}
 		}
 
-		[CommandProperty( AccessLevel.GameMaster )]
+		[CommandProperty(AccessLevel.GameMaster)]
 		public int HomeRange
 		{
 			get { return m_HomeRange; }
 			set { m_HomeRange = value; InvalidateProperties(); }
 		}
 
-		[CommandProperty( AccessLevel.GameMaster )]
+		[CommandProperty(AccessLevel.GameMaster)]
 		public int WalkingRange
 		{
 			get { return m_WalkingRange; }
 			set { m_WalkingRange = value; InvalidateProperties(); }
 		}
 
-		[CommandProperty( AccessLevel.GameMaster )]
+		[CommandProperty(AccessLevel.GameMaster)]
 		public int Team
 		{
 			get { return m_Team; }
 			set { m_Team = value; InvalidateProperties(); }
 		}
 
-		[CommandProperty( AccessLevel.GameMaster )]
+		[CommandProperty(AccessLevel.GameMaster)]
 		public TimeSpan MinDelay
 		{
 			get { return m_MinDelay; }
 			set { m_MinDelay = value; InvalidateProperties(); }
 		}
 
-		[CommandProperty( AccessLevel.GameMaster )]
+		[CommandProperty(AccessLevel.GameMaster)]
 		public TimeSpan MaxDelay
 		{
 			get { return m_MaxDelay; }
@@ -214,24 +214,24 @@ namespace Server.Mobiles
 			set { m_End = value; }
 		}
 
-		[CommandProperty( AccessLevel.GameMaster )]
+		[CommandProperty(AccessLevel.GameMaster)]
 		public TimeSpan NextSpawn
 		{
 			get
 			{
-				if ( m_Running )
+				if (m_Running)
 					return m_End - DateTime.UtcNow;
 				else
-					return TimeSpan.FromSeconds( 0 );
+					return TimeSpan.FromSeconds(0);
 			}
 			set
 			{
 				Start();
-				DoTimer( value );
+				DoTimer(value);
 			}
 		}
 
-		[CommandProperty( AccessLevel.GameMaster )]
+		[CommandProperty(AccessLevel.GameMaster)]
 		public bool Group
 		{
 			get { return m_Group; }
@@ -245,14 +245,14 @@ namespace Server.Mobiles
 		}
 
 		[Constructable]
-		public Spawner( string spawnName )
-			: this( 1, 5, 10, 0, 4, spawnName)
+		public Spawner(string spawnName)
+			: this(1, 5, 10, 0, 4, spawnName)
 		{
 		}
 
 		[Constructable]
-		public Spawner( int amount, int minDelay, int maxDelay, int team, int homeRange, string spawnName )
-			: this( amount, TimeSpan.FromMinutes( minDelay ), TimeSpan.FromMinutes( maxDelay ), team, homeRange, spawnName )
+		public Spawner(int amount, int minDelay, int maxDelay, int team, int homeRange, string spawnName)
+			: this(amount, TimeSpan.FromMinutes(minDelay), TimeSpan.FromMinutes(maxDelay), team, homeRange, spawnName)
 		{
 		}
 
@@ -279,7 +279,7 @@ namespace Server.Mobiles
 			get { return "Spawner"; }
 		}
 
-		protected void InitSpawner( int amount, TimeSpan minDelay, TimeSpan maxDelay, int team, int homeRange, List<string> spawnNames )
+		protected void InitSpawner(int amount, TimeSpan minDelay, TimeSpan maxDelay, int team, int homeRange, List<string> spawnNames)
 		{
 			Visible = false;
 			Movable = false;
@@ -293,62 +293,62 @@ namespace Server.Mobiles
 			m_WalkingRange = -1;
 			m_SpawnNames = spawnNames;
 			m_Spawned = new List<ISpawnable>();
-			DoTimer( TimeSpan.FromSeconds( 1 ) );
+			DoTimer(TimeSpan.FromSeconds(1));
 		}
 
-		public Spawner( Serial serial ) : base( serial )
+		public Spawner(Serial serial) : base(serial)
 		{
 		}
 
-		public override void OnDoubleClick( Mobile from )
+		public override void OnDoubleClick(Mobile from)
 		{
-			if ( from.AccessLevel < AccessLevel.GameMaster )
+			if (from.AccessLevel < AccessLevel.GameMaster)
 				return;
 
-			SpawnerGump g = new SpawnerGump( this );
-			from.SendGump( g );
+			SpawnerGump g = new SpawnerGump(this);
+			from.SendGump(g);
 		}
 
-		public override void GetProperties( ObjectPropertyList list )
+		public override void GetProperties(ObjectPropertyList list)
 		{
-			base.GetProperties( list );
+			base.GetProperties(list);
 
-			if ( m_Running )
+			if (m_Running)
 			{
-				list.Add( 1060742 ); // active
+				list.Add(1060742); // active
 
-				list.Add( 1060656, m_Count.ToString() ); // amount to make: ~1_val~
-				list.Add( 1061169, m_HomeRange.ToString() ); // range ~1_val~
-				list.Add( 1060658, "walking range\t{0}", m_WalkingRange ); // ~1_val~: ~2_val~
+				list.Add(1060656, m_Count.ToString()); // amount to make: ~1_val~
+				list.Add(1061169, m_HomeRange.ToString()); // range ~1_val~
+				list.Add(1060658, "walking range\t{0}", m_WalkingRange); // ~1_val~: ~2_val~
 
-				list.Add( 1060659, "group\t{0}", m_Group ); // ~1_val~: ~2_val~
-				list.Add( 1060660, "team\t{0}", m_Team ); // ~1_val~: ~2_val~
-				list.Add( 1060661, "speed\t{0} to {1}", m_MinDelay, m_MaxDelay ); // ~1_val~: ~2_val~
+				list.Add(1060659, "group\t{0}", m_Group); // ~1_val~: ~2_val~
+				list.Add(1060660, "team\t{0}", m_Team); // ~1_val~: ~2_val~
+				list.Add(1060661, "speed\t{0} to {1}", m_MinDelay, m_MaxDelay); // ~1_val~: ~2_val~
 
-				if ( m_SpawnNames.Count != 0 )
-					list.Add( SpawnedStats() );
+				if (m_SpawnNames.Count != 0)
+					list.Add(SpawnedStats());
 			}
 			else
 			{
-				list.Add( 1060743 ); // inactive
+				list.Add(1060743); // inactive
 			}
 		}
 
-		public override void OnSingleClick( Mobile from )
+		public override void OnSingleClick(Mobile from)
 		{
-			base.OnSingleClick( from );
+			base.OnSingleClick(from);
 
-			if ( m_Running )
-				LabelTo( from, "[Running]" );
+			if (m_Running)
+				LabelTo(from, "[Running]");
 			else
-				LabelTo( from, "[Off]" );
+				LabelTo(from, "[Off]");
 		}
 
 		public void Start()
 		{
-			if ( !m_Running )
+			if (!m_Running)
 			{
-				if ( SpawnNamesCount > 0 )
+				if (SpawnNamesCount > 0)
 				{
 					m_Running = true;
 					DoTimer();
@@ -358,31 +358,32 @@ namespace Server.Mobiles
 
 		public void Stop()
 		{
-			if ( m_Running )
+			if (m_Running)
 			{
-				if ( m_Timer != null )
+				if (m_Timer != null)
 					m_Timer.Stop();
 
 				m_Running = false;
 			}
 		}
 
-		public static string ParseType( string s )
+		public static string ParseType(string s)
 		{
-			return s.Split( null, 2 )[0];
+			return s.Split(null, 2)[0];
 		}
 
 		public void Defrag()
 		{
+			if (m_Spawned == null)
+				return;
 			bool removed = false;
-
-			for ( int i = 0; i < m_Spawned.Count; ++i )
+			for (int i = 0; i < m_Spawned.Count; ++i)
 			{
 				ISpawnable e = m_Spawned[i];
 
 				bool toRemove = false;
 
-				if( e is Item )
+				if (e is Item)
 				{
 					Item item = (Item)e;
 
@@ -416,15 +417,15 @@ namespace Server.Mobiles
 				}
 			}
 
-			if ( removed )
+			if (removed)
 				InvalidateProperties();
 		}
 
 		bool ISpawner.UnlinkOnTaming { get { return true; } }
 
-		void ISpawner.Remove( ISpawnable spawn )
+		void ISpawner.Remove(ISpawnable spawn)
 		{
-			m_Spawned.Remove( spawn );
+			m_Spawned.Remove(spawn);
 
 			InvalidateProperties();
 		}
@@ -433,11 +434,11 @@ namespace Server.Mobiles
 		{
 			DoTimer();
 
-			if ( m_Group )
+			if (m_Group)
 			{
 				Defrag();
 
-				if  ( m_Spawned.Count == 0 )
+				if (m_Spawned.Count == 0)
 				{
 					Respawn();
 				}
@@ -456,40 +457,40 @@ namespace Server.Mobiles
 		{
 			RemoveSpawned();
 
-			for ( int i = 0; i < m_Count; i++ )
+			for (int i = 0; i < m_Count; i++)
 				Spawn();
 		}
 
 		public virtual void Spawn()
 		{
-			if ( SpawnNamesCount > 0 )
-				Spawn( Utility.Random( SpawnNamesCount ) );
+			if (SpawnNamesCount > 0)
+				Spawn(Utility.Random(SpawnNamesCount));
 		}
 
-		public void Spawn( string creatureName )
+		public void Spawn(string creatureName)
 		{
-			for ( int i = 0; i < m_SpawnNames.Count; i++ )
+			for (int i = 0; i < m_SpawnNames.Count; i++)
 			{
-				if ( m_SpawnNames[i] == creatureName )
+				if (m_SpawnNames[i] == creatureName)
 				{
-					Spawn( i );
+					Spawn(i);
 					break;
 				}
 			}
 		}
 
-		protected virtual ISpawnable CreateSpawnedObject( int index )
+		protected virtual ISpawnable CreateSpawnedObject(int index)
 		{
-			if ( index >= m_SpawnNames.Count )
+			if (index >= m_SpawnNames.Count)
 				return null;
 
-			Type type = ScriptCompiler.FindTypeByName( ParseType( m_SpawnNames[index] ) );
+			Type type = ScriptCompiler.FindTypeByName(ParseType(m_SpawnNames[index]));
 
-			if ( type != null )
+			if (type != null)
 			{
 				try
 				{
-					return Build( type, CommandSystem.Split( m_SpawnNames[index] ) );
+					return Build(type, CommandSystem.Split(m_SpawnNames[index]));
 				}
 				catch
 				{
@@ -499,38 +500,38 @@ namespace Server.Mobiles
 			return null;
 		}
 
-		public static ISpawnable Build( Type type, string[] args)
+		public static ISpawnable Build(Type type, string[] args)
 		{
-			bool isISpawnable = typeof(ISpawnable).IsAssignableFrom( type );
+			bool isISpawnable = typeof(ISpawnable).IsAssignableFrom(type);
 
 			if (!isISpawnable)
 			{
 				return null;
 			}
 
-			Add.FixArgs( ref args );
+			Add.FixArgs(ref args);
 
 			string[,] props = null;
 
-			for ( int i = 0; i < args.Length; ++i )
+			for (int i = 0; i < args.Length; ++i)
 			{
-				if ( Insensitive.Equals( args[i], "set" ) )
+				if (Insensitive.Equals(args[i], "set"))
 				{
 					int remains = args.Length - i - 1;
 
-					if ( remains >= 2 )
+					if (remains >= 2)
 					{
 						props = new string[remains / 2, 2];
 
 						remains /= 2;
 
-						for ( int j = 0; j < remains; ++j )
+						for (int j = 0; j < remains; ++j)
 						{
 							props[j, 0] = args[i + (j * 2) + 1];
 							props[j, 1] = args[i + (j * 2) + 2];
 						}
 
-						Add.FixSetString( ref args, i );
+						Add.FixSetString(ref args, i);
 					}
 
 					break;
@@ -539,29 +540,29 @@ namespace Server.Mobiles
 
 			PropertyInfo[] realProps = null;
 
-			if ( props != null )
+			if (props != null)
 			{
-				realProps = new PropertyInfo[props.GetLength( 0 )];
+				realProps = new PropertyInfo[props.GetLength(0)];
 
-				PropertyInfo[] allProps = type.GetProperties( BindingFlags.Static | BindingFlags.Instance | BindingFlags.Public );
+				PropertyInfo[] allProps = type.GetProperties(BindingFlags.Static | BindingFlags.Instance | BindingFlags.Public);
 
-				for ( int i = 0; i < realProps.Length; ++i )
+				for (int i = 0; i < realProps.Length; ++i)
 				{
 					PropertyInfo thisProp = null;
 
 					string propName = props[i, 0];
 
-					for ( int j = 0; thisProp == null && j < allProps.Length; ++j )
+					for (int j = 0; thisProp == null && j < allProps.Length; ++j)
 					{
-						if ( Insensitive.Equals( propName, allProps[j].Name ) )
+						if (Insensitive.Equals(propName, allProps[j].Name))
 							thisProp = allProps[j];
 					}
 
-					if ( thisProp != null )
+					if (thisProp != null)
 					{
-						CPA attr = Properties.GetCPA( thisProp );
+						CPA attr = Properties.GetCPA(thisProp);
 
-						if ( attr != null && AccessLevel.GameMaster >= attr.WriteLevel && thisProp.CanWrite && !attr.ReadOnly )
+						if (attr != null && AccessLevel.GameMaster >= attr.WriteLevel && thisProp.CanWrite && !attr.ReadOnly)
 							realProps[i] = thisProp;
 					}
 				}
@@ -569,32 +570,32 @@ namespace Server.Mobiles
 
 			ConstructorInfo[] ctors = type.GetConstructors();
 
-			for ( int i = 0; i < ctors.Length; ++i )
+			for (int i = 0; i < ctors.Length; ++i)
 			{
 				ConstructorInfo ctor = ctors[i];
 
-				if ( !Add.IsConstructable( ctor, AccessLevel.GameMaster ) )
+				if (!Add.IsConstructable(ctor, AccessLevel.GameMaster))
 					continue;
 
 				ParameterInfo[] paramList = ctor.GetParameters();
 
-				if ( args.Length == paramList.Length )
+				if (args.Length == paramList.Length)
 				{
-					object[] paramValues = Add.ParseValues( paramList, args );
+					object[] paramValues = Add.ParseValues(paramList, args);
 
-					if ( paramValues == null )
+					if (paramValues == null)
 						continue;
 
-					object built = ctor.Invoke( paramValues );
+					object built = ctor.Invoke(paramValues);
 
-					if ( built != null && realProps != null )
+					if (built != null && realProps != null)
 					{
-						for ( int j = 0; j < realProps.Length; ++j )
+						for (int j = 0; j < realProps.Length; ++j)
 						{
-							if ( realProps[j] == null )
+							if (realProps[j] == null)
 								continue;
 
-							string result = Properties.InternalSetValue( built, realProps[j], props[j, 1] );
+							string result = Properties.InternalSetValue(built, realProps[j], props[j, 1]);
 						}
 					}
 
@@ -609,42 +610,50 @@ namespace Server.Mobiles
 
 		public virtual bool CheckSpawnerFull()
 		{
-			return ( m_Spawned.Count >= m_Count );
+			return (m_Spawned.Count >= m_Count);
 		}
 
 		public Action<ISpawnable> OnSpawn { get; internal set; }
-		public void Spawn( int index )
+		public void Spawn(int index)
 		{
 			Map map = Map;
 
-			if ( map == null || map == Map.Internal || SpawnNamesCount == 0 || index >= SpawnNamesCount || Parent != null )
+			if (map == null || map == Map.Internal || SpawnNamesCount == 0 || index >= SpawnNamesCount || Parent != null)
 				return;
 
 			Defrag();
 
-			if ( CheckSpawnerFull() )
+			if (CheckSpawnerFull())
 				return;
 
-			ISpawnable spawned = CreateSpawnedObject( index );
+			ISpawnable spawned = CreateSpawnedObject(index);
 
-			if ( spawned == null )
+			if (spawned == null)
 				return;
 
 			spawned.Spawner = this;
-			m_Spawned.Add( spawned );
+			m_Spawned.Add(spawned);
 
-			Point3D loc = ( spawned is BaseVendor ? this.Location : GetSpawnPosition( spawned ) );
+			Point3D loc = (spawned is BaseVendor ? this.Location : GetSpawnPosition(spawned));
 
-			spawned.OnBeforeSpawn( loc, map );
-			spawned.MoveToWorld( loc, map );
+			spawned.OnBeforeSpawn(loc, map);
+			spawned.MoveToWorld(loc, map);
 			spawned.OnAfterSpawn();
-			this.OnSpawn(spawned);
+			try
+			{
+				if (this.OnSpawn != null)
+					this.OnSpawn(spawned);
+			}
+			catch (System.Exception ex)
+			{
+				Console.WriteLine($"Spawner throwing error {ex.Message}");
+			}
 
-			if ( spawned is BaseCreature )
+			if (spawned is BaseCreature)
 			{
 				BaseCreature bc = (BaseCreature)spawned;
 
-				if( m_WalkingRange >= 0 )
+				if (m_WalkingRange >= 0)
 					bc.RangeHome = m_WalkingRange;
 				else
 					bc.RangeHome = m_HomeRange;
@@ -653,10 +662,10 @@ namespace Server.Mobiles
 
 				bc.SeeksHome = m_MobilesSeekHome;
 
-				if ( m_Team > 0 )
+				if (m_Team > 0)
 					bc.Team = m_Team;
 
-				bc.Home = ( m_UsesSpawnerHome ) ? this.HomeLocation : bc.Location ;
+				bc.Home = (m_UsesSpawnerHome) ? this.HomeLocation : bc.Location;
 			}
 
 			InvalidateProperties();
@@ -664,29 +673,29 @@ namespace Server.Mobiles
 
 		public Point3D GetSpawnPosition()
 		{
-			return GetSpawnPosition( null );
+			return GetSpawnPosition(null);
 		}
 
-		private int GetAdjustedLocation( int range, int side, int coord, int coord_this )
+		private int GetAdjustedLocation(int range, int side, int coord, int coord_this)
 		{
-			return ( ( ( coord > 0 ) ? coord : ( coord_this - range ) ) + ( Utility.Random( Math.Max( ( ( ( range * 2 ) + 1 ) + side ), 1 ) ) ) );
+			return (((coord > 0) ? coord : (coord_this - range)) + (Utility.Random(Math.Max((((range * 2) + 1) + side), 1))));
 		}
 
-		public Point3D  GetSpawnPosition( ISpawnable spawned )
+		public Point3D GetSpawnPosition(ISpawnable spawned)
 		{
 			Map map = Map;
 
-			if ( map == null )
+			if (map == null)
 				return Location;
 
 			bool waterMob, waterOnlyMob;
 
-			if ( spawned is Mobile )
+			if (spawned is Mobile)
 			{
 				Mobile mob = (Mobile)spawned;
 
 				waterMob = mob.CanSwim;
-				waterOnlyMob = ( mob.CanSwim && mob.CantWalk );
+				waterOnlyMob = (mob.CanSwim && mob.CantWalk);
 			}
 			else
 			{
@@ -694,30 +703,30 @@ namespace Server.Mobiles
 				waterOnlyMob = false;
 			}
 
-			for( int i = 0; i < 10; ++i )
+			for (int i = 0; i < 10; ++i)
 			{
-				int x = GetAdjustedLocation( m_HomeRange, m_SpawnArea.Width, m_SpawnArea.X, X );
-				int y = GetAdjustedLocation( m_HomeRange, m_SpawnArea.Height, m_SpawnArea.Y, Y );
+				int x = GetAdjustedLocation(m_HomeRange, m_SpawnArea.Width, m_SpawnArea.X, X);
+				int y = GetAdjustedLocation(m_HomeRange, m_SpawnArea.Height, m_SpawnArea.Y, Y);
 
-				int mapZ =  map.GetAverageZ( x, y );
+				int mapZ = map.GetAverageZ(x, y);
 
-				if( m_IgnoreHousing || ( ( BaseHouse.FindHouseAt( new Point3D( x, y, mapZ ), Map, 16 ) == null && 
-					BaseHouse.FindHouseAt( new Point3D( x, y, this.Z ), Map, 16 ) == null ) ) )
+				if (m_IgnoreHousing || ((BaseHouse.FindHouseAt(new Point3D(x, y, mapZ), Map, 16) == null &&
+					BaseHouse.FindHouseAt(new Point3D(x, y, this.Z), Map, 16) == null)))
 				{
-					if( waterMob )
+					if (waterMob)
 					{
-						if( IsValidWater( map, x, y, this.Z ) )
-							return new Point3D( x, y, this.Z );
-						else if( IsValidWater( map, x, y, mapZ ) )
-							return new Point3D( x, y, mapZ );
+						if (IsValidWater(map, x, y, this.Z))
+							return new Point3D(x, y, this.Z);
+						else if (IsValidWater(map, x, y, mapZ))
+							return new Point3D(x, y, mapZ);
 					}
 
-					if( !waterOnlyMob )
+					if (!waterOnlyMob)
 					{
-						if( map.CanSpawnMobile( x, y, this.Z ) )
-							return new Point3D( x, y, this.Z );
-						else if( map.CanSpawnMobile( x, y, mapZ ) )
-							return new Point3D( x, y, mapZ );
+						if (map.CanSpawnMobile(x, y, this.Z))
+							return new Point3D(x, y, this.Z);
+						else if (map.CanSpawnMobile(x, y, mapZ))
+							return new Point3D(x, y, mapZ);
 					}
 				}
 			}
@@ -725,23 +734,23 @@ namespace Server.Mobiles
 			return this.Location;
 		}
 
-		public static bool IsValidWater( Map map, int x, int y, int z )
+		public static bool IsValidWater(Map map, int x, int y, int z)
 		{
-			if ( !Region.Find( new Point3D( x, y, z ), map ).AllowSpawn() || !map.CanFit( x, y, z, 16, false, true, false ) )
+			if (!Region.Find(new Point3D(x, y, z), map).AllowSpawn() || !map.CanFit(x, y, z, 16, false, true, false))
 				return false;
 
-			LandTile landTile = map.Tiles.GetLandTile( x, y );
+			LandTile landTile = map.Tiles.GetLandTile(x, y);
 
-			if ( landTile.Z == z && ( TileData.LandTable[landTile.ID & TileData.MaxLandValue].Flags & TileFlag.Wet ) != 0 )
+			if (landTile.Z == z && (TileData.LandTable[landTile.ID & TileData.MaxLandValue].Flags & TileFlag.Wet) != 0)
 				return true;
 
-			StaticTile[] staticTiles = map.Tiles.GetStaticTiles( x, y, true );
+			StaticTile[] staticTiles = map.Tiles.GetStaticTiles(x, y, true);
 
-			for ( int i = 0; i < staticTiles.Length; ++i )
+			for (int i = 0; i < staticTiles.Length; ++i)
 			{
 				StaticTile staticTile = staticTiles[i];
 
-				if ( staticTile.Z == z && ( TileData.ItemTable[staticTile.ID & TileData.MaxItemValue].Flags & TileFlag.Wet ) != 0 )
+				if (staticTile.Z == z && (TileData.ItemTable[staticTile.ID & TileData.MaxItemValue].Flags & TileFlag.Wet) != 0)
 					return true;
 			}
 
@@ -750,27 +759,27 @@ namespace Server.Mobiles
 
 		public void DoTimer()
 		{
-			if ( !m_Running )
+			if (!m_Running)
 				return;
 
 			int minSeconds = (int)m_MinDelay.TotalSeconds;
 			int maxSeconds = (int)m_MaxDelay.TotalSeconds;
 
-			TimeSpan delay = TimeSpan.FromSeconds( Utility.RandomMinMax( minSeconds, maxSeconds ) );
-			DoTimer( delay );
+			TimeSpan delay = TimeSpan.FromSeconds(Utility.RandomMinMax(minSeconds, maxSeconds));
+			DoTimer(delay);
 		}
 
-		public virtual void DoTimer( TimeSpan delay )
+		public virtual void DoTimer(TimeSpan delay)
 		{
-			if ( !m_Running )
+			if (!m_Running)
 				return;
 
 			m_End = DateTime.UtcNow + delay;
 
-			if ( m_Timer != null )
+			if (m_Timer != null)
 				m_Timer.Stop();
 
-			m_Timer = new InternalTimer( this, delay );
+			m_Timer = new InternalTimer(this, delay);
 			m_Timer.Start();
 		}
 
@@ -778,9 +787,9 @@ namespace Server.Mobiles
 		{
 			private Spawner m_Spawner;
 
-			public InternalTimer( Spawner spawner, TimeSpan delay ) : base( delay )
+			public InternalTimer(Spawner spawner, TimeSpan delay) : base(delay)
 			{
-				if ( spawner.IsFull )
+				if (spawner.IsFull)
 					Priority = TimerPriority.FiveSeconds;
 				else
 					Priority = TimerPriority.OneSecond;
@@ -790,8 +799,8 @@ namespace Server.Mobiles
 
 			protected override void OnTick()
 			{
-				if ( m_Spawner != null )
-					if ( !m_Spawner.Deleted )
+				if (m_Spawner != null)
+					if (!m_Spawner.Deleted)
 						m_Spawner.OnTick();
 			}
 		}
@@ -800,62 +809,62 @@ namespace Server.Mobiles
 		{
 			Defrag();
 
-			Dictionary<string, int> counts = new Dictionary<string, int>( StringComparer.OrdinalIgnoreCase );
+			Dictionary<string, int> counts = new Dictionary<string, int>(StringComparer.OrdinalIgnoreCase);
 
-			foreach ( string entry in m_SpawnNames )
+			foreach (string entry in m_SpawnNames)
 			{
-				string name = ParseType( entry );
-				Type type = ScriptCompiler.FindTypeByName( name );
+				string name = ParseType(entry);
+				Type type = ScriptCompiler.FindTypeByName(name);
 
-				if ( type == null )
+				if (type == null)
 					counts[name] = 0;
 				else
 					counts[type.Name] = 0;
 			}
 
-			foreach ( ISpawnable spawned in m_Spawned )
+			foreach (ISpawnable spawned in m_Spawned)
 			{
 				string name = spawned.GetType().Name;
 
-				if ( counts.ContainsKey( name ) )
+				if (counts.ContainsKey(name))
 					++counts[name];
 				else
 					counts[name] = 1;
 			}
 
-			List<string> names = new List<string>( counts.Keys );
+			List<string> names = new List<string>(counts.Keys);
 			names.Sort();
 
 			StringBuilder result = new StringBuilder();
 
-			for ( int i = 0; i < names.Count; ++i )
-				result.AppendFormat( "{0}{1}: {2}", ( i == 0 ) ? "" : "<BR>", names[i], counts[names[i]] );
+			for (int i = 0; i < names.Count; ++i)
+				result.AppendFormat("{0}{1}: {2}", (i == 0) ? "" : "<BR>", names[i], counts[names[i]]);
 
 			return result.ToString();
 		}
 
-		public int CountCreatures( string creatureName )
+		public int CountCreatures(string creatureName)
 		{
 			Defrag();
 
 			int count = 0;
 
-			for ( int i = 0; i < m_Spawned.Count; ++i )
-				if ( Insensitive.Equals( creatureName, m_Spawned[i].GetType().Name ) )
+			for (int i = 0; i < m_Spawned.Count; ++i)
+				if (Insensitive.Equals(creatureName, m_Spawned[i].GetType().Name))
 					++count;
 
 			return count;
 		}
 
-		public void RemoveSpawned( string creatureName )
+		public void RemoveSpawned(string creatureName)
 		{
 			Defrag();
 
-			for ( int i = m_Spawned.Count - 1; i >= 0; --i )
+			for (int i = m_Spawned.Count - 1; i >= 0; --i)
 			{
 				IEntity e = m_Spawned[i];
 
-				if ( Insensitive.Equals( creatureName, e.GetType().Name ) )
+				if (Insensitive.Equals(creatureName, e.GetType().Name))
 					e.Delete();
 			}
 
@@ -866,7 +875,7 @@ namespace Server.Mobiles
 		{
 			Defrag();
 
-			for ( int i = m_Spawned.Count - 1; i >= 0; --i )
+			for (int i = m_Spawned.Count - 1; i >= 0; --i)
 				m_Spawned[i].Delete();
 
 			InvalidateProperties();
@@ -876,11 +885,11 @@ namespace Server.Mobiles
 		{
 			Defrag();
 
-			for ( int i = 0; i < m_Spawned.Count; ++i )
+			for (int i = 0; i < m_Spawned.Count; ++i)
 			{
 				ISpawnable e = m_Spawned[i];
 
-				e.MoveToWorld( this.Location, this.Map );
+				e.MoveToWorld(this.Location, this.Map);
 			}
 		}
 
@@ -890,161 +899,161 @@ namespace Server.Mobiles
 
 			RemoveSpawned();
 
-			if ( m_Timer != null )
+			if (m_Timer != null)
 				m_Timer.Stop();
 		}
 
-		public override void Serialize( GenericWriter writer )
+		public override void Serialize(GenericWriter writer)
 		{
-			base.Serialize( writer );
+			base.Serialize(writer);
 
-			writer.Write( (int) 6 ); // version
+			writer.Write((int)6); // version
 
-			writer.Write( m_MobilesSeekHome );
+			writer.Write(m_MobilesSeekHome);
 
-			writer.Write( m_IgnoreHousing );
+			writer.Write(m_IgnoreHousing);
 
-			writer.Write( m_SpawnArea );
+			writer.Write(m_SpawnArea);
 
-			writer.Write( m_UsesSpawnerHome );
+			writer.Write(m_UsesSpawnerHome);
 
-			writer.Write( m_WalkingRange );
+			writer.Write(m_WalkingRange);
 
-			writer.Write( m_WayPoint );
+			writer.Write(m_WayPoint);
 
-			writer.Write( m_Group );
+			writer.Write(m_Group);
 
-			writer.Write( m_MinDelay );
-			writer.Write( m_MaxDelay );
-			writer.Write( m_Count );
-			writer.Write( m_Team );
-			writer.Write( m_HomeRange );
-			writer.Write( m_Running );
+			writer.Write(m_MinDelay);
+			writer.Write(m_MaxDelay);
+			writer.Write(m_Count);
+			writer.Write(m_Team);
+			writer.Write(m_HomeRange);
+			writer.Write(m_Running);
 
-			if ( m_Running )
-				writer.WriteDeltaTime( m_End );
+			if (m_Running)
+				writer.WriteDeltaTime(m_End);
 
-			writer.Write( m_SpawnNames.Count );
+			writer.Write(m_SpawnNames.Count);
 
-			for ( int i = 0; i < m_SpawnNames.Count; ++i )
-				writer.Write( m_SpawnNames[i] );
+			for (int i = 0; i < m_SpawnNames.Count; ++i)
+				writer.Write(m_SpawnNames[i]);
 
-			writer.Write( m_Spawned.Count );
+			writer.Write(m_Spawned.Count);
 
-			for ( int i = 0; i < m_Spawned.Count; ++i )
+			for (int i = 0; i < m_Spawned.Count; ++i)
 			{
 				IEntity e = m_Spawned[i];
 
-				if ( e is Item )
-					writer.Write( (Item)e );
-				else if ( e is Mobile )
-					writer.Write( (Mobile)e );
+				if (e is Item)
+					writer.Write((Item)e);
+				else if (e is Mobile)
+					writer.Write((Mobile)e);
 				else
-					writer.Write( Serial.MinusOne );
+					writer.Write(Serial.MinusOne);
 			}
 		}
 
 		private static WarnTimer m_WarnTimer;
 
-		public override void Deserialize( GenericReader reader )
+		public override void Deserialize(GenericReader reader)
 		{
-			base.Deserialize( reader );
+			base.Deserialize(reader);
 
 			int version = reader.ReadInt();
 
-			switch ( version )
+			switch (version)
 			{
 				case 6:
-				{
-					m_MobilesSeekHome = reader.ReadBool();
-					m_UsesSpawnerHome = reader.ReadBool();
-					goto case 5;
-				}
+					{
+						m_MobilesSeekHome = reader.ReadBool();
+						m_UsesSpawnerHome = reader.ReadBool();
+						goto case 5;
+					}
 				case 5:
-				{
-					m_SpawnArea = reader.ReadRect2D();
-					m_UsesSpawnerHome = reader.ReadBool();
+					{
+						m_SpawnArea = reader.ReadRect2D();
+						m_UsesSpawnerHome = reader.ReadBool();
 
-					goto case 4;
-				}
+						goto case 4;
+					}
 				case 4:
-				{
-					m_WalkingRange = reader.ReadInt();
+					{
+						m_WalkingRange = reader.ReadInt();
 
-					goto case 3;
-				}
+						goto case 3;
+					}
 				case 3:
 				case 2:
-				{
-					m_WayPoint = reader.ReadItem() as WayPoint;
+					{
+						m_WayPoint = reader.ReadItem() as WayPoint;
 
-					goto case 1;
-				}
+						goto case 1;
+					}
 
 				case 1:
-				{
-					m_Group = reader.ReadBool();
+					{
+						m_Group = reader.ReadBool();
 
-					goto case 0;
-				}
+						goto case 0;
+					}
 
 				case 0:
-				{
-					m_MinDelay = reader.ReadTimeSpan();
-					m_MaxDelay = reader.ReadTimeSpan();
-					m_Count = reader.ReadInt();
-					m_Team = reader.ReadInt();
-					m_HomeRange = reader.ReadInt();
-					m_Running = reader.ReadBool();
-
-					TimeSpan ts = TimeSpan.Zero;
-
-					if ( m_Running )
-						ts = reader.ReadDeltaTime() - DateTime.UtcNow;
-
-					int size = reader.ReadInt();
-
-					m_SpawnNames = new List<string>( size );
-
-					for ( int i = 0; i < size; ++i )
 					{
-						string creatureString = reader.ReadString();
+						m_MinDelay = reader.ReadTimeSpan();
+						m_MaxDelay = reader.ReadTimeSpan();
+						m_Count = reader.ReadInt();
+						m_Team = reader.ReadInt();
+						m_HomeRange = reader.ReadInt();
+						m_Running = reader.ReadBool();
 
-						m_SpawnNames.Add( creatureString );
-						string typeName = ParseType( creatureString );
+						TimeSpan ts = TimeSpan.Zero;
 
-						if ( ScriptCompiler.FindTypeByName( typeName ) == null )
+						if (m_Running)
+							ts = reader.ReadDeltaTime() - DateTime.UtcNow;
+
+						int size = reader.ReadInt();
+
+						m_SpawnNames = new List<string>(size);
+
+						for (int i = 0; i < size; ++i)
 						{
-							if ( m_WarnTimer == null )
-								m_WarnTimer = new WarnTimer();
+							string creatureString = reader.ReadString();
 
-							m_WarnTimer.Add( Location, Map, typeName );
+							m_SpawnNames.Add(creatureString);
+							string typeName = ParseType(creatureString);
+
+							if (ScriptCompiler.FindTypeByName(typeName) == null)
+							{
+								if (m_WarnTimer == null)
+									m_WarnTimer = new WarnTimer();
+
+								m_WarnTimer.Add(Location, Map, typeName);
+							}
 						}
-					}
 
-					int count = reader.ReadInt();
+						int count = reader.ReadInt();
 
-					m_Spawned = new List<ISpawnable>(count);
+						m_Spawned = new List<ISpawnable>(count);
 
-					for ( int i = 0; i < count; ++i )
-					{
-						ISpawnable e = World.FindEntity(reader.ReadInt()) as ISpawnable;
-
-						if (e != null)
+						for (int i = 0; i < count; ++i)
 						{
-							e.Spawner = this;
-							m_Spawned.Add(e);
+							ISpawnable e = World.FindEntity(reader.ReadInt()) as ISpawnable;
+
+							if (e != null)
+							{
+								e.Spawner = this;
+								m_Spawned.Add(e);
+							}
 						}
+
+						if (m_Running)
+							DoTimer(ts);
+
+						break;
 					}
-
-					if ( m_Running )
-						DoTimer( ts );
-
-					break;
-				}
 			}
 
-			if ( version < 3 && Weight == 0 )
+			if (version < 3 && Weight == 0)
 				Weight = -1;
 		}
 
@@ -1058,7 +1067,7 @@ namespace Server.Mobiles
 				public Map m_Map;
 				public string m_Name;
 
-				public WarnEntry( Point3D p, Map map, string name )
+				public WarnEntry(Point3D p, Map map, string name)
 				{
 					m_Point = p;
 					m_Map = map;
@@ -1066,31 +1075,31 @@ namespace Server.Mobiles
 				}
 			}
 
-			public WarnTimer() : base( TimeSpan.FromSeconds( 1.0 ) )
+			public WarnTimer() : base(TimeSpan.FromSeconds(1.0))
 			{
 				m_List = new List<WarnEntry>();
 				Start();
 			}
 
-			public void Add( Point3D p, Map map, string name )
+			public void Add(Point3D p, Map map, string name)
 			{
-				m_List.Add( new WarnEntry( p, map, name ) );
+				m_List.Add(new WarnEntry(p, map, name));
 			}
 
 			protected override void OnTick()
 			{
 				try
 				{
-					Console.WriteLine( "Warning: {0} bad spawns detected, logged: 'badspawn.log'", m_List.Count );
+					Console.WriteLine("Warning: {0} bad spawns detected, logged: 'badspawn.log'", m_List.Count);
 
-					using ( StreamWriter op = new StreamWriter( "badspawn.log", true ) )
+					using (StreamWriter op = new StreamWriter("badspawn.log", true))
 					{
-						op.WriteLine( "# Bad spawns : {0}", DateTime.UtcNow );
-						op.WriteLine( "# Format: X Y Z F Name" );
+						op.WriteLine("# Bad spawns : {0}", DateTime.UtcNow);
+						op.WriteLine("# Format: X Y Z F Name");
 						op.WriteLine();
 
-						foreach ( WarnEntry e in m_List )
-							op.WriteLine( "{0}\t{1}\t{2}\t{3}\t{4}", e.m_Point.X, e.m_Point.Y, e.m_Point.Z, e.m_Map, e.m_Name );
+						foreach (WarnEntry e in m_List)
+							op.WriteLine("{0}\t{1}\t{2}\t{3}\t{4}", e.m_Point.X, e.m_Point.Y, e.m_Point.Z, e.m_Map, e.m_Name);
 
 						op.WriteLine();
 						op.WriteLine();
