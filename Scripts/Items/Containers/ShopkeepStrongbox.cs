@@ -66,15 +66,16 @@ namespace Server.Items
 			{
 				case 0:
 					{
-						pack = reader.ReadItem() as ShopkeepPack;
+						pack = reader.ReadItem<ShopkeepPack>();
 
 						break;
 					}
 				case 1:
 					{
-						pack = reader.ReadItem() as ShopkeepPack;
-						spawner = reader.ReadItem() as ShopkeepSpawner;
-						spawner.OnSpawn += spawnerOnSpawn;
+						pack = reader.ReadItem<ShopkeepPack>();
+						spawner = reader.ReadItem<Spawner>();
+						if (spawner != null)
+							spawner.OnSpawn += spawnerOnSpawn;
 
 						break;
 					}
@@ -229,7 +230,7 @@ namespace Server.Items
 
 		public override void OnDoubleClick(Mobile from)
 		{
-			if (from == vendorOwner)
+			if (from == vendorOwner || from.AccessLevel > AccessLevel.Player)
 				base.OnDoubleClick(from);
 		}
 

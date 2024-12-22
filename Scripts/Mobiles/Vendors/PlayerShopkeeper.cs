@@ -140,16 +140,25 @@ namespace Server.Mobiles
 				SayTo(from, "I have nothing to sell");
 		}
 
-		internal void SetBuyPack(ShopkeepPack pack)
+		internal void SetBuyPack(ShopkeepPack shopkeepPack)
 		{
 			Container oldBuyPack = this.BuyPack;
 			RemoveItem(oldBuyPack);
 			oldBuyPack.Delete();
 
-			pack.Layer = Layer.ShopBuy;
-			pack.Movable = false;
-			pack.Visible = true;
-			AddItem(pack);
+			shopkeepPack.Layer = Layer.ShopBuy;
+			shopkeepPack.Visible = true;
+			AddItem(shopkeepPack);
+			pack = shopkeepPack;
+			shopkeepPack.Movable = false;
+		}
+
+		public virtual bool CheckNonlocalDrop(Mobile from, Item item, Item target)
+		{
+			if (item is ShopkeepPack shopkeepPack && shopkeepPack.Owner == from)
+				return true; 
+
+			return base.CheckNonlocalDrop(from, item, target);
 		}
 
 		public override bool OnBuyItems(Mobile buyer, List<BuyItemResponse> list)
@@ -470,7 +479,7 @@ namespace Server.Mobiles
 		}
 		public override void OnDoubleClick(Mobile from)
 		{
-			if (from == pack.Owner)
+			if (from == pack?.Owner)
 			{
 				pack.DisplayTo(from);
 			}
