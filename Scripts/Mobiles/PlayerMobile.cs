@@ -92,7 +92,10 @@ namespace Server.Mobiles
 		#region Stygian Abyss
 		public override void ToggleFlying()
 		{
-			this.Flying = false;
+			if (AccessLevel < AccessLevel.GameMaster)
+				this.Flying = false;
+			else
+				this.Flying = !this.Flying;
 		}
 		#endregion
 

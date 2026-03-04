@@ -37,9 +37,6 @@ namespace Server.Mobiles.Duels
 			this.Skills[SkillName.Healing].Base = 100.0D;
 			this.Skills[SkillName.Anatomy].Base = 100.0D;
 			this.Skills[SkillName.Wrestling].Base = 100.0D;
-
-			//m_BandageTimer = new BandageTimer(this);
-			//m_BandageTimer.Start();
 		}
 		public CombatDummy(Serial serial) : base(serial)
 		{
@@ -59,6 +56,11 @@ namespace Server.Mobiles.Duels
 			int version = reader.ReadInt();
 		}
 
+
+		public override void TurnInternal(int iTurnSteps)
+		{
+			return;
+		}
 		protected override bool OnMove(Direction d)
 		{
 			return false;
@@ -68,6 +70,7 @@ namespace Server.Mobiles.Duels
 		{
 			this.Say("Lethal");
 			this.Hits = this.HitsMax;
+			this.CurePoison(this);
 			return false;
 
 			//return base.OnBeforeDeath();

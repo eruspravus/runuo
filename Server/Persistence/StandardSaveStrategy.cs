@@ -55,7 +55,13 @@ namespace Server {
 
 		public override void Save()
 		{
-
+			if (!Directory.Exists("Saves/Mobiles/"))
+				Directory.CreateDirectory("Saves/Mobiles/");
+			if (!Directory.Exists("Saves/Items/"))
+				Directory.CreateDirectory("Saves/Items/");
+			if (!Directory.Exists("Saves/Guilds/"))
+				Directory.CreateDirectory("Saves/Guilds/");
+				
 			SaveMobiles(null);
 			SaveItems(null);
 			SaveGuilds(null);

@@ -73,9 +73,10 @@ namespace Server.Misc
 
 		public static void Save()
 		{
-			Console.WriteLine("Starting Save Thread");
+			/*Console.WriteLine("Starting Save Thread");
 			Thread thread = new Thread(new ThreadStart(AutoSave.SaveWork));
-			thread.Start();
+			thread.Start();*/
+			Task.Run(() => SaveWork()); //ToDo: Save in Background, proper, always.
 		}
 
 		private static void SaveWork()

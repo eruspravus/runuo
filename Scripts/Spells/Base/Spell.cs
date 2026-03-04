@@ -239,7 +239,7 @@ namespace Server.Spells
 			//if ( AosAttributes.GetValue( m_Caster, AosAttribute.LowerRegCost ) > Utility.Random( 100 ) )
 			//	return true;
 
-			if (Engines.ConPVP.DuelContext.IsFreeConsume(m_Caster))
+			if (Engines.ConPVP.DuelContext.IsFreeConsume(m_Caster) || m_Caster.Region.IsFreeConsume)
 				return true;
 
 			Container pack = m_Caster.Backpack;
@@ -303,7 +303,7 @@ namespace Server.Spells
 				targetRS = 0;
 			*/
 
-			m_Caster.CheckSkill(DamageSkill, 0.0, 120.0);
+			m_Caster.CheckSkill(DamageSkill, 0.0, 100.0);
 
 			if (casterSkill > targetResist)
 				scalar = (1.0 + ((casterSkill - targetResist) / 500.0));

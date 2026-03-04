@@ -107,7 +107,7 @@ namespace Server.Items
 
 						if (pot != null)
 						{
-							if (!Engines.ConPVP.DuelContext.IsFreeConsume(from))
+							if (!Engines.ConPVP.DuelContext.IsFreeConsume(from) && !from.Region.IsFreeConsume)
 								Amount--;
 
 							if (from.Backpack != null && !from.Backpack.Deleted)
@@ -175,7 +175,7 @@ namespace Server.Items
 			m.PlaySound(0x2D6);
 
 			#region Dueling
-			if (!Engines.ConPVP.DuelContext.IsFreeConsume(m))
+			if (!Engines.ConPVP.DuelContext.IsFreeConsume(m) && !m.Region.IsFreeConsume)
 				m.AddToBackpack(new Bottle());
 			#endregion
 

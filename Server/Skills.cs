@@ -607,7 +607,7 @@ namespace Server
 			}
 		}
 
-		private static SkillInfo[] m_Table = new SkillInfo[51]
+		private static SkillInfo[] m_Table = new SkillInfo[50]
 			{
 				new SkillInfo(  0, "Alchemy",           0.0,    5.0,    5.0,    "Alchemist",    null,   0.0,    0.5,    0.5,    1.0 ),
 				new SkillInfo(  1, "Anatomy",           0.0,    0.0,    0.0,    "Biologist",    null,   0.15,   0.15,   0.7,    1.0 ),
@@ -658,8 +658,7 @@ namespace Server
 				new SkillInfo( 46, "Meditation",        0.0,    0.0,    0.0,    "Stoic",    null,   0.0,    0.0,    0.0,    1.0 ),
 				new SkillInfo( 47, "Stealth",           0.0,    0.0,    0.0,    "Rogue",    null,   0.0,    0.0,    0.0,    1.0 ),
 				new SkillInfo( 48, "Remove Trap",       0.0,    0.0,    0.0,    "Trap Specialist",  null,   0.0,    0.0,    0.0,    1.0 ),
-				new SkillInfo( 49, "Necromancy",        0.0,    0.0,    0.0,    "Necromancer",  null,   0.0,    0.0,    0.0,    1.0 ),
-				new SkillInfo( 50, "Focus",         0.0,    0.0,    0.0,    "Driven",   null,   0.0,    0.0,    0.0,    1.0 ),
+				new SkillInfo( 49, "Focus",         0.0,    0.0,    0.0,    "Driven",   null,   0.0,    0.0,    0.0,    1.0 )
 			};
 
 		public static SkillInfo[] Table
@@ -927,7 +926,7 @@ namespace Server
 			{
 				SkillInfo info = SkillInfo.Table[skillID];
 
-				if (info.Callback != null)
+				if (info?.Callback != null)
 				{
 					if (Core.TickCount - from.NextSkillTime >= 0 && from.Spell == null && Core.TickCount - from.NextSkillTimeSpec[info.SkillID] >= 0)
 					{

@@ -1,6 +1,9 @@
 using System;
 using System.Collections.Generic;
+using System.IO.MemoryMappedFiles;
 using Server;
+using Server.Items;
+using Server.Misc;
 using Server.Mobiles;
 
 namespace Server.Engines.ConPVP
@@ -287,12 +290,12 @@ namespace Server.Engines.ConPVP
 			{
 				m_Zone = value;
 
-				if (m_Zone.Start != Point2D.Zero && m_Zone.End != Point2D.Zero && m_OutsideFacet != null)
+				if (m_Zone.Start != Point2D.Zero && m_Zone.End != Point2D.Zero && m_Facet != null)
 				{
 					if (m_Region != null)
 						m_Region.Unregister();
 
-					m_Region = new SafeZone(m_Zone, m_Outside, m_OutsideFacet, m_IsGuarded);
+					m_Region = new SafeZone(m_Zone, m_Outside, m_Facet, m_IsGuarded);
 				}
 				else
 				{
@@ -318,8 +321,8 @@ namespace Server.Engines.ConPVP
 				if (m_Region != null)
 					m_Region.Unregister();
 
-				if (m_Zone.Start != Point2D.Zero && m_Zone.End != Point2D.Zero && m_OutsideFacet != null)
-					m_Region = new SafeZone(m_Zone, m_Outside, m_OutsideFacet, m_IsGuarded);
+				if (m_Zone.Start != Point2D.Zero && m_Zone.End != Point2D.Zero && m_Facet != null)
+					m_Region = new SafeZone(m_Zone, m_Outside, m_Facet, m_IsGuarded);
 				else
 					m_Region = null;
 			}
@@ -341,7 +344,7 @@ namespace Server.Engines.ConPVP
 		public bool IsOccupied { get { return (m_Players.Count > 0); } }
 
 		[CommandProperty(AccessLevel.GameMaster)]
-		public ArenaStartPoints Points { get { return m_Points; } set { } }
+		public ArenaStartPoints Points { get { return m_Points; } set { m_Points = value; } }
 
 		public Item Teleporter { get { return m_Teleporter; } set { m_Teleporter = value; } }
 
@@ -506,7 +509,7 @@ namespace Server.Engines.ConPVP
 				case 9:
 					{
 						m_SpectatorIn = reader.ReadPoint3D();
-						
+
 
 						goto case 8;
 					}
@@ -588,8 +591,8 @@ namespace Server.Engines.ConPVP
 					}
 			}
 
-			if (m_Zone.Start != Point2D.Zero && m_Zone.End != Point2D.Zero && m_OutsideFacet != null)
-				m_Region = new SafeZone(m_Zone, m_Outside, m_OutsideFacet, m_IsGuarded);
+			if (m_Zone.Start != Point2D.Zero && m_Zone.End != Point2D.Zero && m_Facet != null)
+				m_Region = new SafeZone(m_Zone, m_Outside, m_Facet, m_IsGuarded);
 
 			if (IsOccupied)
 				Timer.DelayCall(TimeSpan.FromSeconds(2.0), new TimerCallback(Evict));
@@ -717,6 +720,46 @@ namespace Server.Engines.ConPVP
 		private static List<Arena> m_Arenas = new List<Arena>();
 
 		public static List<Arena> Arenas { get { return m_Arenas; } }
+
+		public static Arena CreateInstance()
+		{
+			Arena arenaInstance = new Arena();
+			arenaInstance.CreateMapInstance();
+			arenaInstance.Bounds = new Rectangle2D(10, 10, 17, 17);
+			arenaInstance.Zone = new Rectangle2D(9, 28, 18, 18);
+			arenaInstance.Wall = new Point3D(18, 18, 0);
+			arenaInstance.Points = new ArenaStartPoints(new Point3D[8] {
+				new Point3D(12, 18, 0),
+				new Point3D(24, 18, 0),
+				new Point3D(18, 12, 0),
+				new Point3D(18, 24, 0),
+				new Point3D(12, 12, 0),
+				new Point3D(24, 24, 0),
+				new Point3D(12, 24, 0),
+				new Point3D(24, 12, 0)
+			});
+			arenaInstance.GateOut = new Point3D(17, 36, 22);
+			arenaInstance.GateIn = new Point3D(17, 30, 22);
+
+			//ArenaController arenaController = new ArenaController();
+			//arenaController.Map = arenaInstance.Facet;
+			//arenaController.Arena = arenaInstance;
+
+			Arenas.Add(arenaInstance);
+			return arenaInstance;
+		}
+
+		private void CreateMapInstance()
+		{
+			var arenaMap = MapDefinitions.RegisterInstance(1, 7168, 4096, 1, "Arena", MapRules.FeluccaRules);
+			this.Facet = arenaMap;
+		}
+		public void Unregister()
+		{
+			var map = this.Facet;
+			this.Facet = null;
+			MapDefinitions.UnregisterInstance(map);
+		}
 
 		public static Arena FindArena(List<Mobile> players)
 		{

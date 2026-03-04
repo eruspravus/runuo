@@ -169,6 +169,7 @@ namespace Server
 
 		private Point3D m_GoLocation;
 		private MusicName m_Music;
+		private bool isFreeConsume;
 
 		public string Name { get { return m_Name; } }
 		public Map Map { get { return m_Map; } }
@@ -186,6 +187,8 @@ namespace Server
 
 		public bool IsDefault { get { return m_Map.DefaultRegion == this; } }
 		public virtual MusicName DefaultMusic { get { return m_Parent != null ? m_Parent.Music : MusicName.Invalid; } }
+
+		public virtual bool IsFreeConsume { get => isFreeConsume; protected set => isFreeConsume = value; }
 
 		public Region(string name, Map map, int priority, params Rectangle2D[] area) : this(name, map, priority, ConvertTo3D(area))
 		{

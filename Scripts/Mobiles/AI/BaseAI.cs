@@ -31,7 +31,8 @@ namespace Server.Mobiles
 		AI_Berserk,
 		AI_Predator,
 		AI_Thief,
-		AI_NPC_Animated
+		AI_NPC_Animated,
+		Dummy_Bandage
 	}
 
 	public enum ActionType

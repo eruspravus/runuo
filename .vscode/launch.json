@@ -3,13 +3,13 @@
     // Hover to view descriptions of existing attributes.
     // For more information, visit: https://go.microsoft.com/fwlink/?linkid=830387
     "version": "0.2.0",
-    "configurations": [
+    "configurations": [          
         {
             "name": ".NET Core Launch (console)",
             "type": "coreclr",
             "request": "launch",
             "preLaunchTask": "build",
-            "program": "${workspaceFolder}/bin/Debug/net7.0/CoreServer.dll",
+            "program": "${workspaceFolder}/bin/Debug/latest/CoreServer.dll",
             "args": [],
             "cwd": "${workspaceFolder}",
             "console": "internalConsole",
@@ -17,9 +17,9 @@
             "justMyCode": false,
             "symbolOptions": {
                 "searchPaths": [
-                    "${workspaceFolder}/bin/Debug/net7.0/",
+                    "${workspaceFolder}/bin/Debug/latest/",
                     "${workspaceFolder}/bin/Debug/",
-                    "./bin/Debug/net7.0/",
+                    "./bin/Debug/latest/",
                     "/usr/share/dotnet/shared/Microsoft.NETCore.App/"
                 ],
                 "searchMicrosoftSymbolServer": true,

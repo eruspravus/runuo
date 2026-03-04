@@ -436,7 +436,7 @@ namespace Server.Spells
 
 			int noto = Notoriety.Compute( from, to );
 
-			return (noto != Notoriety.Innocent || from.Karma > Titles.RedKarma);
+			return (noto != Notoriety.Innocent || from.Karma <= Titles.RedKarma);
 		}
 
 		private static int[] m_Offsets = new int[]

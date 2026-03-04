@@ -56,7 +56,7 @@ namespace Server.Items
 
 						BasePotion.PlayDrinkEffect( from );
 
-						if ( !Engines.ConPVP.DuelContext.IsFreeConsume( from ) )
+						if ( !Engines.ConPVP.DuelContext.IsFreeConsume( from ) && !from.Region.IsFreeConsume )
 							this.Consume();
 
 						Timer.DelayCall( TimeSpan.FromSeconds( Delay ), new TimerStateCallback( ReleaseHealLock ), from );

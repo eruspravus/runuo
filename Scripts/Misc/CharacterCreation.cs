@@ -728,7 +728,7 @@ namespace Server.Misc
 		}
 
 		private static readonly CityInfo m_NewHavenInfo = new CityInfo("New Haven", "The Bountiful Harvest Inn", 3503, 2574, 14, Map.Felucca);
-		private static readonly CityInfo britainClassicInn = new CityInfo("New Haven", "The Bountiful Harvest Inn", 1495, 1630, 10, Map.Felucca);
+		private static readonly CityInfo britainClassicInn = new CityInfo("Britain", "The Bountiful Harvest Inn", 1495, 1630, 10, Map.Felucca);
 
 		private static CityInfo GetStartLocation(CharacterCreatedEventArgs args)
 		{

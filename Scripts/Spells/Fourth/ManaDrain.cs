@@ -8,7 +8,7 @@ namespace Server.Spells.Fourth
 	public class ManaDrainSpell : MagerySpell
 	{
 		private static SpellInfo m_Info = new SpellInfo(
-				"Mana Drain", "Ort Rel",
+				"Magic Drain", "Ort Rel",
 				215,
 				9031,
 				Reagent.BlackPearl,
@@ -18,18 +18,18 @@ namespace Server.Spells.Fourth
 
 		public override SpellCircle Circle { get { return SpellCircle.Fourth; } }
 
-		public ManaDrainSpell( Mobile caster, Item scroll ) : base( caster, scroll, m_Info )
+		public ManaDrainSpell(Mobile caster, Item scroll) : base(caster, scroll, m_Info)
 		{
 		}
 
 		public override void OnCast()
 		{
-			Caster.Target = new InternalTarget( this );
+			Caster.Target = new InternalTarget(this);
 		}
 
 		private static Dictionary<Mobile, Timer> m_Table = new Dictionary<Mobile, Timer>();
 
-		private void AosDelay_Callback( object state )
+		/*private void AosDelay_Callback( object state )
 		{
 			object[] states = (object[])state;
 
@@ -45,26 +45,26 @@ namespace Server.Spells.Fourth
 			}
 
 			m_Table.Remove( m );
-		}
+		}*/
 
-		public void Target( Mobile m )
+		public void Target(Mobile m)
 		{
-			if ( !Caster.CanSee( m ) )
+			if (!Caster.CanSee(m))
 			{
-				Caster.SendLocalizedMessage( 500237 ); // Target can not be seen.
+				Caster.SendLocalizedMessage(500237); // Target can not be seen.
 			}
-			else if ( CheckHSequence( m ) )
+			else if (CheckHSequence(m))
 			{
-				SpellHelper.Turn( Caster, m );
+				SpellHelper.Turn(Caster, m);
 
-				SpellHelper.CheckReflect( (int)this.Circle, Caster, ref m );
+				SpellHelper.CheckReflect((int)this.Circle, Caster, ref m);
 
-				if ( m.Spell != null )
+				if (m.Spell != null)
 					m.Spell.OnCasterHurt();
 
 				m.Paralyzed = false;
 
-				if ( Core.AOS )
+				/*if ( Core.AOS )
 				{
 					int toDrain = 40 + (int)(GetDamageSkill( Caster ) - GetResistSkill( m ));
 
@@ -87,45 +87,44 @@ namespace Server.Spells.Fourth
 					}
 				}
 				else
+				{*/
+				if (CheckResisted(m))
+					m.SendLocalizedMessage(501783); // You feel yourself resisting magical energy.
+				else
 				{
-					if ( CheckResisted( m ) )
-						m.SendLocalizedMessage( 501783 ); // You feel yourself resisting magical energy.
-					else if ( m.Mana >= 100 )
-						m.Mana -= Utility.Random( 1, 100 );
-					else
-						m.Mana -= Utility.Random( 1, m.Mana );
+					if (m.MeleeDamageAbsorb > 0)
+						m.MagicDamageAbsorb = 0;
 
-					m.FixedParticles( 0x374A, 10, 15, 5032, EffectLayer.Head );
-					m.PlaySound( 0x1F8 );
+					Second.ProtectionSpell.Registry.Remove(m);
+					DefensiveSpell.Nullify(m);
+
+					m.FixedParticles(0x374A, 10, 15, 5032, EffectLayer.Head);
+					m.PlaySound(0x1F8);
 				}
+				//}
 
-				HarmfulSpell( m );
+				HarmfulSpell(m);
 			}
 
 			FinishSequence();
-		}
-
-		public override double GetResistPercent( Mobile target )
-		{
-			return 99.0;
 		}
 
 		private class InternalTarget : Target
 		{
 			private ManaDrainSpell m_Owner;
 
-			public InternalTarget( ManaDrainSpell owner ) : base(Spell.DefaultRange,  false, TargetFlags.Harmful )
+			public InternalTarget(ManaDrainSpell owner) : base(Spell.DefaultRange, false, TargetFlags.Harmful)
 			{
 				m_Owner = owner;
 			}
 
-			protected override void OnTarget( Mobile from, object o )
+			protected override void OnTarget(Mobile from, object o)
 			{
-				if ( o is Mobile )
-					m_Owner.Target( (Mobile)o );
+				if (o is Mobile)
+					m_Owner.Target((Mobile)o);
 			}
 
-			protected override void OnTargetFinish( Mobile from )
+			protected override void OnTargetFinish(Mobile from)
 			{
 				m_Owner.FinishSequence();
 			}

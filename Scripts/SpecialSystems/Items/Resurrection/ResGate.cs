@@ -7,7 +7,7 @@ namespace Server.Items
 	{
 		public override string DefaultName
 		{
-			get { return "a resurrection gate"; }
+			get { return "a refresh gate"; }
 		}
 
 		[Constructable]
@@ -31,6 +31,14 @@ namespace Server.Items
 
 				m.CloseGump( typeof( ResurrectGump ) );
 				m.SendGump( new ResurrectGump( m ) );
+			}
+			else if (m.Alive)
+			{
+				m.Poison = null;
+				m.Hits = m.HitsMax;
+				m.Stam = m.StamMax;
+				m.Mana = m.ManaMax;
+				m.Criminal = false;
 			}
 			else
 			{

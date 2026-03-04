@@ -221,6 +221,7 @@ namespace Server.Engines.ConPVP
 		private bool m_Ready;
 		private Participant m_Participant;
 		private int bet, orgHits, orgStam, orgMana;
+		private Point3D orgLocation;
 
 
 		public Mobile Mobile { get { return m_Mobile; } }
@@ -239,6 +240,10 @@ namespace Server.Engines.ConPVP
 		public int StartMana
 		{
 			get { return orgMana; }
+		}
+		public Point3D StartLocation
+		{
+			get { return orgLocation; }
 		}
 
 		public List<Item> Items { get; internal set; }
@@ -263,9 +268,16 @@ namespace Server.Engines.ConPVP
 			TimeSpan autoTieSpan = TimeSpan.FromMinutes(DuelContext.AutoTieMinutes);
 			DuelTemplate template = pm.GetCurrentTemplate();
 
+			foreach (var skill in pm.Skills)
+			{
+				if (skill.Base > 0 && !template.Skills.ContainsKey(skill.SkillName))
+				{
+					pm.AddSkillMod(new DuelSkillMod(pm, skill.SkillName, false, -skill.Base, autoTieSpan));
+				}
+			}
 			foreach (var skillPair in template.Skills)
 			{
-				pm.AddSkillMod(new TimedSkillMod(skillPair.Key, false, skillPair.Value, autoTieSpan));
+				pm.AddSkillMod(new DuelSkillMod(pm, skillPair.Key, false, skillPair.Value, autoTieSpan));
 			}
 
 			/*pm.AddSkillMod(new TimedSkillMod(SkillName.Magery, false, 100.0, autoTieSpan));
@@ -276,14 +288,15 @@ namespace Server.Engines.ConPVP
 			pm.AddSkillMod(new TimedSkillMod(SkillName.Anatomy, false, 100.0, autoTieSpan));
 			pm.AddSkillMod(new TimedSkillMod(SkillName.Healing, false, 100.0, autoTieSpan));*/
 
+			orgLocation = pm.Location;
+
 			orgHits = pm.Hits;
 			orgStam = pm.Stam;
 			orgMana = pm.Mana;
 
-			pm.AddStatMod(new StatMod(StatType.Str, "DuelStr", template.Str - pm.RawStr, TimeSpan.FromMinutes(DuelContext.AutoTieMinutes)));
-			pm.AddStatMod(new StatMod(StatType.Dex, "DuelDex", template.Dex - pm.RawDex, TimeSpan.FromMinutes(DuelContext.AutoTieMinutes)));
-			pm.AddStatMod(new StatMod(StatType.Int, "DuelInt", template.Int - pm.RawInt, TimeSpan.FromMinutes(DuelContext.AutoTieMinutes)));
-
+			pm.AddStatMod(new DuelStatMod(pm, StatType.Str, "DuelStr", template.Str - pm.RawStr, TimeSpan.FromMinutes(DuelContext.AutoTieMinutes)));
+			pm.AddStatMod(new DuelStatMod(pm, StatType.Dex, "DuelDex", template.Dex - pm.RawDex, TimeSpan.FromMinutes(DuelContext.AutoTieMinutes)));
+			pm.AddStatMod(new DuelStatMod(pm, StatType.Int, "DuelInt", template.Int - pm.RawInt, TimeSpan.FromMinutes(DuelContext.AutoTieMinutes)));
 
 			pm.Hits = pm.HitsMax;
 			pm.Stam = pm.StamMax;
@@ -291,6 +304,31 @@ namespace Server.Engines.ConPVP
 		}
 	}
 
+	public class DuelStatMod : StatMod
+	{
+		PlayerMobile m_DuelPlayer;
+		public DuelStatMod(PlayerMobile duelplayer, StatType type, string name, int offset, TimeSpan duration) : base(type, name, offset, duration)
+		{
+			m_DuelPlayer = duelplayer;
+		}
 
+		public override bool HasElapsed()
+		{
+			return base.HasElapsed() || m_DuelPlayer.DuelContext == null;
+		}
+	}
+	public class DuelSkillMod : TimedSkillMod
+	{
+		PlayerMobile m_DuelPlayer;
+		public DuelSkillMod(PlayerMobile duelplayer, SkillName skill, bool relative, double value, TimeSpan delay) : base(skill, relative, value, delay)
+		{
+			m_DuelPlayer = duelplayer;
+		}
+
+		public override bool CheckCondition()
+		{
+			return base.CheckCondition() && (m_DuelPlayer.DuelContext != null);
+		}
+	}
 
 }

@@ -14,8 +14,8 @@ namespace Server.Misc
 		public const int MinKarma = -150000;
 		public const int MaxKarma = 150000;
 
-		public static readonly int RedKarma = -5000;
-		public static readonly int GrayKarma = -1250;
+		public static readonly int RedKarma = -100000;
+		public static readonly int GrayKarma = -10000;
 
 		public static void AwardFame( Mobile m, int offset, bool message )
 		{

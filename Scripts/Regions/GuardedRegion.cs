@@ -211,7 +211,7 @@ namespace Server.Regions
 			if ( IsDisabled() )
 				return;
 
-			if (!AllowReds && m.Karma > Titles.RedKarma)
+			if (!AllowReds && m.Karma <= Titles.RedKarma)
 			{
 				CheckGuardCandidate(m);
 			}
@@ -376,7 +376,7 @@ namespace Server.Regions
 			if ( m is BaseGuard || !m.Alive || m.AccessLevel > AccessLevel.Player || m.Blessed || ( m is BaseCreature && ((BaseCreature)m).IsInvulnerable ) || IsDisabled() )
 				return false;
 
-			return (!AllowReds && m.Karma > Titles.RedKarma) || m.Criminal;
+			return (!AllowReds && m.Karma <= Titles.RedKarma) || m.Criminal;
 		}
 
 		private class GuardTimer : Timer

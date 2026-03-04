@@ -1,4 +1,5 @@
 using System;
+using System.ComponentModel;
 using System.IO;
 using System.Net;
 using System.Net.NetworkInformation;
@@ -38,16 +39,14 @@ namespace Server.Misc
 		 * firewalls) or specific IP adddresses you can do so by modifying the file SocketOptions.cs found in this directory.
 		 */
 
-		public static readonly string ServerName = "Facet of Felucca";
-		public static readonly ServerListInfo[] ServerListInfos = new ServerListInfo[] {
-			new ServerListInfo() { Name = "Facet of Felucca", Address = "192.168.25.100:2593"},
-			new ServerListInfo() { Name = "Test Server", Address = "192.168.25.100:2594"}
-		};
+		public static readonly string ServerName = "Legacy Ultima Online";
+		public static List<ServerListInfo> ServerListInfos = new List<ServerListInfo>(10);
 
 		public class ServerListInfo
 		{
 			public string Name { get; set; }
 			public string Address { get; set; }
+			public string LocalAddress { get; set; }
 			public IPEndPoint EndPoint
 			{
 				get
@@ -55,12 +54,43 @@ namespace Server.Misc
 					return IPEndPoint.Parse(Address);
 				}
 			}
+			public IPEndPoint LocalEndPoint
+			{
+				get
+				{
+					return IPEndPoint.Parse(LocalAddress);
+				}
+			}
 		}
 
 
 		public static void Initialize()
 		{
+			LoadServerList();
+
 			EventSink.ServerList += new ServerListEventHandler(EventSink_ServerList);
+		}
+
+		private static void LoadServerList()
+		{
+			try
+			{
+				string serverListText = File.ReadAllText("Data/serverlist");
+				if (!string.IsNullOrEmpty(serverListText))
+				{
+					string[] servers = serverListText.Split(Environment.NewLine, StringSplitOptions.RemoveEmptyEntries);
+					foreach (var server in servers)
+					{
+						string[] serverInfo = server.Split(";", StringSplitOptions.TrimEntries);
+						ServerListInfos.Add(new ServerListInfo() { Name = serverInfo[0], Address = serverInfo[1], LocalAddress = serverInfo[2] });
+					}
+				}
+			}
+			catch (System.Exception)
+			{
+
+				throw;
+			}
 		}
 
 		//private static IPAddress m_PublicAddress;
@@ -83,10 +113,12 @@ namespace Server.Misc
 					if (!IsPrivateNetwork(ipep.Address) && m_PublicAddress != null)
 						localAddress = m_PublicAddress;
 				}*/
-
-				for (int i = 0; i < ServerListInfos.Length; i++)
+				
+				var ipep = (IPEndPoint)e.State.Socket.RemoteEndPoint;
+				bool isPrivateNetwork = IsPrivateNetwork(ipep.Address);
+				foreach (var server in ServerListInfos)
 				{
-					e.AddServer(ServerListInfos[i].Name, ServerListInfos[i].EndPoint);
+					e.AddServer(server.Name, isPrivateNetwork ? server.LocalEndPoint : server.EndPoint);
 				}
 			}
 			catch

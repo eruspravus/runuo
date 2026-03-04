@@ -1,4 +1,4 @@
-/*using System;
+using System;
 using Server;
 using Server.Accounting;
 
@@ -13,15 +13,15 @@ namespace Server.Misc
 				Console.WriteLine( "This server has no accounts." );
 				Console.Write( "Do you want to create the owner account now? (y/n)" );
 
-				if( Console.ReadKey( true ).Key == ConsoleKey.Y )
+				if (Console.In.ReadLineAsync().GetAwaiter().GetResult() == "y") //  ( Console.Read() == (int)ConsoleKey.Y )
 				{
 					Console.WriteLine();
 
 					Console.Write( "Username: " );
-					string username = Console.ReadLine();
+					string username = Console.In.ReadLineAsync().GetAwaiter().GetResult();
 
 					Console.Write( "Password: " );
-					string password = Console.ReadLine();
+					string password = Console.In.ReadLineAsync().GetAwaiter().GetResult();
 
 					Account a = new Account( username, password );
 					a.AccessLevel = AccessLevel.Owner;
@@ -37,4 +37,4 @@ namespace Server.Misc
 			}
 		}
 	}
-}*/
+}

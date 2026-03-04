@@ -28,8 +28,10 @@ namespace Server.Items
 
 	public abstract class BaseCurePotion : BasePotion
 	{
+		public static readonly double CureDelay = 3D;
+
 		public abstract CureLevelInfo[] LevelInfo { get; }
-		public abstract double Delay { get; }
+		public virtual double Delay { get { return BaseCurePotion.CureDelay; } }
 
 		public BaseCurePotion(PotionEffect effect) : base(0xF07, effect)
 		{
@@ -102,7 +104,7 @@ namespace Server.Items
 					from.FixedParticles(0x373A, 10, 15, 5012, EffectLayer.Waist);
 					from.PlaySound(0x1E0);
 
-					if (!Engines.ConPVP.DuelContext.IsFreeConsume(from))
+					if (!Engines.ConPVP.DuelContext.IsFreeConsume(from) && !from.Region.IsFreeConsume)
 						this.Consume();
 
 					Timer.DelayCall(TimeSpan.FromSeconds(Delay), new TimerStateCallback(ReleaseCureLock), from);
@@ -110,6 +112,7 @@ namespace Server.Items
 				else
 				{
 					from.LocalOverheadMessage(Network.MessageType.Regular, 0x22, 500235); // You must wait 10 seconds before using another healing potion.
+					//from.PrivateOverheadMessage(Network.MessageType.Regular, 0x22, false, $"", from.NetState);
 				}
 			}
 			else

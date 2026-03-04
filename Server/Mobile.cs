@@ -69,25 +69,23 @@ namespace Server
 
 		public override bool CheckCondition()
 		{
-			return (DateTime.UtcNow < m_Expire);
-		}
+			return (!Owner.Deleted && DateTime.UtcNow < m_Expire);
+		}		
 	}
 
 	public class EquipedSkillMod : SkillMod
 	{
 		private Item m_Item;
-		private Mobile m_Mobile;
-
 		public EquipedSkillMod(SkillName skill, bool relative, double value, Item item, Mobile mobile)
 			: base(skill, relative, value)
 		{
+			Owner = mobile;
 			m_Item = item;
-			m_Mobile = mobile;
 		}
 
 		public override bool CheckCondition()
 		{
-			return (!m_Item.Deleted && !m_Mobile.Deleted && m_Item.Parent == m_Mobile);
+			return (!m_Item.Deleted && !Owner.Deleted && m_Item.Parent == Owner);
 		}
 	}
 
@@ -100,7 +98,7 @@ namespace Server
 
 		public override bool CheckCondition()
 		{
-			return true;
+			return !Owner?.Deleted ?? false;
 		}
 	}
 
@@ -323,7 +321,7 @@ namespace Server
 		public string Name { get { return m_Name; } }
 		public int Offset { get { return m_Offset; } }
 
-		public bool HasElapsed()
+		public virtual bool HasElapsed()
 		{
 			if (m_Duration == TimeSpan.Zero)
 				return false;
@@ -10108,7 +10106,6 @@ namespace Server
 
 		internal int m_TypeRef;
 
-		private static int SkillCount = Enum.GetValues(typeof(SkillName)).Length;
 		public Mobile(Serial serial)
 		{
 			m_Region = Map.Internal.DefaultRegion;
@@ -10116,7 +10113,7 @@ namespace Server
 			m_Aggressors = new List<AggressorInfo>();
 			m_Aggressed = new List<AggressorInfo>();
 			m_NextSkillTime = Core.TickCount;
-			m_NextSkillTimeSpec = new long[SkillCount];
+			m_NextSkillTimeSpec = new long[SkillInfo.Table.Length];
 			m_DamageEntries = new List<DamageEntry>();
 
 			Type ourType = this.GetType();
@@ -10133,6 +10130,7 @@ namespace Server
 		{
 			m_Region = Map.Internal.DefaultRegion;
 			m_Serial = Server.Serial.NewMobile;
+			m_NextSkillTimeSpec = new long[SkillInfo.Table.Length];
 
 			DefaultMobileInit();
 

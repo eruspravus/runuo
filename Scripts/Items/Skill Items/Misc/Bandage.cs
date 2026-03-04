@@ -130,7 +130,7 @@ namespace Server.Items
 					{
 						if (BandageContext.BeginHeal(from, (Mobile)targeted) != null)
 						{
-							if (!Engines.ConPVP.DuelContext.IsFreeConsume(from))
+							if (!Engines.ConPVP.DuelContext.IsFreeConsume(from) && !from.Region.IsFreeConsume)
 								m_Bandage.Consume();
 						}
 					}

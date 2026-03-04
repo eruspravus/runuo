@@ -66,7 +66,7 @@ namespace Server.Engines.CannedEvil
 				{																											// Forest Lord
 					new Type[]{ typeof( Pixie ), typeof( ShadowWisp ) },													// Level 1
 					new Type[]{ typeof( Kirin ), typeof( Wisp ) },															// Level 2
-					new Type[]{ typeof( Centaur ), typeof( Unicorn ) },														// Level 3
+					new Type[]{ typeof( Nightmare ), typeof( Unicorn ) },														// Level 3
 					new Type[]{ typeof( EtherealWarrior ), typeof( SerpentineDragon ) }										// Level 4
 				} ),
 				new ChampionSpawnInfo( "Vermin Horde", typeof( Barracoon ), new string[]{ "Adversary", "Subjugator", "Eradicator" }, new Type[][]	// Vermin Horde
@@ -85,6 +85,13 @@ namespace Server.Engines.CannedEvil
 					new Type[]{ typeof( BoneMagi ), typeof( Mummy ), typeof( SkeletalMage ) },								// Level 2
 					new Type[]{ typeof( BoneKnight ), typeof( Lich ), typeof( SkeletalKnight ) },							// Level 3
 					new Type[]{ typeof( LichLord ), typeof( RottingCorpse ) }												// Level 4
+				} ),
+				new ChampionSpawnInfo( "Elemental", typeof( Neira ), new string[]{ "Scourge", "Punisher", "Nemesis" }, new Type[][]	
+				{																											
+					new Type[]{ typeof( EarthElemental ), typeof( SnowElemental ) },											// Level 1
+					new Type[]{ typeof( AirElemental ), typeof( WaterElemental ), typeof( IceElemental ) },								// Level 2
+					new Type[]{ typeof( Efreet ), typeof( FireElemental ) },							// Level 3
+					new Type[]{ typeof( AcidElemental ), typeof( BloodElemental ), typeof( PoisonElemental )  }												// Level 4
 				} )
 				//new ChampionSpawnInfo( "Sleeping Dragon", typeof( Serado ), new string[]{ "Rival", "Challenger", "Antagonist" } , new Type[][]
 				//{																											// Unholy Terror

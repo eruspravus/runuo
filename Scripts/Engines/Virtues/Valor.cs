@@ -95,7 +95,7 @@ namespace Server
 						}
 					}
 
-					if( from.Virtues.GetValue( (int)VirtueName.Valor ) >= needed )
+					if( from.Virtues.GetValue( (int)VirtueName.Valor ) >= needed || from.AccessLevel >= AccessLevel.GameMaster)
 					{
 						VirtueHelper.Atrophy( from, VirtueName.Valor, consumed );
 						from.SendLocalizedMessage( 1054037 ); // Your challenge is heard by the Champion of this region! Beware its wrath!

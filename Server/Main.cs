@@ -453,7 +453,8 @@ namespace Server
 			Version ver = m_Assembly.GetName().Version;
 
 			// Added to help future code support on forums, as a 'check' people can ask for to it see if they recompiled core or not
-			Console.WriteLine("RunUO - [https://github.com/runuo/] Version {0}.{1}.{2}.{3}", ver.Major, ver.Minor, ver.Build, ver.Revision);
+			Console.WriteLine("FaF Server - [TBA] Version 0.0.0.3");
+			Console.WriteLine("Based of RunUO - [https://github.com/runuo/] Version {0}.{1}.{2}.{3}", ver.Major, ver.Minor, ver.Build, ver.Revision);
 			Console.WriteLine("Core: Running on .NET Framework Version {0}.{1}.{2}", Environment.Version.Major, Environment.Version.Minor, Environment.Version.Build);
 
 			string s = Arguments;
@@ -508,7 +509,7 @@ namespace Server
 			ScriptCompiler.Invoke("Configure");
 
 			Region.Load();
-			World.Load();
+			World.Load();	
 
 			ScriptCompiler.Invoke("Initialize");
 

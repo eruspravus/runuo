@@ -36,10 +36,11 @@ namespace Server
 	public static class World
 	{
 
-		private static Dictionary<Serial, Mobile> m_Mobiles;
-		private static Dictionary<Serial, Item> m_Items;
-		private static Queue<Item> m_ChangedItems;
-		private static Queue<Item> m_RemovedItems;
+		private static Dictionary<Serial, Mobile> m_Mobiles = new Dictionary<Serial, Mobile>();
+		private static Dictionary<Serial, Item> m_Items = new Dictionary<Serial, Item>();
+		private static List<Item> m_ChangedItems = new List<Item>();
+		private static Queue<Item> m_RemovedItems = new Queue<Item>();
+		private static Queue<Mobile> m_RemovedMobiles = new Queue<Mobile>();
 
 		private static bool m_Loading;
 		private static bool m_Loaded;
@@ -59,7 +60,7 @@ namespace Server
 
 		public readonly static string ItemIndexPath = Path.Combine("Saves/Items/", "Items.idx");
 		public readonly static string ItemTypesPath = Path.Combine("Saves/Items/", "Items.tdb");
-		public readonly static string ItemDataPath = Path.Combine("Saves/Items/", "Items.bin");
+		public readonly static string ItemDataPath = "Saves/Items/"; //Path.Combine("Saves/Items/", "Items.bin");
 
 		public readonly static string GuildIndexPath = Path.Combine("Saves/Guilds/", "Guilds.idx");
 		public readonly static string GuildDataPath = Path.Combine("Saves/Guilds/", "Guilds.bin");
@@ -79,20 +80,20 @@ namespace Server
 
 		public static Dictionary<Serial, Mobile> Mobiles
 		{
-			get { return m_Mobiles; }
+			get { return m_Mobiles; } internal set { m_Mobiles = value; }
 		}
 
 		public static Dictionary<Serial, Item> Items
 		{
-			get { return m_Items; }
+			get { return m_Items; } internal set { m_Items = value; }
 		}
-		public static Queue<Item> SliceChangedItems()
+		public static List<Item> SliceChangedItems()
 		{
-			Queue<Item> changedItems;
+			List<Item> changedItems;
 			lock (m_ChangedItems)
 			{
 				changedItems = m_ChangedItems;
-				m_ChangedItems = new Queue<Item>();
+				m_ChangedItems = new List<Item>();
 			}
 			return changedItems;
 		}
@@ -102,7 +103,7 @@ namespace Server
 				return;
 
 			lock (m_ChangedItems)
-				m_ChangedItems.Enqueue(changingItem);
+				m_ChangedItems.Add(changingItem);
 		}
 		public static Queue<Item> SliceRemovedItems()
 		{
@@ -113,10 +114,21 @@ namespace Server
 				m_RemovedItems = new Queue<Item>();
 			}
 			return removedItems;
+		}		
+		public static Queue<Mobile> SliceRemovedMobiles()
+		{
+			Queue<Mobile> removedMobiles;
+			lock (m_RemovedMobiles)
+			{
+				removedMobiles = m_RemovedMobiles;
+				m_RemovedMobiles = new Queue<Mobile>();
+			}
+			return removedMobiles;
 		}
 
 		public static bool OnDelete(IEntity entity)
 		{
+			Console.WriteLine($"World.OnDelete {(int)entity.Serial} ({entity})");
 			if (m_Saving || m_Loading)
 			{
 				if (m_Saving)
@@ -161,19 +173,29 @@ namespace Server
 			Broadcast(hue, ascii, String.Format(format, args));
 		}
 
-		private interface IEntityEntry
+		public interface IEntityEntry
 		{
 			Serial Serial { get; }
 			int TypeID { get; }
+			byte[] Data { get; }
 			//long Position { get; }
 			//int Length { get; }
 		}
 
-		private sealed class GuildEntry : IEntityEntry
+		public sealed class GuildEntry : IEntityEntry
 		{
 			private BaseGuild m_Guild;
 			private long m_Position;
 			private int m_Length;
+			public byte[] m_Data;
+
+			public byte[] Data
+			{
+				get
+				{
+					return m_Data;
+				}
+			}
 
 			public BaseGuild Guild
 			{
@@ -221,16 +243,33 @@ namespace Server
 				m_Position = pos;
 				m_Length = length;
 			}
+			public GuildEntry(BaseGuild g)
+			{
+				m_Guild = g;
+			}
+			public GuildEntry(BaseGuild g, byte[] data) : this(g)
+			{
+				m_Data = data;
+			}
 		}
 
-		private sealed class ItemEntry : IEntityEntry
+		public sealed class ItemEntry : IEntityEntry
 		{
 			private Item m_Item;
 			private int m_TypeID;
 			private string m_TypeName;
-			//private long m_Position;
-			//private int m_Length;
+			private long m_Position;
+			private int m_Length;
 
+			public byte[] m_Data;
+
+			public byte[] Data
+			{
+				get
+				{
+					return m_Data;
+				}
+			}
 			public Item Item
 			{
 				get
@@ -263,7 +302,7 @@ namespace Server
 				}
 			}
 
-			/*public long Position
+			public long Position
 			{
 				get
 				{
@@ -277,25 +316,41 @@ namespace Server
 				{
 					return m_Length;
 				}
-			}*/
+			}
 
-			public ItemEntry(Item item, int typeID, string typeName) //, long pos, int length)
+			public ItemEntry(Item item, int typeID, string typeName, long pos, int length)
 			{
 				m_Item = item;
 				m_TypeID = typeID;
 				m_TypeName = typeName;
-				//m_Position = pos;
-				//_Length = length;
+				m_Position = pos;
+				m_Length = length;
+			}
+			public ItemEntry(Item item, int typeID, string typeName, byte[] data) //, long pos, int length)
+			{
+				m_Item = item;
+				m_TypeID = typeID;
+				m_TypeName = typeName;
+				m_Data = data;
 			}
 		}
 
-		private sealed class MobileEntry : IEntityEntry
+		public sealed class MobileEntry : IEntityEntry
 		{
 			private Mobile m_Mobile;
 			private int m_TypeID;
 			private string m_TypeName;
 			private long m_Position;
 			private int m_Length;
+			public byte[] m_Data;
+
+			public byte[] Data
+			{
+				get
+				{
+					return m_Data;
+				}
+			}
 
 			public Mobile Mobile
 			{
@@ -353,6 +408,13 @@ namespace Server
 				m_Position = pos;
 				m_Length = length;
 			}
+			public MobileEntry(Mobile mobile, int typeID, string typeName, byte[] data)
+			{
+				m_Mobile = mobile;
+				m_TypeID = typeID;
+				m_TypeName = typeName;
+				m_Data = data;
+			}
 		}
 
 		private static string m_LoadingType;
@@ -360,11 +422,12 @@ namespace Server
 		public static string LoadingType
 		{
 			get { return m_LoadingType; }
+			internal set { m_LoadingType = value; }
 		}
 
 		private static readonly Type[] m_SerialTypeArray = new Type[1] { typeof(Serial) };
 
-		private static List<Tuple<ConstructorInfo, string>> ReadTypes(BinaryReader tdbReader)
+		public static List<Tuple<ConstructorInfo, string>> ReadTypes(BinaryReader tdbReader)
 		{
 			int count = tdbReader.ReadInt32();
 
@@ -432,303 +495,21 @@ namespace Server
 
 			_addQueue = new Queue<IEntity>();
 			_deleteQueue = new Queue<IEntity>();
-
-			int mobileCount = 0, itemCount = 0, guildCount = 0;
-
-			object[] ctorArgs = new object[1];
-
-			List<ItemEntry> items = new List<ItemEntry>();
-			List<MobileEntry> mobiles = new List<MobileEntry>();
-			List<GuildEntry> guilds = new List<GuildEntry>();
-
-			if (File.Exists(MobileIndexPath) && File.Exists(MobileTypesPath))
-			{
-				using (FileStream idx = new FileStream(MobileIndexPath, FileMode.Open, FileAccess.Read, FileShare.Read))
-				{
-					BinaryReader idxReader = new BinaryReader(idx);
-
-					using (FileStream tdb = new FileStream(MobileTypesPath, FileMode.Open, FileAccess.Read, FileShare.Read))
-					{
-						BinaryReader tdbReader = new BinaryReader(tdb);
-
-						List<Tuple<ConstructorInfo, string>> types = ReadTypes(tdbReader);
-
-						mobileCount = idxReader.ReadInt32();
-
-						m_Mobiles = new Dictionary<Serial, Mobile>(mobileCount);
-
-						for (int i = 0; i < mobileCount; ++i)
-						{
-							int typeID = idxReader.ReadInt32();
-							int serial = idxReader.ReadInt32();
-							long pos = idxReader.ReadInt64();
-							int length = idxReader.ReadInt32();
-
-							Tuple<ConstructorInfo, string> objs = types[typeID];
-
-							if (objs == null)
-								continue;
-
-							Mobile m = null;
-							ConstructorInfo ctor = objs.Item1;
-							string typeName = objs.Item2;
-
-							try
-							{
-								ctorArgs[0] = (Serial)serial;
-								m = (Mobile)(ctor.Invoke(ctorArgs));
-							}
-							catch
-							{
-							}
-
-							if (m != null)
-							{
-								mobiles.Add(new MobileEntry(m, typeID, typeName, pos, length));
-								AddMobile(m);
-							}
-						}
-
-						tdbReader.Close();
-					}
-
-					idxReader.Close();
-				}
-			}
-			else
-			{
-				m_Mobiles = new Dictionary<Serial, Mobile>();
-			}
-			Console.WriteLine("World: Mobile Indexes loaded...");
-
-			if (File.Exists(ItemIndexPath) && File.Exists(ItemTypesPath))
-			{
-				using (FileStream idx = new FileStream(ItemIndexPath, FileMode.Open, FileAccess.Read, FileShare.Read))
-				{
-					BinaryReader idxReader = new BinaryReader(idx);
-
-					using (FileStream tdb = new FileStream(ItemTypesPath, FileMode.Open, FileAccess.Read, FileShare.Read))
-					{
-						BinaryReader tdbReader = new BinaryReader(tdb);
-
-						List<Tuple<ConstructorInfo, string>> types = ReadTypes(tdbReader);
-
-						itemCount = idxReader.ReadInt32();
-
-						m_Items = new Dictionary<Serial, Item>(itemCount);
-
-						for (int i = 0; i < itemCount; ++i)
-						{
-							int typeID = idxReader.ReadInt32();
-							int serial = idxReader.ReadInt32();
-							//long pos = idxReader.ReadInt64();
-							//int length = idxReader.ReadInt32();
-
-							Tuple<ConstructorInfo, string> objs = types[typeID];
-
-							if (objs == null)
-								continue;
-
-							Item item = null;
-							ConstructorInfo ctor = objs.Item1;
-							string typeName = objs.Item2;
-
-							try
-							{
-								ctorArgs[0] = (Serial)serial;
-								item = (Item)(ctor.Invoke(ctorArgs));
-							}
-							catch
-							{
-							}
-
-							if (item != null)
-							{
-								items.Add(new ItemEntry(item, typeID, typeName)); //, pos, length));
-								AddItem(item);
-							}
-						}
-
-						tdbReader.Close();
-					}
-
-					idxReader.Close();
-				}
-			}
-			else
-			{
-				m_Items = new Dictionary<Serial, Item>();
-			}
-			m_ChangedItems = new Queue<Item>();
+			m_ChangedItems = new List<Item>();
 			m_RemovedItems = new Queue<Item>();
-			Console.WriteLine("World: Item Indexes loaded...");
 
-			if (File.Exists(GuildIndexPath))
-			{
-				using (FileStream idx = new FileStream(GuildIndexPath, FileMode.Open, FileAccess.Read, FileShare.Read))
-				{
-					BinaryReader idxReader = new BinaryReader(idx);
+			SaveStrategy strategy = SaveStrategy.Acquire();
+			var entries = strategy.LoadIndexes();	
+			var failReport = strategy.Load(entries);
 
-					guildCount = idxReader.ReadInt32();
+			m_LoadingType = null;			
 
-					CreateGuildEventArgs createEventArgs = new CreateGuildEventArgs(-1);
-					for (int i = 0; i < guildCount; ++i)
-					{
-						idxReader.ReadInt32();//no typeid for guilds
-						int id = idxReader.ReadInt32();
-						long pos = idxReader.ReadInt64();
-						int length = idxReader.ReadInt32();
-
-						createEventArgs.Id = id;
-						EventSink.InvokeCreateGuild(createEventArgs);
-						BaseGuild guild = createEventArgs.Guild;
-						if (guild != null)
-							guilds.Add(new GuildEntry(guild, pos, length));
-					}
-
-					idxReader.Close();
-				}
-			}
-			Console.WriteLine("World: Guild Indexes loaded...");
-
-			bool failedMobiles = false, failedItems = false, failedGuilds = false;
-			Type failedType = null;
-			Serial failedSerial = Serial.Zero;
-			Exception failed = null;
-			int failedTypeID = 0;
-
-			if (File.Exists(MobileDataPath))
-			{
-				using (FileStream bin = new FileStream(MobileDataPath, FileMode.Open, FileAccess.Read, FileShare.Read))
-				{
-					BinaryFileReader reader = new BinaryFileReader(new BinaryReader(bin));
-
-					for (int i = 0; i < mobiles.Count; ++i)
-					{
-						MobileEntry entry = mobiles[i];
-						Mobile m = entry.Mobile;
-
-						if (m != null)
-						{
-							reader.Seek(entry.Position, SeekOrigin.Begin);
-
-							try
-							{
-								m_LoadingType = entry.TypeName;
-								m.Deserialize(reader);
-
-								if (reader.Position != (entry.Position + entry.Length))
-									throw new Exception(String.Format("***** Bad serialize on {0} *****", m.GetType()));
-							}
-							catch (Exception e)
-							{
-								mobiles.RemoveAt(i);
-
-								failed = e;
-								failedMobiles = true;
-								failedType = m.GetType();
-								failedTypeID = entry.TypeID;
-								failedSerial = m.Serial;
-
-								break;
-							}
-						}
-					}
-
-					reader.Close();
-				}
-			}
-			Console.WriteLine("World: Mobile Data loaded...");
-
-			if (!failedMobiles) // && File.Exists(ItemDataPath))
-			{
-				Parallel.ForEach(items, entry =>
-				{
-					Item item = entry.Item;
-
-					string serialS = $"{item.Serial:000}";
-					string savePath = "Saves/Items/" + serialS.Substring(serialS.Length - 3) + "/";
-					using FileStream bin = new FileStream(savePath + serialS + ".bin", FileMode.Open, FileAccess.Read, FileShare.Read);
-					BinaryFileReader reader = new BinaryFileReader(new BinaryReader(bin));
-					if (item != null)
-					{
-						//reader.Seek(entry.Position, SeekOrigin.Begin);
-
-						try
-						{
-							m_LoadingType = entry.TypeName;
-							item.Deserialize(reader);
-
-							//if (reader.Position != (entry.Position + entry.Length))
-							//	throw new Exception(String.Format("***** Bad serialize on {0} *****", item.GetType()));
-						}
-						catch (Exception e)
-						{
-							items.RemoveAt(item.Serial);
-
-							failed = e;
-							failedItems = true;
-							failedType = item.GetType();
-							failedTypeID = entry.TypeID;
-							failedSerial = item.Serial;
-						}
-					}
-
-					reader.Close();
-				});
-				Console.WriteLine("World: Item Data loaded...");
-			}
-
-			m_LoadingType = null;
-
-			if (!failedMobiles && !failedItems && File.Exists(GuildDataPath))
-			{
-				using (FileStream bin = new FileStream(GuildDataPath, FileMode.Open, FileAccess.Read, FileShare.Read))
-				{
-					BinaryFileReader reader = new BinaryFileReader(new BinaryReader(bin));
-
-					for (int i = 0; i < guilds.Count; ++i)
-					{
-						GuildEntry entry = guilds[i];
-						BaseGuild g = entry.Guild;
-
-						if (g != null)
-						{
-							reader.Seek(entry.Position, SeekOrigin.Begin);
-
-							try
-							{
-								g.Deserialize(reader);
-
-								if (reader.Position != (entry.Position + entry.Length))
-									throw new Exception(String.Format("***** Bad serialize on Guild {0} *****", g.Id));
-							}
-							catch (Exception e)
-							{
-								guilds.RemoveAt(i);
-
-								failed = e;
-								failedGuilds = true;
-								failedType = typeof(BaseGuild);
-								failedTypeID = g.Id;
-								failedSerial = g.Id;
-
-								break;
-							}
-						}
-					}
-
-					reader.Close();
-				}
-				Console.WriteLine("World: Guild Data loaded...");
-			}
-
-			if (failedItems || failedMobiles || failedGuilds)
+			if (failReport != null)
 			{
 				Console.WriteLine("An error was encountered while loading a saved object");
 
-				Console.WriteLine(" - Type: {0}", failedType);
-				Console.WriteLine(" - Serial: {0}", failedSerial);
+				Console.WriteLine(" - Type: {0}", failReport.FailedType);
+				Console.WriteLine(" - Serial: {0}", failReport.FailedSerial);
 
 				if (!Core.Service)
 				{
@@ -736,28 +517,28 @@ namespace Server
 
 					if (Console.ReadKey(true).Key == ConsoleKey.Y)
 					{
-						if (failedType != typeof(BaseGuild))
+						if (failReport.FailedType != typeof(BaseGuild))
 						{
 							Console.WriteLine("Delete all objects of that type? (y/n)");
 
 							if (Console.ReadKey(true).Key == ConsoleKey.Y)
 							{
-								if (failedMobiles)
+								if (failReport.FailedMobiles)
 								{
-									for (int i = 0; i < mobiles.Count;)
+									for (int i = 0; i < entries.Mobiles.Count;)
 									{
-										if (mobiles[i].TypeID == failedTypeID)
-											mobiles.RemoveAt(i);
+										if (entries.Mobiles[i].TypeID == failReport.FailedTypeID)
+											entries.Mobiles.RemoveAt(i);
 										else
 											++i;
 									}
 								}
-								else if (failedItems)
+								else if (failReport.FailedItems)
 								{
-									for (int i = 0; i < items.Count;)
+									for (int i = 0; i < entries.Items.Count;)
 									{
-										if (items[i].TypeID == failedTypeID)
-											items.RemoveAt(i);
+										if (entries.Items[i].TypeID == failReport.FailedTypeID)
+											entries.Items.RemoveAt(i);
 										else
 											++i;
 									}
@@ -765,9 +546,9 @@ namespace Server
 							}
 						}
 
-						SaveIndex<MobileEntry>(mobiles, MobileIndexPath);
-						SaveIndex<ItemEntry>(items, ItemIndexPath);
-						SaveIndex<GuildEntry>(guilds, GuildIndexPath);
+						SaveIndex<MobileEntry>(entries.Mobiles, MobileIndexPath);
+						SaveIndex<ItemEntry>(entries.Items, ItemIndexPath);
+						SaveIndex<GuildEntry>(entries.Guilds, GuildIndexPath);
 					}
 
 					Console.WriteLine("After pressing return an exception will be thrown and the server will terminate.");
@@ -778,7 +559,7 @@ namespace Server
 					Console.WriteLine("An exception will be thrown and the server will terminate.");
 				}
 
-				throw new Exception(String.Format("Load failed (items={0}, mobiles={1}, guilds={2}, type={3}, serial={4})", failedItems, failedMobiles, failedGuilds, failedType, failedSerial), failed);
+				throw new Exception(String.Format("Load failed (items={0}, mobiles={1}, guilds={2}, type={3}, serial={4})", failReport.FailedItems, failReport.FailedMobiles, failReport.FailedGuilds, failReport.FailedType, failReport.FailedSerial), failReport.Failed);
 			}
 
 			EventSink.InvokeWorldLoad();
@@ -936,33 +717,29 @@ namespace Server
 
 			Console.WriteLine("World: Saving...");
 
+			bool exceptionsOccured = false;
 			Stopwatch watch = Stopwatch.StartNew();
-
-			if (!Directory.Exists("Saves/Mobiles/"))
-				Directory.CreateDirectory("Saves/Mobiles/");
-			if (!Directory.Exists("Saves/Items/"))
-				Directory.CreateDirectory("Saves/Items/");
-			if (!Directory.Exists("Saves/Guilds/"))
-				Directory.CreateDirectory("Saves/Guilds/");
-
 			try
 			{
 				strategy.Save();
 			}
 			catch (Exception e)
 			{
-				throw new Exception("Strategy Save event threw an exception.  Save failed!", e);
+				Console.WriteLine($"strategy.Save failed with exception; {e.ToString()}");
+				exceptionsOccured = true;
 			}
-
+			finally
+			{
 			try
 			{
 				EventSink.InvokeWorldSave(new WorldSaveEventArgs(message));
 			}
 			catch (Exception e)
 			{
-				throw new Exception("World Save event threw an exception.  Save failed!", e);
+				Console.WriteLine($"World.InvokeWorldSave: Failed with exception; {e.ToString()}");
+				exceptionsOccured = true;
 			}
-
+			}
 			watch.Stop();
 
 			m_Saving = false;
@@ -977,12 +754,22 @@ namespace Server
 			Console.WriteLine("Save done in {0:F2} seconds.", watch.Elapsed.TotalSeconds);
 
 			if (message)
-				Broadcast(0x35, true, "World save complete. The entire process took {0:F1} seconds.", watch.Elapsed.TotalSeconds);
+			{
+				if (!exceptionsOccured)
+				{
+					Broadcast(0x35, true, "World save complete. The entire process took {0:F1} seconds.", watch.Elapsed.TotalSeconds);
+				}
+				else
+				{
+					Broadcast(0x35, true, "World save failed. The entire process took {0:F1} seconds.", watch.Elapsed.TotalSeconds);
+				}
+			}
 
 			NetState.Resume();
 		}
 
-		internal static List<Type> m_ItemTypes = new List<Type>();
+		internal static List<Type> m_ItemTypes;
+		//internal static Dictionary<int, Type> newItemTypes = new Dictionary<int, Type>();
 		internal static List<Type> m_MobileTypes = new List<Type>();
 
 		public static IEntity FindEntity(Serial serial)
@@ -1041,11 +828,15 @@ namespace Server
 
 		public static void RemoveMobile(Mobile m)
 		{
+			Debug.WriteLine($"World.RemoveMobile {(int)m.Serial} ({m})");
 			m_Mobiles.Remove(m.Serial);
+			lock (m_RemovedMobiles)
+				m_RemovedMobiles.Enqueue(m);
 		}
 
 		public static void RemoveItem(Item item)
 		{
+			Debug.WriteLine($"World.RemoveItem {(int)item.Serial} ({item})");
 			m_Items.Remove(item.Serial);
 			lock (m_RemovedItems)
 				m_RemovedItems.Enqueue(item);

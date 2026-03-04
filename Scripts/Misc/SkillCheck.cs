@@ -118,7 +118,7 @@ namespace Server.Misc
 		{
 			if ( Faction.InSkillLoss( from ) )
 				return false;
-			if (DuelContext.IsFreeConsume(from))
+			if (DuelContext.IsFreeConsume(from) || from.Region.IsFreeConsume)
 				return false;
 			if (target != null)
 			{

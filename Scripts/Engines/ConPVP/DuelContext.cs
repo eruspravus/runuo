@@ -10,6 +10,7 @@ using Server.Engines.PartySystem;
 using Server.Factions;
 using Server.Gumps;
 using Server.Items;
+using Server.Misc;
 using Server.Mobiles;
 using Server.Network;
 using Server.Spells;
@@ -457,7 +458,7 @@ namespace Server.Engines.ConPVP
 			var skillMods = pm.SkillMods.ToArray();
 			foreach (var sm in skillMods)
 			{
-				if (sm is DefaultSkillMod && sm.Value == 100.0)
+				if (sm is DuelSkillMod)
 					pm.RemoveSkillMod(sm);
 			}
 
@@ -907,7 +908,10 @@ namespace Server.Engines.ConPVP
 			m_Registered = false;
 
 			if (m_Arena != null)
+			{
 				m_Arena.Evict();
+				m_Arena.Unregister();
+			}
 
 			StopSDTimers();
 
@@ -2408,9 +2412,10 @@ namespace Server.Engines.ConPVP
 
 				writer.Write((int)0);
 
-				writer.WriteEncodedInt((int)m_Entries.Count);
+				int entityCount = m_Entries?.Count ?? 0;
+				writer.WriteEncodedInt(entityCount);
 
-				for (int i = 0; i < m_Entries.Count; ++i)
+				for (int i = 0; i < entityCount; ++i)
 				{
 					ReturnEntry entry = (ReturnEntry)m_Entries[i];
 
@@ -2768,7 +2773,7 @@ namespace Server.Engines.ConPVP
 			Arena arena = m_OverrideArena;
 
 			if (arena == null)
-				arena = Arena.FindArena(players);
+				arena = Arena.CreateInstance(); //Arena.FindArena(players);
 
 			if (arena == null)
 			{
@@ -2792,6 +2797,8 @@ namespace Server.Engines.ConPVP
 			if (!arena.IsOccupied)
 			{
 				m_Arena = arena;
+				m_Arena.OutsideFacet = m_Initiator.Map;
+				m_Arena.Outside = m_Initiator.Location;			
 
 				if (m_Initiator.Map == Map.Internal)
 				{

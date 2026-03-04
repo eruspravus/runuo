@@ -81,7 +81,7 @@ namespace Server.SkillHandlers
 
 						from.PlaySound( 0x4F );
 
-						if ( !Engines.ConPVP.DuelContext.IsFreeConsume( from ) )
+						if ( !Engines.ConPVP.DuelContext.IsFreeConsume( from ) && !from.Region.IsFreeConsume )
 						{
 							m_Potion.Consume();
 							from.AddToBackpack( new Bottle() );

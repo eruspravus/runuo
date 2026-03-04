@@ -2428,6 +2428,9 @@ namespace Server.Mobiles
 				case AIType.AI_NPC_Animated:
 					m_AI = new AnimatedNPCAI(this);
 					break;
+				case AIType.Dummy_Bandage:
+					m_AI = new DummyBandageAI(this);
+					break;
 			}
 		}
 

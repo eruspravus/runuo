@@ -3414,6 +3414,8 @@ namespace Server
 
 		public virtual void Delete()
 		{
+			Console.WriteLine($"Item.Delete {(int)this.Serial} ({this})");
+			
 			if (Deleted)
 				return;
 			else if (!World.OnDelete(this))
@@ -4752,6 +4754,7 @@ namespace Server
 			{
 				World.m_ItemTypes.Add(ourType);
 				m_TypeRef = World.m_ItemTypes.Count - 1;
+				//World.newItemTypes[m_TypeRef] = ourType;
 			}
 		}
 

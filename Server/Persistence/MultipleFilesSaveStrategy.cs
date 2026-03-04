@@ -58,12 +58,12 @@ namespace Server
 
 		protected bool UseSequentialWriters { get { return (MultipleFilesSaveStrategy.SaveType == SaveOption.Normal || !_permitBackgroundWrite); } }
 
-		public override void Save()
+		public override async void Save()
 		{
 			SaveMobiles(null);
 			try
 			{
-				SaveItems();
+				await SaveItemsAsync();
 			}
 			catch (Exception ex)
 			{
@@ -126,6 +126,9 @@ namespace Server
 
 		protected void SaveItems()
 		{
+		}
+		protected async Task SaveItemsAsync()
+		{
 			GenericWriter idx;
 			GenericWriter tdb;
 
@@ -144,15 +147,15 @@ namespace Server
 
 
 
-			Queue<Item> itemToSave = World.SliceChangedItems();
+			List<Item> itemToSave = World.SliceChangedItems();
 			Console.Write($"World: {itemToSave.Count} item changes(s) to save...");
-			List<Task> saveTasks = new List<Task>(itemToSave.Count);
-			while (itemToSave.Count > 0) // (Item item in items.Values)
+			int countItemsSaved = 0;
+			await Parallel.ForEachAsync(itemToSave, async(itemToSave, ct) =>
 			{
-				Item item = itemToSave.Dequeue();
-				saveTasks.Add(SaveItemAsync(item));
-			}
-			Task.WhenAll(saveTasks);
+				await SaveItemAsync(itemToSave, ct);
+				countItemsSaved++;
+				Debug.WriteLineIf(countItemsSaved % 100000 == 0, $"{countItemsSaved} item(s) saved.");
+			});
 
 			var allItems = World.Items;
 			Console.Write($"World: {allItems.Count} item serial(s) to save...");
@@ -171,10 +174,9 @@ namespace Server
 			idx.Close();
 			tdb.Close();
 		}
-		private async Task SaveItemAsync(Item item)
+		private async Task SaveItemAsync(Item item, CancellationToken ct)
 		{
 			DateTime n = DateTime.UtcNow;
-			BinaryFileWriter bin;
 			if (item.Decays && item.Parent == null && item.Map != Map.Internal && (item.LastMoved + item.DecayTime) <= n)
 			{
 				_decayQueue.Enqueue(item);
@@ -186,12 +188,14 @@ namespace Server
 			if (!Directory.Exists(savePath))
 				System.IO.Directory.CreateDirectory(savePath);
 
-			bin = new BinaryFileWriter(savePath + serialS + ".bin", true);
+			using MemoryStream memoryStream = new MemoryStream();
+			BinaryFileWriter bin = new BinaryFileWriter(memoryStream, true);
 
 			item.Serialize(bin);
 
 			bin.Flush();
 			bin.Close();
+			await File.WriteAllBytesAsync(savePath + serialS + ".bin", memoryStream.GetBuffer(), ct);
 
 			item.FreeCache();
 		}

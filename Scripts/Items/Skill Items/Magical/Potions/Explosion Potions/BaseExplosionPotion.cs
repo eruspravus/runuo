@@ -78,7 +78,7 @@ namespace Server.Items
 			//	return;
 			//}
 
-			if (Engines.ConPVP.DuelContext.IsFreeConsume(from))
+			if (Engines.ConPVP.DuelContext.IsFreeConsume(from) || from.Region.IsFreeConsume)
 			{
 				Container cont = (Container)this.Parent;
 				cont.DropItem((BasePotion)Activator.CreateInstance(this.GetType()));

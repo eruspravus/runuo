@@ -1,6 +1,7 @@
 using System;
 using Server.Targeting;
 using Server.Network;
+using Server.Mobiles;
 
 namespace Server.Spells.Fifth
 {
@@ -104,10 +105,11 @@ namespace Server.Spells.Fifth
 				if ( lowestStat > 150 ) 
 					lowestStat = 150;
 
-				double damage = GetDamageScalar(m)*(highestStat - lowestStat) / 2; // Many users prefer 3 or 4
+				bool isPlayer = target is PlayerMobile;
+				double damage = GetDamageScalar(m)*(highestStat - lowestStat) / (isPlayer ? 3 : 2); // Many users prefer 3 or 4
 				
-				if ( damage > 45 )
-					damage = 45;
+				if ( damage > 40 && isPlayer )
+					damage = 40;
 
 				if ( CheckResisted( target ) )
 				{
