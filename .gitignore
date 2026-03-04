@@ -7,7 +7,9 @@
 /Scripts/Output
 /Server/bin/
 /Server/obj/
+/bin/
 
+*.mul
 *.user
 *.suo
 /.idea
