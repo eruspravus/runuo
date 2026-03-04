@@ -1,20 +1,45 @@
-/RunUO.exe
-/RunUO.pdb
-/RunUO.vshost.exe
-/Logs/
+# Build outputs
+/bin/
+/obj/
 /Scripts/bin/
 /Scripts/obj/
 /Scripts/Output
 /Server/bin/
 /Server/obj/
-/bin/
+/ServerData/bin/
+/ServerData/obj/
 
-*.mul
+# Executable and debug files
+/RunUO.exe
+/RunUO.pdb
+/RunUO.vshost.exe
+
+# User-specific files
 *.user
 *.suo
-/.idea
-/Backups
-/Saves
-/.vs/runuo/v16/Server/sqlite3
-/.vs/runuo
-/bin/
+
+# Visual Studio cache
+/.vs/
+
+# IDE
+/.idea/
+
+# Project-specific
+/Logs/
+/Backups/
+/Saves/
+
+# Game data (specific to your project)
+*.mul
+
+# Compressed files
+*.zip
+*.rar
+*.7z
+*.tar
+*.tar.gz
+
+# Database files
+*.mdf
+*.ldf
+*.ndf
